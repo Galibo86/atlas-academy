@@ -248,6 +248,8 @@ h1{margin:0}
 .hatdog{position:relative;display:inline-block;pointer-events:none}
 .hatdog .hd-dog{display:block;height:100%;width:auto}
 .hatdog .hd-hat{position:absolute;height:auto;pointer-events:none}
+.hatdog .hd-full,.hatpose>.hp-full{position:absolute;max-width:none;height:auto;pointer-events:none}
+.hatpose{pointer-events:none}.hatpose>.hp-base{display:block;width:100%;height:auto;visibility:hidden}.hatpose.hero>.hp-base{width:auto;height:100%}
 .hatdog.whero{position:absolute;right:170px;bottom:70px;height:600px}
 .hatdog.hero{position:absolute;right:70px;bottom:40px;height:470px}.ldone .hatdog.hero{height:520px;right:80px}
 .pcard .hatdog.pdog{height:150px;margin-top:4px}
@@ -277,3 +279,7 @@ h1{margin:0}
 .question.topic .swatch.big{width:190px;height:120px}
 .choices:has(.opt:nth-child(4)){gap:18px 24px}.choices:has(.opt:nth-child(4)) .opt{min-width:340px}
 .choices:has(.opt:nth-child(4)){display:grid;grid-template-columns:1fr 1fr;width:800px;left:75px}.choices:has(.opt:nth-child(4)) .opt{min-width:0;font-size:34px;padding:24px 18px 20px}
+
+/* more than 10 hats: three shorter rows so the wardrobe still fits */
+.hgrid.many .hslot{height:150px}.hgrid.many .hslot img{max-height:70px}
+.wardrobe .hgrid.many~.nohat{top:690px}

@@ -14,9 +14,31 @@ window.HATS = (function () {
     { id: 'astro', name: { en: 'Space helmet', es: 'Casco de astronauta', ca: 'Casc d’astronauta' }, x: 51, y: 45, w: 98, r: 6 },
     // seasonal gifts: given on the date, kept forever
     { id: 'santa', season: 'christmas', name: { en: 'Santa hat', es: 'Gorro de Papá Noel', ca: 'Barret de Pare Noel' }, x: 55, y: 17.5, w: 64, r: 12 },
-    { id: 'reyes', season: 'reyes', img: null, name: { en: 'Three Kings crown', es: 'Corona de Reyes', ca: 'Corona de Reis' }, x: 56, y: 15, w: 44, r: 12 }
+    { id: 'reyes', season: 'reyes', img: null, name: { en: 'Three Kings crown', es: 'Corona de Reyes', ca: 'Corona de Reis' }, x: 56, y: 15, w: 44, r: 12 },
+    // prize for finishing French level 1 (only French gives bicornes)
+    { id: 'bicorne', prize: 'fr', name: { en: 'Bicorne', es: 'Bicornio', ca: 'Bicorn', fr: 'Bicorne' }, x: 55, y: 17, w: 68, r: 12 },
+    // birthday present: only for the player whose birthday it is (see BIRTHDAYS)
+    { id: 'party-blue', gift: 'birthday', name: { en: 'Birthday hat', es: 'Gorro de cumpleaños', ca: 'Barret d’aniversari', fr: 'Chapeau d’anniversaire' }, x: 58, y: 14.5, w: 30, r: 14 }
   ];
-  const ORDER = LIST.filter((h) => !h.season).map((h) => h.id);
+  const ORDER = LIST.filter((h) => !h.season && !h.prize && !h.gift).map((h) => h.id);
+  // French levels: finishing the level (its final stage) gives this hat. Stages of French give nothing else.
+  const FRENCH = { 'fr-greet': 'bicorne' };
+  // Birthdays: from this date on, the player gets the hat once (kept forever).
+  const BIRTHDAYS = [{ who: (p) => p.id === 'p1' || p.name.toLowerCase() === 'feli', from: new Date(2026, 11, 3), hat: 'party-blue' }];
+  const birthdayOf = (p) => (p ? BIRTHDAYS.find((b) => b.who(p)) : null);
+
+  // Atlas pictures with the hat already on (drawn by the image agent). Each one is the plain pose
+  // (assets/atlas-<pose>.png, size in SIZE) on a bigger canvas: MX px more on each side and MY px more on top,
+  // with Atlas in exactly the same place. When a pose/hat pair is missing, Atlas is shown without the hat.
+  const POSED = { sitting: ['santa', 'bicorne', 'chef', 'party', 'pirate', 'tophat', 'viking', 'party-blue'] };
+  const SIZE = { sitting: [365, 640], happy: [640, 344], curious: [640, 516], worried: [640, 357], sad: [640, 415],
+    verysad: [640, 560], celebrate: [539, 640], bone: [596, 640] };
+  const MX = 20, MY = 160;
+  function posed(pose, id) {
+    if (!id || !POSED[pose] || !POSED[pose].includes(id) || !SIZE[pose]) return null;
+    const [w, h] = SIZE[pose];
+    return { src: `assets/atlas-${pose}-${id}.png`, left: -MX / w * 100, top: -MY / h * 100, width: (w + 2 * MX) / w * 100, kx: MX / w, ky: MY / w, kw: (w + 2 * MX) / w };
+  }
   const get = (id) => LIST.find((h) => h.id === id);
   const src = (h) => (h.img === null ? null : `assets/hats/${h.img || h.id}.png`);
   const available = (h) => !!src(h);                      // Reyes needs its picture before it can be given
@@ -45,9 +67,16 @@ window.HATS = (function () {
     return next ? give(db, next, false) && next : null;
   }
   // Call when the player starts playing: seasonal gifts; they are put on Atlas straight away.
-  function checkSeason(db, now) {
-    const got = [];
-    seasonDue(now || new Date()).forEach((id) => { const h = get(id); if (h && available(h) && give(db, id, true)) got.push(id); });
+  function checkSeason(db, now, player) {
+    const got = [], d = now || new Date(), b = birthdayOf(player);
+    seasonDue(d).forEach((id) => { const h = get(id); if (h && available(h) && give(db, id, true)) got.push(id); });
+    if (b && d >= b.from && give(db, b.hat, true)) got.push(b.hat);
+    return got;
+  }
+  // French level finished: its hat. Also catches up levels finished before this prize existed.
+  function frenchPrizes(db) {
+    const got = [], fr = (db.topics && db.topics.fr) || {};
+    Object.entries(FRENCH).forEach(([lvl, id]) => { const h = get(id); if (fr[lvl] && fr[lvl].finalDone && h && available(h) && give(db, id, false)) got.push(id); });
     return got;
   }
   function wear(db, id) { const s = state(db); s.worn = id && s.owned.includes(id) ? id : null; }
@@ -55,8 +84,10 @@ window.HATS = (function () {
 
   // HTML: the sitting Atlas with a hat on (or none). cls sizes it.
   function dog(id, cls, alt) {
+    const p = posed('sitting', id);
+    if (p) return `<div class="hatdog ${cls || ''}"><img class="hd-dog" src="assets/atlas-sitting.png" alt="${alt || 'Atlas'}" draggable="false" style="visibility:hidden"><img class="hd-full" src="${p.src}" alt="" draggable="false" style="left:${p.left}%;top:${p.top}%;width:${p.width}%"></div>`;
     const h = id && get(id); const hs = h && src(h);
     return `<div class="hatdog ${cls || ''}"><img class="hd-dog" src="assets/atlas-sitting.png" alt="${alt || 'Atlas'}" draggable="false">${hs ? `<img class="hd-hat" src="${hs}" alt="" draggable="false" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;transform:translate(-50%,-75%) rotate(${h.r}deg)">` : ''}</div>`;
   }
-  return { LIST, ORDER, get, src, available, seasonDue, state, give, stageCompleted, checkSeason, wear, takePending, dog };
+  return { LIST, ORDER, FRENCH, get, src, available, seasonDue, birthdayOf, state, give, stageCompleted, checkSeason, frenchPrizes, wear, takePending, dog, posed };
 })();

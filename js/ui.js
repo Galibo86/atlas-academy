@@ -31,16 +31,16 @@
   // ---------- hats ----------
   const HX = {
     en: { wardrobe: 'Atlas’s wardrobe', newHat: 'New hat!', earned: 'You finished a stage — this is for Atlas.', wearIt: 'Put it on Atlas', later: 'Later', great: 'Great!',
-      christmas: 'Merry Christmas! A present for Atlas.', reyes: 'The Three Kings brought Atlas a present!', none: 'No hat', locked: 'Finish a stage to win it', dec: 'Comes in December', jan: 'Comes on 6 January',
+      christmas: 'Merry Christmas! A present for Atlas.', reyes: 'The Three Kings brought Atlas a present!', none: 'No hat', locked: 'Finish a stage to win it', dec: 'Comes in December', jan: 'Comes on 6 January', bday: (n) => `Happy birthday${n ? ', ' + n : ''}! A present from Atlas.`, french: 'Bravo! You finished French level 1.', bdayHint: 'Comes on your birthday', frHint: 'Finish French level 1',
       count: (a, b) => `${a} of ${b} hats`, open: 'Wardrobe' },
     es: { wardrobe: 'El armario de Atlas', newHat: '¡Nuevo gorro!', earned: 'Has terminado una etapa: esto es para Atlas.', wearIt: 'Pónselo a Atlas', later: 'Luego', great: '¡Genial!',
-      christmas: '¡Feliz Navidad! Un regalo para Atlas.', reyes: '¡Los Reyes le han traído un regalo a Atlas!', none: 'Sin gorro', locked: 'Termina una etapa para ganarlo', dec: 'Llega en diciembre', jan: 'Llega el 6 de enero',
+      christmas: '¡Feliz Navidad! Un regalo para Atlas.', reyes: '¡Los Reyes le han traído un regalo a Atlas!', none: 'Sin gorro', locked: 'Termina una etapa para ganarlo', dec: 'Llega en diciembre', jan: 'Llega el 6 de enero', bday: (n) => `¡Feliz cumpleaños${n ? ', ' + n : ''}! Un regalo de Atlas.`, french: '¡Bravo! Has terminado el nivel 1 de Francés.', bdayHint: 'Llega en tu cumpleaños', frHint: 'Termina el nivel 1 de Francés',
       count: (a, b) => `${a} de ${b} gorros`, open: 'Armario' },
     ca: { wardrobe: 'L’armari de l’Atlas', newHat: 'Barret nou!', earned: 'Has acabat una etapa: això és per a l’Atlas.', wearIt: 'Posa-li a l’Atlas', later: 'Després', great: 'Genial!',
-      christmas: 'Bon Nadal! Un regal per a l’Atlas.', reyes: 'Els Reis li han portat un regal a l’Atlas!', none: 'Sense barret', locked: 'Acaba una etapa per guanyar-lo', dec: 'Arriba al desembre', jan: 'Arriba el 6 de gener',
+      christmas: 'Bon Nadal! Un regal per a l’Atlas.', reyes: 'Els Reis li han portat un regal a l’Atlas!', none: 'Sense barret', locked: 'Acaba una etapa per guanyar-lo', dec: 'Arriba al desembre', jan: 'Arriba el 6 de gener', bday: (n) => `Per molts anys${n ? ', ' + n : ''}! Un regal de l’Atlas.`, french: 'Bravo! Has acabat el nivell 1 de Francès.', bdayHint: 'Arriba pel teu aniversari', frHint: 'Acaba el nivell 1 de Francès',
       count: (a, b) => `${a} de ${b} barrets`, open: 'Armari' } };
   HX.fr = { wardrobe: 'L’armoire d’Atlas', newHat: 'Nouveau chapeau !', earned: 'Tu as fini une étape : c’est pour Atlas.', wearIt: 'Mets-le à Atlas', later: 'Plus tard', great: 'Super !',
-    christmas: 'Joyeux Noël ! Un cadeau pour Atlas.', reyes: 'Les Rois mages ont apporté un cadeau à Atlas !', none: 'Sans chapeau', locked: 'Finis une étape pour le gagner', dec: 'Arrive en décembre', jan: 'Arrive le 6 janvier',
+    christmas: 'Joyeux Noël ! Un cadeau pour Atlas.', reyes: 'Les Rois mages ont apporté un cadeau à Atlas !', none: 'Sans chapeau', locked: 'Finis une étape pour le gagner', dec: 'Arrive en décembre', jan: 'Arrive le 6 janvier', bday: (n) => `Joyeux anniversaire${n ? ', ' + n : ''} ! Un cadeau d’Atlas.`, french: 'Bravo ! Tu as fini le niveau 1 de français.', bdayHint: 'Arrive pour ton anniversaire', frHint: 'Finis le niveau 1 de français',
     count: (a, b) => `${a} chapeaux sur ${b}`, open: 'Armoire' };
   const HL = () => HX[['en', 'es', 'ca', 'fr'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en'];
   const worn = () => (LE.player() ? HT.state(LE.db).worn : null);
@@ -52,7 +52,7 @@
       const h = HT.get(id), x = HL(), seasonal = !!h.season, on = HT.state(LE.db).worn === id;
       const el = document.createElement('div'); el.className = 'overlay hatnew';
       el.innerHTML = `<div class="card" role="dialog" aria-modal="true"><div class="ovtitle">${esc(x.newHat)}</div>
-        <div class="ovsub">${esc(h.season === 'christmas' ? x.christmas : h.season === 'reyes' ? x.reyes : x.earned)}</div>
+        <div class="ovsub">${esc(h.season === 'christmas' ? x.christmas : h.season === 'reyes' ? x.reyes : h.gift === 'birthday' ? x.bday(NAME()) : h.prize === 'fr' ? x.french : x.earned)}</div>
         <div class="hatshow"><img class="spin" src="${HT.src(h)}" alt="${esc(h.name[document.documentElement.lang] || h.name.en)}"><b>${esc(h.name[document.documentElement.lang] || h.name.en)}</b></div>
         <button class="btn primary green" data-a="p">${esc(on ? x.great : x.wearIt)}</button>${on ? '' : `<button class="btn secondary" data-a="s">${esc(x.later)}</button>`}</div>`;
       el.addEventListener('click', (e) => { const a = e.target.closest('[data-a]'); if (!a) return;
@@ -62,21 +62,29 @@
   }
   function refreshDogs() { document.querySelectorAll('[data-dog]').forEach((d) => { d.outerHTML = dogHTML(d.dataset.dog); }); }
   const dogHTML = (cls) => HT.dog(worn(), cls).replace('<div class="hatdog', `<div data-dog="${cls}" class="hatdog`);
+  // Atlas in any pose, with his hat on when there is a picture of that pose with that hat (otherwise without hat)
+  function atlasHTML(pose, cls, alt) {
+    const p = HT.posed(pose, worn());
+    if (!p) return `<img class="${cls}" src="${IMG[pose]}" alt="${alt || ''}" draggable="false">`;
+    return `<div class="hatpose ${cls}"><img class="hp-base" src="${IMG[pose]}" alt="${alt || ''}" draggable="false"><img class="hp-full" src="${p.src}" alt="" draggable="false" style="left:${p.left}%;top:${p.top}%;width:${p.width}%"></div>`;
+  }
   // a stage was completed: the next hat in the order (shown on the celebration screen)
   function earnHat() { if (LE.player()) { HT.stageCompleted(LE.db); LE.save(); } }
 
   function wardrobe(back) {
     const x = HL(), s = HT.state(LE.db), lang = document.documentElement.lang;
     const won = HT.ORDER.filter((id) => s.owned.includes(id)).length;
-    const slots = HT.LIST.map((h) => { const has = s.owned.includes(h.id), img = HT.src(h);
-      const hint = h.season === 'christmas' ? x.dec : h.season === 'reyes' ? x.jan : x.locked;
+    const bday = HT.birthdayOf(LE.player());
+    const shown = HT.LIST.filter((h) => !h.gift || s.owned.includes(h.id) || (bday && bday.hat === h.id));
+    const slots = shown.map((h) => { const has = s.owned.includes(h.id), img = HT.src(h);
+      const hint = h.season === 'christmas' ? x.dec : h.season === 'reyes' ? x.jan : h.gift === 'birthday' ? x.bdayHint : h.prize === 'fr' ? x.frHint : x.locked;
       return `<button class="hslot${has ? '' : ' lock'}${s.worn === h.id ? ' on' : ''}" data-h="${h.id}" ${has ? '' : 'disabled'} aria-label="${esc(h.name[lang] || h.name.en)}">
         ${img ? `<img src="${img}" alt="">` : '<span class="q">?</span>'}${has ? '' : `<span class="lk">🔒</span><small>${esc(hint)}</small>`}</button>`; }).join('');
     view.innerHTML = `<section class="screen lang wardrobe">
       <div class="head"><button class="back" id="back" aria-label="Back">${BACK}</button><h1>${esc(x.wardrobe)}</h1></div>
       <p class="sub">${esc(x.count(won, HT.ORDER.length))}</p>
       ${dogHTML('wdog')}
-      <div class="hgrid">${slots}</div>
+      <div class="hgrid${shown.length > 10 ? ' many' : ''}">${slots}</div>
       <button class="pill nohat${s.worn ? '' : ' on'}" id="nohat">${esc(x.none)}</button></section>`;
     $('back').onclick = back;
     view.querySelectorAll('.hslot:not(.lock)').forEach((b) => (b.onclick = () => { HT.wear(LE.db, b.dataset.h); LE.save(); wardrobe(back); }));
@@ -100,7 +108,7 @@
       <div class="wtext"><div class="eyebrow">${PAW('#2F6FED')}<span>NUMBERS · 1 TO 20</span></div>
         <h1>Atlas<br><span>Academy</span></h1><p>Learn to spell in English, Català, Español and Français — with Atlas by your side.</p>
         <button class="bigbtn orange" id="play">Let’s play!</button></div>
-      ${LE.player() ? dogHTML('whero') : `<img class="whero" src="${IMG.sitting}" alt="Atlas, a black and white border collie" draggable="false">`}
+      ${LE.player() ? dogHTML('whero') : `${atlasHTML('sitting', 'whero', 'Atlas, a black and white border collie')}`}
       <div class="wbubble">${LE.player() ? `Hi ${esc(NAME())}! Ready?` : 'Hi! Ready?'}</div>
       ${LE.players.list.length ? `<button class="pill whopill" id="who">${LE.player() ? `Not ${esc(NAME())}? ` : ''}Change player</button>` : ''}</section>`;
     $('play').onclick = () => (!LE.players.list.length ? askName(true) : !LE.player() || LE.players.list.length > 1 ? who() : enter(LE.player().id));   // several players: always ask who is playing
@@ -129,7 +137,7 @@
     };
     draw(); stage.appendChild(el);
   }
-  const start = () => { HT.checkSeason(LE.db); LE.save(); LE.db.lastLang ? levels(LE.db.lastLang) : language(); showNewHats(); };
+  const start = () => { HT.checkSeason(LE.db, null, LE.player()); HT.frenchPrizes(LE.db); LE.save(); LE.db.lastLang ? levels(LE.db.lastLang) : language(); showNewHats(); };
 
   // ---------- 1b · who is playing / what's your name ----------
   const PCOL = ['#2F6FED', '#22A86B', '#FF9F1C', '#E5484D', '#8B5CF6', '#0EA5B7'];
@@ -161,7 +169,7 @@
       <div class="namerow"><input id="pname" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Your name" aria-label="Your name">
         <button class="bigbtn green" id="ok" disabled>Let’s go!</button></div>
       <p class="sub small" id="nmsg"></p>
-      <img class="askdog" src="${IMG.curious}" alt="" draggable="false"></section>`;
+      ${atlasHTML('curious', 'askdog', '')}</section>`;
     if ($('back')) $('back').onclick = who;
     const inp = $('pname'), ok = $('ok');
     const clean = () => inp.value.trim().replace(/\s+/g, ' ');
@@ -190,7 +198,7 @@
           <span class="code" style="background:${colors[l]}">${l.toUpperCase()}</span><span class="lname">${T(l).langName}</span><span class="meta">${esc(meta)}</span>
           <span class="bar"><span style="width:${Math.round(p * 100)}%;background:${colors[l]}"></span></span></button>`; }).join('')}</div>
       ${DEV ? '<button class="parent" id="reset">Reset progress</button>' : ''}
-      <img class="corner" src="${IMG.curious}" alt="Atlas lying down, curious" draggable="false"></section>`;
+      ${atlasHTML('curious', 'corner', 'Atlas lying down, curious')}</section>`;
     $('back').onclick = welcome;
     view.querySelectorAll('.lcard').forEach((b) => (b.onclick = () => { LE.db.lastLang = b.dataset.l; LE.save(); levels(b.dataset.l); }));
     if ($('reset')) $('reset').onclick = () => overlay({ title: 'Reset all progress?', sub: `This deletes ${NAME() || 'the'}${NAME() ? '’s' : ''} progress in the three languages.`, primary: 'Keep progress', secondary: 'Delete progress',
@@ -248,7 +256,7 @@
       ${paws}${stages}${nodes}
       <span class="stg final" style="left:46px;top:450px">${esc(t.finalStage)}</span>
       ${card}
-      <img class="corner left" src="${IMG.curious}" alt="Atlas lying down" draggable="false"></section>`;
+      ${atlasHTML('curious', 'corner left', 'Atlas lying down')}</section>`;
     $('back').onclick = () => levels(lang); $('change').onclick = language;
     view.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => game(lang)));
     const mcard = $('mcard');
@@ -366,9 +374,16 @@
   let atlasGen = 0;                            // every change bumps this; old timers check it and do nothing
   function showImage(key) {
     const img = $('atlasImg'), vid = $('atlasVid'); atlasGen++;
-    if (!img.src.endsWith(IMG[key])) img.src = IMG[key];
     img.className = FRAME[key] ? 'vframe' : key === 'celebrate' ? 'celebrate' : key === 'sitting' ? 'sitting' : '';
-    img.style.width = FRAME[key] ? FRAME[key] + 'px' : '';
+    img.style.width = FRAME[key] ? FRAME[key] + 'px' : ''; img.style.right = '';
+    const p = HT.posed(key, worn());                          // a picture of this pose with his hat on: same Atlas, bigger canvas
+    let lift = 0;
+    if (p) { const cs = getComputedStyle(img), w = parseFloat(cs.width), r = parseFloat(cs.right) || 0;
+      img.style.width = w * p.kw + 'px'; img.style.right = r - w * p.kx + 'px';
+      lift = Math.round(w * p.ky * 0.9); }                    // the hat makes Atlas taller: lift the bones and the bubble for this picture
+    $('lives').style.bottom = ATLAS_H + 40 + lift + 'px'; $('bubble').style.bottom = ATLAS_H + 40 + 64 + lift + 'px';
+    const want = p ? p.src : IMG[key];
+    if (!img.src.endsWith(want)) img.src = want;
     img.hidden = false; img.style.opacity = 1; vid.hidden = true; vid.pause();
   }
   function setAtlas(mood, say, warn) {
@@ -513,7 +528,7 @@
     const t = T(lang), st = LE.L(lang); const s = Math.min(res.stage, 3);
     const title = res.kind === 'practice' ? t.practise : res.lesson >= 4 ? t.review : t.lessons[res.lesson];
     view.innerHTML = `<section class="screen lend">
-      <div class="disc"></div><img class="bone" src="${IMG.bone}" alt="Atlas with his bone" draggable="false">
+      <div class="disc"></div>${atlasHTML('bone', 'bone', 'Atlas with his bone')}
       <div class="col"><div class="eb">${res.kind === 'practice' ? '' : `${esc(t.stage)} ${s + 1} · `}${esc(title)}</div><h1>${esc(t.lessonDone)}</h1>
         <div class="tiles"><div class="tile"><span class="lbl">${esc(t.exercises)}</span><span class="big">${res.total}/${res.total}</span></div>
           <div class="tile"><span class="lbl">${esc(t.perfectN)}</span><span class="big green">${res.perfect}</span></div></div>
@@ -533,7 +548,7 @@
         <div class="chips">${LE.stageNums(s).map((n) => `<span class="chip2"><span class="ok">✓</span>${esc(LE.word(lang, n))}</span>`).join('')}</div>
         <div class="unlock">${PAW('#fff')}<div><small>${esc(t.unlocked)}</small><b>${next < 4 ? `${esc(t.stage)} ${next + 1} · ${CFG.stages[next][0]}–${CFG.stages[next][1]}` : esc(t.unlockedFinal)}</b></div></div>
         <button class="bigbtn orange" id="go">${esc(t.next)}</button></div>
-      <img class="hero" src="${IMG.celebrate}" alt="Atlas celebrating" draggable="false"></section>`;
+      ${atlasHTML('celebrate', 'hero', 'Atlas celebrating')}</section>`;
     $('go').onclick = () => map(lang);
     setTimeout(() => showNewHats(), 1200);
   }
@@ -587,7 +602,7 @@
       <div class="cards">${cards.join('')}</div>
       <p class="sub soon">${esc(x.soon)}</p>
       ${LE.player() ? `<button class="pill wardbtn" id="ward">${HANGER}${esc(HX[lang].open)}</button>` : ''}
-      <img class="corner" src="${IMG.curious}" alt="Atlas lying down, curious" draggable="false"></section>`;
+      ${atlasHTML('curious', 'corner', 'Atlas lying down, curious')}</section>`;
     $('back').onclick = language; if ($('ward')) $('ward').onclick = () => wardrobe(() => levels(lang));
     view.querySelectorAll('.lv').forEach((b) => (b.onclick = () => (b.dataset.id === 'numbers' ? map(lang) : tmap(lang, b.dataset.id))));
   }
@@ -624,7 +639,7 @@
         <button class="pill" id="change"><span class="lc">${lang.toUpperCase()}</span>${esc(t.change)}</button>
         <div class="pill star" role="img">${starSvg(st.finalDone ? 4 : 0)}<span>${esc(st.finalDone ? x.star : x.finalTitle)}</span></div></div>
       ${paws}${stages}${nodes}<span class="stg final" style="left:46px;top:450px">${esc(x.finalTitle)}</span>${card}
-      <img class="corner left" src="${IMG.curious}" alt="Atlas lying down" draggable="false"></section>`;
+      ${atlasHTML('curious', 'corner left', 'Atlas lying down')}</section>`;
     $('back').onclick = () => levels(lang); $('change').onclick = language;
     view.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => tgame(lang, id)));
     const mcard = $('mcard');
@@ -794,7 +809,8 @@
     st.current = null;
     if (cur.final) st.finalDone = true;
     else { st.lesson += 1; if (st.lesson >= lv.lessons.length) { st.stage += 1; st.lesson = 0; res.stageCompleted = true; } }
-    if (res.stageCompleted || cur.final) earnHat();
+    if (lang === 'fr') { if (cur.final) HT.frenchPrizes(LE.db); }   // French gives only its own hats (bicornes)
+    else if (res.stageCompleted || cur.final) earnHat();
     LE.save(); tEnd(lang, id, res);
   }
   function tEnd(lang, id, res) {
@@ -804,7 +820,7 @@
     const eyebrow = res.final ? lv.title : `${t.stage} ${res.stage + 1} · ${lv.lessons[res.lesson]}`;
     const confetti = big ? Array.from({ length: 24 }, (_, i) => `<i style="left:${(i * 173) % 1240 + 10}px;top:${(i * 97) % 150 + (i % 3 ? 10 : 640)}px;width:${14 + (i % 3) * 6}px;background:${['#2F6FED', '#FF9F1C', '#22A86B', '#E5484D', '#FFC83D'][i % 5]};transform:rotate(${(i * 37) % 90 - 45}deg)"></i>`).join('') : '';
     view.innerHTML = `<section class="screen ${big ? 'sdone' : 'lend'}"><div class="confetti">${confetti}</div>${big ? '' : '<div class="disc"></div>'}
-      <img class="${big ? 'hero' : 'bone'}" src="${big ? IMG.celebrate : IMG.bone}" alt="Atlas" draggable="false">
+      ${atlasHTML(big ? 'celebrate' : 'bone', big ? 'hero' : 'bone', 'Atlas')}
       <div class="col tcol"><div class="eb">${esc(eyebrow)}</div><h1>${esc(title)}</h1>
         <div class="tiles"><div class="tile"><span class="lbl">${esc(t.exercises)}</span><span class="big">${res.total}/${res.total}</span></div>
           <div class="tile"><span class="lbl">${esc(t.perfectN)}</span><span class="big green">${res.perfect}</span></div></div>
@@ -834,7 +850,7 @@
       <div class="devrow"><button id="dvGo" class="dvb main">Ir al mapa</button><button id="dvPlay" class="dvb">Jugar ya</button></div>
       <div class="devrow"><button id="dvSkip" class="dvb">Saltar ejercicio</button><button id="dvReset" class="dvb warn">Borrar progreso</button></div>
       <div class="devrow">Jugador ahora: <b>${LE.player() ? esc(NAME()) : 'ninguno'}</b></div>
-      <div class="devrow"><button id="dvHat" class="dvb">Dar gorro</button><button id="dvXmas" class="dvb">Regalo de temporada</button></div>
+      <div class="devrow"><button id="dvHat" class="dvb">Dar gorro</button><button id="dvXmas" class="dvb">Regalo de temporada</button><button id="dvBday" class="dvb">Cumpleaños</button></div>
       <div class="devrow"><button id="dvSave" class="dvb">Guardar copia</button><button id="dvLoad" class="dvb">Cargar copia</button></div>
       <input type="file" id="dvFile" accept=".json,application/json" hidden>
       <div class="devcodes"><b>Códigos</b>${LE.players.list.map((x) => `<div class="devrow dcode"><span>${esc(x.name)}</span>
@@ -868,7 +884,8 @@
     $('dvClose').onclick = () => el.remove();
     const needPlayer = () => { el.remove(); overlay({ title: 'Primero elige un jugador', sub: 'Los gorros son de cada jugador. Ve a la portada, pulsa «Let’s play!» y crea o elige uno; luego vuelve a PRUEBA.', primary: 'Ir a la portada', onPrimary: welcome }); };
     $('dvHat').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); earnHat(); showNewHats(); };
-    $('dvXmas').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); HT.checkSeason(LE.db, new Date(new Date().getFullYear(), 11, 10)); LE.save(); showNewHats(refreshDogs); };
+    $('dvBday').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); HT.give(LE.db, 'party-blue', true); LE.save(); showNewHats(refreshDogs); };
+    $('dvXmas').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); HT.checkSeason(LE.db, new Date(new Date().getFullYear(), 11, 1)); LE.save(); showNewHats(refreshDogs); };
     el.querySelectorAll('.dvpinok').forEach((b) => (b.onclick = () => { const inp = el.querySelector(`.dvpin[data-id="${b.dataset.id}"]`), v = inp.value.trim();
       if (v && !/^\d{4}$/.test(v)) { inp.classList.add('err'); return; }
       inp.classList.remove('err'); LE.setPin(b.dataset.id, v || null); b.textContent = v ? 'Guardado ✓' : 'Quitado ✓'; setTimeout(() => (b.textContent = 'Guardar'), 1500); }));
