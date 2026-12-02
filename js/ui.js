@@ -47,6 +47,7 @@
   // shows the "New hat!" card for every hat waiting to be shown, one after another
   // One card at a time: hats won while a card is open wait in the same queue (no cards stacked on top of each other).
   let hatQueue = null;
+  let backHome = null;                         // the last map / levels screen: where the wardrobe goes back to
   function showNewHats(after) {
     if (!LE.player()) return after && after();
     const fresh = HT.takePending(LE.db); LE.save();
@@ -68,7 +69,7 @@
       const close = () => { el.remove(); refreshDogs(); next(); };
       el.addEventListener('click', (e) => { const a = e.target.closest('[data-a]'); if (!a) return;
         if (a.dataset.a === 'p') { HT.wear(LE.db, id); LE.save(); refreshDogs(); return showWorn(); }
-        if (a.dataset.a === 'w') { el.remove(); const l = LE.db.lastLang; wardrobe(() => (l ? levels(l) : language())); return next(); }
+        if (a.dataset.a === 'w') { el.remove(); const l = LE.db.lastLang; wardrobe(backHome || (() => (l ? levels(l) : language()))); return next(); }
         close(); });
       showHat(); stage.appendChild(el); };
     next();
@@ -264,6 +265,7 @@
     view.innerHTML = `<section class="screen map">
       <div class="topbar"><button class="back" id="back" aria-label="Back">${BACK}</button>
         <div class="mtitle"><div>${esc(t.level)}</div><small>${esc(t.numbers)}</small></div>
+        ${LE.player() ? `<button class="pill wardpill" id="ward">${HANGER}${esc(HX[lang].open)}</button>` : ''}
         <button class="pill" id="change"><span class="lc">${lang.toUpperCase()}</span>${esc(t.change)}</button>
         <div class="pill star" role="img" aria-label="${esc(st.finalDone ? t.starDone : t.starTodo)}">${starSvg(st.finalDone ? 4 : st.stagesDone)}<span>${esc(st.finalDone ? t.starDone : t.starTodo)}</span></div></div>
       ${paws}${stages}${nodes}
@@ -271,6 +273,7 @@
       ${card}
       ${atlasHTML('curious', 'corner left', 'Atlas lying down')}</section>`;
     $('back').onclick = () => levels(lang); $('change').onclick = language;
+    backHome = () => map(lang); if ($('ward')) $('ward').onclick = () => wardrobe(backHome);
     view.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => game(lang)));
     const mcard = $('mcard');
     if (mcard) {
@@ -616,7 +619,7 @@
       <p class="sub soon">${esc(x.soon)}</p>
       ${LE.player() ? `<button class="pill wardbtn" id="ward">${HANGER}${esc(HX[lang].open)}</button>` : ''}
       ${atlasHTML('curious', 'corner', 'Atlas lying down, curious')}</section>`;
-    $('back').onclick = language; if ($('ward')) $('ward').onclick = () => wardrobe(() => levels(lang));
+    $('back').onclick = language; backHome = () => levels(lang); if ($('ward')) $('ward').onclick = () => wardrobe(backHome);
     view.querySelectorAll('.lv').forEach((b) => (b.onclick = () => (b.dataset.id === 'numbers' ? map(lang) : tmap(lang, b.dataset.id))));
   }
 
@@ -649,11 +652,13 @@
     view.innerHTML = `<section class="screen map">
       <div class="topbar"><button class="back" id="back" aria-label="Back">${BACK}</button>
         <div class="mtitle"><div>${esc(lv.title)}</div><small>${esc(lv.sub)}</small></div>
+        ${LE.player() ? `<button class="pill wardpill" id="ward">${HANGER}${esc(HX[lang].open)}</button>` : ''}
         <button class="pill" id="change"><span class="lc">${lang.toUpperCase()}</span>${esc(t.change)}</button>
         <div class="pill star" role="img">${starSvg(st.finalDone ? 4 : 0)}<span>${esc(st.finalDone ? x.star : x.finalTitle)}</span></div></div>
       ${paws}${stages}${nodes}<span class="stg final" style="left:46px;top:450px">${esc(x.finalTitle)}</span>${card}
       ${atlasHTML('curious', 'corner left', 'Atlas lying down')}</section>`;
     $('back').onclick = () => levels(lang); $('change').onclick = language;
+    backHome = () => tmap(lang, id); if ($('ward')) $('ward').onclick = () => wardrobe(backHome);
     view.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => tgame(lang, id)));
     const mcard = $('mcard');
     if (mcard) { const setOpen = (o) => mcard.classList.toggle('closed', !o);
