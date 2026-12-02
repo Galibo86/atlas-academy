@@ -11,6 +11,12 @@ como party / pirate / santa / viking. Las versiones base (`bicorne.png` con la e
 
 **Corregidas por el agente (2026-12-02):** colores vivos (saturación alta) y formato 405×800; ya están en `assets/`.
 
+## 2026-12-02 (2ª revisión)
+- Bicornio de colores: **aprobado**, se queda en `assets/`.
+- `hats/tophat-<color>.png` y `atlas-sitting-tophat-<color>.png`: **devueltas otra vez**.
+  Motivo: el contorno negro sale roto, a puntos y con dientes de sierra (se ve sobre todo en el ala y el borde de arriba).
+  Debe ser una línea negra continua y limpia, como en `tophat.png` y en el bicornio. Los colores ya están bien.
+
 Cuando una imagen corregida esté lista, súbela a su ruta normal en `assets/` y bórrala de aquí.
 
 ## Formato que deben tener todas las `assets/atlas-sitting-<id>[-<color>].png`
