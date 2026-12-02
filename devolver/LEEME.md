@@ -9,6 +9,8 @@ Imágenes que **no** se usan en la app. El agente de imágenes debe revisar esta
 Motivo: colores apagados y oscuros (pink parece granate, red parece marrón). Deben ser tan vivos y saturados
 como party / pirate / santa / viking. Las versiones base (`bicorne.png` con la escarapela francesa y `tophat.png` negra) sí valen.
 
+**Corregidas por el agente (2026-12-02):** colores vivos (saturación alta) y formato 405×800; ya están en `assets/`.
+
 Cuando una imagen corregida esté lista, súbela a su ruta normal en `assets/` y bórrala de aquí.
 
 ## Formato que deben tener todas las `assets/atlas-sitting-<id>[-<color>].png`
