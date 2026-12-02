@@ -283,3 +283,4 @@ h1{margin:0}
 /* more than 10 hats: three shorter rows so the wardrobe still fits */
 .hgrid.many .hslot{height:150px}.hgrid.many .hslot img{max-height:70px}
 .wardrobe .hgrid.many~.nohat{top:690px}
+.hatshow.worn{margin-top:56px}.hatshow.worn .hatdog.cdog{height:250px}
