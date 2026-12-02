@@ -4,14 +4,14 @@
 window.HATS = (function () {
   const LIST = [
     // won one per completed stage, in this order
-    { id: 'cap', name: { en: 'Cap', es: 'Gorra', ca: 'Gorra' }, x: 56, y: 17.5, w: 56, r: 12 },
+    { id: 'cap', later: true, name: { en: 'Cap', es: 'Gorra', ca: 'Gorra' }, x: 56, y: 17.5, w: 56, r: 12 },
     { id: 'party', name: { en: 'Party hat', es: 'Gorro de fiesta', ca: 'Barret de festa' }, x: 58, y: 14.5, w: 30, r: 14 },
     { id: 'chef', name: { en: 'Chef’s hat', es: 'Gorro de chef', ca: 'Barret de xef' }, x: 56, y: 17.5, w: 48, r: 12 },
     { id: 'pirate', name: { en: 'Pirate hat', es: 'Sombrero pirata', ca: 'Barret pirata' }, x: 55, y: 16, w: 70, r: 12 },
     { id: 'viking', name: { en: 'Viking helmet', es: 'Casco vikingo', ca: 'Casc víking' }, x: 55, y: 18, w: 62, r: 12 },
     { id: 'tophat', name: { en: 'Top hat', es: 'Chistera', ca: 'Barret de copa' }, x: 56, y: 15.5, w: 48, r: 12 },
-    { id: 'crown', name: { en: 'Crown', es: 'Corona', ca: 'Corona' }, x: 56, y: 16, w: 46, r: 12 },
-    { id: 'astro', name: { en: 'Space helmet', es: 'Casco de astronauta', ca: 'Casc d’astronauta' }, x: 51, y: 45, w: 98, r: 6 },
+    { id: 'crown', later: true, name: { en: 'Crown', es: 'Corona', ca: 'Corona' }, x: 56, y: 16, w: 46, r: 12 },
+    { id: 'astro', later: true, name: { en: 'Space helmet', es: 'Casco de astronauta', ca: 'Casc d’astronauta' }, x: 51, y: 45, w: 98, r: 6 },
     // seasonal gifts: given on the date, kept forever
     { id: 'santa', season: 'christmas', name: { en: 'Santa hat', es: 'Gorro de Papá Noel', ca: 'Barret de Pare Noel' }, x: 55, y: 17.5, w: 64, r: 12 },
     { id: 'reyes', season: 'reyes', img: null, name: { en: 'Three Kings crown', es: 'Corona de Reyes', ca: 'Corona de Reis' }, x: 56, y: 15, w: 44, r: 12 },
@@ -20,7 +20,8 @@ window.HATS = (function () {
     // birthday present: only for the player whose birthday it is (see BIRTHDAYS)
     { id: 'party-blue', gift: 'birthday', name: { en: 'Birthday hat', es: 'Gorro de cumpleaños', ca: 'Barret d’aniversari', fr: 'Chapeau d’anniversaire' }, x: 58, y: 14.5, w: 30, r: 14 }
   ];
-  const ORDER = LIST.filter((h) => !h.season && !h.prize && !h.gift).map((h) => h.id);
+  // later: hat put aside until its pictures are ready. Shown locked; players who had it get it back when it returns.
+  const ORDER = LIST.filter((h) => !h.season && !h.prize && !h.gift && !h.later).map((h) => h.id);
   // French levels: finishing the level (its final stage) gives this hat. Stages of French give nothing else.
   const FRENCH = { 'fr-greet': 'bicorne' };
   // Birthdays: from this date on, the player gets the hat once (kept forever).
@@ -41,7 +42,7 @@ window.HATS = (function () {
   }
   const get = (id) => LIST.find((h) => h.id === id);
   const src = (h) => (h.img === null ? null : `assets/hats/${h.img || h.id}.png`);
-  const available = (h) => !!src(h);                      // Reyes needs its picture before it can be given
+  const available = (h) => !!src(h) && !h.later;                      // Reyes needs its picture before it can be given
 
   // Which seasonal gifts are due on this date (month is 1-12).
   function seasonDue(d) {
@@ -53,8 +54,14 @@ window.HATS = (function () {
 
   // Per-player state lives in the player's saved data: db.hats
   function state(db) {
-    db.hats = db.hats || { owned: [], worn: null, earned: 0, pending: [] };
-    return db.hats;
+    const s = (db.hats = db.hats || { owned: [], worn: null, earned: 0, pending: [] });
+    s.parked = s.parked || [];
+    s.owned.filter((id) => (get(id) || {}).later).forEach((id) => { if (!s.parked.includes(id)) s.parked.push(id); });
+    s.owned = s.owned.filter((id) => !(get(id) || {}).later); s.pending = s.pending.filter((id) => s.owned.includes(id));
+    if (s.worn && !s.owned.includes(s.worn)) s.worn = null;
+    s.parked.filter((id) => get(id) && !get(id).later).forEach((id) => { s.owned.push(id); s.pending.push(id); });   // it is back: return it
+    s.parked = s.parked.filter((id) => get(id) && get(id).later);
+    return s;
   }
   function give(db, id, wear) {
     const s = state(db); if (s.owned.includes(id)) return false;
@@ -84,6 +91,7 @@ window.HATS = (function () {
 
   // HTML: the sitting Atlas with a hat on (or none). cls sizes it.
   function dog(id, cls, alt) {
+    if (id && (!get(id) || get(id).later)) id = null;
     const p = posed('sitting', id);
     if (p) return `<div class="hatdog ${cls || ''}"><img class="hd-dog" src="assets/atlas-sitting.png" alt="${alt || 'Atlas'}" draggable="false" style="visibility:hidden"><img class="hd-full" src="${p.src}" alt="" draggable="false" style="left:${p.left}%;top:${p.top}%;width:${p.width}%"></div>`;
     const h = id && get(id); const hs = h && src(h);
