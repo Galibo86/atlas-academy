@@ -119,3 +119,4 @@ Una línea por decisión nueva: `- AAAA-MM-DD: decisión (dónde se aplica)`.
 - 2026-12-03: en Francés, sin bicornio ganado Atlas va sin gorro (§8).
 - 2026-12-03: los bicornios de color de los niveles 2 y 3 de Francés pasan a `main` (§9).
 - 2026-12-03: orden de assets: Reyes → algo de ropa → astronauta → más ropa → gorra (§9).
+- 2026-12-03: Gabriel quiere ropa y accesorios para Atlas: bufanda navideña, bufanda de rayas, bufandas de un color, gafas de sol, de leer y con estrellas, abrigo de Papá Noel, patito de playa, sombrilla; el designer propone sets temáticos (ficha D-20261203-ropa, en propuesta).

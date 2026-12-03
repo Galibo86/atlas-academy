@@ -1,11 +1,17 @@
 # Tablero del estudio
 
-Última ronda del designer: 2026-12-03 (respuestas de Gabriel aplicadas; 4 pedidos abiertos)
+Última ronda del designer: 2026-12-03 (respuestas de Gabriel aplicadas; ficha de ropa propuesta; 5 pedidos)
 
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`.
 
-1. **Ropa para Atlas.** Dijiste «primero Reyes, luego algo de ropa, luego astronauta, luego más ropa, luego gorra». ¿Qué ropa tienes en mente (bufanda, capa, camiseta, gafas…)? ¿Va en el armario como los gorros y se lleva **a la vez** que un gorro? Con eso escribo la ficha y los pedidos. (Apuntada en el backlog como B13.)
+1. **Ficha de ropa y sets temáticos → [D-20261203-ropa](diseno/D-20261203-ropa.md)**, en `propuesta`. Léela y contesta debajo de cada punto (o cambia su estado a `aprobada` o `cambios`):
+   - a) ¿Vale el sistema de **ranuras** (gorro + gafas + bufanda + cuerpo a la vez) o prefieres una sola cosa cada vez?
+   - b) ¿Vale que en los **videos** no se vea la ropa (solo el gorro)?
+   - c) ¿Qué **sets** te gustan (Navidad, Playa, Estrella del rock, Biblioteca, Invierno, Espacio)? ¿Apruebas alguna prenda nueva de las que propongo (guitarra, libro, orejeras, mochila de cohete)?
+   - d) ¿La primera tanda son las **gafas**, o adelantamos el set de Navidad para estas fiestas?
+   - e) «**Patito de hule de playa**»: ¿es un flotador de patito en la cintura, o un patito de goma de juguete al lado de Atlas?
+   - f) ¿Cómo se gana la ropa: como propongo en la ficha o de otra forma?
 2. **La corona (`crown`) en la cola.** No la nombraste en el orden. ¿Dónde va, o se queda aparcada?
 
 ## Preguntas cerradas
@@ -18,7 +24,7 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`.
 ## Fichas de diseño
 | ficha | idioma | estado | nota |
 |---|---|---|---|
-| (ninguna todavía) | | | |
+| [D-20261203-ropa](diseno/D-20261203-ropa.md) | todos (premio) | propuesta | ropa y accesorios por ranuras y sets; espera a Gabriel |
 
 ## Pedidos al artista
 | pedido | para | prioridad | estado |
@@ -26,6 +32,7 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`.
 | [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) | Corona de Reyes (regalo 6 de enero) | alta | pendiente |
 | [P-20261203-02-gorra](pedidos/P-20261203-02-gorra.md) | gorro `cap` | baja | borrador |
 | [P-20261203-03-corona](pedidos/P-20261203-03-corona.md) | gorro `crown` | baja | borrador |
+| [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) | D-20261203-ropa (2.º en la cola) | media | borrador |
 | [P-20261203-04-astronauta](pedidos/P-20261203-04-astronauta.md) | gorro `astro` | media | borrador (3.º en la cola) |
 
 ## Esperando OK de Gabriel
