@@ -14,6 +14,9 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`.
    - f) ¿Cómo se gana la ropa: como propongo en la ficha o de otra forma?
 2. **La corona (`crown`) en la cola.** No la nombraste en el orden. ¿Dónde va, o se queda aparcada?
 
+## Desarrollo
+- 2026-12-03 [dev]: **en `staging` para probar**: en Francés Atlas lleva solo bicornios (el que tenga puesto si es bicornio; si no, el último ganado) y sin bicornio ganado va sin gorro. El armario sigue mostrando el gorro elegido de verdad. Junto con los bicornios de color, pasa a `main` cuando Gabriel dé el OK.
+
 ## Preguntas cerradas
 - 2026-12-03 **Gorro en Francés** → Gabriel: solo bicornios. En Francés Atlas lleva siempre un bicornio, no el gorro que tenga puesto en el resto de la app. ⚠️ *Para desarrollo:* cambia lo que hay hoy en `main` (ahí Atlas lleva el gorro elegido también en Francés).
 - 2026-12-03 **Corona de Reyes** → Gabriel: sí, prioridad alta. Pedido `P-20261203-01-reyes` en `pendiente`.
