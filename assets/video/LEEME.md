@@ -13,7 +13,7 @@ atlas-<pose>-<gorro>.mp4    Atlas con gorro
   |---|---|---|
   | `rest` | acostado, apoya la cabeza y descansa | 2,4 s (58 cuadros) |
   | `celebrate` | festeja: salta y se acerca contento | 5,0 s (120 cuadros) |
-  | `sad` | acostado, se tapa la cara con la pata | 2,0 s (49 cuadros) — **todavía sin gorros** |
+  | `sad` | acostado, se tapa la cara con la pata | 2,0 s (49 cuadros) |
 
 - **`<gorro>`**: el mismo id que en `assets/hats/<gorro>.png` y en `assets/atlas-<pose>-<gorro>.png`.
 
@@ -37,7 +37,8 @@ Ejemplo: `atlas-celebrate-pirate.mp4` = Atlas festejando con sombrero pirata.
 
 - MP4 H.264 (`yuv420p`, `faststart`): se reproduce en cualquier navegador.
 - 24 cuadros por segundo, misma duración que el original. Pensados para reproducir **en bucle**.
-- Fondo **blanco** (igual que los originales; MP4 no admite transparencia).
+- Fondo **blanco puro (255)** en todo el cuadro, también alrededor del perro (MP4 no admite transparencia).
+  Al medirlo, decodificar con precisión (`-sws_flags accurate_rnd+full_chroma_int`): el decodificador rápido de ffmpeg/OpenCV muestra 253 aunque el video guarda blanco exacto. Solo queda un halo de 1-2 px pegado a los contornos, propio de la compresión MP4.
 
 ## Tamaño y cómo encajarlos (importante)
 
@@ -48,6 +49,7 @@ El perro está en **la misma posición y tamaño** que en el original, solo corr
 |---|---|---|---|
 | `rest` | 540×400 | **540×560** | x=0, y=160 |
 | `celebrate` | 490×520 | **490×680** | x=0, y=160 |
+| `sad` | 494×400 | **494×560** | x=0, y=160 |
 
 Para cambiar de gorro sin que el perro salte en pantalla:
 - **Opción A (recomendada):** usar siempre el video con gorro con el mismo tamaño de caja, y también para "sin gorro"
