@@ -30,6 +30,10 @@ window.HATS = (function () {
   const ORDER = LIST.filter((h) => !h.season && !h.prize && !h.gift && !h.later).map((h) => h.id);
   // French levels: finishing the level (its final stage) gives this hat. Stages of French give nothing else.
   const FRENCH = { 'fr-greet': 'bicorne' };
+  // French stages: each completed stage of these levels gives the next coloured bicorne, in this order.
+  const FRENCH_STAGES = { 'fr-numcol': ['bicorne-red', 'bicorne-blue', 'bicorne-yellow', 'bicorne-green', 'bicorne-orange'],
+    'fr-around': ['bicorne-purple', 'bicorne-pink', 'bicorne-lightblue'] };
+  const FRENCH_ALL = Object.values(FRENCH).concat(...Object.values(FRENCH_STAGES));
   // Birthdays: from this date on, the player gets the hat once (kept forever).
   const BIRTHDAYS = [{ who: (p) => p.id === 'p1' || p.name.toLowerCase() === 'feli', from: new Date(2026, 11, 3), hat: 'party-blue' }];
   const birthdayOf = (p) => (p ? BIRTHDAYS.find((b) => b.who(p)) : null);
@@ -99,6 +103,8 @@ window.HATS = (function () {
   function frenchPrizes(db) {
     const got = [], fr = (db.topics && db.topics.fr) || {};
     Object.entries(FRENCH).forEach(([lvl, id]) => { const h = get(id); if (fr[lvl] && fr[lvl].finalDone && h && available(h) && give(db, id, false)) got.push(id); });
+    Object.entries(FRENCH_STAGES).forEach(([lvl, ids]) => { const done = (fr[lvl] && fr[lvl].stage) || 0;
+      ids.slice(0, done).forEach((id) => { const h = get(id); if (h && available(h) && give(db, id, false)) got.push(id); }); });
     return got;
   }
   function wear(db, id) { const s = state(db); s.worn = id && s.owned.includes(id) ? id : null; }
@@ -112,5 +118,5 @@ window.HATS = (function () {
     const h = id && get(id); const hs = h && src(h);
     return `<div class="hatdog ${cls || ''}"><img class="hd-dog" src="assets/atlas-sitting.png" alt="${alt || 'Atlas'}" draggable="false">${hs ? `<img class="hd-hat" src="${hs}" alt="" draggable="false" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;transform:translate(-50%,-75%) rotate(${h.r}deg)">` : ''}</div>`;
   }
-  return { LIST, ORDER, FRENCH, get, src, available, seasonDue, birthdayOf, state, give, stageCompleted, checkSeason, frenchPrizes, wear, takePending, dog, posed, video };
+  return { LIST, ORDER, FRENCH, FRENCH_ALL, get, src, available, seasonDue, birthdayOf, state, give, stageCompleted, checkSeason, frenchPrizes, wear, takePending, dog, posed, video };
 })();

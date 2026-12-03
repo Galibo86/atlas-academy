@@ -286,3 +286,5 @@ h1{margin:0}
 .wardrobe .hgrid.many~.nohat{top:690px}
 .hatshow.worn{margin-top:56px}.hatshow.worn .hatdog.cdog{height:250px}
 .overlay.hatnew{z-index:120}
+/* more than 15 hats (coloured bicornes): 7 per row */
+.wardrobe .hgrid.lots{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;width:720px}.hgrid.lots .hslot{min-width:0;width:auto;padding:4px}.hgrid.lots .hslot{height:140px}.hgrid.lots .hslot img{max-width:72px;max-height:62px}.hgrid.lots .hslot small,.hgrid.lots .hslot .hint{font-size:11px}
