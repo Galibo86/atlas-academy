@@ -21,6 +21,7 @@ Estados: `idea` (sin pensar) · `para-ficha` (Gabriel quiere que el designer lo 
 |---|---|---|---|---|
 | B5 | Banderas de idioma como premio en el armario | Gabriel | una bandera por idioma (en-GB, ca, es, fr), en el estilo de los gorros; decidir si Atlas las «lleva» o solo se coleccionan | idea |
 | B6 | Premios propios para Catalán y Francés (más allá de los bicornios) | Gabriel | según lo que se elija | idea |
+| B13 | Ropa para Atlas (dos tandas: «algo de ropa» antes del casco de astronauta y «más ropa» después) | Gabriel, 2026-12-03 | por definir: cada prenda suelta + Atlas con ella en todas las poses, fotos de video y videos | para-ficha (pregunta en el tablero: qué prendas y si se combinan con el gorro) |
 | B8 | Chistera de colores | el artista la hizo; devuelta 2 veces por el contorno | rehacer `hats/tophat-<color>.png` y `atlas-sitting-tophat-<color>.png` (en `devolver/`) | pendiente del artista |
 | B9 | Uso de los gorros sueltos de color de fiesta, pirata y Papá Noel (ya existen en `assets/hats/`) | dibujos ya hechos, sin uso decidido | Atlas con cada color en todas las poses y videos | idea |
 | B10 | Premios de color para el nivel 4 de Francés (Le temps et ma journée) | hoy no da nada | según lo que se elija | idea |

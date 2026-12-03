@@ -83,15 +83,15 @@
 
 - Atlas es el border collie de verdad de Feli, en versión dibujo. Es quien reacciona en el juego (contento, curioso, preocupado, triste, celebra, descansa, con hueso).
 - Las imágenes se basan en las del Proyecto (`atlas-portada`, `atlas-curious`, `atlas-resting`, `atlas-welose`) y las genera el artista.
-- **El gorro que el jugador elige acompaña a Atlas en todas partes** (poses, videos y fotos de video, ejercicios incluidos) hasta que lo cambie, siempre que exista la imagen con ese gorro; si no existe, Atlas sale sin gorro. Implementado en `main` el 2026-12-03, también en Francés. **Excepción decidida el 2026-12-03 (aún sin programar): en Francés Atlas lleva solo bicornios**, no el gorro elegido.
+- **El gorro que el jugador elige acompaña a Atlas en todas partes** (poses, videos y fotos de video, ejercicios incluidos) hasta que lo cambie, siempre que exista la imagen con ese gorro; si no existe, Atlas sale sin gorro. Implementado en `main` el 2026-12-03, también en Francés. **Excepción decidida el 2026-12-03 (aún sin programar): en Francés Atlas lleva solo bicornios**, no el gorro elegido; si el jugador aún no ha ganado ninguno, va **sin gorro**.
 
 ## 9. Gorros y premios
 
 - **Un gorro por etapa completada**, en este orden: fiesta, chef, pirata, vikingo, chistera.
-- **Gorra, corona y casco de astronauta**: aparcados el 2026-12-02; el 2026-12-03 Gabriel decide **retomarlos** (pedidos de assets abiertos). Siguen bloqueados en el armario hasta que estén sus imágenes y Gabriel las apruebe. Quien los tenía los recupera cuando vuelvan.
+- **Gorra, corona y casco de astronauta**: aparcados el 2026-12-02; el 2026-12-03 Gabriel decide **retomarlos**, con este orden de trabajo: Corona de Reyes → algo de ropa → casco de astronauta → más ropa → gorra (la corona sin colocar todavía). Siguen bloqueados en el armario hasta que estén sus imágenes y Gabriel las apruebe. Quien los tenía los recupera cuando vuelvan.
 - **De temporada** (se dan en la fecha y se quedan para siempre): Papá Noel en diciembre (y hasta el 5 de enero); **corona de Reyes** desde el 6 de enero (prevista en el código; el 2026-12-03 Gabriel aprueba pedir el dibujo con prioridad alta).
 - **Cumpleaños**: gorro de fiesta azul para Feli, el 3 de diciembre.
-- **Francés**: el bicornio **solo se gana en Francés**. Bicornio con escarapela al terminar el nivel 1. Bicornios de color uno por etapa: nivel 2 → rojo, azul, amarillo, verde, naranja; nivel 3 → lila, rosa, celeste (en `staging`, pendiente de pasar a `main`). De momento Francés solo da bicornios, y en Francés Atlas solo lleva bicornios (2026-12-03).
+- **Francés**: el bicornio **solo se gana en Francés**. Bicornio con escarapela al terminar el nivel 1. Bicornios de color uno por etapa: nivel 2 → rojo, azul, amarillo, verde, naranja; nivel 3 → lila, rosa, celeste (en `staging`; el 2026-12-03 Gabriel aprueba pasarlos a `main`). De momento Francés solo da bicornios, y en Francés Atlas solo lleva bicornios (2026-12-03).
 - Quiere **banderas de idioma** como premio en el armario, y premios propios para Catalán y Francés (sin diseñar aún: ver backlog).
 - El armario es accesible desde la portada y desde los mapas. Al ganar un gorro sale una tarjeta «Pónselo a Atlas» (nunca encima de un ejercicio).
 
@@ -116,3 +116,6 @@ Una línea por decisión nueva: `- AAAA-MM-DD: decisión (dónde se aplica)`.
 - 2026-12-03: en Francés Atlas lleva solo bicornios, no el gorro elegido (§8, §9; pendiente de programar).
 - 2026-12-03: se pide al artista la Corona de Reyes con prioridad alta (§9; pedido P-20261203-01).
 - 2026-12-03: se retoman gorra, corona y casco de astronauta (§9; pedidos P-20261203-02/03/04).
+- 2026-12-03: en Francés, sin bicornio ganado Atlas va sin gorro (§8).
+- 2026-12-03: los bicornios de color de los niveles 2 y 3 de Francés pasan a `main` (§9).
+- 2026-12-03: orden de assets: Reyes → algo de ropa → astronauta → más ropa → gorra (§9).

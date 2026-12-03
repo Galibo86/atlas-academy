@@ -47,3 +47,4 @@ Lo que el designer va a comprobar al revisar:
 
 ## Hilo
 - 2026-12-03 designer: pedido creado tras la respuesta de Gabriel en el chat («gorros aplazados: retomarlos»).
+- 2026-12-03 designer: sigue en borrador. Orden de Gabriel (2026-12-03): 1.º Corona de Reyes → 2.º algo de ropa → 3.º casco de astronauta → 4.º más ropa → 5.º gorra. La corona no la nombró. Pasa a `pendiente` cuando esté entregada la Corona de Reyes y la primera tanda de ropa.
