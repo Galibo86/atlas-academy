@@ -30,16 +30,25 @@ window.HATS = (function () {
 
   // Atlas pictures with the hat already on (drawn by the image agent). Each one is the plain pose
   // (assets/atlas-<pose>.png, size in SIZE) on a bigger canvas: MX px more on each side and MY px more on top,
-  // with Atlas in exactly the same place. When a pose/hat pair is missing, Atlas is shown without the hat.
-  const POSED = { sitting: ['santa', 'bicorne', 'chef', 'party', 'pirate', 'tophat', 'viking', 'party-blue'] };
+  // with Atlas in exactly the same place. Video stills and videos only grow on top (no side margin).
+  // When a pose/hat pair is missing, Atlas is shown without the hat.
+  const ALL = ['santa', 'bicorne', 'chef', 'party', 'pirate', 'tophat', 'viking', 'party-blue'];
+  const POSED = { sitting: ALL, happy: ALL, curious: ALL, worried: ALL, sad: ALL, verysad: ALL, celebrate: ALL, bone: ALL,
+    restStart: ALL, restEnd: ALL, celebStart: ALL, sadStart: ALL };
+  const VIDEOS = { rest: ALL, celebrate: ALL, sad: ALL };
   const SIZE = { sitting: [365, 640], happy: [640, 344], curious: [640, 516], worried: [640, 357], sad: [640, 415],
-    verysad: [640, 560], celebrate: [539, 640], bone: [596, 640] };
+    verysad: [640, 560], celebrate: [539, 640], bone: [596, 640],
+    restStart: [540, 400], restEnd: [540, 400], celebStart: [490, 520], sadStart: [494, 400] };
+  const STILL = { restStart: 'rest-start', restEnd: 'rest-end', celebStart: 'celebrate-start', sadStart: 'sad-start' };
   const MX = 20, MY = 160;
   function posed(pose, id) {
     if (!id || !POSED[pose] || !POSED[pose].includes(id) || !SIZE[pose]) return null;
-    const [w, h] = SIZE[pose];
-    return { src: `assets/atlas-${pose}-${id}.png`, left: -MX / w * 100, top: -MY / h * 100, width: (w + 2 * MX) / w * 100, kx: MX / w, ky: MY / w, kw: (w + 2 * MX) / w };
+    const [w, h] = SIZE[pose], mx = STILL[pose] ? 0 : MX;
+    const src = STILL[pose] ? `assets/atlas-${STILL[pose]}-${id}.jpg` : `assets/atlas-${pose}-${id}.png`;
+    return { src, left: -mx / w * 100, top: -MY / h * 100, width: (w + 2 * mx) / w * 100, kx: mx / w, ky: MY / w, kw: (w + 2 * mx) / w };
   }
+  // videos with the hat on: same width as the plain one, MY px taller on top
+  function video(name, id) { return id && VIDEOS[name] && VIDEOS[name].includes(id) ? `assets/video/atlas-${name}-${id}.mp4` : null; }
   const get = (id) => LIST.find((h) => h.id === id);
   const src = (h) => (h.img === null ? null : `assets/hats/${h.img || h.id}.png`);
   const available = (h) => !!src(h) && !h.later;                      // Reyes needs its picture before it can be given
@@ -97,5 +106,5 @@ window.HATS = (function () {
     const h = id && get(id); const hs = h && src(h);
     return `<div class="hatdog ${cls || ''}"><img class="hd-dog" src="assets/atlas-sitting.png" alt="${alt || 'Atlas'}" draggable="false">${hs ? `<img class="hd-hat" src="${hs}" alt="" draggable="false" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;transform:translate(-50%,-75%) rotate(${h.r}deg)">` : ''}</div>`;
   }
-  return { LIST, ORDER, FRENCH, get, src, available, seasonDue, birthdayOf, state, give, stageCompleted, checkSeason, frenchPrizes, wear, takePending, dog, posed };
+  return { LIST, ORDER, FRENCH, get, src, available, seasonDue, birthdayOf, state, give, stageCompleted, checkSeason, frenchPrizes, wear, takePending, dog, posed, video };
 })();

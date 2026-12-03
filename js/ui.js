@@ -288,6 +288,7 @@
   // ---------- 4–10 · game ----------
   let G = null, drag = null, floating = null;
   function game(lang, kind) {
+    preloadHatClips();
     document.documentElement.lang = lang;
     const cur = LE.startCurrent(lang, kind);
     G = { lang, cur, t: T(lang) };
@@ -382,11 +383,12 @@
   // Animated clips (from the Gemini video). Each clip plays once and stays on its last frame.
   // Before it starts we show its own first frame, so there is no jump between photo and video.
   // The calm clip plays only once per session (not on every word), then Atlas keeps resting.
-  const VID = { happy: { src: 'assets/video/atlas-rest.mp4', w: 340, still: 'restStart', end: 'restEnd', perSession: true },
-    celebrate: { src: 'assets/video/atlas-celebrate.mp4', w: 300, still: 'celebStart' },
-    verysad: { src: 'assets/video/atlas-sad.mp4', w: 340, still: 'sadStart' } };
+  const VID = { happy: { name: 'rest', src: 'assets/video/atlas-rest.mp4', w: 340, still: 'restStart', end: 'restEnd', perSession: true },
+    celebrate: { name: 'celebrate', src: 'assets/video/atlas-celebrate.mp4', w: 300, still: 'celebStart' },
+    verysad: { name: 'sad', src: 'assets/video/atlas-sad.mp4', w: 340, still: 'sadStart' } };
   const ATLAS_H = 290;                         // bubble and bones stay at a fixed height: no jumping around
   Object.values(VID).forEach((v) => { try { fetch(v.src).catch(() => {}); } catch (e) {} });
+  const preloadHatClips = () => { const id = worn(); Object.values(VID).forEach((v) => { const s = HT.video(v.name, id); if (s) { try { fetch(s).catch(() => {}); } catch (e) {} } }); };
   let atlasGen = 0;                            // every change bumps this; old timers check it and do nothing
   function showImage(key) {
     const img = $('atlasImg'), vid = $('atlasVid'); atlasGen++;
@@ -414,7 +416,8 @@
     if (v && !done.has(key)) {
       showImage(v.still); const gen = atlasGen;               // its first frame, until the video really plays
       G.clipKey = key;
-      vid.style.width = v.w + 'px'; vid.loop = false; vid.style.opacity = 1; vid.src = v.src;
+      const hv = HT.video(v.name, worn());                     // same clip with his hat on, if we have it (its first frame is the still above)
+      vid.style.width = v.w + 'px'; vid.loop = false; vid.style.opacity = 1; vid.src = hv || v.src;
       const fallback = () => { if (gen === atlasGen) { vid.pause(); vid.hidden = true; img.hidden = false; done.add(key); } };
       vid.onplaying = () => { if (gen !== atlasGen) return; vid.hidden = false; img.hidden = true; };
       vid.onended = () => { if (gen !== atlasGen) return; done.add(key); };
@@ -669,6 +672,7 @@
 
   // ---------- topic game ----------
   function tgame(lang, id, fresh) {
+    preloadHatClips();
     document.documentElement.lang = lang;
     const lv = getLevel(lang, id), st = tState(lang, id);
     if (!st.current || fresh) {
