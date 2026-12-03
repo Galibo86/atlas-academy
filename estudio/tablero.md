@@ -1,6 +1,6 @@
 # Tablero del estudio
 
-Última ronda del designer: (ninguna todavía)
+Última ronda del designer: 2026-12-03 (sin novedades: sin respuestas, sin entregas, sin deberes nuevos)
 
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`.
