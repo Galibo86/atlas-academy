@@ -107,6 +107,10 @@ window.HATS = (function () {
       ids.slice(0, done).forEach((id) => { const h = get(id); if (h && available(h) && give(db, id, false)) got.push(id); }); });
     return got;
   }
+  // In French Atlas only wears bicornes (Gabriel, 2026-12-03): the one he has on if it is a bicorne,
+  // otherwise the last bicorne won; with no bicorne won yet, no hat. His real choice is not changed.
+  const isBicorne = (id) => id === 'bicorne' || /^bicorne-/.test(id || '');
+  function frenchHat(s) { if (isBicorne(s.worn)) return s.worn; const b = s.owned.filter(isBicorne); return b.length ? b[b.length - 1] : null; }
   function wear(db, id) { const s = state(db); s.worn = id && s.owned.includes(id) ? id : null; }
   function takePending(db) { const s = state(db); const p = s.pending.slice(); s.pending = []; return p; }
 
@@ -118,5 +122,5 @@ window.HATS = (function () {
     const h = id && get(id); const hs = h && src(h);
     return `<div class="hatdog ${cls || ''}"><img class="hd-dog" src="assets/atlas-sitting.png" alt="${alt || 'Atlas'}" draggable="false">${hs ? `<img class="hd-hat" src="${hs}" alt="" draggable="false" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;transform:translate(-50%,-75%) rotate(${h.r}deg)">` : ''}</div>`;
   }
-  return { LIST, ORDER, FRENCH, FRENCH_ALL, get, src, available, seasonDue, birthdayOf, state, give, stageCompleted, checkSeason, frenchPrizes, wear, takePending, dog, posed, video };
+  return { LIST, ORDER, FRENCH, FRENCH_ALL, get, src, available, seasonDue, birthdayOf, state, give, stageCompleted, checkSeason, frenchPrizes, isBicorne, frenchHat, wear, takePending, dog, posed, video };
 })();

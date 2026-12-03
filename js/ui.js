@@ -43,7 +43,9 @@
     christmas: 'Joyeux Noël ! Un cadeau pour Atlas.', reyes: 'Les Rois mages ont apporté un cadeau à Atlas !', none: 'Sans chapeau', locked: 'Finis une étape pour le gagner', dec: 'Arrive en décembre', jan: 'Arrive le 6 janvier', bday: (n) => `Joyeux anniversaire${n ? ', ' + n : ''} ! Un cadeau d’Atlas.`, french: 'Bravo ! Tu as fini le niveau 1 de français.', frStage: 'Bravo ! Tu as fini une étape de français.', bdayHint: 'Arrive pour ton anniversaire', frHint: 'Finis le niveau 1 de français', soon: 'Bientôt', looks: 'Qu’il est beau, Atlas !', seeWard: 'Voir l’armoire',
     count: (a, b) => `${a} chapeaux sur ${b}`, open: 'Armoire' };
   const HL = () => HX[['en', 'es', 'ca', 'fr'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en'];
-  const worn = () => (LE.player() ? HT.state(LE.db).worn : null);
+  // the hat Atlas shows: in French only bicornes (none if not won yet); real = the player's own choice (wardrobe)
+  const worn = (real) => { if (!LE.player()) return null; const s = HT.state(LE.db);
+    return !real && document.documentElement.lang === 'fr' ? HT.frenchHat(s) : s.worn; };
   // shows the "New hat!" card for every hat waiting to be shown, one after another
   // One card at a time: hats won while a card is open wait in the same queue (no cards stacked on top of each other).
   let hatQueue = null;
@@ -77,8 +79,8 @@
       hatQueue.el = el; };
     next();
   }
-  function refreshDogs() { document.querySelectorAll('[data-dog]').forEach((d) => { d.outerHTML = dogHTML(d.dataset.dog); }); }
-  const dogHTML = (cls) => HT.dog(worn(), cls).replace('<div class="hatdog', `<div data-dog="${cls}" class="hatdog`);
+  function refreshDogs() { document.querySelectorAll('[data-dog]').forEach((d) => { d.outerHTML = dogHTML(d.dataset.dog, d.dataset.real === '1'); }); }
+  const dogHTML = (cls, real) => HT.dog(worn(real), cls).replace('<div class="hatdog', `<div data-dog="${cls}"${real ? ' data-real="1"' : ''} class="hatdog`);
   // Atlas in any pose, with his hat on when there is a picture of that pose with that hat (otherwise without hat)
   function atlasHTML(pose, cls, alt) {
     const p = HT.posed(pose, worn());
@@ -100,7 +102,7 @@
     view.innerHTML = `<section class="screen lang wardrobe">
       <div class="head"><button class="back" id="back" aria-label="Back">${BACK}</button><h1>${esc(x.wardrobe)}</h1></div>
       <p class="sub">${esc(x.count(won, HT.ORDER.length))}</p>
-      ${dogHTML('wdog')}
+      ${dogHTML('wdog', true)}
       <div class="hgrid${shown.length > 15 ? ' many lots' : shown.length > 10 ? ' many' : ''}">${slots}</div>
       <button class="pill nohat${s.worn ? '' : ' on'}" id="nohat">${esc(x.none)}</button></section>`;
     $('back').onclick = back;
@@ -292,8 +294,8 @@
   // ---------- 4–10 · game ----------
   let G = null, drag = null, floating = null;
   function game(lang, kind) {
+    document.documentElement.lang = lang;        // before preloading: in French the clips are the bicorne ones
     preloadHatClips();
-    document.documentElement.lang = lang;
     const cur = LE.startCurrent(lang, kind);
     G = { lang, cur, t: T(lang) };
     view.innerHTML = gameMarkup();
@@ -639,6 +641,7 @@
     p.push({ x: 110, y: 390 }); return p;
   }
   function tmap(lang, id) {
+    document.documentElement.lang = lang;        // first: Atlas's hat depends on the language (French: bicornes only)
     setTimeout(() => showNewHats(), 600);
     const lv = getLevel(lang, id), st = tState(lang, id), t = T(lang), x = LX[lang];
     const L = lv.lessons.length, n = lv.stages.length * L, pts = snakePts(n);
@@ -678,8 +681,8 @@
 
   // ---------- topic game ----------
   function tgame(lang, id, fresh) {
+    document.documentElement.lang = lang;        // before preloading: in French the clips are the bicorne ones
     preloadHatClips();
-    document.documentElement.lang = lang;
     const lv = getLevel(lang, id), st = tState(lang, id);
     if (!st.current || fresh) {
       const final = st.stage >= lv.stages.length;
