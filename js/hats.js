@@ -20,6 +20,12 @@ window.HATS = (function () {
     // birthday present: only for the player whose birthday it is (see BIRTHDAYS)
     { id: 'party-blue', gift: 'birthday', name: { en: 'Birthday hat', es: 'Gorro de cumpleaños', ca: 'Barret d’aniversari', fr: 'Chapeau d’anniversaire' }, x: 58, y: 14.5, w: 30, r: 14 }
   ];
+  // coloured bicornes (French only). Not won yet: they stay hidden in the wardrobe until a player owns one.
+  const COLORS = { red: ['Red', 'rojo', 'vermell', 'rouge'], blue: ['Blue', 'azul', 'blau', 'bleu'], yellow: ['Yellow', 'amarillo', 'groc', 'jaune'],
+    green: ['Green', 'verde', 'verd', 'vert'], orange: ['Orange', 'naranja', 'taronja', 'orange'], purple: ['Purple', 'morado', 'lila', 'violet'],
+    pink: ['Pink', 'rosa', 'rosa', 'rose'], lightblue: ['Light blue', 'celeste', 'blau cel', 'bleu clair'] };
+  Object.entries(COLORS).forEach(([c, [en, es, ca, fr]]) => LIST.push({ id: `bicorne-${c}`, prize: 'fr', color: c,
+    name: { en: `${en} bicorne`, es: `Bicornio ${es}`, ca: `Bicorn ${ca}`, fr: `Bicorne ${fr}` }, x: 55, y: 17, w: 68, r: 12 }));
   // later: hat put aside until its pictures are ready. Shown locked; players who had it get it back when it returns.
   const ORDER = LIST.filter((h) => !h.season && !h.prize && !h.gift && !h.later).map((h) => h.id);
   // French levels: finishing the level (its final stage) gives this hat. Stages of French give nothing else.
@@ -32,7 +38,7 @@ window.HATS = (function () {
   // (assets/atlas-<pose>.png, size in SIZE) on a bigger canvas: MX px more on each side and MY px more on top,
   // with Atlas in exactly the same place. Video stills and videos only grow on top (no side margin).
   // When a pose/hat pair is missing, Atlas is shown without the hat.
-  const ALL = ['santa', 'bicorne', 'chef', 'party', 'pirate', 'tophat', 'viking', 'party-blue'];
+  const ALL = ['santa', 'bicorne', 'chef', 'party', 'pirate', 'tophat', 'viking', 'party-blue'].concat(Object.keys(COLORS).map((c) => `bicorne-${c}`));
   const POSED = { sitting: ALL, happy: ALL, curious: ALL, worried: ALL, sad: ALL, verysad: ALL, celebrate: ALL, bone: ALL,
     restStart: ALL, restEnd: ALL, celebStart: ALL, sadStart: ALL };
   const VIDEOS = { rest: ALL, celebrate: ALL, sad: ALL };

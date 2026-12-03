@@ -92,7 +92,7 @@
     const x = HL(), s = HT.state(LE.db), lang = document.documentElement.lang;
     const won = HT.ORDER.filter((id) => s.owned.includes(id)).length;
     const bday = HT.birthdayOf(LE.player());
-    const shown = HT.LIST.filter((h) => !h.gift || s.owned.includes(h.id) || (bday && bday.hat === h.id));
+    const shown = HT.LIST.filter((h) => (!h.gift && !h.color) || s.owned.includes(h.id) || (bday && bday.hat === h.id));
     const slots = shown.map((h) => { const has = s.owned.includes(h.id), img = HT.src(h);
       const hint = h.season === 'christmas' ? x.dec : h.season === 'reyes' ? x.jan : h.gift === 'birthday' ? x.bdayHint : h.prize === 'fr' ? x.frHint : h.later ? x.soon : x.locked;
       return `<button class="hslot${has ? '' : ' lock'}${s.worn === h.id ? ' on' : ''}" data-h="${h.id}" ${has ? '' : 'disabled'} aria-label="${esc(h.name[lang] || h.name.en)}">
