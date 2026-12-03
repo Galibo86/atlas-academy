@@ -1,0 +1,115 @@
+# Decisiones de Gabriel: Atlas Academy
+
+> **Fuente de verdad del producto.** El game designer lo lee al empezar cada ronda, antes de diseñar o pedir nada.
+> Aquí solo va lo que **Gabriel ha decidido**. Las ideas sin decidir van en `backlog.md`; las dudas, en `tablero.md`.
+> Cuando Gabriel decida algo nuevo, el designer lo añade aquí con fecha (sección «Registro», al final) y lo coloca en su apartado.
+> Si el código y este archivo no coinciden, manda el código de `main` para saber **qué hay**, y este archivo para saber **qué quiere Gabriel**; la diferencia se pregunta en el tablero.
+
+Última revisión: 2026-12-03 (creado a partir de todas las conversaciones del proyecto y del código de `main` y `staging`).
+
+---
+
+## 1. Dónde está cada cosa
+
+| Qué | Dónde |
+|---|---|
+| Versión de Feli (producción) | rama `main` → https://playful-licorice-fec622.netlify.app |
+| Versión de prueba | rama `staging` → https://staging--playful-licorice-fec622.netlify.app (botón **PRUEBA**: elegir cualquier nivel, dar gorros; `?nino` para verla como el niño) |
+| Assets del artista y este estudio | rama `assets` |
+| Niveles de números (1–20, en/ca/es) | `js/content.js` (contenido, textos, parámetros) y `js/learning.js` (lecciones, pistas, dominio, guardado) |
+| Niveles por tema (comparativos, hiato) | `js/levels.js` |
+| Francés | `js/french.js` |
+| Gorros y premios | `js/hats.js` |
+| Pantallas e interacción | `js/ui.js`, `css/styles.css` |
+| Imágenes de Atlas | `assets/atlas-<pose>[-<gorro>].png/.jpg`, gorros sueltos en `assets/hats/`, videos en `assets/video/` |
+| Formatos y nomenclatura de assets | `assets/video/LEEME.md`, `devolver/LEEME.md` |
+| Assets rechazados | `devolver/` (con motivo en `devolver/LEEME.md`) |
+| Fotos de deberes de Feli | `estudio/deberes/AAAA-MM-DD/` |
+
+## 2. Para quién y para qué
+
+- Feli, 8 años, 3.º de primaria (Year 3) en un colegio británico en España. En la app se le llama **«Feli»** («Well done, Feli!»).
+- Objetivo central: **escribir bien**. Reconocer y elegir son pasos de apoyo hacia escribir.
+- El contenido crece **al ritmo del cole**: cada viernes Feli trae deberes y de ahí sale el contenido nuevo.
+- Libros de Feli (fuente del contenido): *Superletras* (castellano), *Superlletres* (catalán), *Cambridge Primary Mathematics Workbook Stage 3*, *Cambridge Global English Workbook 4*, *CLIC CLAC 1* (francés).
+- Idiomas: inglés británico (en-GB), catalán (ca-ES), castellano (es-ES), francés (fr-FR).
+
+## 3. Cómo se trabaja
+
+- **Primero maqueta/diseño, luego código.** Nada se programa sin aprobación explícita de Gabriel.
+- Todo cambio se prueba primero en `staging`; solo pasa a `main` (Feli) cuando Gabriel lo ha visto.
+- Cada elemento del backlog dice qué assets necesita, para pedirlos al artista.
+- Imágenes y videos los hace el agente artista (AI-Studio, Claude Code en el ordenador de Gabriel). El designer hace el primer filtro; **el OK artístico final es siempre de Gabriel**. Lo rechazado va a `devolver/`.
+- Las variantes de color de los gorros se sueltan **poco a poco**, no todas a la vez.
+
+## 4. Plataforma
+
+- Web app en tableta, **en horizontal**, a pantalla completa (se instala como acceso directo desde Chrome).
+- **Sin audio** por ahora.
+- El progreso se guarda en la tableta (localStorage). No hay cuentas ni email.
+
+## 5. Jugadores y perfiles
+
+- Perfiles locales en la tableta compartida: la app pregunta el nombre y lo recuerda; cada jugador tiene su progreso y sus gorros.
+- El perfil de **Feli** conserva su progreso de siempre, **no se puede borrar** salvo en modo admin, y tiene un **código de 4 cifras** que Gabriel (admin) puede ver y cambiar.
+- Más adelante la app puede pasar a amigos de Feli, cada uno con su perfil.
+
+## 6. Mecánicas de juego (comunes a todos los niveles)
+
+- Un idioma cada vez. Orden original de los números: inglés → catalán → castellano.
+- Mapa de niveles → etapas → lecciones. Progresión en pasos claros, de fácil a difícil.
+- Se rellena la palabra y se pulsa **«Check»**.
+- **Huesos** = vidas de cada palabra. Las palabras largas dan más margen (hasta 5 errores) y valen más.
+- **Patitas** = progreso dentro de la etapa.
+- **Una estrella por nivel**, visible solo en el mapa.
+- **Etapa final**: 10 ejercicios al azar con **5 huesos compartidos** para todo el reto.
+- Si se acaban los huesos: Atlas los recupera y se repite la misma pregunta.
+- Los nuevos niveles **reutilizan estas mecánicas** antes de inventar otras.
+
+## 7. Niveles que existen
+
+| Nivel | Idioma | Estado | Notas |
+|---|---|---|---|
+| Números 1–20 | en, ca, es | en `main` | 4 etapas (1–5, 6–10, 11–15, 16–20). Progresión: cifra → pista con cifras → pista con palabras. Ampliar hasta 100 más adelante, por pasos claros |
+| Comparatives & superlatives | en | en `main` | Elegido el 2026-11 como siguiente nivel. Palabras y frases sencillas («The forest is bigger than the ant»). 4 etapas por regla (tall→taller, nice→nicer, big→bigger, happy→happier); final con las dos formas en una frase |
+| ¿Hiato o diptongo? | es | en `main` | Lo están dando en clase. 3 etapas; final: clasificar 10 palabras en dos cestas |
+| Bonjour ! Salutations | fr | en `main` (aprobado 2026-11-28) | Da el bicornio con escarapela al terminarlo |
+| Nombres 0–50 et couleurs | fr | en `main` | |
+| Ma famille et mon école | fr | en `main` | familia, animales, escuela, ropa |
+| Le temps et ma journée | fr | en `main` | días, meses, estaciones y tiempo, rutina |
+| Catalán (temas) | ca | ninguno todavía | Solo existen los números |
+
+## 8. Atlas, la mascota
+
+- Atlas es el border collie de verdad de Feli, en versión dibujo. Es quien reacciona en el juego (contento, curioso, preocupado, triste, celebra, descansa, con hueso).
+- Las imágenes se basan en las del Proyecto (`atlas-portada`, `atlas-curious`, `atlas-resting`, `atlas-welose`) y las genera el artista.
+- **El gorro que el jugador elige acompaña a Atlas en todas partes** (poses, videos y fotos de video, ejercicios incluidos) hasta que lo cambie, siempre que exista la imagen con ese gorro; si no existe, Atlas sale sin gorro. Implementado en `main` el 2026-12-03, también en Francés.
+
+## 9. Gorros y premios
+
+- **Un gorro por etapa completada**, en este orden: fiesta, chef, pirata, vikingo, chistera.
+- **Aparcados** (bloqueados como «Próximamente» en el armario, quitados del perfil de Feli): gorra, corona, casco de astronauta. Quien los tenía los recupera cuando vuelvan.
+- **De temporada** (se dan en la fecha y se quedan para siempre): Papá Noel en diciembre (y hasta el 5 de enero); **corona de Reyes** desde el 6 de enero (prevista en el código, pero sin dibujo todavía).
+- **Cumpleaños**: gorro de fiesta azul para Feli, el 3 de diciembre.
+- **Francés**: el bicornio **solo se gana en Francés**. Bicornio con escarapela al terminar el nivel 1. Bicornios de color uno por etapa: nivel 2 → rojo, azul, amarillo, verde, naranja; nivel 3 → lila, rosa, celeste (en `staging`, pendiente de pasar a `main`). De momento Francés solo da bicornios.
+- Quiere **banderas de idioma** como premio en el armario, y premios propios para Catalán y Francés (sin diseñar aún: ver backlog).
+- El armario es accesible desde la portada y desde los mapas. Al ganar un gorro sale una tarjeta «Pónselo a Atlas» (nunca encima de un ejercicio).
+
+## 10. Assets: reglas fijas
+
+- Estilo: el de los gorros aprobados (fiesta, pirata, Papá Noel, vikingo): **colores vivos y saturados**, **contorno negro continuo y limpio**.
+- Colores de gorro: red, orange, yellow, green, lightblue, blue, purple, pink.
+- Nomenclatura: `atlas-<pose>[-<gorro>[-<color>]].png`, `assets/hats/<gorro>[-<color>].png`, `assets/video/atlas-<pose>[-<gorro>].mp4`.
+- Atlas sentado con gorro: lienzo 405×800 transparente, Atlas en x=20, y=160. Resto de poses: mismo tamaño que las demás variantes de esa pose.
+- Videos: MP4 H.264, 24 fps, fondo blanco puro, 160 px más altos si llevan gorro; en video el gorro va al 85 % del tamaño de las fotos.
+- El gorro nunca por debajo de las cejas; se inclina con la cabeza.
+
+---
+
+## Registro de decisiones
+Una línea por decisión nueva: `- AAAA-MM-DD: decisión (dónde se aplica)`.
+
+- 2026-11-25: aprobadas las maquetas de la fase 1; se empieza a programar.
+- 2026-11-28: Francés aprobado y en `main`.
+- 2026-12-02: rama `assets` para el artista; carpeta `devolver/` para lo rechazado; gorra, corona y casco aparcados.
+- 2026-12-03: gorro de cumpleaños azul para Feli; el gorro elegido acompaña a Atlas en todas las poses y videos, también en Francés; agente game designer y estudio creados.

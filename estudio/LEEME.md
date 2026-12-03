@@ -15,7 +15,9 @@ Nadie se habla en directo: cada parte lee y escribe aquí, y el historial de git
 ```
 estudio/
   LEEME.md            este protocolo
-  tablero.md          estado de todo y preguntas para Gabriel (empieza por aquí)
+  decisiones.md       todo lo decidido por Gabriel y dónde está cada cosa (contexto fijo)
+  backlog.md          ideas futuras y pendientes sin decidir, con los assets que pedirían
+  tablero.md          lo que está en marcha y preguntas para Gabriel (empieza por aquí)
   ARTISTA.md          instrucciones para el agente artista
   revisar_assets.py   comprobación técnica de imágenes y videos
   deberes/AAAA-MM-DD/ fotos o notas de los deberes de Feli (las sube Gabriel)
