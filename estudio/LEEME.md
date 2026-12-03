@@ -1,0 +1,59 @@
+# Estudio de Atlas Academy: cómo trabajamos
+
+Esta carpeta es el **buzón compartido** entre las partes del equipo. Vive en la rama `assets`, que es la que ya usa el artista.
+Nadie se habla en directo: cada parte lee y escribe aquí, y el historial de git deja constancia de todo.
+
+| Parte | Quién es | Qué escribe aquí |
+|---|---|---|
+| **Gabriel** | Dueño del producto | Deberes de Feli, aprobaciones, respuestas a preguntas |
+| **Game designer** | Agente `.claude/agents/game-designer.md`, corre solo cada día | Fichas de nivel, pedidos de assets, revisiones, tablero |
+| **Artista** | Agente AI-Studio (Claude Code en el ordenador de Gabriel) | Estado y notas de sus pedidos; los assets van a `assets/` |
+| **Desarrollo** | Claude en el Proyecto «APP FELIPE Educativa» | Estado de las fichas que programa |
+
+## Carpetas
+
+```
+estudio/
+  LEEME.md            este protocolo
+  tablero.md          estado de todo y preguntas para Gabriel (empieza por aquí)
+  ARTISTA.md          instrucciones para el agente artista
+  revisar_assets.py   comprobación técnica de imágenes y videos
+  deberes/AAAA-MM-DD/ fotos o notas de los deberes de Feli (las sube Gabriel)
+  diseno/             fichas de nivel (una por nivel o cambio)
+  pedidos/            pedidos de assets (uno por tanda)
+devolver/             assets que no pasan la revisión (convención que ya existía)
+```
+
+## Estados
+
+**Fichas de diseño** (`estudio/diseno/*.md`, campo `estado:`)
+
+`propuesta` → `aprobada` (Gabriel) o `cambios` (Gabriel pide cambios; el designer la rehace y la vuelve a poner en `propuesta`) → `en-desarrollo` (desarrollo) → `publicada` (ya está en la versión de Feli).
+
+**Pedidos de assets** (`estudio/pedidos/*.md`, campo `estado:`)
+
+| estado | lo pone | significa |
+|---|---|---|
+| `borrador` | designer | la ficha aún no está aprobada; el artista **no** lo hace todavía |
+| `pendiente` | designer | listo para que el artista lo haga |
+| `en-curso` | artista | el artista lo está haciendo |
+| `entregado` | artista | los archivos ya están en sus rutas de `assets/` |
+| `revisado` | designer | pasa el primer filtro; espera el OK de Gabriel |
+| `devuelto` | designer o Gabriel | algo no vale: los archivos están en `devolver/` con el motivo; el artista lo rehace |
+| `aprobado` | Gabriel | OK artístico final; desarrollo ya puede usarlo |
+| `descartado` | Gabriel | ya no hace falta |
+
+## Cómo aprueba Gabriel (cualquiera de estas vale)
+
+- Cambiar el `estado:` del archivo en GitHub (por ejemplo, `revisado` → `aprobado`, `propuesta` → `aprobada`).
+- Añadir una línea al **Hilo** del archivo: `- AAAA-MM-DD Gabriel: OK` o `- AAAA-MM-DD Gabriel: devolver, el gorro sale torcido`.
+- Contestar debajo de una pregunta en `tablero.md`.
+- Decírselo a Claude en el chat del Proyecto, que lo apunta aquí.
+
+## Reglas para todos
+
+- En cada archivo, el **Hilo** es la conversación: una línea por mensaje, con fecha y quién habla. No se borra lo de otros.
+- Commits con prefijo de quien los hace: `[designer]`, `[artista]`, `[gabriel]`, `[dev]`.
+- Siempre `git pull --rebase` antes de empezar y antes de hacer push. Commits pequeños.
+- Los assets aprobados no se sobrescriben sin un pedido nuevo.
+- El código de la app (`js/`, `css/`, `index.html`) y las ramas `main`/`staging` son solo de desarrollo.
