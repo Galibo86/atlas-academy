@@ -285,3 +285,4 @@ h1{margin:0}
 .hgrid.many .hslot{height:150px}.hgrid.many .hslot img{max-height:70px}
 .wardrobe .hgrid.many~.nohat{top:690px}
 .hatshow.worn{margin-top:56px}.hatshow.worn .hatdog.cdog{height:250px}
+.overlay.hatnew{z-index:120}

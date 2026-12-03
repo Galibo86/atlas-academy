@@ -50,6 +50,7 @@
   let backHome = null;                         // the last map / levels screen: where the wardrobe goes back to
   function showNewHats(after) {
     if (!LE.player()) return after && after();
+    if (document.querySelector('.screen.game')) return after && after();   // never over an exercise: they wait for the map / levels screen
     const fresh = HT.takePending(LE.db); LE.save();
     if (hatQueue) { hatQueue.list.push(...fresh); if (after) hatQueue.after.push(after); return; }
     hatQueue = { list: fresh, after: after ? [after] : [] };
@@ -66,12 +67,14 @@
       const showWorn = () => { el.innerHTML = `<div class="card" role="dialog" aria-modal="true"><div class="ovtitle">${esc(x.looks)}</div>
         <div class="hatshow worn">${HT.dog(id, 'cdog', 'Atlas')}<b>${nm}</b></div>
         <button class="btn primary green" data-a="ok">${esc(x.great)}</button><button class="btn secondary" data-a="w">${esc(x.seeWard)}</button></div>`; };
-      const close = () => { el.remove(); refreshDogs(); next(); };
+      const close = () => { hatQueue.el = null; el.remove(); refreshDogs(); next(); };
       el.addEventListener('click', (e) => { const a = e.target.closest('[data-a]'); if (!a) return;
         if (a.dataset.a === 'p') { HT.wear(LE.db, id); LE.save(); refreshDogs(); return showWorn(); }
-        if (a.dataset.a === 'w') { el.remove(); const l = LE.db.lastLang; wardrobe(backHome || (() => (l ? levels(l) : language()))); return next(); }
+        if (a.dataset.a === 'w') { hatQueue.el = null; el.remove(); const l = LE.db.lastLang; wardrobe(backHome || (() => (l ? levels(l) : language()))); return next(); }
         close(); });
-      showHat(); stage.appendChild(el); };
+      showHat(); stage.appendChild(el);
+      const watch = setInterval(() => { if (!el.isConnected) { clearInterval(watch); if (hatQueue && hatQueue.el === el) { hatQueue = null; } } }, 1000);
+      hatQueue.el = el; };
     next();
   }
   function refreshDogs() { document.querySelectorAll('[data-dog]').forEach((d) => { d.outerHTML = dogHTML(d.dataset.dog); }); }
@@ -229,6 +232,7 @@
       <path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="none" stroke="#E2A400" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
   }
   function map(lang) {
+    setTimeout(() => showNewHats(), 600);
     document.documentElement.lang = lang;
     const t = T(lang), st = LE.L(lang);
     const curIdx = st.stagesDone >= 4 ? (st.finalDone ? -1 : 16) : st.stagesDone * 4 + Math.min(st.lesson, 3);
@@ -609,6 +613,7 @@
 
   // ---------- levels menu ----------
   function levels(lang) {
+    setTimeout(() => showNewHats(), 600);
     document.documentElement.lang = lang;
     const t = T(lang), x = LX[lang], num = LE.L(lang);
     const numP = num.finalDone ? 1 : (num.stagesDone * 4 + Math.min(num.lesson, 4)) / 17;
@@ -634,6 +639,7 @@
     p.push({ x: 110, y: 390 }); return p;
   }
   function tmap(lang, id) {
+    setTimeout(() => showNewHats(), 600);
     const lv = getLevel(lang, id), st = tState(lang, id), t = T(lang), x = LX[lang];
     const L = lv.lessons.length, n = lv.stages.length * L, pts = snakePts(n);
     const curIdx = st.finalDone ? -1 : st.stage >= lv.stages.length ? n : st.stage * L + st.lesson;
@@ -905,7 +911,13 @@
       onPrimary: () => {}, onSecondary: () => { LE.resetAll(); welcome(); } }); };
     $('dvClose').onclick = () => el.remove();
     const needPlayer = () => { el.remove(); overlay({ title: 'Primero elige un jugador', sub: 'Los gorros son de cada jugador. Ve a la portada, pulsa «Let’s play!» y crea o elige uno; luego vuelve a PRUEBA.', primary: 'Ir a la portada', onPrimary: welcome }); };
-    $('dvHat').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); earnHat(); showNewHats(); };
+    $('dvHat').onclick = () => { if (!LE.player()) return needPlayer(); el.remove();
+      if (document.documentElement.lang === 'fr') {             // in French only bicornes
+        const next = Object.values(HT.FRENCH).find((id) => !HT.state(LE.db).owned.includes(id));
+        if (!next) return overlay({ title: 'No quedan bicornios', sub: 'Ya tiene todos los bicornios que se pueden ganar ahora. Los de colores llegarán con los siguientes niveles de Francés.', primary: 'Vale', onPrimary: () => {} });
+        HT.give(LE.db, next, false); LE.save();
+      } else earnHat();
+      document.querySelectorAll('.screen.game').length ? overlay({ title: 'Gorro dado', sub: 'Saldrá al volver al mapa (nunca en medio de un ejercicio).', primary: 'Vale', onPrimary: () => {} }) : showNewHats(); };
     $('dvBday').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); HT.give(LE.db, 'party-blue', true); LE.save(); showNewHats(refreshDogs); };
     $('dvXmas').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); HT.checkSeason(LE.db, new Date(new Date().getFullYear(), 11, 1)); LE.save(); showNewHats(refreshDogs); };
     el.querySelectorAll('.dvpinok').forEach((b) => (b.onclick = () => { const inp = el.querySelector(`.dvpin[data-id="${b.dataset.id}"]`), v = inp.value.trim();
