@@ -1,6 +1,6 @@
 // Atlas Academy — screens and game interaction
 (function () {
-  const C = window.CONTENT, CFG = C.config, LE = window.LEARN, HT = window.HATS;
+  const C = window.CONTENT, CFG = C.config, LE = window.LEARN, HT = window.HATS, RO = window.ROPA;
   const $ = (id) => document.getElementById(id);
   const stage = $('stage'), view = $('view');
   const IMG = { happy: 'assets/atlas-happy.png', curious: 'assets/atlas-curious.png', worried: 'assets/atlas-worried.png', sad: 'assets/atlas-sad.png',
@@ -31,19 +31,41 @@
   // ---------- hats ----------
   const HX = {
     en: { wardrobe: 'Atlas’s wardrobe', newHat: 'New hat!', earned: 'You finished a stage — this is for Atlas.', wearIt: 'Put it on Atlas', later: 'Later', great: 'Great!',
-      christmas: 'Merry Christmas! A present for Atlas.', reyes: 'The Three Kings brought Atlas a present!', none: 'No hat', locked: 'Finish a stage to win it', dec: 'Comes in December', jan: 'Comes on 6 January', bday: (n) => `Happy birthday${n ? ', ' + n : ''}! A present from Atlas.`, french: 'Bravo! You finished French level 1.', bdayHint: 'Comes on your birthday', frHint: 'Finish French level 1', soon: 'Coming soon', looks: 'Looking good, Atlas!', seeWard: 'Open the wardrobe',
+      christmas: 'Merry Christmas! A present for Atlas.', reyes: 'The Three Kings brought Atlas a present!', none: 'No hat', locked: 'Finish a stage to win it', dec: 'Comes in December', jan: 'Comes on 6 January', bday: (n) => `Happy birthday${n ? ', ' + n : ''}! A present from Atlas.`, french: 'Bravo! You finished French level 1.', frStage: 'Bravo! You finished a French stage.', bdayHint: 'Comes on your birthday', frHint: 'Finish French level 1', soon: 'Coming soon', looks: 'Looking good, Atlas!', seeWard: 'Open the wardrobe',
       count: (a, b) => `${a} of ${b} hats`, open: 'Wardrobe' },
     es: { wardrobe: 'El armario de Atlas', newHat: '¡Nuevo gorro!', earned: 'Has terminado una etapa: esto es para Atlas.', wearIt: 'Pónselo a Atlas', later: 'Luego', great: '¡Genial!',
-      christmas: '¡Feliz Navidad! Un regalo para Atlas.', reyes: '¡Los Reyes le han traído un regalo a Atlas!', none: 'Sin gorro', locked: 'Termina una etapa para ganarlo', dec: 'Llega en diciembre', jan: 'Llega el 6 de enero', bday: (n) => `¡Feliz cumpleaños${n ? ', ' + n : ''}! Un regalo de Atlas.`, french: '¡Bravo! Has terminado el nivel 1 de Francés.', bdayHint: 'Llega en tu cumpleaños', frHint: 'Termina el nivel 1 de Francés', soon: 'Próximamente', looks: '¡Qué guapo está Atlas!', seeWard: 'Ver el armario',
+      christmas: '¡Feliz Navidad! Un regalo para Atlas.', reyes: '¡Los Reyes le han traído un regalo a Atlas!', none: 'Sin gorro', locked: 'Termina una etapa para ganarlo', dec: 'Llega en diciembre', jan: 'Llega el 6 de enero', bday: (n) => `¡Feliz cumpleaños${n ? ', ' + n : ''}! Un regalo de Atlas.`, french: '¡Bravo! Has terminado el nivel 1 de Francés.', frStage: '¡Bravo! Has terminado una etapa de Francés.', bdayHint: 'Llega en tu cumpleaños', frHint: 'Termina el nivel 1 de Francés', soon: 'Próximamente', looks: '¡Qué guapo está Atlas!', seeWard: 'Ver el armario',
       count: (a, b) => `${a} de ${b} gorros`, open: 'Armario' },
     ca: { wardrobe: 'L’armari de l’Atlas', newHat: 'Barret nou!', earned: 'Has acabat una etapa: això és per a l’Atlas.', wearIt: 'Posa-li a l’Atlas', later: 'Després', great: 'Genial!',
-      christmas: 'Bon Nadal! Un regal per a l’Atlas.', reyes: 'Els Reis li han portat un regal a l’Atlas!', none: 'Sense barret', locked: 'Acaba una etapa per guanyar-lo', dec: 'Arriba al desembre', jan: 'Arriba el 6 de gener', bday: (n) => `Per molts anys${n ? ', ' + n : ''}! Un regal de l’Atlas.`, french: 'Bravo! Has acabat el nivell 1 de Francès.', bdayHint: 'Arriba pel teu aniversari', frHint: 'Acaba el nivell 1 de Francès', soon: 'Properament', looks: 'Que guapo que està l’Atlas!', seeWard: 'Veure l’armari',
+      christmas: 'Bon Nadal! Un regal per a l’Atlas.', reyes: 'Els Reis li han portat un regal a l’Atlas!', none: 'Sense barret', locked: 'Acaba una etapa per guanyar-lo', dec: 'Arriba al desembre', jan: 'Arriba el 6 de gener', bday: (n) => `Per molts anys${n ? ', ' + n : ''}! Un regal de l’Atlas.`, french: 'Bravo! Has acabat el nivell 1 de Francès.', frStage: 'Bravo! Has acabat una etapa de Francès.', bdayHint: 'Arriba pel teu aniversari', frHint: 'Acaba el nivell 1 de Francès', soon: 'Properament', looks: 'Que guapo que està l’Atlas!', seeWard: 'Veure l’armari',
       count: (a, b) => `${a} de ${b} barrets`, open: 'Armari' } };
   HX.fr = { wardrobe: 'L’armoire d’Atlas', newHat: 'Nouveau chapeau !', earned: 'Tu as fini une étape : c’est pour Atlas.', wearIt: 'Mets-le à Atlas', later: 'Plus tard', great: 'Super !',
-    christmas: 'Joyeux Noël ! Un cadeau pour Atlas.', reyes: 'Les Rois mages ont apporté un cadeau à Atlas !', none: 'Sans chapeau', locked: 'Finis une étape pour le gagner', dec: 'Arrive en décembre', jan: 'Arrive le 6 janvier', bday: (n) => `Joyeux anniversaire${n ? ', ' + n : ''} ! Un cadeau d’Atlas.`, french: 'Bravo ! Tu as fini le niveau 1 de français.', bdayHint: 'Arrive pour ton anniversaire', frHint: 'Finis le niveau 1 de français', soon: 'Bientôt', looks: 'Qu’il est beau, Atlas !', seeWard: 'Voir l’armoire',
+    christmas: 'Joyeux Noël ! Un cadeau pour Atlas.', reyes: 'Les Rois mages ont apporté un cadeau à Atlas !', none: 'Sans chapeau', locked: 'Finis une étape pour le gagner', dec: 'Arrive en décembre', jan: 'Arrive le 6 janvier', bday: (n) => `Joyeux anniversaire${n ? ', ' + n : ''} ! Un cadeau d’Atlas.`, french: 'Bravo ! Tu as fini le niveau 1 de français.', frStage: 'Bravo ! Tu as fini une étape de français.', bdayHint: 'Arrive pour ton anniversaire', frHint: 'Finis le niveau 1 de français', soon: 'Bientôt', looks: 'Qu’il est beau, Atlas !', seeWard: 'Voir l’armoire',
     count: (a, b) => `${a} chapeaux sur ${b}`, open: 'Armoire' };
   const HL = () => HX[['en', 'es', 'ca', 'fr'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en'];
-  const worn = () => (LE.player() ? HT.state(LE.db).worn : null);
+  // ---------- sweets and clothes (design D-20261203-ropa) ----------
+  const SX = {
+    en: { sweets: 'Biscuits', got: (n) => `+${n} ${n === 1 ? 'biscuit' : 'biscuits'}`, more: (n) => `${n} more to go`, goal: 'My goal', enough: (the) => `You’ve got enough biscuits for ${the}!`,
+      bag: 'A bag of biscuits for you, Feli!', swap: 'Swap', confirm: (n, the) => `Swap ${n} biscuits for ${the}?`, yes: 'Yes!', no: 'Not now', newClothes: 'New clothes!', wearIt: 'Put it on Atlas',
+      set: (nm) => `${nm} set complete!`, all: 'Put it all on', off: 'Take off', soon: 'Coming soon', hats: 'Hats', clothes: 'Clothes', anyScarf: 'One-colour scarf', anyHint: 'Any one from Scarves', bigBag: 'Big bag of biscuits', stageBag: 'Stage complete', levelBag: 'Level complete' },
+    es: { sweets: 'Galletas', got: (n) => `+${n} ${n === 1 ? 'galleta' : 'galletas'}`, more: (n) => `Te faltan ${n}`, goal: 'Mi objetivo', enough: (the) => `¡Ya tienes galletas para ${the}!`,
+      bag: '¡Una bolsa de galletas para ti, Feli!', swap: 'Cambiar', confirm: (n, the) => `¿Cambias ${n} galletas por ${the}?`, yes: '¡Sí!', no: 'Ahora no', newClothes: '¡Ropa nueva!', wearIt: 'Pónselo a Atlas',
+      set: (nm) => `¡Conjunto de ${nm} completo!`, all: 'Ponérselo todo', off: 'Quitar', soon: 'Próximamente', hats: 'Gorros', clothes: 'Ropa', anyScarf: 'Bufanda de un color', anyHint: 'Cualquiera de Bufandas', bigBag: 'Bolsa grande de galletas', stageBag: 'Etapa completada', levelBag: 'Nivel completado' },
+    ca: { sweets: 'Galetes', got: (n) => `+${n} ${n === 1 ? 'galeta' : 'galetes'}`, more: (n) => `Te’n falten ${n}`, goal: 'El meu objectiu', enough: (the) => `Ja tens prou galetes per a ${the}!`,
+      bag: 'Una bossa de galetes per a tu, Feli!', swap: 'Canviar', confirm: (n, the) => `Canvies ${n} galetes per ${the}?`, yes: 'Sí!', no: 'Ara no', newClothes: 'Roba nova!', wearIt: 'Posa-li a l’Atlas',
+      set: (nm) => `Conjunt de ${nm} complet!`, all: 'Posar-li-ho tot', off: 'Treure', soon: 'Properament', hats: 'Barrets', clothes: 'Roba', anyScarf: 'Bufanda d’un color', anyHint: 'Qualsevol de Bufandes', bigBag: 'Bossa gran de galetes', stageBag: 'Etapa completada', levelBag: 'Nivell completat' },
+    fr: { sweets: 'Biscuits', got: (n) => `+${n} ${n === 1 ? 'biscuit' : 'biscuits'}`, more: (n) => `Il t’en manque ${n}`, goal: 'Mon objectif', enough: (the) => `Tu as assez de biscuits pour ${the} !`,
+      bag: 'Un sac de biscuits pour toi, Feli !', swap: 'Échanger', confirm: (n, the) => `Tu échanges ${n} biscuits contre ${the} ?`, yes: 'Oui !', no: 'Pas maintenant', newClothes: 'De nouveaux vêtements !', wearIt: 'Mets-le à Atlas',
+      set: (nm) => `Tenue de ${nm} complète !`, all: 'Tout lui mettre', off: 'Enlever', soon: 'Bientôt', hats: 'Chapeaux', clothes: 'Vêtements', anyScarf: 'Écharpe d’une couleur', anyHint: 'N’importe laquelle des Écharpes', bigBag: 'Grand sac de biscuits', stageBag: 'Étape terminée', levelBag: 'Niveau terminé' } };
+  const LG = () => (['en', 'es', 'ca', 'fr'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en');
+  const SL = () => new Proxy(SX[LG()], { get: (o, k) => swapName(o[k]) });
+  // the sweet: its drawing when it exists (assets/ui/chuche.png), otherwise an emoji
+  const CHU = (cls) => (RO.CHUCHE_ART ? `<img class="chu ${cls || ''}" src="assets/ui/galleta.png" alt="" draggable="false">` : `<span class="chu ${cls || ''}" aria-hidden="true">🍪</span>`);
+  const nameOf = (it) => it.name[LG()] || it.name.en;
+  const theOf = (it) => it.the[LG()] || it.the.en;
+  // the hat Atlas shows: in French only bicornes (none if not won yet); real = the player's own choice (wardrobe)
+  const worn = (real) => { if (!LE.player()) return null; const s = HT.state(LE.db);
+    return !real && document.documentElement.lang === 'fr' ? HT.frenchHat(s) : s.worn; };
   // shows the "New hat!" card for every hat waiting to be shown, one after another
   // One card at a time: hats won while a card is open wait in the same queue (no cards stacked on top of each other).
   let hatQueue = null;
@@ -51,21 +73,30 @@
   function showNewHats(after) {
     if (!LE.player()) return after && after();
     if (document.querySelector('.screen.game')) return after && after();   // never over an exercise: they wait for the map / levels screen
-    const fresh = HT.takePending(LE.db); LE.save();
+    // order: seasonal or birthday gift → stage hat or bicorne → welcome bag → "enough sweets for…" → set complete
+    const gift = (id) => { const h = HT.get(id) || {}; return h.season || h.gift ? 0 : 1; };
+    const fresh = HT.takePending(LE.db).sort((a, b) => gift(a) - gift(b)).concat(RO.takeCards(LE.db)); LE.save();
     if (hatQueue) { hatQueue.list.push(...fresh); if (after) hatQueue.after.push(after); return; }
     hatQueue = { list: fresh, after: after ? [after] : [] };
     const finish = () => { const a = hatQueue.after; hatQueue = null; a.forEach((f) => f()); };
     const next = () => { const id = hatQueue.list.shift(); if (!id) return finish();
-      const h = HT.get(id), x = HL(), lang = document.documentElement.lang, nm = esc(h.name[lang] || h.name.en);
       const el = document.createElement('div'); el.className = 'overlay hatnew';
+      if (typeof id === 'object') {                // a sweets / clothes card
+        sweetCard(id, el, () => { hatQueue.el = null; el.remove(); refreshDogs(); next(); },
+          () => { hatQueue.el = null; el.remove(); const l = LE.db.lastLang; wardrobe(backHome || (() => (l ? levels(l) : language())), 'ropa'); next(); });
+        stage.appendChild(el); hatQueue.el = el;
+        const w = setInterval(() => { if (!el.isConnected) { clearInterval(w); if (hatQueue && hatQueue.el === el) hatQueue = null; } }, 1000);
+        return;
+      }
+      const h = HT.get(id), x = HL(), lang = document.documentElement.lang, nm = esc(h.name[lang] || h.name.en);
       // first: the hat on its own. After "Put it on Atlas" (or for a gift he already wears): Atlas wearing it.
       const showHat = () => { const on = HT.state(LE.db).worn === id;
         el.innerHTML = `<div class="card" role="dialog" aria-modal="true"><div class="ovtitle">${esc(x.newHat)}</div>
-        <div class="ovsub">${esc(h.season === 'christmas' ? x.christmas : h.season === 'reyes' ? x.reyes : h.gift === 'birthday' ? x.bday(NAME()) : h.prize === 'fr' ? x.french : x.earned)}</div>
+        <div class="ovsub">${esc(h.season === 'christmas' ? x.christmas : h.season === 'reyes' ? x.reyes : h.gift === 'birthday' ? x.bday(NAME()) : h.color ? x.frStage : h.prize === 'fr' ? x.french : x.earned)}</div>
         <div class="hatshow"><img class="spin" src="${HT.src(h)}" alt="${nm}"><b>${nm}</b></div>
         <button class="btn primary green" data-a="p">${esc(on ? x.great : x.wearIt)}</button>${on ? '' : `<button class="btn secondary" data-a="s">${esc(x.later)}</button>`}</div>`; };
       const showWorn = () => { el.innerHTML = `<div class="card" role="dialog" aria-modal="true"><div class="ovtitle">${esc(x.looks)}</div>
-        <div class="hatshow worn">${HT.dog(id, 'cdog', 'Atlas')}<b>${nm}</b></div>
+        <div class="hatshow worn">${RO.dog(id, clothes(), 'cdog', 'Atlas')}<b>${nm}</b></div>
         <button class="btn primary green" data-a="ok">${esc(x.great)}</button><button class="btn secondary" data-a="w">${esc(x.seeWard)}</button></div>`; };
       const close = () => { hatQueue.el = null; el.remove(); refreshDogs(); next(); };
       el.addEventListener('click', (e) => { const a = e.target.closest('[data-a]'); if (!a) return;
@@ -77,8 +108,11 @@
       hatQueue.el = el; };
     next();
   }
-  function refreshDogs() { document.querySelectorAll('[data-dog]').forEach((d) => { d.outerHTML = dogHTML(d.dataset.dog); }); }
-  const dogHTML = (cls) => HT.dog(worn(), cls).replace('<div class="hatdog', `<div data-dog="${cls}" class="hatdog`);
+  function refreshDogs() { document.querySelectorAll('[data-dog]').forEach((d) => { d.outerHTML = dogHTML(d.dataset.dog, d.dataset.real === '1', d.dataset.scene === '1'); }); }
+  // clothes Atlas has on: none in French (only bicornes there, design D-20261203-ropa), except in the wardrobe (real)
+  const clothes = (real) => (LE.player() && (real || document.documentElement.lang !== 'fr') ? RO.state(LE.db).worn : null);
+  // the sitting Atlas with hat and clothes; scene = also the parasol behind him (only wardrobe and front page)
+  const dogHTML = (cls, real, scene) => RO.dog(worn(real), clothes(real), cls, undefined, { scene }).replace('<div class="hatdog', `<div data-dog="${cls}"${real ? ' data-real="1"' : ''}${scene ? ' data-scene="1"' : ''} class="hatdog`);
   // Atlas in any pose, with his hat on when there is a picture of that pose with that hat (otherwise without hat)
   function atlasHTML(pose, cls, alt) {
     const p = HT.posed(pose, worn());
@@ -87,25 +121,165 @@
   }
   // a stage was completed: the next hat in the order (shown on the celebration screen)
   function earnHat() { if (LE.player()) { HT.stageCompleted(LE.db); LE.save(); } }
+  // sweets for a finished session (every language): lesson 2 (3 if all perfect), practice 1, stage +5, star +10
+  function earnSweets(r) { if (!LE.player()) return null; const out = RO.reward(LE.db, r); LE.save(); return out; }
+  // "+3 sweets" tile next to Exercises / Perfect, and the extra rows for stage / level / French big bag
+  const sweetTile = (n) => (n ? `<div class="tile stile"><span class="lbl">${esc(SL().sweets)}</span><span class="big orange">${CHU()}+${n}</span></div>` : '');
+  const sweetRow = (n, label) => (n ? `<div class="tile bossrow srow">${CHU('mid')}<span class="bw">${esc(SL().got(n))}</span><span class="lbl">${esc(label)}</span></div>` : '');
 
-  function wardrobe(back) {
-    const x = HL(), s = HT.state(LE.db), lang = document.documentElement.lang;
-    const won = HT.ORDER.filter((id) => s.owned.includes(id)).length;
-    const bday = HT.birthdayOf(LE.player());
-    const shown = HT.LIST.filter((h) => (!h.gift && !h.color) || s.owned.includes(h.id) || (bday && bday.hat === h.id));
-    const slots = shown.map((h) => { const has = s.owned.includes(h.id), img = HT.src(h);
-      const hint = h.season === 'christmas' ? x.dec : h.season === 'reyes' ? x.jan : h.gift === 'birthday' ? x.bdayHint : h.prize === 'fr' ? x.frHint : h.later ? x.soon : x.locked;
-      return `<button class="hslot${has ? '' : ' lock'}${s.worn === h.id ? ' on' : ''}" data-h="${h.id}" ${has ? '' : 'disabled'} aria-label="${esc(h.name[lang] || h.name.en)}">
-        ${img ? `<img src="${img}" alt="">` : '<span class="q">?</span>'}${has ? '' : `<span class="lk">🔒</span><small>${esc(hint)}</small>`}</button>`; }).join('');
-    view.innerHTML = `<section class="screen lang wardrobe">
-      <div class="head"><button class="back" id="back" aria-label="Back">${BACK}</button><h1>${esc(x.wardrobe)}</h1></div>
-      <p class="sub">${esc(x.count(won, HT.ORDER.length))}</p>
-      ${dogHTML('wdog')}
-      <div class="hgrid${shown.length > 10 ? ' many' : ''}">${slots}</div>
-      <button class="pill nohat${s.worn ? '' : ' on'}" id="nohat">${esc(x.none)}</button></section>`;
+  let wardTab = 'hats', redraw = null;            // redraw: the screen on show now (used by the test panel)
+  function wardrobe(back, tab) {
+    tab = wardTab = tab || wardTab; redraw = () => wardrobe(back, tab);
+    const x = HL(), sx = SL(), s = HT.state(LE.db), lang = document.documentElement.lang;
+    const c = RO.sweets(LE.db); c.shown = c.n; LE.save();          // spent or not: in the wardrobe the counter is just the number
+    const tabs = `<div class="wtabs" role="tablist"><button class="wtab${tab === 'hats' ? ' on' : ''}" data-tab="hats" role="tab">${esc(sx.hats)}</button><button class="wtab${tab === 'ropa' ? ' on' : ''}" data-tab="ropa" role="tab">${esc(sx.clothes)}</button></div>`;
+    const head = `<div class="head"><button class="back" id="back" aria-label="Back">${BACK}</button><h1>${esc(x.wardrobe)}</h1></div>${tabs}
+      <div class="pill sweets wsweets">${CHU()}<b>${c.n}</b></div>${dogHTML('wdog', true, true)}`;
+    if (tab === 'ropa') {
+      view.innerHTML = `<section class="screen lang wardrobe ropa">${head}<div class="rpanel" id="rpanel">${RO.SETS.map((st) => setRow(st)).join('')}</div></section>`;
+    } else {
+      const won = HT.ORDER.filter((id) => s.owned.includes(id)).length;
+      const bday = HT.birthdayOf(LE.player());
+      const shown = HT.LIST.filter((h) => (!h.gift && !h.color) || s.owned.includes(h.id) || (bday && bday.hat === h.id));
+      const slots = shown.map((h) => { const has = s.owned.includes(h.id), img = HT.src(h);
+        return `<button class="hslot${has ? '' : ' lock'}${s.worn === h.id ? ' on' : ''}" data-h="${h.id}" ${has ? '' : 'disabled'} aria-label="${esc(h.name[lang] || h.name.en)}">
+          ${img ? `<img src="${img}" alt="">` : '<span class="q">?</span>'}${has ? '' : `<span class="lk">🔒</span><small>${esc(hatHint(h))}</small>`}</button>`; }).join('');
+      view.innerHTML = `<section class="screen lang wardrobe">${head}
+        <p class="sub">${esc(x.count(won, HT.ORDER.length))}</p>
+        <div class="hgrid${shown.length > 15 ? ' many lots' : shown.length > 10 ? ' many' : ''}">${slots}</div>
+        <button class="pill nohat${s.worn ? '' : ' on'}" id="nohat">${esc(x.none)}</button></section>`;
+      view.querySelectorAll('.hslot:not(.lock)').forEach((b) => (b.onclick = () => { HT.wear(LE.db, b.dataset.h); LE.save(); wardrobe(back); }));
+      $('nohat').onclick = () => { HT.wear(LE.db, null); LE.save(); wardrobe(back); };
+    }
     $('back').onclick = back;
-    view.querySelectorAll('.hslot:not(.lock)').forEach((b) => (b.onclick = () => { HT.wear(LE.db, b.dataset.h); LE.save(); wardrobe(back); }));
-    $('nohat').onclick = () => { HT.wear(LE.db, null); LE.save(); wardrobe(back); };
+    view.querySelectorAll('.wtab').forEach((b) => (b.onclick = () => wardrobe(back, b.dataset.tab)));
+    if (tab !== 'ropa') return;
+    const keep = () => { const y = $('rpanel').scrollTop; wardrobe(back, 'ropa'); $('rpanel').scrollTop = y; };   // redraw without jumping back to the top
+    view.querySelectorAll('[data-item]').forEach((b) => (b.onclick = () => { const id = b.dataset.item;
+      if (RO.wearing(LE.db, id)) RO.takeOff(LE.db, id); else RO.wear(LE.db, id); LE.save(); keep(); }));
+    view.querySelectorAll('[data-hat]').forEach((b) => (b.onclick = () => { const id = b.dataset.hat; HT.wear(LE.db, s.worn === id ? null : id); LE.save(); keep(); }));
+    view.querySelectorAll('[data-goal]').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); RO.setGoal(LE.db, b.dataset.goal); LE.save(); keep(); }));
+    view.querySelectorAll('[data-swap]').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); swapFlow(b.dataset.swap, keep); }));
+    view.querySelectorAll('[data-set]').forEach((b) => (b.onclick = () => { RO.wearSet(LE.db, b.dataset.set); LE.save(); keep(); }));
+  }
+  function hatHint(h) { const x = HL();
+    return h.season === 'christmas' ? x.dec : h.season === 'reyes' ? x.jan : h.gift === 'birthday' ? x.bdayHint : h.prize === 'fr' ? x.frHint : h.later ? x.soon : x.locked; }
+  // one row per set: its name (★ when complete) and its pieces
+  function setRow(st) {
+    const sx = SL(), lang = LG(), done = RO.setComplete(LE.db, st.id);
+    return `<div class="rrow" data-row="${st.id}"><div class="rhead"><b>${esc(st.name[lang] || st.name.en)}</b>${done ? `<span class="rstar" aria-hidden="true">★</span><button class="rall" data-set="${st.id}">${esc(sx.all)}</button>` : ''}</div>
+      <div class="rtiles">${st.pieces.map(pieceTile).join('')}</div></div>`;
+  }
+  function pieceTile(p) {
+    const sx = SL(), lang = LG(), db = LE.db, r = RO.state(db);
+    if (p.startsWith('hat:')) {                 // hats of a set: won as always (never bought), shown with their usual hint
+      const h = HT.get(p.slice(4)), hs = HT.state(db), has = hs.owned.includes(h.id), img = HT.src(h), nm = esc(h.name[lang] || h.name.en);
+      return `<button class="rslot rhat${has ? '' : ' lock'}${hs.worn === h.id ? ' on' : ''}" ${has ? `data-hat="${h.id}"` : 'disabled'} aria-label="${nm}">
+        ${img && !h.later ? `<span class="rpic"><img src="${img}" alt="" draggable="false"></span>` : '<span class="q">?</span>'}<b class="rname">${nm}</b>${has ? (hs.worn === h.id ? `<small class="roff">${esc(sx.off)}</small>` : '') : `<small>${esc(hatHint(h))}</small>`}</button>`;
+    }
+    if (p === 'anyscarf') {                     // any one-colour scarf: the one he wears or owns, otherwise a hint
+      const sc = RO.isScarf(r.worn.neck) ? r.worn.neck : r.owned.find(RO.isScarf);
+      if (sc) return itemTile(RO.get(sc));
+      return `<div class="rslot lock any"><span class="rpic ph"><em>${esc(sx.anyScarf)}</em></span><small>${esc(sx.anyHint)}</small></div>`;
+    }
+    return itemTile(RO.get(p));
+  }
+  function itemTile(it) {
+    const sx = SL(), lang = LG(), db = LE.db, nm = esc(nameOf(it));
+    if (!RO.buyable(it) && !RO.owns(db, it.id)) return `<div class="rslot lock soon"><span class="q">?</span><b class="rname">${nm}</b><small>${esc(sx.soon)}</small></div>`;
+    const label = RO.drawn(it) ? `<b class="rname">${nm}</b>` : '';
+    if (RO.owns(db, it.id)) { const on = RO.wearing(db, it.id);
+      return `<button class="rslot own${on ? ' on' : ''}" data-item="${it.id}" aria-label="${nm}">${RO.pic(it, lang)}${label}${on ? `<small class="roff">${esc(sx.off)}</small>` : ''}</button>`; }
+    const n = RO.sweets(db).n, ok = n >= it.price, g = RO.goal(db), isGoal = g && g.id === it.id;
+    return `<div class="rslot buy${ok ? ' ready' : ''}${isGoal ? ' goal' : ''}">${isGoal ? `<span class="rgoaltag">${esc(sx.goal)}</span>` : ''}
+      <button class="rgoal${RO.state(db).goal === it.id ? ' on' : ''}" data-goal="${it.id}" aria-label="${esc(sx.goal)}">🎯</button>
+      ${RO.pic(it, lang, 'sil')}${label}<span class="rprice">${CHU()}${it.price}</span>
+      <span class="rbar"><i style="width:${Math.min(100, Math.round(n / it.price * 100))}%"></i></span><small class="rcount">${Math.min(n, it.price)} / ${it.price}</small>
+      ${ok ? `<button class="rswap" data-swap="${it.id}">${esc(sx.swap)}</button>` : `<small class="rmore">${esc(sx.more(it.price - n))}</small>`}</div>`;
+  }
+  // Swap sweets for a clothes item: confirm (a tap by mistake must not spend them) → "New clothes!" → Atlas wearing it → set complete
+  function swapFlow(id, after) {
+    const it = RO.get(id), sx = SL(), lang = LG(); if (!it || !RO.canBuy(LE.db, id)) return;
+    const el = document.createElement('div'); el.className = 'overlay hatnew';
+    el.innerHTML = `<div class="card" role="dialog" aria-modal="true"><div class="ovtitle sm">${esc(tidy(sx.confirm(it.price, theOf(it))))}</div>
+      <div class="hatshow">${RO.pic(it, lang, 'big')}</div><div class="rprice big">${CHU()}${it.price}</div>
+      <button class="btn primary green" data-a="yes">${esc(sx.yes)}</button><button class="btn secondary" data-a="no">${esc(sx.no)}</button></div>`;
+    el.addEventListener('click', (e) => { const a = e.target.closest('[data-a]'); if (!a) return; el.remove();
+      if (a.dataset.a !== 'yes') return;
+      RO.buy(LE.db, id); LE.save(); after();
+      newClothes(id, after); });
+    stage.appendChild(el);
+  }
+  // "New clothes!" card (also used by the test panel), then the set card if this item completes a set
+  function newClothes(id, after) {
+    const it = RO.get(id), sx = SL(), x = HL(), lang = LG(), nm = esc(nameOf(it));
+    const el = document.createElement('div'); el.className = 'overlay hatnew';
+    const sets = () => { const done = RO.newSets(LE.db, id); LE.save(); const step = () => { const sid = done.shift(); if (!sid) return after && after();
+      const e2 = document.createElement('div'); e2.className = 'overlay hatnew'; setCard(sid, e2, () => { e2.remove(); step(); }); stage.appendChild(e2); }; step(); };
+    el.innerHTML = `<div class="card" role="dialog" aria-modal="true"><div class="ovtitle">${esc(sx.newClothes)}</div>
+      <div class="hatshow">${RO.pic(it, lang, 'big spin')}${RO.drawn(it) ? `<b>${nm}</b>` : ''}</div>
+      <button class="btn primary green" data-a="p">${esc(sx.wearIt)}</button><button class="btn secondary" data-a="s">${esc(x.later)}</button></div>`;
+    el.addEventListener('click', (e) => { const a = e.target.closest('[data-a]'); if (!a) return;
+      if (a.dataset.a === 'p') { RO.wear(LE.db, id); LE.save(); if (after) after(); refreshDogs();
+        el.innerHTML = `<div class="card" role="dialog" aria-modal="true"><div class="ovtitle">${esc(x.looks)}</div>
+          <div class="hatshow worn">${RO.dog(worn(true), clothes(true), 'cdog', 'Atlas', { scene: true })}<b>${nm}</b></div>
+          <button class="btn primary green" data-a="ok">${esc(x.great)}</button><button class="btn secondary" data-a="w">${esc(x.seeWard)}</button></div>`;
+        return; }
+      el.remove();
+      if (a.dataset.a === 'w' && !document.querySelector('.screen.wardrobe')) { const l = LE.db.lastLang; wardrobe(backHome || (() => (l ? levels(l) : language())), 'ropa'); }
+      sets(); });
+    stage.appendChild(el);
+  }
+  // "Christmas set complete!": Atlas wearing every piece of the set (built from the layers) and a star
+  function setCard(sid, el, done) {
+    const st = RO.getSet(sid), sx = SL(), x = HL(), lang = LG(), r = RO.state(LE.db);
+    const look = Object.assign({}, r.worn); let hat = worn(true);
+    st.pieces.forEach((p) => { if (p.startsWith('hat:')) hat = p.slice(4); else if (p === 'anyscarf') { const sc = RO.isScarf(look.neck) ? look.neck : r.owned.find(RO.isScarf); if (sc) look.neck = sc; }
+      else { const it = RO.get(p); if (it) look[it.slot] = p; } });
+    el.innerHTML = `<div class="card" role="dialog" aria-modal="true"><div class="ovtitle">${esc(sx.set(st.name[lang] || st.name.en))}</div>
+      <div class="hatshow worn setshow">${RO.dog(hat, look, 'cdog', 'Atlas', { scene: true })}<span class="setstar" aria-hidden="true">★</span></div>
+      <button class="btn primary green" data-a="all">${esc(sx.all)}</button><button class="btn secondary" data-a="s">${esc(x.later)}</button></div>`;
+    el.addEventListener('click', (e) => { const a = e.target.closest('[data-a]'); if (!a) return;
+      if (a.dataset.a === 'all') { RO.wearSet(LE.db, sid); LE.save(); refreshDogs(); if (document.querySelector('.screen.wardrobe') && redraw) redraw(); }
+      done(); });
+  }
+  // cards from the queue (map / levels / celebration screens only): welcome bag, "enough sweets for…", set complete
+  function sweetCard(it, el, close, toWard) {
+    const sx = SL(), x = HL();
+    if (it.card === 'set') return setCard(it.id, el, close);
+    if (it.card === 'bag') {
+      el.innerHTML = `<div class="card" role="dialog" aria-modal="true"><div class="ovtitle">${esc(tidy(sx.bag))}</div>
+        <div class="bagshow">${CHU('big')}<b>${esc(sx.got(RO.REWARD.welcome))}</b></div>
+        <button class="btn primary green" data-a="ok">${esc(x.great)}</button><button class="btn secondary" data-a="w">${esc(x.seeWard)}</button></div>`;
+    } else {
+      const item = RO.get(it.id);
+      el.innerHTML = `<div class="card enough" role="dialog" aria-modal="true"><div class="ehead">${atlasHTML('curious', 'edog', 'Atlas')}<div class="ebubble">${esc(tidy(sx.enough(theOf(item))))}</div></div>
+        <div class="hatshow">${RO.pic(item, LG(), 'mid')}</div>
+        <button class="btn primary green" data-a="w">${esc(x.seeWard)}</button><button class="btn secondary" data-a="ok">${esc(x.later)}</button></div>`;
+    }
+    el.addEventListener('click', (e) => { const a = e.target.closest('[data-a]'); if (!a) return; a.dataset.a === 'w' ? toWard() : close(); });
+  }
+  // sweets counter for the top of the map and the levels screen: number, and the goal bar ("23 / 40" + the item)
+  function sweetsPill(n) {
+    const g = RO.goal(LE.db), sx = SL();
+    return `<button class="pill sweets" id="sweets" aria-label="${esc(sx.sweets)}">${CHU()}<b id="swn">${n}</b>${g ? `<span class="sgoal"><small>${esc(sx.goal)}</small>
+      <span class="sbar"><i style="width:${Math.min(100, Math.round(n / g.price * 100))}%"></i></span><em>${Math.min(n, g.price)} / ${g.price}</em></span>${RO.pic(g, LG(), 'tiny' + (n >= g.price ? '' : ' sil'))}` : ''}</button>`;
+  }
+  // sweets won since the last visit fly into the counter and the number goes up (under 1 s)
+  function flySweets() {
+    const pill = $('sweets'); if (!pill || !LE.player()) return;
+    pill.onclick = () => wardrobe(backHome, 'ropa');
+    const c = RO.sweets(LE.db); if (c.shown === c.n) return;
+    const from = c.shown, to = c.n; c.shown = c.n; LE.save();
+    if (to < from) { pill.outerHTML = sweetsPill(to); return flySweets(); }
+    const r = stage.getBoundingClientRect(), k = r.width / 1280, pr = pill.getBoundingClientRect();
+    const tx = (pr.left - r.left) / k + 30, ty = (pr.top - r.top) / k + 24;
+    for (let i = 0; i < 5; i++) { const f = document.createElement('div'); f.className = 'flych'; f.innerHTML = CHU(); f.style.left = 560 + i * 40 + 'px'; f.style.top = 520 - (i % 2) * 40 + 'px';
+      stage.appendChild(f); setTimeout(() => { f.style.left = tx + 'px'; f.style.top = ty + 'px'; f.style.opacity = '0.2'; }, 30 + i * 70); setTimeout(() => f.remove(), 900 + i * 70); }
+    const t0 = performance.now();
+    const tick = (t) => { const p = Math.min(1, (t - t0) / 800), v = Math.round(from + (to - from) * p);
+      const el = $('sweets'); if (!el) return; if (p < 1) { $('swn').textContent = v; requestAnimationFrame(tick); } else { el.outerHTML = sweetsPill(to); $('sweets').classList.add('bump'); $('sweets').onclick = () => wardrobe(backHome, 'ropa'); } };
+    requestAnimationFrame(tick);
   }
 
   // ---------- overlay ----------
@@ -119,13 +293,13 @@
 
   // ---------- 1 · welcome ----------
   function welcome() {
-    document.documentElement.lang = 'en';
+    document.documentElement.lang = 'en'; redraw = welcome;
     view.innerHTML = `<section class="screen welcome">
       <div class="blob b1"></div><div class="blob b2"></div><div class="hill h1"></div><div class="hill h2"></div>
       <div class="wtext"><div class="eyebrow">${PAW('#2F6FED')}<span>NUMBERS · 1 TO 20</span></div>
         <h1>Atlas<br><span>Academy</span></h1><p>Learn to spell in English, Català, Español and Français — with Atlas by your side.</p>
         <button class="bigbtn orange" id="play">Let’s play!</button></div>
-      ${LE.player() ? dogHTML('whero') : `${atlasHTML('sitting', 'whero', 'Atlas, a black and white border collie')}`}
+      ${LE.player() ? dogHTML('whero', false, true) : `${atlasHTML('sitting', 'whero', 'Atlas, a black and white border collie')}`}
       <div class="wbubble">${LE.player() ? `Hi ${esc(NAME())}! Ready?` : 'Hi! Ready?'}</div>
       ${LE.players.list.length ? `<button class="pill whopill" id="who">${LE.player() ? `Not ${esc(NAME())}? ` : ''}Change player</button>` : ''}</section>`;
     $('play').onclick = () => (!LE.players.list.length ? askName(true) : !LE.player() || LE.players.list.length > 1 ? who() : enter(LE.player().id));   // several players: always ask who is playing
@@ -154,7 +328,7 @@
     };
     draw(); stage.appendChild(el);
   }
-  const start = () => { HT.checkSeason(LE.db, null, LE.player()); HT.frenchPrizes(LE.db); LE.save(); LE.db.lastLang ? levels(LE.db.lastLang) : language(); showNewHats(); };
+  const start = () => { HT.checkSeason(LE.db, null, LE.player()); HT.frenchPrizes(LE.db); RO.welcome(LE.db); LE.save(); LE.db.lastLang ? levels(LE.db.lastLang) : language(); showNewHats(); };
 
   // ---------- 1b · who is playing / what's your name ----------
   const PCOL = ['#2F6FED', '#22A86B', '#FF9F1C', '#E5484D', '#8B5CF6', '#0EA5B7'];
@@ -200,7 +374,7 @@
   // ---------- 2 · language ----------
   function progressOf(st) { return st.finalDone ? 1 : (st.stagesDone * 4 + Math.min(st.lesson, 4)) / 17; }
   function language() {
-    document.documentElement.lang = 'en';
+    document.documentElement.lang = 'en'; redraw = language;
     const fresh = LE.LANGS.every((l) => progressOf(LE.L(l)) === 0 && !LE.L(l).current);
     const colors = { en: '#2F6FED', ca: '#E2A400', es: '#E5484D', fr: '#8B5CF6' };
     const order = ['en', 'ca', 'es', 'fr'];
@@ -269,6 +443,7 @@
     view.innerHTML = `<section class="screen map">
       <div class="topbar"><button class="back" id="back" aria-label="Back">${BACK}</button>
         <div class="mtitle"><div>${esc(t.level)}</div><small>${esc(t.numbers)}</small></div>
+        ${LE.player() ? sweetsPill(RO.sweets(LE.db).shown) : ''}
         ${LE.player() ? `<button class="pill wardpill" id="ward">${HANGER}${esc(HX[lang].open)}</button>` : ''}
         <button class="pill" id="change"><span class="lc">${lang.toUpperCase()}</span>${esc(t.change)}</button>
         <div class="pill star" role="img" aria-label="${esc(st.finalDone ? t.starDone : t.starTodo)}">${starSvg(st.finalDone ? 4 : st.stagesDone)}<span>${esc(st.finalDone ? t.starDone : t.starTodo)}</span></div></div>
@@ -277,7 +452,7 @@
       ${card}
       ${atlasHTML('curious', 'corner left', 'Atlas lying down')}</section>`;
     $('back').onclick = () => levels(lang); $('change').onclick = language;
-    backHome = () => map(lang); if ($('ward')) $('ward').onclick = () => wardrobe(backHome);
+    backHome = () => map(lang); redraw = backHome; if ($('ward')) $('ward').onclick = () => wardrobe(backHome); flySweets();
     view.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => game(lang)));
     const mcard = $('mcard');
     if (mcard) {
@@ -292,8 +467,8 @@
   // ---------- 4–10 · game ----------
   let G = null, drag = null, floating = null;
   function game(lang, kind) {
+    document.documentElement.lang = lang;        // before preloading: in French the clips are the bicorne ones
     preloadHatClips();
-    document.documentElement.lang = lang;
     const cur = LE.startCurrent(lang, kind);
     G = { lang, cur, t: T(lang) };
     view.innerHTML = gameMarkup();
@@ -464,21 +639,50 @@
   function onUp(e) {
     if (!drag || e.pointerId !== drag.id) return; const d = drag; endDrag();
     if (d.moved) { const ti = slotAt(e); if (ti >= 0 && !G.locked[ti]) { G.typed[ti] = d.ch; G.cursor = null; } }
-    else if (d.from === 'key' && G.isBonus) {                      // Bonus: type at the cursor and move right along the same word
-      const BX = CFG.bonusBoxes; let i = G.cursor;
-      if (i != null) { const end = Math.floor(i / BX) * BX + BX; while (i < end && (G.typed[i] != null || G.locked[i])) i++;
-        if (i < end) { G.typed[i] = d.ch; G.cursor = i + 1 < end ? i + 1 : null; } }
-    }
+    else if (d.from === 'key') typeKey(d.ch);
     else if (d.from === 'empty' && G.isBonus) G.cursor = d.idx;
-    else if (d.from === 'key') {                                   // tap a key: it goes to the chosen box, or the first empty one
-      const c = G.cursor;
-      const i = c != null && G.typed[c] == null && !G.locked[c] ? c : G.typed.findIndex((x, k) => x == null && !G.locked[k]);
-      if (i >= 0) { G.typed[i] = d.ch; G.cursor = null; }
-    }
     else if (d.from === 'empty') G.cursor = G.cursor === d.idx ? null : d.idx;   // tap an empty box: next letter goes there
     else if (d.from === 'slot') { G.typed[d.idx] = null; G.cursor = d.idx; }      // tap a filled box: remove the letter
     render();
   }
+  // put a letter in a box (on-screen key tap or real keyboard)
+  function typeKey(ch) {
+    if (G.isBonus) {                                               // Bonus: type at the cursor and move right along the same word
+      const BX = CFG.bonusBoxes; let i = G.cursor;
+      if (i != null) { const end = Math.floor(i / BX) * BX + BX; while (i < end && (G.typed[i] != null || G.locked[i])) i++;
+        if (i < end) { G.typed[i] = ch; G.cursor = i + 1 < end ? i + 1 : null; } }
+      return;
+    }
+    const c = G.cursor;                                            // it goes to the chosen box, or the first empty one
+    const i = c != null && G.typed[c] == null && !G.locked[c] ? c : G.typed.findIndex((x, k) => x == null && !G.locked[k]);
+    if (i >= 0) { G.typed[i] = ch; G.cursor = null; }
+  }
+  // real keyboard (tablet/computer keyboard): letters on the screen keyboard, Backspace removes, Enter = Check
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || drag) return;
+    if (e.target.closest && e.target.closest('input, textarea')) return;
+    const kb = $('keyboard');
+    if (!kb || kb.hidden || !kb.querySelector('.key') || stage.querySelector('.overlay')) return;
+    if (!G || !G.typed || G.done || G.phase !== 'play' || (G.bad && G.bad.length)) return;
+    if (e.key === 'Enter') {
+      const b = G.isBonus ? $('btnCheckB') : $('btnCheck');
+      if (b && !b.disabled) { e.preventDefault(); b.click(); }
+      return;
+    }
+    if (e.key === 'Backspace') {
+      e.preventDefault();
+      const from = G.cursor != null ? G.cursor - 1 : G.typed.length - 1;
+      for (let i = from; i >= 0; i--) if (G.typed[i] != null && !G.locked[i]) { G.typed[i] = null; G.cursor = i; break; }
+      return render();
+    }
+    if (e.key.length !== 1) return;
+    const keys = [...kb.querySelectorAll('.key')].map((k) => k.dataset.ch);
+    const ch = keys.includes(e.key) ? e.key : keys.includes(e.key.toLowerCase()) ? e.key.toLowerCase() : null;
+    if (!ch) return;
+    e.preventDefault();
+    if (G.isBonus && G.cursor == null) G.cursor = G.typed.findIndex((x, k) => x == null && !G.locked[k]);
+    typeKey(ch); render();
+  });
   function onCancel() { if (drag && drag.from === 'slot' && drag.moved) G.typed[drag.idx] = drag.ch; endDrag(); render(); }
   function endDrag() { window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onCancel);
     if (floating) floating.remove(); floating = null; drag = null; }
@@ -541,6 +745,7 @@
   }
   function sessionEnd(res) {
     if (res.stageCompleted || res.levelCompleted) earnHat();
+    res.sweets = earnSweets({ kind: res.kind, allPerfect: res.perfect >= res.counted && res.bonus !== 'lost', stageCompleted: res.stageCompleted });
     if (res.levelCompleted) return levelDone(G.lang, res);
     lessonDone(G.lang, res);
   }
@@ -554,7 +759,7 @@
       <div class="disc"></div>${atlasHTML('bone', 'bone', 'Atlas with his bone')}
       <div class="col"><div class="eb">${res.kind === 'practice' ? '' : `${esc(t.stage)} ${s + 1} · `}${esc(title)}</div><h1>${esc(t.lessonDone)}</h1>
         <div class="tiles"><div class="tile"><span class="lbl">${esc(t.exercises)}</span><span class="big">${res.total}/${res.total}</span></div>
-          <div class="tile"><span class="lbl">${esc(t.perfectN)}</span><span class="big green">${res.perfect}</span></div></div>
+          <div class="tile"><span class="lbl">${esc(t.perfectN)}</span><span class="big green">${res.perfect}</span></div>${sweetTile(res.sweets && res.sweets.lesson)}</div>
         ${res.bonus ? `<div class="tile bossrow"><span class="tag">★ ${esc(t.bonus)}</span><span class="bw">${res.bonus === 'won' ? '✓ ' + esc(t.bonusWon) : esc(t.bonusLost)}</span></div>` : ''}
         ${res.kind === 'practice' ? '' : `<div class="lbl">${esc(t.mastery)}</div><div class="nums">${LE.stageNums(s).map((n) => `<div class="num"><b>${esc(LE.word(lang, n))}</b><span class="dots">${dots(st.perf[n])}</span></div>`).join('')}</div>`}
         <button class="bigbtn green" id="go">${esc(res.stageCompleted ? t.next : t.backMap)}</button></div></section>`;
@@ -568,6 +773,7 @@
     view.innerHTML = `<section class="screen sdone"><div class="confetti">${confetti}</div>
       <div class="col"><div class="eb">${esc(t.level)}</div><h1>${esc(t.stageDone(s + 1))}</h1><div class="badge">${PAW('#fff')}</div>
         <div class="sub">${esc(t.stageSub)}</div>
+        ${res.sweets && res.sweets.stage ? `<div class="sgot">${CHU('mid')}<b>${esc(SL().got(res.sweets.stage))}</b></div>` : ''}
         <div class="chips">${LE.stageNums(s).map((n) => `<span class="chip2"><span class="ok">✓</span>${esc(LE.word(lang, n))}</span>`).join('')}</div>
         <div class="unlock">${PAW('#fff')}<div><small>${esc(t.unlocked)}</small><b>${next < 4 ? `${esc(t.stage)} ${next + 1} · ${CFG.stages[next][0]}–${CFG.stages[next][1]}` : esc(t.unlockedFinal)}</b></div></div>
         <button class="bigbtn orange" id="go">${esc(t.next)}</button></div>
@@ -584,7 +790,7 @@
     view.innerHTML = `<section class="screen ldone"><div class="confetti">${confetti}</div>
       <div class="col"><div class="head">${starSvg(4).replace('width="34" height="34"', 'width="110" height="110"')}<div><div class="eb">${esc(t.numbers)}</div><h1>${esc(t.levelDone)}</h1></div></div>
         <div class="tiles"><div class="tile"><span class="lbl">${esc(t.finalStage)}</span><span class="big">${esc(t.finalResult(res.bonesLeft))}</span></div>
-          <div class="tile"><span class="big gold">★ ${esc(t.youWon)}</span></div></div>
+          <div class="tile"><span class="big gold">★ ${esc(t.youWon)}</span></div>${sweetTile(res.sweets && res.sweets.level)}</div>
         <div class="lbl">${esc(t.canSpell)}</div>
         <div class="grid">${Array.from({ length: 20 }, (_, i) => i + 1).map((n) => `<div class="cell${weak.includes(n) ? ' weak' : ''}"><b>${esc(LE.word(lang, n))}</b><span>${n}</span></div>`).join('')}</div>
         <div class="btns"><button class="bigbtn white" id="prac">${esc(t.practise)}</button><button class="bigbtn orange" id="go">${esc(t.backMap)}</button></div></div>
@@ -625,9 +831,9 @@
       <p class="sub">${esc(t.langName)}</p>
       <div class="cards">${cards.join('')}</div>
       <p class="sub soon">${esc(x.soon)}</p>
-      ${LE.player() ? `<button class="pill wardbtn" id="ward">${HANGER}${esc(HX[lang].open)}</button>` : ''}
+      ${LE.player() ? `<button class="pill wardbtn" id="ward">${HANGER}${esc(HX[lang].open)}</button>${sweetsPill(RO.sweets(LE.db).shown).replace('pill sweets', 'pill sweets lsweets')}` : ''}
       ${atlasHTML('curious', 'corner', 'Atlas lying down, curious')}</section>`;
-    $('back').onclick = language; backHome = () => levels(lang); if ($('ward')) $('ward').onclick = () => wardrobe(backHome);
+    $('back').onclick = language; backHome = () => levels(lang); redraw = backHome; if ($('ward')) $('ward').onclick = () => wardrobe(backHome); flySweets();
     view.querySelectorAll('.lv').forEach((b) => (b.onclick = () => (b.dataset.id === 'numbers' ? map(lang) : tmap(lang, b.dataset.id))));
   }
 
@@ -639,6 +845,7 @@
     p.push({ x: 110, y: 390 }); return p;
   }
   function tmap(lang, id) {
+    document.documentElement.lang = lang;        // first: Atlas's hat depends on the language (French: bicornes only)
     setTimeout(() => showNewHats(), 600);
     const lv = getLevel(lang, id), st = tState(lang, id), t = T(lang), x = LX[lang];
     const L = lv.lessons.length, n = lv.stages.length * L, pts = snakePts(n);
@@ -661,13 +868,14 @@
     view.innerHTML = `<section class="screen map">
       <div class="topbar"><button class="back" id="back" aria-label="Back">${BACK}</button>
         <div class="mtitle"><div>${esc(lv.title)}</div><small>${esc(lv.sub)}</small></div>
+        ${LE.player() ? sweetsPill(RO.sweets(LE.db).shown) : ''}
         ${LE.player() ? `<button class="pill wardpill" id="ward">${HANGER}${esc(HX[lang].open)}</button>` : ''}
         <button class="pill" id="change"><span class="lc">${lang.toUpperCase()}</span>${esc(t.change)}</button>
         <div class="pill star" role="img">${starSvg(st.finalDone ? 4 : 0)}<span>${esc(st.finalDone ? x.star : x.finalTitle)}</span></div></div>
       ${paws}${stages}${nodes}<span class="stg final" style="left:46px;top:450px">${esc(x.finalTitle)}</span>${card}
       ${atlasHTML('curious', 'corner left', 'Atlas lying down')}</section>`;
     $('back').onclick = () => levels(lang); $('change').onclick = language;
-    backHome = () => tmap(lang, id); if ($('ward')) $('ward').onclick = () => wardrobe(backHome);
+    backHome = () => tmap(lang, id); redraw = backHome; if ($('ward')) $('ward').onclick = () => wardrobe(backHome); flySweets();
     view.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => tgame(lang, id)));
     const mcard = $('mcard');
     if (mcard) { const setOpen = (o) => mcard.classList.toggle('closed', !o);
@@ -678,8 +886,8 @@
 
   // ---------- topic game ----------
   function tgame(lang, id, fresh) {
+    document.documentElement.lang = lang;        // before preloading: in French the clips are the bicorne ones
     preloadHatClips();
-    document.documentElement.lang = lang;
     const lv = getLevel(lang, id), st = tState(lang, id);
     if (!st.current || fresh) {
       const final = st.stage >= lv.stages.length;
@@ -837,8 +1045,11 @@
     st.current = null;
     if (cur.final) st.finalDone = true;
     else { st.lesson += 1; if (st.lesson >= lv.lessons.length) { st.stage += 1; st.lesson = 0; res.stageCompleted = true; } }
-    if (lang === 'fr') { if (cur.final) HT.frenchPrizes(LE.db); }   // French gives only its own hats (bicornes)
+    if (lang === 'fr') HT.frenchPrizes(LE.db);   // French gives only its own hats: level 1 → bicorne, stages 1-3 → coloured bicornes, then one yes one no
     else if (res.stageCompleted || cur.final) earnHat();
+    // French, from the 4th stage (level 2 on): the stages without a bicorne give a big bag of +10 sweets
+    const frBag = lang === 'fr' && res.stageCompleted && !HT.FRENCH[id] && HT.frenchSweetStage(HT.frenchStages(LE.db));
+    res.sweets = earnSweets({ kind: cur.final ? 'final' : 'lesson', allPerfect: cur.perfect >= cur.plan.length, stageCompleted: res.stageCompleted, frBag });
     LE.save(); tEnd(lang, id, res);
   }
   function tEnd(lang, id, res) {
@@ -851,8 +1062,9 @@
       ${atlasHTML(big ? 'celebrate' : 'bone', big ? 'hero' : 'bone', 'Atlas')}
       <div class="col tcol"><div class="eb">${esc(eyebrow)}</div><h1>${esc(title)}</h1>
         <div class="tiles"><div class="tile"><span class="lbl">${esc(t.exercises)}</span><span class="big">${res.total}/${res.total}</span></div>
-          <div class="tile"><span class="lbl">${esc(t.perfectN)}</span><span class="big green">${res.perfect}</span></div></div>
+          <div class="tile"><span class="lbl">${esc(t.perfectN)}</span><span class="big green">${res.perfect}</span></div>${sweetTile(res.sweets && res.sweets.lesson)}</div>
         ${res.final ? `<div class="tile bossrow"><span class="big gold">★ ${esc(x.star)}</span></div>` : ''}
+        ${res.sweets ? sweetRow(res.sweets.stage, SL().stageBag) + sweetRow(res.sweets.frBag, SL().bigBag) + sweetRow(res.sweets.level, SL().levelBag) : ''}
         <button class="bigbtn ${big ? 'orange' : 'green'}" id="go">${esc(t.backMap)}</button></div></section>`;
     $('go').onclick = () => tmap(lang, id);
     if (big) setTimeout(() => showNewHats(), 1200);
@@ -879,6 +1091,10 @@
       <div class="devrow"><button id="dvSkip" class="dvb">Saltar ejercicio</button><button id="dvReset" class="dvb warn">Borrar progreso</button></div>
       <div class="devrow">Jugador ahora: <b>${LE.player() ? esc(NAME()) : 'ninguno'}</b></div>
       <div class="devrow"><button id="dvHat" class="dvb">Dar gorro</button><button id="dvXmas" class="dvb">Regalo de temporada</button><button id="dvBday" class="dvb">Cumpleaños</button></div>
+      <div class="devrow devsw"><span>Galletas: <strong>${LE.player() ? RO.sweets(LE.db).n : '–'}</strong></span><button id="dvC10" class="dvb">+10 galletas</button><button id="dvC50" class="dvb">+50 galletas</button><button id="dvC0" class="dvb">A 0</button></div>
+      <div class="devrow"><select id="dvItem" class="dvsel">${RO.ITEMS.filter((it) => !it.soon).map((it) => `<option value="${it.id}">${esc(it.name.es)}${LE.player() && RO.owns(LE.db, it.id) ? ' ✓' : ''}</option>`).join('')}</select>
+        <button id="dvGive" class="dvb">Dar prenda</button><button id="dvTake" class="dvb">Quitar prenda</button></div>
+      <div class="devrow"><button id="dvBag" class="dvb">Repetir bolsa de bienvenida</button><button id="dvTold" class="dvb">Repetir avisos y conjuntos</button></div>
       <div class="devrow"><button id="dvSave" class="dvb">Guardar copia</button><button id="dvLoad" class="dvb">Cargar copia</button></div>
       <input type="file" id="dvFile" accept=".json,application/json" hidden>
       <div class="devcodes"><b>Códigos</b>${LE.players.list.map((x) => `<div class="devrow dcode"><span>${esc(x.name)}</span>
@@ -913,13 +1129,28 @@
     const needPlayer = () => { el.remove(); overlay({ title: 'Primero elige un jugador', sub: 'Los gorros son de cada jugador. Ve a la portada, pulsa «Let’s play!» y crea o elige uno; luego vuelve a PRUEBA.', primary: 'Ir a la portada', onPrimary: welcome }); };
     $('dvHat').onclick = () => { if (!LE.player()) return needPlayer(); el.remove();
       if (document.documentElement.lang === 'fr') {             // in French only bicornes
-        const next = Object.values(HT.FRENCH).find((id) => !HT.state(LE.db).owned.includes(id));
-        if (!next) return overlay({ title: 'No quedan bicornios', sub: 'Ya tiene todos los bicornios que se pueden ganar ahora. Los de colores llegarán con los siguientes niveles de Francés.', primary: 'Vale', onPrimary: () => {} });
+        const next = HT.FRENCH_ALL.find((id) => !HT.state(LE.db).owned.includes(id));
+        if (!next) return overlay({ title: 'No quedan bicornios', sub: 'Ya tiene todos los bicornios que se pueden ganar.', primary: 'Vale', onPrimary: () => {} });
         HT.give(LE.db, next, false); LE.save();
       } else earnHat();
       document.querySelectorAll('.screen.game').length ? overlay({ title: 'Gorro dado', sub: 'Saldrá al volver al mapa (nunca en medio de un ejercicio).', primary: 'Vale', onPrimary: () => {} }) : showNewHats(); };
     $('dvBday').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); HT.give(LE.db, 'party-blue', true); LE.save(); showNewHats(refreshDogs); };
     $('dvXmas').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); HT.checkSeason(LE.db, new Date(new Date().getFullYear(), 11, 1)); LE.save(); showNewHats(refreshDogs); };
+    // sweets and clothes: try everything without playing (cards wait for the map, never over an exercise)
+    const inGame = () => !!document.querySelector('.screen.game');
+    const after = (title) => { if (inGame()) return overlay({ title, sub: 'Lo verás al volver al mapa (nunca en medio de un ejercicio).', primary: 'Vale', onPrimary: () => {} });
+      if (redraw) redraw(); if (!document.querySelector('.screen.wardrobe')) showNewHats(); };
+    const sweetsBy = (n) => () => { if (!LE.player()) return needPlayer(); el.remove(); RO.add(LE.db, n); LE.save(); after(`+${n} galletas`); };
+    $('dvC10').onclick = sweetsBy(10); $('dvC50').onclick = sweetsBy(50);
+    $('dvC0').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); const c = RO.sweets(LE.db); c.n = 0; c.shown = 0; LE.save(); after('Galletas a 0'); };
+    $('dvGive').onclick = () => { if (!LE.player()) return needPlayer(); const id = $('dvItem').value; el.remove();
+      if (!RO.give(LE.db, id)) return overlay({ title: 'Ya la tiene', sub: 'Quítasela primero si quieres volver a dársela.', primary: 'Vale', onPrimary: () => {} });
+      LE.save(); if (inGame()) return after('Prenda dada'); newClothes(id, () => { if (redraw) redraw(); }); };
+    $('dvTake').onclick = () => { if (!LE.player()) return needPlayer(); const id = $('dvItem').value; el.remove(); RO.take(LE.db, id);
+      const r = RO.state(LE.db); r.sets = r.sets.filter((sid) => RO.setComplete(LE.db, sid)); LE.save(); if (redraw && !inGame()) redraw(); };
+    $('dvBag').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); RO.sweets(LE.db).bag = null; RO.welcome(LE.db); LE.save();
+      after(RO.sweets(LE.db).bag === 'given' ? 'Bolsa de bienvenida' : 'Sin bolsa: este jugador no tiene ninguna etapa terminada'); };
+    $('dvTold').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); const r = RO.state(LE.db); r.told = []; r.sets = []; LE.save(); after('Avisos repetidos'); };
     el.querySelectorAll('.dvpinok').forEach((b) => (b.onclick = () => { const inp = el.querySelector(`.dvpin[data-id="${b.dataset.id}"]`), v = inp.value.trim();
       if (v && !/^\d{4}$/.test(v)) { inp.classList.add('err'); return; }
       inp.classList.remove('err'); LE.setPin(b.dataset.id, v || null); b.textContent = v ? 'Guardado ✓' : 'Quitado ✓'; setTimeout(() => (b.textContent = 'Guardar'), 1500); }));
@@ -955,5 +1186,5 @@
   document.addEventListener('contextmenu', (e) => e.preventDefault());
   window.addEventListener('resize', fit);
   LE.loadPlayers(); LE.load(); fit(); welcome();
-  window.__atlas = { get G() { return G; }, map, language, welcome, game, levels, tmap, tgame, LE };   // used by automated tests
+  window.__atlas = { get G() { return G; }, map, language, welcome, game, levels, tmap, tgame, LE, HT, RO, wardrobe, showNewHats, devSkip, enter };   // used by automated tests
 })();

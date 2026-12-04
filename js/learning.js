@@ -168,7 +168,7 @@ window.LEARN = (function () {
   // Called when the session's last exercise is done. Returns what happened.
   function finishSession(lang) {
     const st = L(lang); const cur = st.current; st.current = null;
-    const out = { kind: cur.kind, stage: cur.stage, lesson: cur.lesson, perfect: cur.perfect, total: cur.plan.filter((e) => e.type !== 'BONUS').length, bonus: cur.bonus || null, stageCompleted: false, bonesLeft: cur.bonesLeft };
+    const out = { kind: cur.kind, stage: cur.stage, lesson: cur.lesson, perfect: cur.perfect, total: cur.plan.filter((e) => e.type !== 'BONUS').length, counted: cur.plan.filter((e) => e.type !== 'BONUS' && e.type !== 'A').length, bonus: cur.bonus || null, stageCompleted: false, bonesLeft: cur.bonesLeft };
     if (cur.kind === 'final') { st.finalDone = true; out.levelCompleted = true; }
     else if (cur.kind === 'lesson') {
       if (st.lesson < 3) st.lesson += 1;

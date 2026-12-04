@@ -286,3 +286,66 @@ h1{margin:0}
 .wardrobe .hgrid.many~.nohat{top:690px}
 .hatshow.worn{margin-top:56px}.hatshow.worn .hatdog.cdog{height:250px}
 .overlay.hatnew{z-index:120}
+/* more than 15 hats (coloured bicornes): 7 per row */
+.wardrobe .hgrid.lots{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;width:720px}.hgrid.lots .hslot{min-width:0;width:auto;padding:4px}.hgrid.lots .hslot{height:140px}.hgrid.lots .hslot img{max-width:72px;max-height:62px}.hgrid.lots .hslot small,.hgrid.lots .hslot .hint{font-size:11px}
+
+/* ---------- sweets ("chuches") and clothes for Atlas (design D-20261203-ropa) ---------- */
+.chu{display:inline-block;font-size:26px;line-height:1;width:auto;height:30px}span.chu{height:auto}
+.chu.mid{font-size:40px;height:44px}.chu.big{font-size:96px;height:110px}
+/* clothes layers over the sitting Atlas: parasol behind him, the rest on top of him and his hat */
+.hatdog .hd-dog{position:relative;z-index:1}.hatdog .hd-full,.hatdog .hd-hat{z-index:2}
+.hatdog .hd-layer{position:absolute;max-width:none;height:auto;pointer-events:none;z-index:3}.hatdog .hd-back{z-index:0}
+/* counter + goal bar (map, levels, wardrobe) */
+.pill.sweets{gap:8px;padding:8px 14px;color:var(--ink)}.pill.sweets>b{font:800 26px/1 'Baloo 2',sans-serif;min-width:30px;text-align:left}
+.sgoal{display:flex;flex-direction:column;gap:3px;min-width:84px}.sgoal small{font:800 11px/1 Nunito,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.sbar,.rbar{display:block;height:10px;border-radius:99px;background:#E3EAF6;overflow:hidden}.sbar i,.rbar i{display:block;height:100%;border-radius:99px;background:var(--orange)}
+.sgoal em{font:800 14px/1 Nunito,sans-serif;font-style:normal;color:var(--muted)}
+.pill.sweets.bump{animation:pulse .35s 2}
+.lang .lsweets{position:absolute;right:80px;top:48px}
+.wardrobe .wsweets{position:absolute;right:60px;top:48px;box-shadow:var(--card)}
+.flych{position:absolute;z-index:140;pointer-events:none;transition:left .7s cubic-bezier(.5,0,.6,1),top .7s cubic-bezier(.5,0,.6,1),opacity .7s;font-size:34px}
+/* a clothes item on its own: its drawing, or its name in a dashed box until the drawing exists */
+.rpic{position:relative;display:flex;align-items:center;justify-content:center;width:110px;height:80px;flex:none}
+.rpic img{max-width:100%;max-height:100%}.rpic em{display:none}
+.rpic.ph{border:3px dashed #B9C6DD;border-radius:16px;background:#F7F9FD;padding:6px}
+.rpic.ph em{display:block;font:800 15px/1.15 Nunito,sans-serif;font-style:normal;color:var(--muted);text-align:center}
+.rpic.sil img{filter:brightness(0);opacity:.28}.rpic.sil.ph{border-color:#D3DAE6;background:#EEF1F6}.rpic.sil.ph em{color:#9AA7BF}
+.rpic.big{width:200px;height:150px}.rpic.big.ph em{font-size:24px}.rpic.mid{width:170px;height:110px}.rpic.mid.ph em{font-size:20px}
+.rpic.tiny{width:48px;height:40px;border-width:2px;border-radius:10px;padding:2px}.rpic.tiny.ph em{font-size:8px;line-height:1.05;overflow:hidden;max-height:36px}
+.rpic.spin{animation:hatin .9s cubic-bezier(.2,1.4,.4,1) both}
+/* wardrobe: Hats | Clothes tabs */
+.wtabs{position:absolute;left:640px;top:46px;display:flex;gap:8px;background:#DCE6F7;border-radius:18px;padding:6px}
+.wtab{font:800 22px/1 'Baloo 2',sans-serif;padding:12px 22px 9px;border-radius:13px;color:var(--muted)}.wtab.on{background:#fff;color:var(--ink);box-shadow:0 3px 0 #C2CFE6}
+.rpanel{position:absolute;left:470px;right:24px;top:128px;bottom:0;overflow-y:auto;touch-action:pan-y;padding:0 10px 30px 6px;display:flex;flex-direction:column;gap:14px}
+.rrow{display:flex;flex-direction:column;gap:8px}
+.rhead{display:flex;align-items:center;gap:10px;min-height:40px}.rhead b{font:800 24px/1 'Baloo 2',sans-serif}
+.rstar{color:#FFC83D;font-size:30px;line-height:1;-webkit-text-stroke:1.5px #E2A400}
+.rall{margin-left:auto;background:var(--green);color:#fff;font:800 18px/1 'Baloo 2',sans-serif;padding:10px 16px 8px;border-radius:12px;box-shadow:0 4px 0 var(--green-d)}
+.rtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rslot{position:relative;min-height:196px;border-radius:22px;background:#fff;border:3px solid var(--line);box-shadow:0 5px 0 #C2CFE6;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:12px 8px 10px;text-align:center}
+.rslot .rname{font:800 14px/1.15 Nunito,sans-serif}.rslot small{font:700 13px/1.2 Nunito,sans-serif;color:var(--muted)}
+.rslot.on{border-color:var(--green);background:#ECF8F1;box-shadow:0 5px 0 #9ED7B7}.rslot .roff{color:var(--green-d);font-weight:800}
+.rslot.lock{box-shadow:none;background:#F3F5FA}.rslot.lock .rpic img{filter:grayscale(1) brightness(1.15);opacity:.35}
+.rslot .q{font:800 56px/80px 'Baloo 2',sans-serif;color:#C8D3E6;height:80px}
+.rslot.buy{padding-top:14px}.rslot.buy.goal{border-color:var(--orange)}
+.rgoaltag{position:absolute;top:-12px;left:10px;background:var(--orange);color:#fff;font:800 11px/1 Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:5px 8px;border-radius:99px}
+.rgoal{position:absolute;top:6px;right:6px;width:34px;height:34px;border-radius:50%;background:#F2F6FD;font-size:17px;opacity:.55}.rgoal.on{opacity:1;background:#FFE7C2}
+.rprice{display:flex;align-items:center;gap:4px;font:800 22px/1 'Baloo 2',sans-serif}.rprice .chu{font-size:20px;height:24px}
+.rprice.big{font-size:34px}.rprice.big .chu{font-size:32px;height:36px}
+.rslot .rbar{width:86%}.rslot.ready .rbar i{background:var(--green)}
+.rslot .rcount{font-weight:800;color:var(--ink)}
+.rswap{background:var(--green);color:#fff;font:800 19px/1 'Baloo 2',sans-serif;padding:9px 18px 7px;border-radius:12px;box-shadow:0 4px 0 var(--green-d)}
+/* cards */
+.ovtitle.sm{font-size:32px}
+.bagshow{display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0}.bagshow .chu.big{animation:hatin .9s cubic-bezier(.2,1.4,.4,1) both}.bagshow b{font:800 34px/1 'Baloo 2',sans-serif;color:var(--orange-d)}
+.hatnew .card.enough{width:640px;padding-top:30px}.ehead{display:flex;align-items:center;gap:14px;align-self:stretch}
+.card.enough .edog{width:210px;flex:none;pointer-events:none}.card.enough .hatpose.edog{width:210px}
+.card.enough .ebubble{flex:1;background:#F2F6FD;border-radius:22px;padding:14px 18px;font:800 22px/1.2 'Baloo 2',sans-serif;text-align:left}
+.setshow{position:relative}.setstar{position:absolute;right:-30px;top:-10px;font-size:64px;color:#FFC83D;-webkit-text-stroke:2px #E2A400;animation:hatin .9s .3s cubic-bezier(.2,1.4,.4,1) both}
+/* lesson / stage / level complete */
+.big.orange{color:var(--orange-d);display:flex;align-items:center;gap:6px}
+.tile.srow{padding:12px 20px}.tile.srow .bw{color:var(--orange-d)}.tile.srow .lbl{margin-left:auto}
+.sgot{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:8px 20px;box-shadow:0 4px 0 #EED9A8}.sgot b{font:800 30px/1 'Baloo 2',sans-serif;color:var(--orange-d)}
+/* test panel */
+.devsw{align-items:center}.devsw span{flex:1;font:800 16px/1 Nunito,sans-serif}.dvsel{flex:1.3;font:700 15px Nunito,sans-serif;padding:8px;border-radius:10px;border:2px solid var(--line)}
+.hatdog{isolation:isolate}

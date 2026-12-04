@@ -1,0 +1,181 @@
+// Atlas Academy — sweets ("chuches") and clothes for Atlas (design D-20261203-ropa, approved 2026-12-04).
+// Sweets are won in every language (lessons, stages, stars) and swapped for clothes in the wardrobe.
+// Clothes go in slots (one thing per slot) and are drawn as see-through layers on top of the sitting Atlas.
+window.ROPA = (function () {
+  const HT = window.HATS;
+  // How many sweets each thing gives (figures approved by Gabriel on 2026-12-04)
+  const REWARD = { lesson: 2, perfect: 3, practice: 1, stage: 5, level: 10, frBag: 10, welcome: 40 };
+
+  // Pictures that exist, per item: 'loose' = assets/ropa/<id>.png (wardrobe, cards),
+  // 'sitting' = assets/ropa/atlas-sitting-<id>.png (layer over the sitting Atlas).
+  // Add the name here when the artist's picture arrives (like the hat lists in hats.js): no 404s, no guessing.
+  const CHUCHE_ART = false;               // true when assets/ui/galleta.png exists (until then: 🍪). The currency is shown as biscuits / galletas / galetes / biscuits
+  const ART = {
+    // 'scarf-xmas': ['loose', 'sitting'],
+  };
+  // Staging / test mode: clothes without a drawing can already be swapped (shown with a placeholder) so Gabriel can try it.
+  // On Feli's site (main) a clothes item without its drawing shows "Coming soon", as the design says.
+  const PREVIEW = /^staging--/.test(location.hostname) || /[?&]dev\b/.test(location.search) || location.hash === '#dev';
+
+  // slots: drawing order, back to front. 'scene' goes behind Atlas; the rest on top of him (and his hat).
+  const SLOTS = ['scene', 'body', 'back', 'neck', 'ears', 'eyes', 'paw'];
+  const n4 = (en, es, ca, fr) => ({ en, es, ca, fr });
+  const ITEMS = [
+    { id: 'scarf-xmas', slot: 'neck', price: 40, name: n4('Christmas scarf', 'Bufanda de Navidad', 'Bufanda de Nadal', 'Écharpe de Noël'), the: n4('the Christmas scarf', 'la bufanda de Navidad', 'la bufanda de Nadal', 'l’écharpe de Noël') },
+    { id: 'santacoat', slot: 'body', price: 50, name: n4('Santa coat', 'Abrigo de Papá Noel', 'Abric de Pare Noel', 'Manteau du Père Noël'), the: n4('the Santa coat', 'el abrigo de Papá Noel', 'l’abric de Pare Noel', 'le manteau du Père Noël') },
+    { id: 'sunglasses', slot: 'eyes', price: 40, name: n4('Sunglasses', 'Gafas de sol', 'Ulleres de sol', 'Lunettes de soleil'), the: n4('the sunglasses', 'las gafas de sol', 'les ulleres de sol', 'les lunettes de soleil') },
+    { id: 'duckring', slot: 'body', price: 50, name: n4('Duck rubber ring', 'Flotador de patito', 'Flotador d’aneguet', 'Bouée canard'), the: n4('the duck rubber ring', 'el flotador de patito', 'el flotador d’aneguet', 'la bouée canard') },
+    { id: 'parasol', slot: 'scene', price: 50, name: n4('Beach parasol', 'Sombrilla', 'Para-sol', 'Parasol'), the: n4('the beach parasol', 'la sombrilla', 'el para-sol', 'le parasol') },
+    { id: 'starglasses', slot: 'eyes', price: 40, name: n4('Rock star glasses', 'Gafas de estrella del rock', 'Ulleres d’estrella del rock', 'Lunettes de rock star'), the: n4('the rock star glasses', 'las gafas de estrella del rock', 'les ulleres d’estrella del rock', 'les lunettes de rock star') },
+    { id: 'readglasses', slot: 'eyes', price: 40, name: n4('Reading glasses', 'Gafas de leer', 'Ulleres de llegir', 'Lunettes de lecture'), the: n4('the reading glasses', 'las gafas de leer', 'les ulleres de llegir', 'les lunettes de lecture') },
+    { id: 'scarf-stripes', slot: 'neck', price: 40, name: n4('Striped scarf', 'Bufanda de rayas', 'Bufanda de ratlles', 'Écharpe à rayures'), the: n4('the striped scarf', 'la bufanda de rayas', 'la bufanda de ratlles', 'l’écharpe à rayures') },
+    { id: 'scarf-red', slot: 'neck', price: 40, color: 'red', name: n4('Red scarf', 'Bufanda roja', 'Bufanda vermella', 'Écharpe rouge'), the: n4('the red scarf', 'la bufanda roja', 'la bufanda vermella', 'l’écharpe rouge') },
+    { id: 'scarf-blue', slot: 'neck', price: 40, color: 'blue', name: n4('Blue scarf', 'Bufanda azul', 'Bufanda blava', 'Écharpe bleue'), the: n4('the blue scarf', 'la bufanda azul', 'la bufanda blava', 'l’écharpe bleue') },
+    // approved 2026-12-04 but not in this delivery (slots paw / ears / back): shown as "Coming soon"
+    { id: 'guitar', slot: 'paw', price: 50, soon: true, name: n4('Toy guitar', 'Guitarra', 'Guitarra', 'Guitare'), the: n4('the toy guitar', 'la guitarra', 'la guitarra', 'la guitare') },
+    { id: 'book', slot: 'paw', price: 40, soon: true, name: n4('Book', 'Libro', 'Llibre', 'Livre'), the: n4('the book', 'el libro', 'el llibre', 'le livre') },
+    { id: 'earmuffs', slot: 'ears', price: 40, soon: true, name: n4('Earmuffs', 'Orejeras', 'Orelleres', 'Cache-oreilles'), the: n4('the earmuffs', 'las orejeras', 'les orelleres', 'les cache-oreilles') },
+    { id: 'rocketpack', slot: 'back', price: 50, soon: true, name: n4('Rocket backpack', 'Mochila cohete', 'Motxilla coet', 'Sac à dos fusée'), the: n4('the rocket backpack', 'la mochila cohete', 'la motxilla coet', 'le sac à dos fusée') }
+  ];
+  // Sets, one row each in the wardrobe. 'hat:<id>' = a hat (won as always, never bought); 'anyscarf' = any one-colour scarf.
+  const SETS = [
+    { id: 'xmas', name: n4('Christmas', 'Navidad', 'Nadal', 'Noël'), pieces: ['hat:santa', 'scarf-xmas', 'santacoat'] },
+    { id: 'beach', name: n4('Beach', 'Playa', 'Platja', 'Plage'), pieces: ['sunglasses', 'duckring', 'parasol', 'hat:cap'] },
+    { id: 'rock', name: n4('Rock star', 'Estrella del rock', 'Estrella del rock', 'Star du rock'), pieces: ['starglasses', 'guitar', 'anyscarf'] },
+    { id: 'library', name: n4('Library', 'Biblioteca', 'Biblioteca', 'Bibliothèque'), pieces: ['readglasses', 'anyscarf', 'book'] },
+    { id: 'winter', name: n4('Winter', 'Invierno', 'Hivern', 'Hiver'), pieces: ['scarf-stripes', 'earmuffs'] },
+    { id: 'space', name: n4('Space', 'Espacio', 'Espai', 'Espace'), pieces: ['hat:astro', 'rocketpack'] },
+    { id: 'scarves', row: true, name: n4('Scarves', 'Bufandas', 'Bufandes', 'Écharpes'), pieces: ['scarf-red', 'scarf-blue'] }   // not a set: just where the one-colour scarves live
+  ];
+  // the astronaut helmet covers glasses and earmuffs: they stay on and come back when the helmet comes off
+  const HIDDEN_BY = { astro: ['eyes', 'ears'] };
+
+  const get = (id) => ITEMS.find((x) => x.id === id);
+  const getSet = (id) => SETS.find((x) => x.id === id);
+  const art = (it) => ART[it.id] || [];
+  const drawn = (it) => art(it).includes('loose');
+  const src = (it) => `assets/ropa/${it.id}.png`;
+  const buyable = (it) => !!it && !it.soon && (drawn(it) || PREVIEW);
+  const isScarf = (id) => /^scarf-/.test(id) && !!(get(id) || {}).color;
+
+  // ---------- per-player state (in the player's saved data) ----------
+  function sweets(db) {
+    const s = (db.chuches = db.chuches || { n: 0, total: 0, shown: 0, bag: null, bagCard: false });
+    if (typeof s.shown !== 'number') s.shown = s.n;
+    return s;
+  }
+  function state(db) {
+    const s = (db.ropa = db.ropa || { owned: [], worn: {}, goal: null, told: [], sets: [] });
+    s.owned = s.owned.filter((id) => get(id)); s.told = s.told || []; s.sets = s.sets || []; s.worn = s.worn || {};
+    Object.keys(s.worn).forEach((k) => { const it = get(s.worn[k]); if (!it || it.slot !== k || !s.owned.includes(it.id)) delete s.worn[k]; });
+    if (s.goal && (!get(s.goal) || s.owned.includes(s.goal))) s.goal = null;
+    return s;
+  }
+  function add(db, n) { const s = sweets(db); n = Math.max(0, Math.round(n)); s.n += n; s.total += n; return n; }
+
+  // Did this player have progress before sweets existed? (at least one stage finished, in any language)
+  function hadProgress(db) {
+    const langs = Object.values(db.langs || {}).some((l) => l && (l.stagesDone > 0 || l.finalDone));
+    const topics = Object.values(db.topics || {}).some((t) => Object.values(t || {}).some((x) => x && (x.stage > 0 || x.finalDone)));
+    return langs || topics;
+  }
+  // Welcome bag: once per player, only for players who already had progress. New players start at 0.
+  function welcome(db) {
+    const s = sweets(db); if (s.bag) return false;
+    if (hadProgress(db)) { add(db, REWARD.welcome); s.bag = 'given'; s.bagCard = true; s.shown = s.n - REWARD.welcome; return true; }
+    s.bag = 'no'; return false;
+  }
+
+  // Sweets for a finished session. res: { kind: 'lesson' | 'practice' | 'final', allPerfect, stageCompleted }
+  function reward(db, res) {
+    const out = { lesson: 0, stage: 0, level: 0, frBag: 0 };
+    if (res.kind === 'practice') out.lesson = REWARD.practice;
+    else if (res.kind === 'lesson') out.lesson = res.allPerfect ? REWARD.perfect : REWARD.lesson;
+    if (res.stageCompleted) out.stage = REWARD.stage;
+    if (res.kind === 'final') out.level = REWARD.level;
+    if (res.frBag) out.frBag = REWARD.frBag;
+    out.total = add(db, out.lesson + out.stage + out.level + out.frBag);
+    return out;
+  }
+
+  // ---------- owning, wearing ----------
+  const owns = (db, id) => state(db).owned.includes(id);
+  function hatOwned(db, id) { return HT.state(db).owned.includes(id); }
+  function give(db, id) { const s = state(db); if (!get(id) || s.owned.includes(id)) return false; s.owned.push(id); if (s.goal === id) s.goal = null; return true; }
+  function take(db, id) { const s = state(db); s.owned = s.owned.filter((x) => x !== id); Object.keys(s.worn).forEach((k) => { if (s.worn[k] === id) delete s.worn[k]; }); s.told = s.told.filter((x) => x !== id); }
+  function canBuy(db, id) { const it = get(id); return buyable(it) && !owns(db, id) && sweets(db).n >= it.price; }
+  function buy(db, id) { if (!canBuy(db, id)) return false; sweets(db).n -= get(id).price; give(db, id); return true; }
+  // one thing per slot: putting something on replaces what was in that slot
+  function wear(db, id) { const s = state(db), it = get(id); if (!it || !s.owned.includes(id)) return; s.worn[it.slot] = id; }
+  function takeOff(db, id) { const s = state(db), it = get(id); if (it && s.worn[it.slot] === id) delete s.worn[it.slot]; }
+  const wearing = (db, id) => { const it = get(id); return !!it && state(db).worn[it.slot] === id; };
+
+  // ---------- sets ----------
+  function pieceOwned(db, p) {
+    if (p.startsWith('hat:')) return hatOwned(db, p.slice(4));
+    if (p === 'anyscarf') return state(db).owned.some(isScarf);
+    return owns(db, p);
+  }
+  function setComplete(db, setId) { const st = getSet(setId); return !!st && !st.row && st.pieces.every((p) => pieceOwned(db, p)); }
+  // put on every piece of a set (the hat too); for "any scarf" the one he is wearing, or the first he owns
+  function wearSet(db, setId) {
+    const st = getSet(setId); if (!st) return; const s = state(db);
+    st.pieces.forEach((p) => {
+      if (p.startsWith('hat:')) { if (hatOwned(db, p.slice(4))) HT.wear(db, p.slice(4)); return; }
+      if (p === 'anyscarf') { if (!isScarf(s.worn.neck)) { const sc = s.owned.find(isScarf); if (sc) wear(db, sc); } return; }
+      wear(db, p);
+    });
+  }
+  function setsOf(id) { return SETS.filter((st) => !st.row && (st.pieces.includes(id) || (isScarf(id) && st.pieces.includes('anyscarf')) || st.pieces.includes('hat:' + id))); }
+  // sets that are complete now and whose card has not been shown yet (marks them as shown)
+  function newSets(db, onlyFor) {
+    const s = state(db), out = [];
+    (onlyFor ? setsOf(onlyFor) : SETS).forEach((st) => { if (!st.row && !s.sets.includes(st.id) && setComplete(db, st.id)) { s.sets.push(st.id); out.push(st.id); } });
+    return out;
+  }
+
+  // ---------- goal ----------
+  // the item shown in the map bar: the one he picked, otherwise the cheapest one he can get and doesn't have
+  function goal(db) {
+    const s = state(db);
+    if (s.goal && buyable(get(s.goal)) && !s.owned.includes(s.goal)) return get(s.goal);
+    return ITEMS.filter((it) => buyable(it) && !s.owned.includes(it.id)).sort((a, b) => a.price - b.price)[0] || null;
+  }
+  function setGoal(db, id) { const s = state(db); s.goal = s.goal === id ? null : id; }
+
+  // ---------- cards waiting for the map (never over an exercise) ----------
+  // order after hats: welcome bag → "you've got enough sweets for…" → set complete
+  function takeCards(db) {
+    const c = sweets(db), s = state(db), out = [];
+    if (c.bagCard) { c.bagCard = false; out.push({ card: 'bag' }); }
+    const g = goal(db);
+    if (g && c.n >= g.price && !s.told.includes(g.id)) { s.told.push(g.id); out.push({ card: 'enough', id: g.id }); }
+    newSets(db).forEach((id) => out.push({ card: 'set', id }));
+    return out;
+  }
+
+  // ---------- drawing ----------
+  // Layers use the same canvas as the sitting Atlas with a hat: 40 px wider, 160 px taller, Atlas at x=20, y=160.
+  // worn: { slot: id }; hat: the hat on his head; opts.scene: draw the parasol (only wardrobe and front page).
+  function layers(worn, hat, opts) {
+    opts = opts || {}; const box = HT.box('sitting'); const hide = HIDDEN_BY[hat] || [];
+    const img = (it, cls) => `<img class="hd-layer ${cls}" src="assets/ropa/atlas-sitting-${it.id}.png" alt="" draggable="false" onerror="this.remove()" style="left:${box.left}%;top:${box.top}%;width:${box.width}%">`;
+    let back = '', front = '';
+    SLOTS.forEach((slot) => {
+      const it = get(worn[slot]); if (!it || hide.includes(slot) || !art(it).includes('sitting')) return;   // no layer drawn yet: Atlas shows without it
+      if (slot === 'scene') { if (opts.scene) back += img(it, 'hd-back'); } else front += img(it, 'hd-front');
+    });
+    return { back, front };
+  }
+  // the sitting Atlas with his hat and clothes. worn = null → no clothes
+  function dog(hat, worn, cls, alt, opts) { return HT.dog(hat, cls, alt, worn ? layers(worn, hat, opts) : null); }
+  // the item on its own: its drawing, or a clean placeholder (its name in a dashed box) until the drawing exists
+  function pic(it, lang, cls) {
+    const nm = String(it.name[lang] || it.name.en).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    if (drawn(it)) return `<span class="rpic ${cls || ''}"><img src="${src(it)}" alt="${nm}" draggable="false" onerror="this.parentNode.classList.add('ph');this.remove()"><em>${nm}</em></span>`;
+    return `<span class="rpic ph ${cls || ''}"><em>${nm}</em></span>`;
+  }
+
+  return { REWARD, ART, CHUCHE_ART, PREVIEW, SLOTS, ITEMS, SETS, HIDDEN_BY, get, getSet, drawn, buyable, src, isScarf, sweets, state, add, hadProgress, welcome, reward,
+    owns, give, take, canBuy, buy, wear, takeOff, wearing, pieceOwned, setComplete, wearSet, setsOf, newSets, goal, setGoal, takeCards, layers, dog, pic };
+})();
