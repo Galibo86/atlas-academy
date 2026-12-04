@@ -11,6 +11,7 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`.
    - **B)** En su sitio de «más ropa», detrás del astronauta (en diciembre la ropa de Navidad se vería solo en el armario, las tarjetas y la portada).
 
 ## Desarrollo
+- 2026-12-04 20:5x [dev]: **todo `staging` pasó a `main`** (pedido de Gabriel): bicornios de color por etapa en Francés, Francés solo con bicornios, galletas (contador, bolsa de bienvenida de 40), armario con pestaña Ropa (prendas en «Próximamente» hasta que haya dibujos), teclado de verdad. `staging` = `main`. Probado con un perfil antiguo: entra, recibe gorros de temporada y la bolsa de 40 galletas, sin errores.
 - 2026-12-04 [dev]: **en `main`** (pedido de Gabriel: fotos y videos directo a producción): los 8 bicornios de color (dibujo, 8 poses, 3 videos y sus fotos). Están ocultos en el armario hasta ganarlos; cómo se ganan sigue en `staging`.
 - 2026-12-04 [dev]: **en `staging` para probar**: escribir con el teclado de verdad (letras y acentos, Retroceso borra, Intro = Check).
 - 2026-12-04 [dev] (ronda automática): sin trabajo nuevo. Ficha de ropa pasada a `en-staging` (ya estaba programada). Ningún pedido en `revisado`/`aprobado` que integrar; los dibujos de Navidad y la chuche siguen `pendiente` en el artista. Staging carga sin errores de consola.
