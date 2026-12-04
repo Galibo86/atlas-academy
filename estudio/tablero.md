@@ -15,6 +15,7 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`.
    - d) ¿La primera tanda son las **gafas**, o adelantamos el set de Navidad para estas fiestas?
      → Gabriel (2026-12-04, chat): adelantar la Navidad.
    - e) «**Patito de hule de playa**»: ¿es un flotador de patito en la cintura, o un patito de goma de juguete al lado de Atlas?
+     → Gabriel (2026-12-04, chat): «sí» a «¿es eso?» → flotador en la cintura.
    - f) ¿Cómo se gana la ropa: como propongo en la ficha o de otra forma?
 2. **La corona (`crown`) en la cola.** No la nombraste en el orden. ¿Dónde va, o se queda aparcada?
 
