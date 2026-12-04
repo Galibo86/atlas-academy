@@ -6,9 +6,9 @@ Nadie se habla en directo: cada parte lee y escribe aquí, y el historial de git
 | Parte | Quién es | Qué escribe aquí |
 |---|---|---|
 | **Gabriel** | Dueño del producto | Deberes de Feli, aprobaciones, respuestas a preguntas |
-| **Game designer** | Agente `.claude/agents/game-designer.md`, corre solo cada día | Fichas de nivel, pedidos de assets, revisiones, tablero |
+| **Game designer** | Agente `.claude/agents/game-designer.md`, corre solo cada 5 horas | Fichas de nivel, pedidos de assets, revisiones, tablero |
 | **Artista** | Agente AI-Studio (Claude Code en el ordenador de Gabriel) | Estado y notas de sus pedidos; los assets van a `assets/` |
-| **Desarrollo** | Claude en el Proyecto «APP FELIPE Educativa» | Estado de las fichas que programa |
+| **Desarrollo** | Agente `.claude/agents/desarrollo.md`, corre solo cada 5 horas (y Claude en el chat del Proyecto) | Estado de las fichas que programa; código solo en `staging` |
 
 ## Carpetas
 
@@ -30,7 +30,7 @@ devolver/             assets que no pasan la revisión (convención que ya exist
 
 **Fichas de diseño** (`estudio/diseno/*.md`, campo `estado:`)
 
-`propuesta` → `aprobada` (Gabriel) o `cambios` (Gabriel pide cambios; el designer la rehace y la vuelve a poner en `propuesta`) → `en-desarrollo` (desarrollo) → `publicada` (ya está en la versión de Feli).
+`propuesta` → `aprobada` (Gabriel) o `cambios` (Gabriel pide cambios; el designer la rehace y la vuelve a poner en `propuesta`) → `en-desarrollo` (desarrollo) → `en-staging` (lista para que Gabriel la pruebe) → `publicada` (Gabriel dio el OK y está en la versión de Feli).
 
 **Pedidos de assets** (`estudio/pedidos/*.md`, campo `estado:`)
 
