@@ -45,22 +45,22 @@
   const HL = () => HX[['en', 'es', 'ca', 'fr'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en'];
   // ---------- sweets and clothes (design D-20261203-ropa) ----------
   const SX = {
-    en: { sweets: 'Sweets', got: (n) => `+${n} ${n === 1 ? 'sweet' : 'sweets'}`, more: (n) => `${n} more to go`, goal: 'My goal', enough: (the) => `You’ve got enough sweets for ${the}!`,
-      bag: 'A bag of sweets for you, Feli!', swap: 'Swap', confirm: (n, the) => `Swap ${n} sweets for ${the}?`, yes: 'Yes!', no: 'Not now', newClothes: 'New clothes!', wearIt: 'Put it on Atlas',
-      set: (nm) => `${nm} set complete!`, all: 'Put it all on', off: 'Take off', soon: 'Coming soon', hats: 'Hats', clothes: 'Clothes', anyScarf: 'One-colour scarf', anyHint: 'Any one from Scarves', bigBag: 'Big bag of sweets', stageBag: 'Stage complete', levelBag: 'Level complete' },
-    es: { sweets: 'Chuches', got: (n) => `+${n} ${n === 1 ? 'chuche' : 'chuches'}`, more: (n) => `Te faltan ${n}`, goal: 'Mi objetivo', enough: (the) => `¡Ya tienes chuches para ${the}!`,
-      bag: '¡Una bolsa de chuches para ti, Feli!', swap: 'Cambiar', confirm: (n, the) => `¿Cambias ${n} chuches por ${the}?`, yes: '¡Sí!', no: 'Ahora no', newClothes: '¡Ropa nueva!', wearIt: 'Pónselo a Atlas',
-      set: (nm) => `¡Conjunto de ${nm} completo!`, all: 'Ponérselo todo', off: 'Quitar', soon: 'Próximamente', hats: 'Gorros', clothes: 'Ropa', anyScarf: 'Bufanda de un color', anyHint: 'Cualquiera de Bufandas', bigBag: 'Bolsa grande de chuches', stageBag: 'Etapa completada', levelBag: 'Nivel completado' },
-    ca: { sweets: 'Llaminadures', got: (n) => `+${n} ${n === 1 ? 'llaminadura' : 'llaminadures'}`, more: (n) => `Te’n falten ${n}`, goal: 'El meu objectiu', enough: (the) => `Ja tens prou llaminadures per a ${the}!`,
-      bag: 'Una bossa de llaminadures per a tu, Feli!', swap: 'Canviar', confirm: (n, the) => `Canvies ${n} llaminadures per ${the}?`, yes: 'Sí!', no: 'Ara no', newClothes: 'Roba nova!', wearIt: 'Posa-li a l’Atlas',
-      set: (nm) => `Conjunt de ${nm} complet!`, all: 'Posar-li-ho tot', off: 'Treure', soon: 'Properament', hats: 'Barrets', clothes: 'Roba', anyScarf: 'Bufanda d’un color', anyHint: 'Qualsevol de Bufandes', bigBag: 'Bossa gran de llaminadures', stageBag: 'Etapa completada', levelBag: 'Nivell completat' },
-    fr: { sweets: 'Bonbons', got: (n) => `+${n} ${n === 1 ? 'bonbon' : 'bonbons'}`, more: (n) => `Il t’en manque ${n}`, goal: 'Mon objectif', enough: (the) => `Tu as assez de bonbons pour ${the} !`,
-      bag: 'Un sac de bonbons pour toi, Feli !', swap: 'Échanger', confirm: (n, the) => `Tu échanges ${n} bonbons contre ${the} ?`, yes: 'Oui !', no: 'Pas maintenant', newClothes: 'De nouveaux vêtements !', wearIt: 'Mets-le à Atlas',
-      set: (nm) => `Tenue de ${nm} complète !`, all: 'Tout lui mettre', off: 'Enlever', soon: 'Bientôt', hats: 'Chapeaux', clothes: 'Vêtements', anyScarf: 'Écharpe d’une couleur', anyHint: 'N’importe laquelle des Écharpes', bigBag: 'Grand sac de bonbons', stageBag: 'Étape terminée', levelBag: 'Niveau terminé' } };
+    en: { sweets: 'Biscuits', got: (n) => `+${n} ${n === 1 ? 'biscuit' : 'biscuits'}`, more: (n) => `${n} more to go`, goal: 'My goal', enough: (the) => `You’ve got enough biscuits for ${the}!`,
+      bag: 'A bag of biscuits for you, Feli!', swap: 'Swap', confirm: (n, the) => `Swap ${n} biscuits for ${the}?`, yes: 'Yes!', no: 'Not now', newClothes: 'New clothes!', wearIt: 'Put it on Atlas',
+      set: (nm) => `${nm} set complete!`, all: 'Put it all on', off: 'Take off', soon: 'Coming soon', hats: 'Hats', clothes: 'Clothes', anyScarf: 'One-colour scarf', anyHint: 'Any one from Scarves', bigBag: 'Big bag of biscuits', stageBag: 'Stage complete', levelBag: 'Level complete' },
+    es: { sweets: 'Galletas', got: (n) => `+${n} ${n === 1 ? 'galleta' : 'galletas'}`, more: (n) => `Te faltan ${n}`, goal: 'Mi objetivo', enough: (the) => `¡Ya tienes galletas para ${the}!`,
+      bag: '¡Una bolsa de galletas para ti, Feli!', swap: 'Cambiar', confirm: (n, the) => `¿Cambias ${n} galletas por ${the}?`, yes: '¡Sí!', no: 'Ahora no', newClothes: '¡Ropa nueva!', wearIt: 'Pónselo a Atlas',
+      set: (nm) => `¡Conjunto de ${nm} completo!`, all: 'Ponérselo todo', off: 'Quitar', soon: 'Próximamente', hats: 'Gorros', clothes: 'Ropa', anyScarf: 'Bufanda de un color', anyHint: 'Cualquiera de Bufandas', bigBag: 'Bolsa grande de galletas', stageBag: 'Etapa completada', levelBag: 'Nivel completado' },
+    ca: { sweets: 'Galetes', got: (n) => `+${n} ${n === 1 ? 'galeta' : 'galetes'}`, more: (n) => `Te’n falten ${n}`, goal: 'El meu objectiu', enough: (the) => `Ja tens prou galetes per a ${the}!`,
+      bag: 'Una bossa de galetes per a tu, Feli!', swap: 'Canviar', confirm: (n, the) => `Canvies ${n} galetes per ${the}?`, yes: 'Sí!', no: 'Ara no', newClothes: 'Roba nova!', wearIt: 'Posa-li a l’Atlas',
+      set: (nm) => `Conjunt de ${nm} complet!`, all: 'Posar-li-ho tot', off: 'Treure', soon: 'Properament', hats: 'Barrets', clothes: 'Roba', anyScarf: 'Bufanda d’un color', anyHint: 'Qualsevol de Bufandes', bigBag: 'Bossa gran de galetes', stageBag: 'Etapa completada', levelBag: 'Nivell completat' },
+    fr: { sweets: 'Biscuits', got: (n) => `+${n} ${n === 1 ? 'biscuit' : 'biscuits'}`, more: (n) => `Il t’en manque ${n}`, goal: 'Mon objectif', enough: (the) => `Tu as assez de biscuits pour ${the} !`,
+      bag: 'Un sac de biscuits pour toi, Feli !', swap: 'Échanger', confirm: (n, the) => `Tu échanges ${n} biscuits contre ${the} ?`, yes: 'Oui !', no: 'Pas maintenant', newClothes: 'De nouveaux vêtements !', wearIt: 'Mets-le à Atlas',
+      set: (nm) => `Tenue de ${nm} complète !`, all: 'Tout lui mettre', off: 'Enlever', soon: 'Bientôt', hats: 'Chapeaux', clothes: 'Vêtements', anyScarf: 'Écharpe d’une couleur', anyHint: 'N’importe laquelle des Écharpes', bigBag: 'Grand sac de biscuits', stageBag: 'Étape terminée', levelBag: 'Niveau terminé' } };
   const LG = () => (['en', 'es', 'ca', 'fr'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en');
   const SL = () => new Proxy(SX[LG()], { get: (o, k) => swapName(o[k]) });
   // the sweet: its drawing when it exists (assets/ui/chuche.png), otherwise an emoji
-  const CHU = (cls) => (RO.CHUCHE_ART ? `<img class="chu ${cls || ''}" src="assets/ui/chuche.png" alt="" draggable="false">` : `<span class="chu ${cls || ''}" aria-hidden="true">🍬</span>`);
+  const CHU = (cls) => (RO.CHUCHE_ART ? `<img class="chu ${cls || ''}" src="assets/ui/galleta.png" alt="" draggable="false">` : `<span class="chu ${cls || ''}" aria-hidden="true">🍪</span>`);
   const nameOf = (it) => it.name[LG()] || it.name.en;
   const theOf = (it) => it.the[LG()] || it.the.en;
   // the hat Atlas shows: in French only bicornes (none if not won yet); real = the player's own choice (wardrobe)
@@ -1091,7 +1091,7 @@
       <div class="devrow"><button id="dvSkip" class="dvb">Saltar ejercicio</button><button id="dvReset" class="dvb warn">Borrar progreso</button></div>
       <div class="devrow">Jugador ahora: <b>${LE.player() ? esc(NAME()) : 'ninguno'}</b></div>
       <div class="devrow"><button id="dvHat" class="dvb">Dar gorro</button><button id="dvXmas" class="dvb">Regalo de temporada</button><button id="dvBday" class="dvb">Cumpleaños</button></div>
-      <div class="devrow devsw"><span>Chuches: <strong>${LE.player() ? RO.sweets(LE.db).n : '–'}</strong></span><button id="dvC10" class="dvb">+10 chuches</button><button id="dvC50" class="dvb">+50 chuches</button><button id="dvC0" class="dvb">A 0</button></div>
+      <div class="devrow devsw"><span>Galletas: <strong>${LE.player() ? RO.sweets(LE.db).n : '–'}</strong></span><button id="dvC10" class="dvb">+10 galletas</button><button id="dvC50" class="dvb">+50 galletas</button><button id="dvC0" class="dvb">A 0</button></div>
       <div class="devrow"><select id="dvItem" class="dvsel">${RO.ITEMS.filter((it) => !it.soon).map((it) => `<option value="${it.id}">${esc(it.name.es)}${LE.player() && RO.owns(LE.db, it.id) ? ' ✓' : ''}</option>`).join('')}</select>
         <button id="dvGive" class="dvb">Dar prenda</button><button id="dvTake" class="dvb">Quitar prenda</button></div>
       <div class="devrow"><button id="dvBag" class="dvb">Repetir bolsa de bienvenida</button><button id="dvTold" class="dvb">Repetir avisos y conjuntos</button></div>
@@ -1140,9 +1140,9 @@
     const inGame = () => !!document.querySelector('.screen.game');
     const after = (title) => { if (inGame()) return overlay({ title, sub: 'Lo verás al volver al mapa (nunca en medio de un ejercicio).', primary: 'Vale', onPrimary: () => {} });
       if (redraw) redraw(); if (!document.querySelector('.screen.wardrobe')) showNewHats(); };
-    const sweetsBy = (n) => () => { if (!LE.player()) return needPlayer(); el.remove(); RO.add(LE.db, n); LE.save(); after(`+${n} chuches`); };
+    const sweetsBy = (n) => () => { if (!LE.player()) return needPlayer(); el.remove(); RO.add(LE.db, n); LE.save(); after(`+${n} galletas`); };
     $('dvC10').onclick = sweetsBy(10); $('dvC50').onclick = sweetsBy(50);
-    $('dvC0').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); const c = RO.sweets(LE.db); c.n = 0; c.shown = 0; LE.save(); after('Chuches a 0'); };
+    $('dvC0').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); const c = RO.sweets(LE.db); c.n = 0; c.shown = 0; LE.save(); after('Galletas a 0'); };
     $('dvGive').onclick = () => { if (!LE.player()) return needPlayer(); const id = $('dvItem').value; el.remove();
       if (!RO.give(LE.db, id)) return overlay({ title: 'Ya la tiene', sub: 'Quítasela primero si quieres volver a dársela.', primary: 'Vale', onPrimary: () => {} });
       LE.save(); if (inGame()) return after('Prenda dada'); newClothes(id, () => { if (redraw) redraw(); }); };

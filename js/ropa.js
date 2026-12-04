@@ -9,7 +9,7 @@ window.ROPA = (function () {
   // Pictures that exist, per item: 'loose' = assets/ropa/<id>.png (wardrobe, cards),
   // 'sitting' = assets/ropa/atlas-sitting-<id>.png (layer over the sitting Atlas).
   // Add the name here when the artist's picture arrives (like the hat lists in hats.js): no 404s, no guessing.
-  const CHUCHE_ART = false;               // true when assets/ui/chuche.png exists (until then: 🍬)
+  const CHUCHE_ART = false;               // true when assets/ui/galleta.png exists (until then: 🍪). The currency is shown as biscuits / galletas / galetes / biscuits
   const ART = {
     // 'scarf-xmas': ['loose', 'sitting'],
   };
