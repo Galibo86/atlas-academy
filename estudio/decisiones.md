@@ -5,7 +5,7 @@
 > Cuando Gabriel decida algo nuevo, el designer lo añade aquí con fecha (sección «Registro», al final) y lo coloca en su apartado.
 > Si el código y este archivo no coinciden, manda el código de `main` para saber **qué hay**, y este archivo para saber **qué quiere Gabriel**; la diferencia se pregunta en el tablero.
 
-Última revisión: 2026-12-03 (creado a partir de todas las conversaciones del proyecto y del código de `main` y `staging`).
+Última revisión: 2026-12-04 (chuches y ropa: decisiones del 2026-12-03 y respuestas del 2026-12-04).
 
 ---
 
@@ -94,6 +94,10 @@
 - **Francés**: el bicornio **solo se gana en Francés**. Bicornio con escarapela al terminar el nivel 1. Bicornios de color uno por etapa: nivel 2 → rojo, azul, amarillo, verde, naranja; nivel 3 → lila, rosa, celeste (en `staging`; el 2026-12-03 Gabriel aprueba pasarlos a `main`). De momento Francés solo da bicornios, y en Francés Atlas solo lleva bicornios (2026-12-03).
 - Quiere **banderas de idioma** como premio en el armario, y premios propios para Catalán y Francés (sin diseñar aún: ver backlog).
 - El armario es accesible desde la portada y desde los mapas. Al ganar un gorro sale una tarjeta «Pónselo a Atlas» (nunca encima de un ejercicio).
+- **Chuches** (2026-12-03, conversación con Gabriel): dar tantos gorros los diluye, así que habrá una moneda de premios, «chuches», que se acumula y **se cambia por ropa en el armario**. Una prenda vale más o menos lo que **4 gorros de etapa**. Chuches **por lección, en cantidades pequeñas, más un extra al cerrar una etapa**. Mezcla de chuches, ropa y gorros **en todos los idiomas**. Hay que calibrar la economía para un niño de 8 años, y Feli tiene que ver **cuántas chuches tiene y cuántas le faltan** para cada prenda. Cifras exactas: sin decidir (propuesta en la ficha `D-20261203-ropa`).
+- **Francés y chuches** (2026-12-03): gorros primero durante 2-3 etapas; luego alternar chuches y gorros, para estirar las entregas.
+- **Escarapelas de países** como premio (2026-12-03); a Gabriel le gustan las **familias de premios por idioma** (sin diseñar: backlog B5/B6).
+- **Ropa de Atlas** (ficha `D-20261203-ropa`, aún en propuesta): la ropa se suelta **por fases: primero solo en el armario, después con fotos** (2026-12-03). El 2026-12-04 Gabriel decide: **ranuras** (gorro + gafas + bufanda + cuerpo a la vez); **videos sin ropa por ahora** (videos con ropa más adelante, backlog B14); aprobados los **6 sets** (Navidad, Playa, Estrella del rock, Biblioteca, Invierno, Espacio) y las **4 prendas nuevas** (guitarra, libro, orejeras, mochila de cohete); **el set de Navidad va primero**, para estas fiestas (antes que las gafas); el «patito de playa» es un **flotador de patito en la cintura**. La ropa se diseña junto con todos los premios existentes y **«no mata la economía del juego»**.
 
 ## 10. Assets: reglas fijas
 
@@ -120,3 +124,6 @@ Una línea por decisión nueva: `- AAAA-MM-DD: decisión (dónde se aplica)`.
 - 2026-12-03: los bicornios de color de los niveles 2 y 3 de Francés pasan a `main` (§9).
 - 2026-12-03: orden de assets: Reyes → algo de ropa → astronauta → más ropa → gorra (§9).
 - 2026-12-03: Gabriel quiere ropa y accesorios para Atlas: bufanda navideña, bufanda de rayas, bufandas de un color, gafas de sol, de leer y con estrellas, abrigo de Papá Noel, patito de playa, sombrilla; el designer propone sets temáticos (ficha D-20261203-ropa, en propuesta).
+- 2026-12-03 (conversación con Gabriel, apuntado el 2026-12-04): moneda de premios «chuches» que se cambia por ropa en el armario; prenda ≈ 4 gorros de etapa; chuches por lección (pocas) + extra al cerrar etapa; mezcla de chuches, ropa y gorros en todos los idiomas; Feli ve cuántas tiene y cuántas le faltan; ropa por fases (primero armario, después fotos); en Francés gorros las primeras 2-3 etapas y luego alternar chuches y gorros; escarapelas de países como premio y familias de premios por idioma; primero maquetas, luego desarrollo (§9).
+- 2026-12-04: ropa por ranuras; videos sin ropa por ahora (B14); aprobados los 6 sets y las 4 prendas nuevas; el set de Navidad va primero; patito = flotador en la cintura (§9, ficha D-20261203-ropa).
+- 2026-12-04: «no mata la economía del juego»: cómo se gana la ropa se evalúa junto con todos los premios (§9).

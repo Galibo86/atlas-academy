@@ -19,9 +19,9 @@ Estados: `idea` (sin pensar) · `para-ficha` (Gabriel quiere que el designer lo 
 
 | # | Elemento | Origen | Assets que necesitaría | Estado |
 |---|---|---|---|---|
-| B5 | Banderas de idioma como premio en el armario | Gabriel | una bandera por idioma (en-GB, ca, es, fr), en el estilo de los gorros; decidir si Atlas las «lleva» o solo se coleccionan | idea |
+| B5 | Banderas de idioma como premio en el armario; el 2026-12-03 Gabriel añade **escarapelas de países** y le gustan las familias de premios por idioma | Gabriel | una bandera o escarapela por idioma (en-GB, ca, es, fr), en el estilo de los gorros; decidir si Atlas las «lleva» o solo se coleccionan | idea |
 | B6 | Premios propios para Catalán y Francés (más allá de los bicornios) | Gabriel | según lo que se elija | idea |
-| B13 | Ropa para Atlas | Gabriel, 2026-12-03 | ver ficha | ficha `D-20261203-ropa` en `propuesta` (sale del backlog cuando Gabriel la apruebe) |
+| B13 | Ropa para Atlas y chuches para conseguirla | Gabriel, 2026-12-03 | ver ficha (incluye dibujo de chuche) | ficha `D-20261203-ropa` en `propuesta`, falta decidir cómo se gana y cómo se recibe (sale del backlog cuando Gabriel la apruebe) |
 | B8 | Chistera de colores | el artista la hizo; devuelta 2 veces por el contorno | rehacer `hats/tophat-<color>.png` y `atlas-sitting-tophat-<color>.png` (en `devolver/`) | pendiente del artista |
 | B9 | Uso de los gorros sueltos de color de fiesta, pirata y Papá Noel (ya existen en `assets/hats/`) | dibujos ya hechos, sin uso decidido | Atlas con cada color en todas las poses y videos | idea |
 | B10 | Premios de color para el nivel 4 de Francés (Le temps et ma journée) | hoy no da nada | según lo que se elija | idea |
