@@ -11,6 +11,7 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`.
    - **B)** En su sitio de «más ropa», detrás del astronauta (en diciembre la ropa de Navidad se vería solo en el armario, las tarjetas y la portada).
 
 ## Desarrollo
+- 2026-12-04 [dev]: **en `staging` para probar**: chuches (todas las cifras aprobadas), contador «Mi objetivo», armario con pestaña Ropa y ranuras, Francés con bicornio en las 3 primeras etapas y luego alterno con +10 chuches, bolsa de bienvenida, botones en PRUEBA. Funciona sin dibujos (recuadro con el nombre, 🍬). Al entregar el artista, hay que dar de alta cada dibujo en la lista de `js/ropa.js` (y `CHUCHE_ART = true` para la chuche). 9 decisiones de desarrollo pendientes de confirmar por Gabriel (ver chat del 2026-12-04).
 - 2026-12-04 [designer]: **ficha [D-20261203-ropa](diseno/D-20261203-ropa.md) aprobada**: lista para desarrollo en `staging` (chuches, pestaña Ropa, compra con confirmación, bolsa de bienvenida, Francés alternando bicornios y chuches). Las cifras están en `decisiones.md` §9. Las imágenes llegan con `P-20261204-01` y `P-20261204-02`; mientras, se puede programar con «Próximamente».
 - 2026-12-03 [dev]: **en `staging` para probar**: en Francés Atlas lleva solo bicornios (el que tenga puesto si es bicornio; si no, el último ganado) y sin bicornio ganado va sin gorro. El armario sigue mostrando el gorro elegido de verdad. Junto con los bicornios de color, pasa a `main` cuando Gabriel dé el OK.
 
