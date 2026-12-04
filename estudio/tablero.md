@@ -1,6 +1,6 @@
 # Tablero del estudio
 
-Última ronda del designer: 2026-12-04 (ficha de ropa aprobada: pedidos de Navidad fase 1 y chuche abiertos; gafas partidas en dos fases)
+Última ronda del designer: 2026-12-04 tarde (sin novedades: ninguna entrega, ningún deber nuevo, preguntas 1 y 2 aún sin respuesta)
 
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`.
