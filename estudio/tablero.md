@@ -1,21 +1,21 @@
 # Tablero del estudio
 
-Última ronda del designer: 2026-12-04 (ficha de ropa: respuestas 1-5 aplicadas; nueva propuesta de chuches, «Cómo se gana» y «Cómo los recibe»)
+Última ronda del designer: 2026-12-04 (ficha de ropa aprobada: pedidos de Navidad fase 1 y chuche abiertos; gafas partidas en dos fases)
 
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`.
 
-1. **Ropa y chuches: cómo se gana y cómo se recibe → [D-20261203-ropa](diseno/D-20261203-ropa.md)**, en `propuesta`. He montado una sola economía con lo que decidiste el 3 de diciembre (chuches que se cambian por ropa, prenda ≈ 4 gorros de etapa, ropa por fases, Francés alternando): lección 2 chuches (3 si perfecta), práctica 1, etapa +5, estrella +10; prendas a 40 y 50 (≈ 1 prenda por nivel); bolsa de bienvenida de 40 para quien ya tiene progreso; contador y «Mi objetivo» en el mapa, pestaña Ropa con siluetas y «te faltan 12», botón «Cambiar» con confirmación, tarjeta de conjunto completo. Los gorros por etapa no cambian. ¿Qué hacemos?
-   - **A)** Apruebo tal cual (cifras incluidas; en Francés la ropa no se ve y Francés da chuches + bicornios).
-   - **B)** Apruebo el sistema, pero cambio cifras o algún punto (dime cuál).
-   - **C)** Otra cosa.
-   *Nota:* en `decisiones.md` conviven «de momento Francés solo da bicornios» y «chuches, ropa y gorros en todos los idiomas» (los dos del 3 de diciembre). La propuesta lo entiende así: en Francés los únicos gorros son bicornios, también se ganan chuches, y Atlas no lleva ropa en Francés. Si no es así, dilo en la respuesta.
-2. **La corona (`crown`) en la cola.** No la nombraste en el orden. ¿Dónde va, o se queda aparcada?
+1. **La corona (`crown`) en la cola.** No la nombraste en el orden. ¿Dónde va, o se queda aparcada?
+2. **Set de Navidad, fase 2 (las otras 11 poses) → [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md)**, en `borrador`. ¿Cuándo entra en la cola?
+   - **A)** Justo después de la fase 1 (antes del astronauta), para que Atlas lleve la ropa de Navidad en todo el juego estas fiestas.
+   - **B)** En su sitio de «más ropa», detrás del astronauta (en diciembre la ropa de Navidad se vería solo en el armario, las tarjetas y la portada).
 
 ## Desarrollo
+- 2026-12-04 [designer]: **ficha [D-20261203-ropa](diseno/D-20261203-ropa.md) aprobada**: lista para desarrollo en `staging` (chuches, pestaña Ropa, compra con confirmación, bolsa de bienvenida, Francés alternando bicornios y chuches). Las cifras están en `decisiones.md` §9. Las imágenes llegan con `P-20261204-01` y `P-20261204-02`; mientras, se puede programar con «Próximamente».
 - 2026-12-03 [dev]: **en `staging` para probar**: en Francés Atlas lleva solo bicornios (el que tenga puesto si es bicornio; si no, el último ganado) y sin bicornio ganado va sin gorro. El armario sigue mostrando el gorro elegido de verdad. Junto con los bicornios de color, pasa a `main` cuando Gabriel dé el OK.
 
 ## Preguntas cerradas
+- 2026-12-04 **Ropa y chuches: cómo se gana y cómo se recibe (A/B/C)** → A, sí (2026-12-04). Ficha `D-20261203-ropa` aprobada con sus cifras.
 - 2026-12-04 **Ropa: ranuras** → Gabriel (chat): «sí».
 - 2026-12-04 **Ropa: videos sin ropa** → Gabriel (chat): «por ahora sí, en el futuro los podemos sumar». Al backlog (B14).
 - 2026-12-04 **Ropa: sets y prendas nuevas** (Navidad, Playa, Estrella del rock, Biblioteca, Invierno, Espacio; guitarra, libro, orejeras, mochila de cohete) → Gabriel (chat): «aprobado».
@@ -30,16 +30,20 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`.
 ## Fichas de diseño
 | ficha | idioma | estado | nota |
 |---|---|---|---|
-| [D-20261203-ropa](diseno/D-20261203-ropa.md) | todos (premio) | propuesta | ropa por ranuras y sets + chuches; falta decidir cómo se gana / cómo se recibe (pregunta 1) |
+| [D-20261203-ropa](diseno/D-20261203-ropa.md) | todos (premio) | aprobada | ropa por ranuras y sets + chuches (aprobada 2026-12-04) → siguiente paso: desarrollo en `staging` |
 
 ## Pedidos al artista
 | pedido | para | prioridad | estado |
 |---|---|---|---|
-| [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) | Corona de Reyes (regalo 6 de enero) | alta | pendiente |
-| [P-20261203-02-gorra](pedidos/P-20261203-02-gorra.md) | gorro `cap` | baja | borrador |
-| [P-20261203-03-corona](pedidos/P-20261203-03-corona.md) | gorro `crown` | baja | borrador |
-| [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) | D-20261203-ropa (gafas, detrás del set de Navidad) | media | borrador |
+| [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) | Corona de Reyes (regalo 6 de enero) | alta | pendiente (1.º en la cola) |
+| [P-20261204-01-navidad-f1](pedidos/P-20261204-01-navidad-f1.md) | D-20261203-ropa: bufanda navideña + abrigo, fase 1 (dibujo + Atlas sentado) | alta | pendiente (2.º, detrás de Reyes) |
+| [P-20261204-02-chuche](pedidos/P-20261204-02-chuche.md) | D-20261203-ropa: dibujo de chuche `assets/ui/chuche.png` | alta | pendiente (2.º, detrás de Reyes) |
+| [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md) | D-20261203-ropa: bufanda navideña + abrigo, fase 2 (11 poses) | alta | borrador (pregunta 2) |
 | [P-20261203-04-astronauta](pedidos/P-20261203-04-astronauta.md) | gorro `astro` | media | borrador (3.º en la cola) |
+| [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) | D-20261203-ropa: gafas, fase 1 (dibujo + Atlas sentado) | media | borrador (detrás del astronauta) |
+| [P-20261204-04-gafas-f2](pedidos/P-20261204-04-gafas-f2.md) | D-20261203-ropa: gafas, fase 2 (11 poses) | media | borrador (detrás de gafas fase 1) |
+| [P-20261203-02-gorra](pedidos/P-20261203-02-gorra.md) | gorro `cap` | baja | borrador (último en la cola) |
+| [P-20261203-03-corona](pedidos/P-20261203-03-corona.md) | gorro `crown` | baja | borrador (sin colocar: pregunta 1) |
 
 ## Esperando OK de Gabriel
 (nada)

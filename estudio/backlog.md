@@ -21,12 +21,12 @@ Estados: `idea` (sin pensar) · `para-ficha` (Gabriel quiere que el designer lo 
 |---|---|---|---|---|
 | B5 | Banderas de idioma como premio en el armario; el 2026-12-03 Gabriel añade **escarapelas de países** y le gustan las familias de premios por idioma | Gabriel | una bandera o escarapela por idioma (en-GB, ca, es, fr), en el estilo de los gorros; decidir si Atlas las «lleva» o solo se coleccionan | idea |
 | B6 | Premios propios para Catalán y Francés (más allá de los bicornios) | Gabriel | según lo que se elija | idea |
-| B13 | Ropa para Atlas y chuches para conseguirla | Gabriel, 2026-12-03 | ver ficha (incluye dibujo de chuche) | ficha `D-20261203-ropa` en `propuesta`, falta decidir cómo se gana y cómo se recibe (sale del backlog cuando Gabriel la apruebe) |
 | B8 | Chistera de colores | el artista la hizo; devuelta 2 veces por el contorno | rehacer `hats/tophat-<color>.png` y `atlas-sitting-tophat-<color>.png` (en `devolver/`) | pendiente del artista |
 | B9 | Uso de los gorros sueltos de color de fiesta, pirata y Papá Noel (ya existen en `assets/hats/`) | dibujos ya hechos, sin uso decidido | Atlas con cada color en todas las poses y videos | idea |
 | B10 | Premios de color para el nivel 4 de Francés (Le temps et ma journée) | hoy no da nada | según lo que se elija | idea |
 
 > B4 (Corona de Reyes) y B7 (gorra, corona, casco) salieron del backlog el 2026-12-03: Gabriel los aprobó y están en el tablero como pedidos.
+> B13 (ropa y chuches) salió del backlog el 2026-12-04: Gabriel aprobó la ficha `D-20261203-ropa`.
 
 | B14 | Videos de Atlas con ropa (estados rest, celebrate, sad con la prenda puesta) | Gabriel, 2026-12-04: «por ahora no, en el futuro los podemos sumar» | por prenda, 3 videos; falta decidir cómo combinarlos con los gorros sin multiplicar los archivos | idea |
 
