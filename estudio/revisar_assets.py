@@ -5,7 +5,8 @@ Uso:  python3 estudio/revisar_assets.py assets/atlas-happy-santa-blue.png assets
 Sale con código 1 si algún archivo falla. Comprueba lo medible; el estilo lo revisa el designer mirando las imágenes.
 
 Reglas:
-- Nombres: atlas-<pose>[-<gorro>[-<color>]].png|jpg, hats/<gorro>[-<color>].png, video/atlas-<pose>[-<gorro>[-<color>]].mp4
+- Nombres: atlas-<pose>[-<gorro>[-<color>]].png|jpg, hats/<gorro>[-<color>].png, video/atlas-<pose>[-<gorro>[-<color>]].mp4,
+  ropa/<prenda>.png (dibujo suelto), ropa/atlas-<pose>-<prenda>.png (capa, mismo lienzo que Atlas con gorro), ui/<icono>.png
 - PNG: RGBA con fondo transparente (las cuatro esquinas con alfa 0).
 - Mismo tamaño que las variantes con gorro ya existentes de esa pose (atlas-sitting-*: 405x800).
 - Videos: H.264, 24 fps, fondo blanco puro, tamaño = original + 160 px de alto si lleva gorro.
@@ -36,6 +37,8 @@ def split_name(fname):
 def family_size(path, pose, hat):
     """Most common size among existing hatted variants of the same pose (excluding this file)."""
     folder = os.path.dirname(path) or "."
+    if os.path.basename(folder) == "ropa":  # clothing layers: same canvas as Atlas with a hat in assets/
+        folder = os.path.dirname(folder) or "."
     ext = os.path.splitext(path)[1]
     sizes = Counter()
     for f in glob.glob(os.path.join(folder, f"atlas-{pose}-*{ext}")):
@@ -55,7 +58,9 @@ def check_image(path, problems, info):
     im = Image.open(path)
     info.append(f"{im.size[0]}x{im.size[1]} {im.mode}")
     fname = os.path.basename(path)
-    in_hats = os.path.basename(os.path.dirname(path)) == "hats"
+    sub = os.path.basename(os.path.dirname(path))
+    in_hats = sub == "hats"
+    loose = sub in ("ropa", "ui") and not fname.startswith("atlas-")  # loose drawing: wardrobe garment or UI icon
     if path.endswith(".png"):
         if im.mode != "RGBA":
             problems.append(f"PNG sin canal alfa ({im.mode}); debe ser RGBA con fondo transparente")
@@ -66,15 +71,17 @@ def check_image(path, problems, info):
             if any(c > 0 for c in corners):
                 problems.append(f"fondo no transparente en las esquinas (alfa {corners})")
             # saturación media de los píxeles opacos de color (orientativa, para gorros)
-            if in_hats:
+            if in_hats or loose:
                 px = [p for p in im.convert("RGBA").resize((min(w, 120), min(h, 120))).getdata() if p[3] > 200]
                 sats = [colorsys.rgb_to_hsv(r / 255, g / 255, b / 255) for r, g, b, _ in px]
                 col = [s for _, s, v in sats if v > 0.25 and s > 0.15]
                 if col:
                     info.append(f"saturación media {sum(col) / len(col):.2f}")
-    if in_hats:
+    if in_hats or loose:
         if not re.match(r"^[a-z]+(-[a-z]+)?\.png$", fname):
-            problems.append("nombre de gorro no sigue hats/<gorro>[-<color>].png")
+            problems.append(f"nombre no sigue {sub}/<id>[-<color>].png")
+        if sub == "ui" and fname == "chuche.png" and im.size != (128, 128):
+            problems.append(f"tamaño {im.size[0]}x{im.size[1]}, la chuche debe ser 128x128")
         return
     if fname.startswith("icon-"):
         return
