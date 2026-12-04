@@ -8,6 +8,7 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`.
 1. **Ficha de ropa y sets temáticos → [D-20261203-ropa](diseno/D-20261203-ropa.md)**, en `propuesta`. Léela y contesta debajo de cada punto (o cambia su estado a `aprobada` o `cambios`):
    - a) ¿Vale el sistema de **ranuras** (gorro + gafas + bufanda + cuerpo a la vez) o prefieres una sola cosa cada vez?
    - b) ¿Vale que en los **videos** no se vea la ropa (solo el gorro)?
+     → Gabriel (2026-12-04, chat): no. Por cada prenda: fotos para el armario, fotos de Atlas con la prenda y videos de los estados actuales con la prenda. *Abierto: cómo se combina con el gorro en video (desarrollo le ha planteado opciones).*
    - c) ¿Qué **sets** te gustan (Navidad, Playa, Estrella del rock, Biblioteca, Invierno, Espacio)? ¿Apruebas alguna prenda nueva de las que propongo (guitarra, libro, orejeras, mochila de cohete)?
    - d) ¿La primera tanda son las **gafas**, o adelantamos el set de Navidad para estas fiestas?
    - e) «**Patito de hule de playa**»: ¿es un flotador de patito en la cintura, o un patito de goma de juguete al lado de Atlas?
