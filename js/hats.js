@@ -30,10 +30,14 @@ window.HATS = (function () {
   const ORDER = LIST.filter((h) => !h.season && !h.prize && !h.gift && !h.later).map((h) => h.id);
   // French levels: finishing the level (its final stage) gives this hat. Stages of French give nothing else.
   const FRENCH = { 'fr-greet': 'bicorne' };
-  // French stages: each completed stage of these levels gives the next coloured bicorne, in this order.
-  const FRENCH_STAGES = { 'fr-numcol': ['bicorne-red', 'bicorne-blue', 'bicorne-yellow', 'bicorne-green', 'bicorne-orange'],
-    'fr-around': ['bicorne-purple', 'bicorne-pink', 'bicorne-lightblue'] };
-  const FRENCH_ALL = Object.values(FRENCH).concat(...Object.values(FRENCH_STAGES));
+  // French stages (design D-20261203-ropa, approved 2026-12-04): count the French stages completed in any level
+  // from level 2 on. Stages 1, 2 and 3 give a coloured bicorne; from the 4th, one yes and one no (the even ones
+  // give +10 sweets instead, see ROPA). Colours always in this order. Bicornes already won are kept.
+  const FRENCH_COLORS = ['bicorne-red', 'bicorne-blue', 'bicorne-yellow', 'bicorne-green', 'bicorne-orange', 'bicorne-purple', 'bicorne-pink', 'bicorne-lightblue'];
+  const FRENCH_ALL = Object.values(FRENCH).concat(FRENCH_COLORS);
+  const frenchStages = (db) => Object.entries((db.topics && db.topics.fr) || {}).reduce((a, [lvl, st]) => a + (FRENCH[lvl] || !st ? 0 : st.stage || 0), 0);
+  const bicornesFor = (n) => (n <= 3 ? n : 3 + Math.floor((n - 3) / 2));     // coloured bicornes earned after n stages
+  const frenchSweetStage = (n) => n >= 4 && n % 2 === 0;                      // this stage gives sweets instead of a bicorne
   // Birthdays: from this date on, the player gets the hat once (kept forever).
   const BIRTHDAYS = [{ who: (p) => p.id === 'p1' || p.name.toLowerCase() === 'feli', from: new Date(2026, 11, 3), hat: 'party-blue' }];
   const birthdayOf = (p) => (p ? BIRTHDAYS.find((b) => b.who(p)) : null);
@@ -51,11 +55,15 @@ window.HATS = (function () {
     restStart: [540, 400], restEnd: [540, 400], celebStart: [490, 520], sadStart: [494, 400] };
   const STILL = { restStart: 'rest-start', restEnd: 'rest-end', celebStart: 'celebrate-start', sadStart: 'sad-start' };
   const MX = 20, MY = 160;
+  // where the bigger canvas sits over the plain pose (also used by the clothes layers, same canvas)
+  function box(pose) {
+    const [w, h] = SIZE[pose], mx = STILL[pose] ? 0 : MX;
+    return { left: -mx / w * 100, top: -MY / h * 100, width: (w + 2 * mx) / w * 100, kx: mx / w, ky: MY / w, kw: (w + 2 * mx) / w };
+  }
   function posed(pose, id) {
     if (!id || !POSED[pose] || !POSED[pose].includes(id) || !SIZE[pose]) return null;
-    const [w, h] = SIZE[pose], mx = STILL[pose] ? 0 : MX;
     const src = STILL[pose] ? `assets/atlas-${STILL[pose]}-${id}.jpg` : `assets/atlas-${pose}-${id}.png`;
-    return { src, left: -mx / w * 100, top: -MY / h * 100, width: (w + 2 * mx) / w * 100, kx: mx / w, ky: MY / w, kw: (w + 2 * mx) / w };
+    return Object.assign({ src }, box(pose));
   }
   // videos with the hat on: same width as the plain one, MY px taller on top
   function video(name, id) { return id && VIDEOS[name] && VIDEOS[name].includes(id) ? `assets/video/atlas-${name}-${id}.mp4` : null; }
@@ -103,8 +111,9 @@ window.HATS = (function () {
   function frenchPrizes(db) {
     const got = [], fr = (db.topics && db.topics.fr) || {};
     Object.entries(FRENCH).forEach(([lvl, id]) => { const h = get(id); if (fr[lvl] && fr[lvl].finalDone && h && available(h) && give(db, id, false)) got.push(id); });
-    Object.entries(FRENCH_STAGES).forEach(([lvl, ids]) => { const done = (fr[lvl] && fr[lvl].stage) || 0;
-      ids.slice(0, done).forEach((id) => { const h = get(id); if (h && available(h) && give(db, id, false)) got.push(id); }); });
+    const s = state(db), due = bicornesFor(frenchStages(db));
+    while (FRENCH_COLORS.filter((id) => s.owned.includes(id)).length < due) {
+      const id = FRENCH_COLORS.find((c) => !s.owned.includes(c)); if (!id || !give(db, id, false)) break; got.push(id); }
     return got;
   }
   // In French Atlas only wears bicornes (Gabriel, 2026-12-03): the one he has on if it is a bicorne,
@@ -115,12 +124,14 @@ window.HATS = (function () {
   function takePending(db) { const s = state(db); const p = s.pending.slice(); s.pending = []; return p; }
 
   // HTML: the sitting Atlas with a hat on (or none). cls sizes it.
-  function dog(id, cls, alt) {
+  // extra (optional): clothes layers from ROPA.layers, { back, front } (back = behind Atlas, front = on top of him and his hat)
+  function dog(id, cls, alt, extra) {
     if (id && (!get(id) || get(id).later)) id = null;
+    const b = (extra && extra.back) || '', f = (extra && extra.front) || '';
     const p = posed('sitting', id);
-    if (p) return `<div class="hatdog ${cls || ''}"><img class="hd-dog" src="assets/atlas-sitting.png" alt="${alt || 'Atlas'}" draggable="false" style="visibility:hidden"><img class="hd-full" src="${p.src}" alt="" draggable="false" style="left:${p.left}%;top:${p.top}%;width:${p.width}%"></div>`;
+    if (p) return `<div class="hatdog ${cls || ''}">${b}<img class="hd-dog" src="assets/atlas-sitting.png" alt="${alt || 'Atlas'}" draggable="false" style="visibility:hidden"><img class="hd-full" src="${p.src}" alt="" draggable="false" style="left:${p.left}%;top:${p.top}%;width:${p.width}%">${f}</div>`;
     const h = id && get(id); const hs = h && src(h);
-    return `<div class="hatdog ${cls || ''}"><img class="hd-dog" src="assets/atlas-sitting.png" alt="${alt || 'Atlas'}" draggable="false">${hs ? `<img class="hd-hat" src="${hs}" alt="" draggable="false" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;transform:translate(-50%,-75%) rotate(${h.r}deg)">` : ''}</div>`;
+    return `<div class="hatdog ${cls || ''}">${b}<img class="hd-dog" src="assets/atlas-sitting.png" alt="${alt || 'Atlas'}" draggable="false">${hs ? `<img class="hd-hat" src="${hs}" alt="" draggable="false" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;transform:translate(-50%,-75%) rotate(${h.r}deg)">` : ''}${f}</div>`;
   }
-  return { LIST, ORDER, FRENCH, FRENCH_ALL, get, src, available, seasonDue, birthdayOf, state, give, stageCompleted, checkSeason, frenchPrizes, isBicorne, frenchHat, wear, takePending, dog, posed, video };
+  return { LIST, ORDER, FRENCH, FRENCH_ALL, FRENCH_COLORS, frenchStages, bicornesFor, frenchSweetStage, box, get, src, available, seasonDue, birthdayOf, state, give, stageCompleted, checkSeason, frenchPrizes, isBicorne, frenchHat, wear, takePending, dog, posed, video };
 })();
