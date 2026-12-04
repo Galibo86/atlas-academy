@@ -28,6 +28,8 @@ Estados: `idea` (sin pensar) · `para-ficha` (Gabriel quiere que el designer lo 
 
 > B4 (Corona de Reyes) y B7 (gorra, corona, casco) salieron del backlog el 2026-12-03: Gabriel los aprobó y están en el tablero como pedidos.
 
+| B14 | Videos de Atlas con ropa (estados rest, celebrate, sad con la prenda puesta) | Gabriel, 2026-12-04: «por ahora no, en el futuro los podemos sumar» | por prenda, 3 videos; falta decidir cómo combinarlos con los gorros sin multiplicar los archivos | idea |
+
 ## Plataforma
 
 | # | Elemento | Origen | Assets que necesitaría | Estado |
