@@ -1,6 +1,6 @@
 # Tablero del estudio
 
-Última ronda del designer: 2026-12-04 noche (sin novedades: ninguna entrega, ningún deber nuevo, preguntas 1 y 2 aún sin respuesta)
+Última ronda del designer: 2026-12-04 noche, 2.ª (revisadas la galleta y la chistera de colores: las dos pasan el primer filtro; preguntas 1 y 2 aún sin respuesta)
 
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`.
@@ -9,6 +9,7 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`.
 2. **Set de Navidad, fase 2 (las otras 11 poses) → [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md)**, en `borrador`. ¿Cuándo entra en la cola?
    - **A)** Justo después de la fase 1 (antes del astronauta), para que Atlas lleve la ropa de Navidad en todo el juego estas fiestas.
    - **B)** En su sitio de «más ropa», detrás del astronauta (en diciembre la ropa de Navidad se vería solo en el armario, las tarjetas y la portada).
+3. **Dibujos que te pide el artista (bloquean la cola).** La Corona de Reyes ([P-20261203-01](pedidos/P-20261203-01-reyes.md)) y la bufanda + abrigo de Navidad ([P-20261204-01](pedidos/P-20261204-01-navidad-f1.md)) necesitan un **dibujo nuevo** hecho por ti en Gemini/ChatGPT y guardado en `AI-Studio/referencias/ejemplos/`: el artista coloca y limpia, pero no dibuja ilustraciones con volumen. Para Reyes (6 de enero) va justo de tiempo. ¿Puedes generarlos? (Contesta con `→ Gabriel: hecho` cuando estén.)
 
 ## Desarrollo
 - 2026-12-04 20:5x [dev]: **todo `staging` pasó a `main`** (pedido de Gabriel): bicornios de color por etapa en Francés, Francés solo con bicornios, galletas (contador, bolsa de bienvenida de 40), armario con pestaña Ropa (prendas en «Próximamente» hasta que haya dibujos), teclado de verdad. `staging` = `main`. Probado con un perfil antiguo: entra, recibe gorros de temporada y la bolsa de 40 galletas, sin errores.
@@ -40,9 +41,9 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`.
 ## Pedidos al artista
 | pedido | para | prioridad | estado |
 |---|---|---|---|
-| [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) | Corona de Reyes (regalo 6 de enero) | alta | pendiente (1.º en la cola) |
-| [P-20261204-01-navidad-f1](pedidos/P-20261204-01-navidad-f1.md) | D-20261203-ropa: bufanda navideña + abrigo, fase 1 (dibujo + Atlas sentado) | alta | pendiente (2.º, detrás de Reyes) |
-| [P-20261204-02-chuche](pedidos/P-20261204-02-chuche.md) | D-20261203-ropa: dibujo de chuche `assets/ui/chuche.png` | alta | pendiente (2.º, detrás de Reyes) |
+| [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) | Corona de Reyes (regalo 6 de enero) | alta | pendiente (1.º en la cola; espera tu dibujo: pregunta 3) |
+| [P-20261204-01-navidad-f1](pedidos/P-20261204-01-navidad-f1.md) | D-20261203-ropa: bufanda navideña + abrigo, fase 1 (dibujo + Atlas sentado) | alta | pendiente (2.º; espera tu dibujo: pregunta 3) |
+| [P-20261204-02-chuche](pedidos/P-20261204-02-chuche.md) | D-20261203-ropa: dibujo de galleta `assets/ui/galleta.png` | alta | **revisado** (espera tu OK) |
 | [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md) | D-20261203-ropa: bufanda navideña + abrigo, fase 2 (11 poses) | alta | borrador (pregunta 2) |
 | [P-20261203-04-astronauta](pedidos/P-20261203-04-astronauta.md) | gorro `astro` | media | borrador (3.º en la cola) |
 | [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) | D-20261203-ropa: gafas, fase 1 (dibujo + Atlas sentado) | media | borrador (detrás del astronauta) |
@@ -51,7 +52,9 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`.
 | [P-20261203-03-corona](pedidos/P-20261203-03-corona.md) | gorro `crown` | baja | borrador (sin colocar: pregunta 1) |
 
 ## Esperando OK de Gabriel
-(nada)
+Para aprobar: cambia `revisado` → `aprobado` en el pedido, o escribe `→ Gabriel: OK` / `→ Gabriel: devolver, <motivo>` debajo.
+- **Galleta** `assets/ui/galleta.png` ([P-20261204-02](pedidos/P-20261204-02-chuche.md)): pasa el primer filtro. Se lee bien a 32 px; contorno marrón muy oscuro (no negro puro) y tono galleta más suave que los gorros, tal como se pidió. Con tu OK, desarrollo la pone en lugar del 🍪.
+- **Chistera de colores** (8 colores: `assets/hats/tophat-<color>.png` y `assets/atlas-sitting-tophat-<color>.png`, backlog B8): el artista la rehizo; ahora el contorno es continuo (visto ampliado) y los colores son tan vivos como los del bicornio aprobado. Si das el OK, ¿para qué se usa? Hoy no tiene uso decidido (igual que los colores de fiesta, pirata y Papá Noel, B9).
 
 ## Devuelto al artista
-Ver `devolver/LEEME.md`. A 3 de diciembre: chistera de colores (`tophat-<color>`), contorno roto.
+Ver `devolver/LEEME.md`. A 4 de diciembre: nada (`devolver/` está vacío; la chistera de colores volvió corregida y está arriba, esperando tu OK).
