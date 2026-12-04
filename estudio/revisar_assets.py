@@ -80,8 +80,8 @@ def check_image(path, problems, info):
     if in_hats or loose:
         if not re.match(r"^[a-z]+(-[a-z]+)?\.png$", fname):
             problems.append(f"nombre no sigue {sub}/<id>[-<color>].png")
-        if sub == "ui" and fname == "chuche.png" and im.size != (128, 128):
-            problems.append(f"tamaño {im.size[0]}x{im.size[1]}, la chuche debe ser 128x128")
+        if sub == "ui" and fname == "galleta.png" and im.size != (128, 128):
+            problems.append(f"tamaño {im.size[0]}x{im.size[1]}, la galleta debe ser 128x128")
         return
     if fname.startswith("icon-"):
         return

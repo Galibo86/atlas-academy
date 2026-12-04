@@ -130,3 +130,4 @@ Una línea por decisión nueva: `- AAAA-MM-DD: decisión (dónde se aplica)`.
 - 2026-12-04: ropa por fases: fase 1 = dibujo suelto + Atlas sentado con la prenda (ya se compra y se ve en el armario); fase 2 = las otras 11 poses (§9).
 - 2026-12-04: en Francés los únicos gorros son bicornios, pero también se ganan chuches (§9).
 - 2026-12-04: ficha `D-20261203-ropa` aprobada tal cual (opción A, «sí»): lección 2 chuches (3 si perfecta), práctica 1, etapa +5, estrella +10; prendas a 40 y 50; bolsa de bienvenida de 40; Francés con bicornio en las 3 primeras etapas y luego uno sí, uno no (+10 chuches en las otras); en Francés la ropa no se ve. «Que corran»: pedidos y desarrollo en marcha (§9; pedidos P-20261204-01/02 en `pendiente`).
+- 2026-12-04: la moneda de premios se llama **galletas** (en-GB biscuits, ca galetes, fr biscuits), antes «chuches»; dibujo: galleta redonda con huella de chocolate (boceto A2) (§9).
