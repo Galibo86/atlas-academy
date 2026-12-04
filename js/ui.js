@@ -639,21 +639,50 @@
   function onUp(e) {
     if (!drag || e.pointerId !== drag.id) return; const d = drag; endDrag();
     if (d.moved) { const ti = slotAt(e); if (ti >= 0 && !G.locked[ti]) { G.typed[ti] = d.ch; G.cursor = null; } }
-    else if (d.from === 'key' && G.isBonus) {                      // Bonus: type at the cursor and move right along the same word
-      const BX = CFG.bonusBoxes; let i = G.cursor;
-      if (i != null) { const end = Math.floor(i / BX) * BX + BX; while (i < end && (G.typed[i] != null || G.locked[i])) i++;
-        if (i < end) { G.typed[i] = d.ch; G.cursor = i + 1 < end ? i + 1 : null; } }
-    }
+    else if (d.from === 'key') typeKey(d.ch);
     else if (d.from === 'empty' && G.isBonus) G.cursor = d.idx;
-    else if (d.from === 'key') {                                   // tap a key: it goes to the chosen box, or the first empty one
-      const c = G.cursor;
-      const i = c != null && G.typed[c] == null && !G.locked[c] ? c : G.typed.findIndex((x, k) => x == null && !G.locked[k]);
-      if (i >= 0) { G.typed[i] = d.ch; G.cursor = null; }
-    }
     else if (d.from === 'empty') G.cursor = G.cursor === d.idx ? null : d.idx;   // tap an empty box: next letter goes there
     else if (d.from === 'slot') { G.typed[d.idx] = null; G.cursor = d.idx; }      // tap a filled box: remove the letter
     render();
   }
+  // put a letter in a box (on-screen key tap or real keyboard)
+  function typeKey(ch) {
+    if (G.isBonus) {                                               // Bonus: type at the cursor and move right along the same word
+      const BX = CFG.bonusBoxes; let i = G.cursor;
+      if (i != null) { const end = Math.floor(i / BX) * BX + BX; while (i < end && (G.typed[i] != null || G.locked[i])) i++;
+        if (i < end) { G.typed[i] = ch; G.cursor = i + 1 < end ? i + 1 : null; } }
+      return;
+    }
+    const c = G.cursor;                                            // it goes to the chosen box, or the first empty one
+    const i = c != null && G.typed[c] == null && !G.locked[c] ? c : G.typed.findIndex((x, k) => x == null && !G.locked[k]);
+    if (i >= 0) { G.typed[i] = ch; G.cursor = null; }
+  }
+  // real keyboard (tablet/computer keyboard): letters on the screen keyboard, Backspace removes, Enter = Check
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || drag) return;
+    if (e.target.closest && e.target.closest('input, textarea')) return;
+    const kb = $('keyboard');
+    if (!kb || kb.hidden || !kb.querySelector('.key') || stage.querySelector('.overlay')) return;
+    if (!G || !G.typed || G.done || G.phase !== 'play' || (G.bad && G.bad.length)) return;
+    if (e.key === 'Enter') {
+      const b = G.isBonus ? $('btnCheckB') : $('btnCheck');
+      if (b && !b.disabled) { e.preventDefault(); b.click(); }
+      return;
+    }
+    if (e.key === 'Backspace') {
+      e.preventDefault();
+      const from = G.cursor != null ? G.cursor - 1 : G.typed.length - 1;
+      for (let i = from; i >= 0; i--) if (G.typed[i] != null && !G.locked[i]) { G.typed[i] = null; G.cursor = i; break; }
+      return render();
+    }
+    if (e.key.length !== 1) return;
+    const keys = [...kb.querySelectorAll('.key')].map((k) => k.dataset.ch);
+    const ch = keys.includes(e.key) ? e.key : keys.includes(e.key.toLowerCase()) ? e.key.toLowerCase() : null;
+    if (!ch) return;
+    e.preventDefault();
+    if (G.isBonus && G.cursor == null) G.cursor = G.typed.findIndex((x, k) => x == null && !G.locked[k]);
+    typeKey(ch); render();
+  });
   function onCancel() { if (drag && drag.from === 'slot' && drag.moved) G.typed[drag.idx] = drag.ch; endDrag(); render(); }
   function endDrag() { window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onCancel);
     if (floating) floating.remove(); floating = null; drag = null; }
