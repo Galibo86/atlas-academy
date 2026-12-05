@@ -3,7 +3,7 @@ id: D-20261205-columnas
 titulo: Add & subtract in columns (sumas y restas en columna, con problemas)
 idioma: en (Maths se trabaja en inglés en clase; vive en el mapa de Inglés)
 origen: deberes 2026-12-05 (ficha de Maths, como ejemplo de destreza y dificultad; ningún ejercicio copiado)
-estado: aprobada
+estado: en-desarrollo
 ---
 
 ## Objetivo de aprendizaje
