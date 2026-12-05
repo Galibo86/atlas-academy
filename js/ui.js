@@ -9,7 +9,8 @@
   // stills cut from the first/last frame of each clip, so photo <-> video swaps don't jump (value = shown width)
   const FRAME = { restStart: 340, restEnd: 340, celebStart: 300, sadStart: 340 };
   Object.values(IMG).forEach((s) => { const i = new Image(); i.src = s; });
-  const ALPHA = 'abcdefghijklmnopqrstuvwxyz'.split('');
+  // Spanish QWERTY, like a real keyboard in Spain (Gabriel, 2026-12-05). Ñ next to L only in Spanish; other accents in their own row.
+  const QWERTY = (lang) => ['qwertyuiop', lang === 'es' ? 'asdfghjklñ' : 'asdfghjkl', 'zxcvbnm'].map((r) => r.split(''));
   const BONE = (cls) => `<svg class="${cls || ''}" viewBox="-1 -1 26 18" aria-hidden="true"><path d="M5 2a3 3 0 0 1 3 2.5h8A3 3 0 1 1 19 9a3 3 0 1 1-3 2.5H8A3 3 0 1 1 5 9a3 3 0 1 1 0-7z" fill="#FF9F1C" stroke="#D97A00" stroke-width="1"/></svg>`;
   const PAW = (c) => `<svg viewBox="0 0 22 22" aria-hidden="true"><g fill="${c}"><ellipse cx="11" cy="14.5" rx="5.6" ry="5"/><circle cx="4.3" cy="8.3" r="2.5"/><circle cx="8.8" cy="4.2" r="2.5"/><circle cx="13.2" cy="4.2" r="2.5"/><circle cx="17.7" cy="8.3" r="2.5"/></g></svg>`;
   const HANGER = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7a2 2 0 1 1 2-2c0 1-2 1.5-2 3l9 6.5a1.4 1.4 0 0 1-.8 2.5H3.8a1.4 1.4 0 0 1-.8-2.5L12 8"/></svg>';
@@ -490,9 +491,9 @@
       <aside class="atlas"><div id="bubble" class="bubble"></div><div id="lives" class="lives" role="img"></div><img id="atlasImg" alt="Atlas" draggable="false"><video id="atlasVid" muted playsinline preload="auto" aria-hidden="true" hidden></video></aside>
       <div id="hint" class="hint" hidden></div></section>`; }
   function buildKeyboard() {
-    const kb = $('keyboard'); const acc = C.keyboard[G.lang].accents;
+    const kb = $('keyboard'); const qw = QWERTY(G.lang); const acc = C.keyboard[G.lang].accents.filter((c) => !qw.flat().includes(c));
     const row = (chars, accent) => `<div class="krow${accent ? ' accents' : ''}${accent && chars.length > 11 ? ' many' : ''}">${chars.map((ch) => `<button class="key${accent ? ' accent' : ''}" data-ch="${esc(ch)}" aria-label="Letter ${esc(ch)}">${esc(ch)}</button>`).join('')}</div>`;
-    kb.innerHTML = row(ALPHA.slice(0, 9)) + row(ALPHA.slice(9, 18)) + row(ALPHA.slice(18)) + (acc.length ? row(acc, true) : '');
+    kb.innerHTML = qw.map((r) => row(r)).join('') + (acc.length ? row(acc, true) : '');
     kb.querySelectorAll('.key').forEach((k) => k.addEventListener('pointerdown', (e) => startDrag(e, { ch: k.dataset.ch, from: 'key' })));
   }
   function loadExercise() {
