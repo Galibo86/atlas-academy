@@ -9,11 +9,11 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 
 ### Por hacer (por prioridad)
 **Desarrollo**
-0. **Para desarrollo** · [D-20261205-columnas](diseno/D-20261205-columnas.md): cambiar las pistas de palabras clave por las del Hilo (pedido del especialista educativo). Luego el especialista la juega y la marca `lista-para-main`.
+0. ~~**Para desarrollo** · [D-20261205-columnas](diseno/D-20261205-columnas.md): cambiar las pistas de palabras clave.~~ **Hecho en `staging` (2026-12-05 noche).** Falta que el especialista la juegue y la marque `lista-para-main`; entonces desarrollo la publica.
 1. [D-20261205-carta](diseno/D-20261205-carta.md) · carta de los pingüinos · prioridad media.
 
 Integración de assets (va antes que las fichas, por el kanban: Reyes y Navidad pasan delante):
-- **Quitar el gorro `crown`** de `js/hats.js` y del armario: hay una sola corona, la de Reyes (Gabriel, 2026-12-05).
+- ~~**Quitar el gorro `crown`**~~ **Hecho en `staging` (2026-12-05 noche)**: ya no sale en el armario. Pasa a `main` cuando Gabriel lo pida (no es una ficha de contenido).
 - **Corona de Reyes** ([P-20261203-01](pedidos/P-20261203-01-reyes.md)): `revisado`, 16 archivos en `assets/`. Integrar (id `reyes` en `js/hats.js`) en cuanto Gabriel dé el OK; se puede preparar en `staging` ya.
 - **Bufanda navideña**: **aprobada** por Gabriel y ya en `main`. Nada más que integrar hasta que lleguen el abrigo o las bufandas nuevas.
 
@@ -39,7 +39,7 @@ Integración de assets (va antes que las fichas, por el kanban: Reyes y Navidad 
 - [P-20261204-01-navidad-f1](pedidos/P-20261204-01-navidad-f1.md) · artista · `en-curso`: bufanda **aprobada** y en `main`; falta subir el **abrigo** de Papá Noel (Gabriel: «ya está listo»; en la última ronda aún no estaba en `assets`).
 
 ### Revisado / en staging
-- [D-20261205-columnas](diseno/D-20261205-columnas.md) · Maths en columna · **`en-staging`**: pruébalo y da el OK (8 decisiones de desarrollo a confirmar en su Hilo).
+- [D-20261205-columnas](diseno/D-20261205-columnas.md) · Maths en columna · **`en-staging`**: pistas nuevas ya en `staging`; espera a que el especialista la juegue y la marque `lista-para-main`.
 - [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) · Corona de Reyes (dibujo, 8 poses, 3 videos, 4 fotos) · **`revisado`**: pasa el primer filtro; espera tu OK.
 - [D-20261203-ropa](diseno/D-20261203-ropa.md) · ropa y galletas · `en-staging` (lo que no depende de dibujos ya está en `main`; faltan los dibujos de la ropa).
 - [P-20261204-02-chuche](pedidos/P-20261204-02-chuche.md) · galleta `assets/ui/galleta.png` · `revisado`; ya está en `main` con tu «todo a producción».
@@ -109,6 +109,7 @@ Para aprobar: cambia `revisado` → `aprobado` en el pedido, o escribe `→ Gabr
 Ver `devolver/LEEME.md`. A 5 de diciembre: nada (Reyes y la bufanda pasan el primer filtro) (`devolver/` está vacío; la chistera de colores volvió corregida y está arriba, esperando tu OK).
 
 ## Desarrollo
+- 2026-12-05 noche [dev] (ronda automática): **en `staging` para probar**: (1) [D-20261205-columnas](diseno/D-20261205-columnas.md): las 11 pistas de los problemas ya no dicen «‘X’ means add / take away», sino lo que pasa (p. ej. «Feli gives Atlas 38 more: Atlas has got more now. Add!», «Some people go home: there are fewer now. Then more people arrive: there are more. Take away, then add!»). Para verlas: PRUEBA → Inglés → «Add & subtract in columns» → etapa 4, lección «+ or −?» → elegir la operación equivocada. (2) **Fuera el gorro `crown`** del código y del armario (quien lo tenía aparcado no pierde nada más). Probado con Playwright (las 11 pistas en el bocadillo, perfil antiguo con `crown` aparcada, Números, armario, Comparatives, Hiato, Francés), cero errores de consola. No se publica nada en `main`: ninguna ficha está en `lista-para-main` (Maths espera a que el especialista la juegue). Assets: nada que integrar (bufandas nuevas en `entregado`, sin revisar; abrigo con el pedido aún `en-curso`). Siguiente ronda: la carta ([D-20261205-carta](diseno/D-20261205-carta.md)), salvo que llegue algo de Reyes o Navidad.
 - 2026-12-05 18:00 [dev]: **todo `staging` a `main`** (Gabriel: «b, todo a prod»): nivel **Maths en columna** (mapa de Inglés) y «¡Nuevo!» en la pestaña Ropa y el botón Armario. `main` = `staging`.
 - 2026-12-05 tarde [dev] (ronda automática): **en `staging` para probar: Maths en columna** ([D-20261205-columnas](diseno/D-20261205-columnas.md)). Inglés → «Add & subtract in columns». Cuadrícula 100|10|1 con teclado de cifras (también el de verdad), *exchange* tocando la cifra de arriba en las restas, pistas de Atlas según el error, 4 etapas + Bonus «en palabras» al final de cada lección + etapa final. Para saltar: PRUEBA → Inglés → «Add & subtract in columns» → etapa y lección → «Jugar ya». Probado con Playwright (las 4 etapas, errores y pistas, Bonus, final con estrella, y lo básico: portada, Números, Comparatives, Hiato, Francés, armario), cero errores de consola. 8 decisiones de desarrollo a confirmar (Hilo de la ficha). Sin assets nuevos que integrar: Reyes y bufanda ya están en `main`; abrigo y gafas aún no entregados. Siguiente ronda: la carta (D-20261205-carta).
 - 2026-12-05 13:10 [dev]: **todo `staging` a `main`** (pedido de Gabriel): tienda nueva, bufanda navideña a la venta y Corona de Reyes. `main` = `staging`.
