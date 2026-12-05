@@ -18,7 +18,6 @@ Estados: `idea` (sin pensar) · `para-ficha` (Gabriel quiere que el designer lo 
 | B17 | Preguntas abiertas de comprensión («How do you think … would feel?»): Feli escribe libremente, no se corrige solo y Gabriel lo lee después en un «cuaderno» | deberes 2026-12-05, Section B (designer) | ninguno | idea |
 | B18 | Teclado con mayúscula y punto/coma para escribir frases enteras con su puntuación (Year 3: capital letters and full stops) | deberes 2026-12-05 (designer; pregunta 2 de `D-20261205-carta`) | ninguno | idea |
 | B19 | Escribir su propia carta corta (a Atlas, a un amigo) con plantilla de partes: address, date, greeting, paragraph, ending | deberes 2026-12-05 (designer) | ninguno; necesita B18 | idea |
-| B20 | Números en palabras hasta 1000 en inglés (Year 3), como nivel propio; une B1 con el Bonus de `D-20261205-columnas` | deberes 2026-12-05 (designer) | ninguno | idea |
 | B21 | Dibujo de Pebble el pingüino (y Pip) para la carta de `D-20261205-carta` | designer | `assets/ui/pebble.png` en el estilo de los gorros | idea |
 | B22 | Catalán: la tercera hoja del 2026-12-05 («per la setmana del 14…») no se lee; con otra foto puede salir el primer nivel de Catalán por temas (B2) | deberes 2026-12-05 | según el tema | idea |
 
@@ -26,12 +25,13 @@ Estados: `idea` (sin pensar) · `para-ficha` (Gabriel quiere que el designer lo 
 
 | # | Elemento | Origen | Assets que necesitaría | Estado |
 |---|---|---|---|---|
-| B5 | Banderas de idioma como premio en el armario; el 2026-12-03 Gabriel añade **escarapelas de países** y le gustan las familias de premios por idioma | Gabriel | una bandera o escarapela por idioma (en-GB, ca, es, fr), en el estilo de los gorros; decidir si Atlas las «lleva» o solo se coleccionan | idea |
+| B5 | Banderas de idioma como premio en el armario; el 2026-12-03 Gabriel añade **escarapelas de países** y le gustan las familias de premios por idioma | Gabriel | una bandera o escarapela por idioma (en-GB, ca, es, fr), en el estilo de los gorros; decidir si Atlas las «lleva» o solo se coleccionan | idea; las bufandas de países como premio del idioma están en la ficha `D-20261205-premios-etapa` (propuesta) |
 | B6 | Premios propios para Catalán y Francés (más allá de los bicornios) | Gabriel | según lo que se elija | idea |
-| B8 | Chistera de colores | el artista la hizo; devuelta 2 veces por el contorno; rehecha el 2026-12-04 | `hats/tophat-<color>.png` y `atlas-sitting-tophat-<color>.png` (8 colores, ya en `assets/`) | pasa el primer filtro (2026-12-04): espera OK de Gabriel; uso sin decidir (como B9) |
+| B8 | Chistera de colores | el artista la hizo; devuelta 2 veces por el contorno; rehecha el 2026-12-04 | `hats/tophat-<color>.png` y `atlas-sitting-tophat-<color>.png` (8 colores, ya en `assets/`) | pasa el primer filtro (2026-12-04): espera OK de Gabriel; uso propuesto el 2026-12-05 en la ficha `D-20261205-premios-etapa` (premio de las finales cuando ya no quedan gorros) |
 | B9 | Uso de los gorros sueltos de color de fiesta, pirata y Papá Noel (ya existen en `assets/hats/`) | dibujos ya hechos, sin uso decidido | Atlas con cada color en todas las poses y videos | idea |
 | B10 | Premios de color para el nivel 4 de Francés (Le temps et ma journée) | hoy no da nada | según lo que se elija | idea |
 
+> B20 (números en palabras hasta 1000) salió del backlog el 2026-12-05: el especialista escribió la nota C-20261205-01 y el designer la ficha `D-20261205-numbers-1000`.
 > B4 (Corona de Reyes) y B7 (gorra, corona, casco) salieron del backlog el 2026-12-03: Gabriel los aprobó y están en el tablero como pedidos.
 > B13 (ropa y chuches) salió del backlog el 2026-12-04: Gabriel aprobó la ficha `D-20261203-ropa`.
 
