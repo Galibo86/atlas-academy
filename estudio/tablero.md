@@ -60,6 +60,13 @@ Temario y cola: [curriculo/mapa.md](curriculo/mapa.md). Desde el 2026-12-05 el c
 
 - 2026-12-05: OK educativo a [D-20261205-columnas](diseno/D-20261205-columnas.md) con un cambio para desarrollo (pistas). Ver su Hilo.
 
+## Encargo para el designer (Gabriel, 2026-12-05 19:41, chat: «pasa»)
+**Tapar el hueco de premios por etapa.** Hoy fuera de Francés hay ~24 momentos que dan gorro (cada etapa y cada final) y solo 5 gorros de etapa (fiesta, chef, pirata, vikingo, chistera): a partir del 5.º, cerrar una etapa solo da +5 galletas. Gabriel aprueba la dirección:
+- volver a meter como gorros de etapa los aparcados que ya tienen dibujo y que el artista puede hacer: **gorra** y **casco de astronauta** (la corona `crown` está descartada por Gabriel);
+- las **bufandas de países** como premio por etapa de su idioma (Argentina y España en castellano, Francia en francés, Cataluña en catalán), ya decididas;
+- y lo que haga falta para que cada etapa y cada final tengan algo, sin romper la economía (galletas, tienda).
+Designer: propuesta concreta con la tabla de qué da cada etapa/final por idioma, en una ficha nueva; las cifras y el orden son propuesta tuya para que Gabriel confirme.
+
 ## Preguntas para Gabriel
 - **Bufandas de países: contestado (2026-12-05).** Argentina y España en castellano; Francia solo en francés; Cataluña solo en catalán; Estrella del rock y Biblioteca con bufanda propia dibujada por Gabriel. → Hecho por el designer: pedido [P-20261205-01-bufandas](pedidos/P-20261205-01-bufandas.md) abierto en `pendiente`; cómo se ganan las de países, en la pregunta 5.
 Contesta debajo de cada pregunta con `→ Gabriel: …`.
