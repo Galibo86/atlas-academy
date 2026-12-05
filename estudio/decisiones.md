@@ -5,7 +5,7 @@
 > Cuando Gabriel decida algo nuevo, el designer lo añade aquí con fecha (sección «Registro», al final) y lo coloca en su apartado.
 > Si el código y este archivo no coinciden, manda el código de `main` para saber **qué hay**, y este archivo para saber **qué quiere Gabriel**; la diferencia se pregunta en el tablero.
 
-Última revisión: 2026-12-04 (ficha de ropa y chuches aprobada, con sus cifras).
+Última revisión: 2026-12-05 (fichas de Maths y carta aprobadas; cola en kanban; *exchange*).
 
 ---
 
@@ -33,6 +33,7 @@
 - El contenido crece **al ritmo del cole**: cada viernes Feli trae deberes y de ahí sale el contenido nuevo.
 - Libros de Feli (fuente del contenido): *Superletras* (castellano), *Superlletres* (catalán), *Cambridge Primary Mathematics Workbook Stage 3*, *Cambridge Global English Workbook 4*, *CLIC CLAC 1* (francés).
 - Idiomas: inglés británico (en-GB), catalán (ca-ES), castellano (es-ES), francés (fr-FR).
+- **Maths** va en inglés y **en el mapa de Inglés**, como un nivel más (2026-12-05). Para «llevar» (sumas y restas) se dice **exchange**: decidido por el designer por delegación de Gabriel (2026-12-05), por ser lo habitual hoy en Year 3 en los coles británicos.
 
 ## 3. Cómo se trabaja
 
@@ -41,6 +42,7 @@
 - Cada elemento del backlog dice qué assets necesita, para pedirlos al artista.
 - Imágenes y videos los hace el agente artista (AI-Studio, Claude Code en el ordenador de Gabriel). El designer hace el primer filtro; **el OK artístico final es siempre de Gabriel**. Lo rechazado va a `devolver/`.
 - Las variantes de color de los gorros se sueltan **poco a poco**, no todas a la vez.
+- **La cola es un kanban** (2026-12-05): hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a que se acabe lo anterior. Cuando Gabriel delega el orden, lo fija el designer en el tablero.
 
 ## 4. Plataforma
 
@@ -134,3 +136,5 @@ Una línea por decisión nueva: `- AAAA-MM-DD: decisión (dónde se aplica)`.
 - 2026-12-05: aprobadas las fichas D-20261205-columnas (Maths en columna, **en el mapa de Inglés**, Bonus de número en palabras por lección) y D-20261205-carta (carta de los pingüinos, solo palabras en minúscula). El orden entre las dos y la palabra para «llevar» (exchange / carry / borrow) los decide el designer.
 - 2026-12-05: **la cola funciona como un kanban**: hay prioridades, pero lo que entra se puede trabajar cuando haya hueco, sin esperar a que se acabe lo anterior. Sobre la corona (`crown`), Gabriel: «ya la armé, la voy a dejar».
 - 2026-12-05: teclado de pantalla **QWERTY español** (Ñ junto a la L en castellano; acentos en su fila).
+- 2026-12-05: palabra para «llevar» en Maths: **exchange**, en sumas y restas; **decidido por el designer por delegación de Gabriel** (§2, ficha D-20261205-columnas).
+- 2026-12-05: orden de desarrollo: **primero D-20261205-columnas (Maths), después D-20261205-carta**; decidido por el designer por delegación de Gabriel (tablero).

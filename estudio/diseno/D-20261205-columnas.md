@@ -1,7 +1,7 @@
 ---
 id: D-20261205-columnas
 titulo: Add & subtract in columns (sumas y restas en columna, con problemas)
-idioma: en (Maths se trabaja en inglés en clase)
+idioma: en (Maths se trabaja en inglés en clase; vive en el mapa de Inglés)
 origen: deberes 2026-12-05 (ficha de Maths, como ejemplo de destreza y dificultad; ningún ejercicio copiado)
 estado: aprobada
 ---
@@ -21,7 +21,7 @@ Sale de *Cambridge Primary Mathematics Stage 3* (suma y resta de 3 cifras) y de 
 ## Contenido
 Todas las cuentas están comprobadas (resultado y número de llevadas). Ninguna es de la hoja. Resultados siempre por debajo de 1000 (3 casillas). En inglés británico.
 
-### Etapa 1 · Adding with carrying (sumas con llevada)
+### Etapa 1 · Adding with exchanges (sumas con llevada)
 | suma | resultado | llevadas |
 |---|---|---|
 | 58 + 37 | 95 | unidades |
@@ -91,7 +91,10 @@ Texto del problema, operación, cuenta y frase de solución. En la frase, el nú
 Revisado como maestro: ortografía británica, «has got» (uso británico), «altogether», «mince pies», «food bank», «5 pm». Cada hueco tiene una sola respuesta (el número es único y el nombre es la palabra del problema que encaja delante del resto de la frase). En el 1 «biscuits» enlaza con las galletas del juego (en inglés, *biscuits*).
 
 ## Mecánica y progresión
-4 etapas (3 de cálculo + problemas) y etapa final, como Comparatives. **6 ejercicios por lección** (una cuenta en columna es más larga que una palabra). Va en el mapa de Inglés (ver pregunta 1).
+4 etapas (3 de cálculo + problemas) y etapa final, como Comparatives. **6 ejercicios por lección** (una cuenta en columna es más larga que una palabra).
+
+### Dónde vive (decidido por Gabriel el 2026-12-05)
+**En el mapa de Inglés**, como un nivel más (`lang: 'en'` en `js/levels.js`), detrás de Comparatives & superlatives: tarjeta «Add & subtract in columns», subtítulo `245 + 138 · 532 − 187`. Sin asignatura nueva en la portada, sin pantallas nuevas ni icono. La estrella, las galletas y los gorros de etapa son los de Inglés.
 
 ### Lo nuevo para desarrollo: la cuadrícula en columnas (un solo tipo de ejercicio nuevo, `column`)
 Pantalla en horizontal, Atlas a la derecha como siempre; a la izquierda la cuadrícula:
@@ -116,7 +119,7 @@ Las detecta el juego comparando lo que escribe con los errores típicos:
 |---|---|---|
 | resta «al revés» en una columna | 263−128, unidades: escribe 5 (8−3) | «3 take away 8? Not enough! Exchange a ten first.» |
 | hizo la llevada pero no le quitó 1 a la columna de la izquierda | 263−128 → 145 | «You exchanged a ten. Is there one ten less now?» |
-| se olvidó de sumar la llevada | 458+276 → 624 | «Don’t forget the carry!» |
+| se olvidó de sumar la llevada | 458+276 → 624 | «10 ones make 1 ten. Don’t forget to exchange!» |
 | hizo llevada donde no hacía falta | 468−235 | «8 take away 5? You don’t need to exchange.» |
 | cifra en la columna equivocada (lección 3) | 64 escrito como 64_ | «Ones go under ones. Start from the right!» |
 
@@ -137,8 +140,8 @@ Las detecta el juego comparando lo que escribe con los errores típicos:
 ### Etapa final
 10 al azar con **5 huesos compartidos**: 3 sumas, 4 restas (al menos 2 con dos llevadas) y 3 problemas (1 de una operación y 2 de dos). Las cuentas se dan en línea (modo lección 3).
 
-### Escribir bien: el número en palabras (ver pregunta 2)
-Year 3 en el cole británico ya pide leer y escribir los números hasta 1000 en cifras y en palabras. Propuesta: al final de cada lección, un **Bonus** (el que ya existe en los números) que pide escribir **en palabras** uno de los resultados: «Write 324 in words» → `three hundred and twenty-four` (espacios y guion ya puestos, como en Francés). Une este nivel con el de los números y es lo central del juego: escribir bien. Errores típicos que vigila: *fourty*, *ninty*, olvidar el *and*.
+### Escribir bien: el número en palabras (decidido por Gabriel el 2026-12-05: un Bonus por lección)
+Year 3 en el cole británico ya pide leer y escribir los números hasta 1000 en cifras y en palabras. Al final de cada lección, un **Bonus** (el que ya existe en los números) que pide escribir **en palabras** uno de los resultados: «Write 324 in words» → `three hundred and twenty-four` (espacios y guion ya puestos, como en Francés). Une este nivel con el de los números y es lo central del juego: escribir bien. Errores típicos que vigila: *fourty*, *ninty*, olvidar el *and*.
 
 ## Reacciones de Atlas
 Las de siempre, sin assets nuevos:
@@ -158,12 +161,14 @@ Los de la economía actual, sin nada nuevo (`decisiones.md` §9):
 ## Assets que necesita
 Ninguno. La cuadrícula, el teclado de cifras y el tachado son interfaz (HTML/CSS). Atlas usa las poses y videos que ya existen.
 
-## Preguntas para Gabriel
-1. **¿Dónde va?** A) En el mapa de Inglés, junto a Comparatives (es como lo dan en clase; sin pantallas nuevas). B) Una asignatura nueva «Maths» en la portada (hace falta su tarjeta y quizá un icono).
-2. **El número en palabras:** A) Solo cifras (nivel de cálculo puro). B) Un Bonus por lección que pide escribir un resultado en palabras (*recomendado*). C) Todos los resultados en cifras y en palabras.
-3. **¿Cómo lo llaman en clase?** La hoja no lo dice. A) *exchange* (lo más común hoy en los coles británicos). B) *borrow* / *carry*. C) Otra palabra (dímela; Feli tiene que leer lo mismo que oye en clase).
+## Decidido
+1. **Dónde va:** en el mapa de Inglés (Gabriel, 2026-12-05).
+2. **El número en palabras:** un Bonus por lección (Gabriel, 2026-12-05).
+3. **La palabra para «llevar»: *exchange***, en sumas y en restas (decidido por el designer por delegación de Gabriel, 2026-12-05). Es la que usan hoy la mayoría de coles británicos en Year 3 (White Rose Maths y NCETM: «exchange 10 ones for 1 ten»); *borrow* se evita porque la decena no se devuelve, y *carry* es más informal. Todos los textos de Atlas usan *exchange*; no aparecen *carry*, *borrow* ni *regroup*. Si Feli trae del cole otra palabra (el libro de Cambridge a veces dice *regroup*), se cambia en los textos sin tocar la mecánica.
+4. **Orden:** esta ficha va **primero** (prioridad alta); `D-20261205-carta` va después (designer por delegación de Gabriel, 2026-12-05).
 
 ## Hilo
 - 2026-12-05 Gabriel (chat): «Para que armemos más niveles. Tómalos de ejemplo, no para que copies y repitas lo mismo.»
 - 2026-12-05 designer: propuesta inicial a partir de la hoja de Maths del 2026-12-05 (contenido nuevo; todas las cuentas comprobadas).
 - 2026-12-05 Gabriel (chat): «apruébalo». Maths va **en el mapa de Inglés**; números en palabras: **un Bonus por lección** («sí»); cómo lo llaman en clase (exchange / carry / borrow): «no sé» → que lo decida el designer; orden entre Maths y English: «que decida el game designer». **Ficha aprobada.**
+- 2026-12-05 designer: por delegación de Gabriel, **exchange** en sumas y restas (pista de la llevada olvidada cambiada a «10 ones make 1 ten. Don’t forget to exchange!»; etapa 1 renombrada «Adding with exchanges») y **esta ficha va primero** para desarrollo. Añadido dónde vive en el mapa de Inglés. Lista para desarrollo.

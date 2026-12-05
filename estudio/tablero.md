@@ -1,31 +1,85 @@
 # Tablero del estudio
 
-Última ronda del designer: 2026-12-05 (ronda automática, sin novedades: ninguna entrega, ninguna respuesta tuya; las preguntas 1-7 siguen abiertas)
+Última ronda del designer: 2026-12-05 (respuestas de Gabriel aplicadas: fichas de Maths y carta aprobadas, Maths va primero, *exchange*, tablero en kanban; astronauta, gorra, corona `crown` y gafas fase 1 pasan a `pendiente`)
 
-## Respuestas de Gabriel del 2026-12-05 (chat, apuntadas por dev; el designer las ordena)
-- Fichas **D-20261205-columnas** y **D-20261205-carta: aprobadas** («apruébalo»). Maths en el mapa de Inglés · Bonus de número en palabras por lección · exchange/carry/borrow: «no sé» (decide el designer) · pingüinos: sí · solo minúsculas: sí · cuál primero: «que decida el game designer».
-- Corona (`crown`) en la cola: «ya la armé, la voy a dejar; también puede trabajar a modo kanban: tiene sus prioridades, pero si entran cosas las pueden trabajar».
-- Navidad fase 2: Gabriel pregunta qué es la fase 2 (se le explica en el chat); sigue abierta.
+## Cómo funciona la cola (kanban, Gabriel 2026-12-05)
+Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a que se acabe lo anterior. **Desarrollo y el artista cogen siempre lo de más arriba en «Por hacer» que puedan hacer.** Nada pasa por delante de la Corona de Reyes ni del set de Navidad fase 1: si llega su dibujo, se hacen primero.
+
+## Kanban
+
+### Por hacer (por prioridad)
+**Desarrollo**
+1. **[D-20261205-columnas](diseno/D-20261205-columnas.md)** · Maths en columna (mapa de Inglés) · prioridad **alta** · *la primera*.
+2. [D-20261205-carta](diseno/D-20261205-carta.md) · carta de los pingüinos · prioridad media.
+
+**Artista** (los que no esperan a nadie; Reyes y Navidad fase 1 van antes en cuanto lleguen sus dibujos)
+1. [P-20261203-04-astronauta](pedidos/P-20261203-04-astronauta.md) · casco `astro` · media · dibujo ya hecho.
+2. [P-20261203-02-gorra](pedidos/P-20261203-02-gorra.md) · gorra `cap` · baja · dibujo ya hecho.
+3. [P-20261203-03-corona](pedidos/P-20261203-03-corona.md) · corona `crown` · baja · dibujo ya hecho (ver pregunta 1).
+4. [P-20261204-04-gafas-f2](pedidos/P-20261204-04-gafas-f2.md) · gafas, 11 poses · media · `borrador`: bloqueado hasta que se apruebe la fase 1.
+
+### Esperando a Gabriel
+**Un dibujo tuyo** (Gemini/ChatGPT → `AI-Studio/referencias/ejemplos/`; ver `estudio/prompts-ropa.md`). En cuanto llegue, el artista lo hace con esta prioridad:
+1. [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) · Corona de Reyes (regalo del 6 de enero) · **alta** · `pendiente`.
+2. [P-20261204-01-navidad-f1](pedidos/P-20261204-01-navidad-f1.md) · bufanda navideña + abrigo, fase 1 · **alta** · `pendiente`.
+3. [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) · gafas de sol, de leer y de estrellas, fase 1 · media · `pendiente`.
+
+**Una respuesta tuya**
+- [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md) · Navidad, las otras 11 poses · alta · `borrador` (pregunta 2).
+
+**Tu OK** (ver «Esperando OK de Gabriel», abajo): galleta (`P-20261204-02`, ya en `main`) y chistera de colores (B8).
+
+### En curso
+- (nada: ningún pedido en `en-curso`, ninguna ficha en `en-desarrollo`)
+
+### Revisado / en staging
+- [D-20261203-ropa](diseno/D-20261203-ropa.md) · ropa y galletas · `en-staging` (lo que no depende de dibujos ya está en `main`; faltan los dibujos de la ropa).
+- [P-20261204-02-chuche](pedidos/P-20261204-02-chuche.md) · galleta `assets/ui/galleta.png` · `revisado`; ya está en `main` con tu «todo a producción».
+- Chistera de colores (B8) · pasa el primer filtro; sin uso decidido.
+
+### Hecho (últimos)
+- 2026-12-05: teclado QWERTY español y galleta dibujada en `main`.
+- 2026-12-04: bicornios de color (8 poses, videos), Francés solo con bicornios, galletas, pestaña Ropa y teclado de verdad en `main`.
 
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`.
 
-1. **La corona (`crown`) en la cola.** No la nombraste en el orden. ¿Dónde va, o se queda aparcada?
-2. **Set de Navidad, fase 2 (las otras 11 poses) → [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md)**, en `borrador`. ¿Cuándo entra en la cola?
-   - **A)** Justo después de la fase 1 (antes del astronauta), para que Atlas lleve la ropa de Navidad en todo el juego estas fiestas.
-   - **B)** En su sitio de «más ropa», detrás del astronauta (en diciembre la ropa de Navidad se vería solo en el armario, las tarjetas y la portada).
-3. **Dibujos que te pide el artista (bloquean la cola).** La Corona de Reyes ([P-20261203-01](pedidos/P-20261203-01-reyes.md)) y la bufanda + abrigo de Navidad ([P-20261204-01](pedidos/P-20261204-01-navidad-f1.md)) necesitan un **dibujo nuevo** hecho por ti en Gemini/ChatGPT y guardado en `AI-Studio/referencias/ejemplos/`: el artista coloca y limpia, pero no dibuja ilustraciones con volumen. Para Reyes (6 de enero) va justo de tiempo. ¿Puedes generarlos? (Contesta con `→ Gabriel: hecho` cuando estén.)
-4. **Ficha [D-20261205-columnas](diseno/D-20261205-columnas.md) (Maths: sumas y restas en columna + problemas).** Cuentas nuevas; la etapa 3 entera es para dos llevadas seguidas en la resta, lo que le cuesta a Feli. Sin assets.
-   - 4a. **¿Dónde va?** A) en el mapa de Inglés, junto a Comparatives (*recomendado*) · B) asignatura nueva «Maths» en la portada.
-   - 4b. **¿El número en palabras?** A) solo cifras · B) un Bonus por lección: «Write 324 in words» (*recomendado*) · C) todos los resultados también en palabras.
-   - 4c. **¿Cómo lo llaman en clase?** A) *exchange* · B) *borrow* / *carry* · C) otra (dímela).
-   - 4d. ¿Aprobada? (`propuesta` → `aprobada`, o dime qué cambiar.)
-5. **Ficha [D-20261205-carta](diseno/D-20261205-carta.md) (English: carta nueva, Christmas Jumper Day y el pingüino Pebble).** Partes de la carta → elegir → contestar → escribir la carta de respuesta. Sin assets.
-   - 5a. **La carta:** A) me vale · B) otro tema (¿cuál?).
-   - 5b. **Mayúsculas y puntos:** A) solo palabras en minúscula; nombres y frases enteras se eligen (*recomendado*, sale ya) · B) añadir tecla de mayúscula y puntuación ya (más trabajo; hoy en el backlog, B18).
-   - 5c. ¿Aprobada?
-6. **¿Cuál primero?** A) Maths (lo que le cuesta ahora) · B) English · C) las dos a la vez.
-7. **Catalán:** la tercera hoja del 5 de diciembre no se lee. Si mandas otra foto (sin nombres), sale de ahí el primer nivel de Catalán por temas (backlog B22).
+1. **«Ya la armé, la voy a dejar»: ¿qué corona?** A) La **Corona de Reyes**: ya tienes el dibujo y lo dejas en `AI-Studio/referencias/ejemplos/` (entonces el artista empieza ya). B) La corona **`crown`** (la dorada de los gorros): la dejas aparcada (entonces la quito de la cola). *(Mientras, `crown` está en la cola, la última.)*
+2. **Set de Navidad, fase 2 (las otras 11 poses) → [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md)**, en `borrador`. Te lo explicamos en el chat: fase 1 = Atlas con la ropa en el armario, las tarjetas y la portada; fase 2 = también en los ejercicios. ¿Cuándo entra?
+   - **A)** Justo después de la fase 1, para que Atlas lleve la ropa de Navidad en todo el juego estas fiestas.
+   - **B)** Más tarde, como «más ropa», detrás del astronauta.
+3. **Dibujos que te pide el artista.** Corona de Reyes, bufanda + abrigo de Navidad y las 3 gafas necesitan un **dibujo nuevo** hecho por ti (el artista coloca y limpia, no dibuja con volumen). Para Reyes (6 de enero) va justo. Contesta `→ Gabriel: hecho` con los que estén.
+4. **Catalán:** la tercera hoja del 5 de diciembre no se lee. Si mandas otra foto (sin nombres), sale de ahí el primer nivel de Catalán por temas (backlog B22).
+
+## Fichas de diseño
+| ficha | idioma | estado | prioridad | nota |
+|---|---|---|---|---|
+| [D-20261205-columnas](diseno/D-20261205-columnas.md) | en (Maths, mapa de Inglés) | aprobada | **alta: 1.ª** | sumas y restas de 3 cifras en columna con *exchange* (etapa 3: dos seguidas) + problemas con frase de solución; Bonus «en palabras»; cuadrícula 100\|10\|1 y teclado de cifras nuevos; sin assets. **Lista para desarrollo.** |
+| [D-20261205-carta](diseno/D-20261205-carta.md) | en | aprobada | media: 2.ª | carta de Christmas Jumper Day y el pingüino Pebble: partes de la carta, elegir, contestar, carta de respuesta; solo minúsculas; sin assets |
+| [D-20261203-ropa](diseno/D-20261203-ropa.md) | todos (premio) | en-staging | — | ropa por ranuras y sets + galletas; faltan los dibujos de la ropa |
+
+Por qué Maths primero (designer, por delegación de Gabriel): trabaja lo que a Feli le cuesta **ahora** (dos llevadas en la resta, problemas sin hacer) y lo está dando en clase; la carta reutiliza mecánicas, sale rápida cuando haya hueco y su tema sirve todo diciembre.
+
+## Pedidos al artista
+| orden | pedido | para | prioridad | estado | columna |
+|---|---|---|---|---|---|
+| 1 | [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) | Corona de Reyes (6 de enero) | alta | pendiente | esperando tu dibujo |
+| 2 | [P-20261204-01-navidad-f1](pedidos/P-20261204-01-navidad-f1.md) | D-20261203-ropa: bufanda navideña + abrigo, fase 1 | alta | pendiente | esperando tu dibujo |
+| 3 | [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md) | D-20261203-ropa: Navidad, fase 2 (11 poses) | alta | borrador | esperando tu respuesta (pregunta 2) y la fase 1 |
+| 4 | [P-20261203-04-astronauta](pedidos/P-20261203-04-astronauta.md) | gorro `astro` | media | **pendiente** | por hacer (el artista puede empezar ya) |
+| 5 | [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) | D-20261203-ropa: gafas, fase 1 | media | **pendiente** | esperando tu dibujo |
+| 6 | [P-20261204-04-gafas-f2](pedidos/P-20261204-04-gafas-f2.md) | D-20261203-ropa: gafas, fase 2 (11 poses) | media | borrador | bloqueado por la fase 1 |
+| 7 | [P-20261203-02-gorra](pedidos/P-20261203-02-gorra.md) | gorro `cap` | baja | **pendiente** | por hacer |
+| 8 | [P-20261203-03-corona](pedidos/P-20261203-03-corona.md) | gorro `crown` | baja | **pendiente** | por hacer (pregunta 1) |
+| — | [P-20261204-02-chuche](pedidos/P-20261204-02-chuche.md) | D-20261203-ropa: galleta | alta | revisado | ya en `main`; falta tu OK formal |
+
+## Esperando OK de Gabriel
+Para aprobar: cambia `revisado` → `aprobado` en el pedido, o escribe `→ Gabriel: OK` / `→ Gabriel: devolver, <motivo>` debajo.
+- **Galleta** `assets/ui/galleta.png` ([P-20261204-02](pedidos/P-20261204-02-chuche.md)): pasa el primer filtro y ya está en `main` (con tu «todo a producción» del 2026-12-05). Si te vale, escribe `→ Gabriel: OK` y la doy por aprobada.
+- **Chistera de colores** (8 colores: `assets/hats/tophat-<color>.png` y `assets/atlas-sitting-tophat-<color>.png`, backlog B8): el artista la rehizo; ahora el contorno es continuo (visto ampliado) y los colores son tan vivos como los del bicornio aprobado. Si das el OK, ¿para qué se usa? Hoy no tiene uso decidido (igual que los colores de fiesta, pirata y Papá Noel, B9).
+
+## Devuelto al artista
+Ver `devolver/LEEME.md`. A 4 de diciembre: nada (`devolver/` está vacío; la chistera de colores volvió corregida y está arriba, esperando tu OK).
 
 ## Desarrollo
 - 2026-12-05 [dev]: **en `main`** (pedido de Gabriel: «todo a producción»): teclado QWERTY español (Ñ junto a la L en castellano) y la galleta dibujada. `staging` = `main`. No se pasa la rama `atlas-sin-foto` (era la lista de trabajo de las 56 fotos con gorro, ya hechas) ni la chistera de colores (espera tu OK y un uso).
@@ -39,6 +93,12 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`.
 - 2026-12-03 [dev]: **en `staging` para probar**: en Francés Atlas lleva solo bicornios (el que tenga puesto si es bicornio; si no, el último ganado) y sin bicornio ganado va sin gorro. El armario sigue mostrando el gorro elegido de verdad. Junto con los bicornios de color, pasa a `main` cuando Gabriel dé el OK.
 
 ## Preguntas cerradas
+- 2026-12-05 **Maths: ¿dónde va?** → Gabriel (chat): en el mapa de Inglés.
+- 2026-12-05 **Maths: ¿número en palabras?** → Gabriel (chat): un Bonus por lección.
+- 2026-12-05 **Maths: ¿cómo lo llaman en clase?** → Gabriel: «no sé», que decida el designer → *exchange* (sumas y restas).
+- 2026-12-05 **Fichas D-20261205-columnas y D-20261205-carta** → Gabriel (chat): «apruébalo»; pingüinos sí; solo minúsculas sí.
+- 2026-12-05 **¿Cuál primero?** → Gabriel: que decida el designer → primero Maths (`D-20261205-columnas`), después la carta.
+- 2026-12-05 **La corona (`crown`) en la cola** → Gabriel (chat): «ya la armé, la voy a dejar»; la cola pasa a kanban. Queda una duda corta (pregunta 1).
 - 2026-12-04 **Ropa y chuches: cómo se gana y cómo se recibe (A/B/C)** → A, sí (2026-12-04). Ficha `D-20261203-ropa` aprobada con sus cifras.
 - 2026-12-04 **Ropa: ranuras** → Gabriel (chat): «sí».
 - 2026-12-04 **Ropa: videos sin ropa** → Gabriel (chat): «por ahora sí, en el futuro los podemos sumar». Al backlog (B14).
@@ -51,30 +111,3 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`.
 - 2026-12-03 **Bicornios de color en `main`** → Gabriel: sí, pasan a `main`. *(Para desarrollo.)*
 - 2026-12-03 **Bicornio en Francés antes de ganarlo** → Gabriel: sin gorro. *(Para desarrollo.)*
 
-## Fichas de diseño
-| ficha | idioma | estado | nota |
-|---|---|---|---|
-| [D-20261203-ropa](diseno/D-20261203-ropa.md) | todos (premio) | en-staging | ropa por ranuras y sets + chuches: en `staging` para que Gabriel la pruebe; faltan los dibujos (P-20261204-01/02) |
-| [D-20261205-columnas](diseno/D-20261205-columnas.md) | en (Maths) | propuesta | sumas y restas de 3 cifras en columna con llevadas (etapa 3: dos llevadas seguidas) + problemas de 1 y 2 operaciones con frase de solución; cuadrícula 100\|10\|1 y teclado de cifras nuevos; sin assets (preguntas 4 y 6) |
-| [D-20261205-carta](diseno/D-20261205-carta.md) | en | propuesta | carta nueva (Christmas Jumper Day, pingüino Pebble): partes de la carta, cloze con elección, respuestas escritas y carta de respuesta; sin assets (preguntas 5 y 6) |
-
-## Pedidos al artista
-| pedido | para | prioridad | estado |
-|---|---|---|---|
-| [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) | Corona de Reyes (regalo 6 de enero) | alta | pendiente (1.º en la cola; espera tu dibujo: pregunta 3) |
-| [P-20261204-01-navidad-f1](pedidos/P-20261204-01-navidad-f1.md) | D-20261203-ropa: bufanda navideña + abrigo, fase 1 (dibujo + Atlas sentado) | alta | pendiente (2.º; espera tu dibujo: pregunta 3) |
-| [P-20261204-02-chuche](pedidos/P-20261204-02-chuche.md) | D-20261203-ropa: dibujo de galleta `assets/ui/galleta.png` | alta | **revisado** (espera tu OK) |
-| [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md) | D-20261203-ropa: bufanda navideña + abrigo, fase 2 (11 poses) | alta | borrador (pregunta 2) |
-| [P-20261203-04-astronauta](pedidos/P-20261203-04-astronauta.md) | gorro `astro` | media | borrador (3.º en la cola) |
-| [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) | D-20261203-ropa: gafas, fase 1 (dibujo + Atlas sentado) | media | borrador (detrás del astronauta) |
-| [P-20261204-04-gafas-f2](pedidos/P-20261204-04-gafas-f2.md) | D-20261203-ropa: gafas, fase 2 (11 poses) | media | borrador (detrás de gafas fase 1) |
-| [P-20261203-02-gorra](pedidos/P-20261203-02-gorra.md) | gorro `cap` | baja | borrador (último en la cola) |
-| [P-20261203-03-corona](pedidos/P-20261203-03-corona.md) | gorro `crown` | baja | borrador (sin colocar: pregunta 1) |
-
-## Esperando OK de Gabriel
-Para aprobar: cambia `revisado` → `aprobado` en el pedido, o escribe `→ Gabriel: OK` / `→ Gabriel: devolver, <motivo>` debajo.
-- **Galleta** `assets/ui/galleta.png` ([P-20261204-02](pedidos/P-20261204-02-chuche.md)): pasa el primer filtro. Se lee bien a 32 px; contorno marrón muy oscuro (no negro puro) y tono galleta más suave que los gorros, tal como se pidió. Con tu OK, desarrollo la pone en lugar del 🍪.
-- **Chistera de colores** (8 colores: `assets/hats/tophat-<color>.png` y `assets/atlas-sitting-tophat-<color>.png`, backlog B8): el artista la rehizo; ahora el contorno es continuo (visto ampliado) y los colores son tan vivos como los del bicornio aprobado. Si das el OK, ¿para qué se usa? Hoy no tiene uso decidido (igual que los colores de fiesta, pirata y Papá Noel, B9).
-
-## Devuelto al artista
-Ver `devolver/LEEME.md`. A 4 de diciembre: nada (`devolver/` está vacío; la chistera de colores volvió corregida y está arriba, esperando tu OK).
