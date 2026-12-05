@@ -92,7 +92,7 @@
 ## 9. Gorros y premios
 
 - **Un gorro por etapa completada**, en este orden: fiesta, chef, pirata, vikingo, chistera.
-- **Gorra, corona y casco de astronauta**: aparcados el 2026-12-02; el 2026-12-03 Gabriel decide **retomarlos**, con este orden de trabajo: Corona de Reyes → algo de ropa → casco de astronauta → más ropa → gorra (la corona sin colocar todavía). Siguen bloqueados en el armario hasta que estén sus imágenes y Gabriel las apruebe. Quien los tenía los recupera cuando vuelvan.
+- **Gorra, corona y casco de astronauta**: aparcados el 2026-12-02; el 2026-12-03 Gabriel decide **retomarlos**, con este orden de trabajo: Corona de Reyes → algo de ropa → casco de astronauta → más ropa → gorra (la corona sin colocar todavía). **El 2026-12-05 Gabriel aclara que hay una sola corona, la de Reyes: `crown` se descarta.** Siguen bloqueados en el armario hasta que estén sus imágenes y Gabriel las apruebe. Quien los tenía los recupera cuando vuelvan.
 - **De temporada** (se dan en la fecha y se quedan para siempre): Papá Noel en diciembre (y hasta el 5 de enero); **corona de Reyes** desde el 6 de enero (prevista en el código; el 2026-12-03 Gabriel aprueba pedir el dibujo con prioridad alta).
 - **Cumpleaños**: gorro de fiesta azul para Feli, el 3 de diciembre.
 - **Francés**: el bicornio **solo se gana en Francés**. Bicornio con escarapela al terminar el nivel 1. Bicornios de color uno por etapa: nivel 2 → rojo, azul, amarillo, verde, naranja; nivel 3 → lila, rosa, celeste (en `staging`; el 2026-12-03 Gabriel aprueba pasarlos a `main`). De momento Francés solo da bicornios, y en Francés Atlas solo lleva bicornios (2026-12-03).
@@ -142,6 +142,7 @@ Una línea por decisión nueva: `- AAAA-MM-DD: decisión (dónde se aplica)`.
 - 2026-12-05: orden de desarrollo: **primero D-20261205-columnas (Maths), después D-20261205-carta**; decidido por el designer por delegación de Gabriel (tablero).
 - 2026-12-05: en vez de bufandas de 8 colores, **bufandas de países**; Gabriel ya ha pasado las imágenes al artista.
 - 2026-12-05: bufandas de países por idioma: Argentina y España en castellano; Francia solo en francés; Cataluña solo en catalán. La bufanda de Navidad, este mes cuando lo indique el designer. Estrella del rock y Biblioteca tienen bufanda propia (la dibuja Gabriel).
+- 2026-12-05: **hay una sola corona: la de Reyes** (Gabriel: «la corona es la de Reyes, hay una sola, está bien»). El gorro `crown` se descarta (pedido P-20261203-03 `descartado`; desarrollo lo quita del código) (§9).
 - 2026-12-05: OK de Gabriel a la **bufanda navideña** («queda linda»; las puntas por los hombros le valen). Aprobada (§9; pedido P-20261204-01, el abrigo sigue en curso).
 - 2026-12-05: Feli está en **Year 3 en EIS Barcelona** (§2).
 - 2026-12-05: **contenido educativo delegado en el especialista educativo**: notas de contenido, OK educativo de fichas y paso a `main` de niveles de contenido (`lista-para-main`); Gabriel revisa en producción. Arte y premios siguen en Gabriel (§3).

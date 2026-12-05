@@ -13,6 +13,7 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 1. [D-20261205-carta](diseno/D-20261205-carta.md) · carta de los pingüinos · prioridad media.
 
 Integración de assets (va antes que las fichas, por el kanban: Reyes y Navidad pasan delante):
+- **Quitar el gorro `crown`** de `js/hats.js` y del armario: hay una sola corona, la de Reyes (Gabriel, 2026-12-05).
 - **Corona de Reyes** ([P-20261203-01](pedidos/P-20261203-01-reyes.md)): `revisado`, 16 archivos en `assets/`. Integrar (id `reyes` en `js/hats.js`) en cuanto Gabriel dé el OK; se puede preparar en `staging` ya.
 - **Bufanda navideña**: **aprobada** por Gabriel y ya en `main`. Nada más que integrar hasta que lleguen el abrigo o las bufandas nuevas.
 
@@ -21,7 +22,6 @@ Integración de assets (va antes que las fichas, por el kanban: Reyes y Navidad 
 1. [P-20261203-04-astronauta](pedidos/P-20261203-04-astronauta.md) · casco `astro` · media · dibujo ya hecho.
 2. **[P-20261205-01-bufandas](pedidos/P-20261205-01-bufandas.md)** · bufandas de Estrella del rock, Biblioteca, España, Argentina, Francia y Cataluña (fase 1) · media · **nuevo**, dibujos e imágenes ya de Gabriel.
 3. [P-20261203-02-gorra](pedidos/P-20261203-02-gorra.md) · gorra `cap` · baja · dibujo ya hecho.
-4. [P-20261203-03-corona](pedidos/P-20261203-03-corona.md) · corona `crown` · baja · dibujo ya hecho (ver pregunta 1).
 5. [P-20261204-04-gafas-f2](pedidos/P-20261204-04-gafas-f2.md) · gafas, 11 poses · media · `borrador`: bloqueado hasta que se apruebe la fase 1.
 
 ### Esperando a Gabriel
@@ -64,7 +64,7 @@ Temario y cola: [curriculo/mapa.md](curriculo/mapa.md). Desde el 2026-12-05 el c
 - **Bufandas de países: contestado (2026-12-05).** Argentina y España en castellano; Francia solo en francés; Cataluña solo en catalán; Estrella del rock y Biblioteca con bufanda propia dibujada por Gabriel. → Hecho por el designer: pedido [P-20261205-01-bufandas](pedidos/P-20261205-01-bufandas.md) abierto en `pendiente`; cómo se ganan las de países, en la pregunta 5.
 Contesta debajo de cada pregunta con `→ Gabriel: …`.
 
-1. *(Resuelta por los hechos: el artista usó tu dibujo para la Corona de Reyes, ya entregada. La `crown` dorada sigue en la cola, la última; si la quieres aparcar, dilo.)* **«Ya la armé, la voy a dejar»: ¿qué corona?** A) La **Corona de Reyes**: ya tienes el dibujo y lo dejas en `AI-Studio/referencias/ejemplos/` (entonces el artista empieza ya). B) La corona **`crown`** (la dorada de los gorros): la dejas aparcada (entonces la quito de la cola). *(Mientras, `crown` está en la cola, la última.)*
+1. *(Cerrada: hay una sola corona, la de Reyes. Ver «Preguntas cerradas».)*
 2. **Set de Navidad, fase 2 (las otras 11 poses) → [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md)**, en `borrador`. Te lo explicamos en el chat: fase 1 = Atlas con la ropa en el armario, las tarjetas y la portada; fase 2 = también en los ejercicios. ¿Cuándo entra?
    - **A)** Justo después de la fase 1, para que Atlas lleve la ropa de Navidad en todo el juego estas fiestas.
    - **B)** Más tarde, como «más ropa», detrás del astronauta.
@@ -96,7 +96,7 @@ Por qué Maths primero (designer, por delegación de Gabriel): trabaja lo que a 
 | 5b | [P-20261205-01-bufandas](pedidos/P-20261205-01-bufandas.md) | D-20261203-ropa: bufandas de rock, biblioteca y 4 países, fase 1 | media | **pendiente** | por hacer, detrás del astronauta (nuevo) |
 | 6 | [P-20261204-04-gafas-f2](pedidos/P-20261204-04-gafas-f2.md) | D-20261203-ropa: gafas, fase 2 (11 poses) | media | borrador | bloqueado por la fase 1 |
 | 7 | [P-20261203-02-gorra](pedidos/P-20261203-02-gorra.md) | gorro `cap` | baja | **pendiente** | por hacer |
-| 8 | [P-20261203-03-corona](pedidos/P-20261203-03-corona.md) | gorro `crown` | baja | **pendiente** | por hacer (pregunta 1) |
+| — | [P-20261203-03-corona](pedidos/P-20261203-03-corona.md) | gorro `crown` | — | **descartado** | hay una sola corona, la de Reyes (Gabriel, 2026-12-05) |
 | — | [P-20261204-02-chuche](pedidos/P-20261204-02-chuche.md) | D-20261203-ropa: galleta | alta | revisado | ya en `main`; falta tu OK formal |
 
 ## Esperando OK de Gabriel
@@ -124,6 +124,7 @@ Ver `devolver/LEEME.md`. A 5 de diciembre: nada (Reyes y la bufanda pasan el pri
 - 2026-12-03 [dev]: **en `staging` para probar**: en Francés Atlas lleva solo bicornios (el que tenga puesto si es bicornio; si no, el último ganado) y sin bicornio ganado va sin gorro. El armario sigue mostrando el gorro elegido de verdad. Junto con los bicornios de color, pasa a `main` cuando Gabriel dé el OK.
 
 ## Preguntas cerradas
+- 2026-12-05 **¿Qué corona?** → Gabriel (chat): «la corona es la de Reyes, hay una sola, está bien». `crown` descartada (P-20261203-03); desarrollo quita `crown` de `js/hats.js`.
 - 2026-12-05 **Bufanda navideña** → Gabriel (chat): OK, «queda linda»; las puntas por los hombros le valen. Aprobada.
 - 2026-12-05 **Maths: ¿dónde va?** → Gabriel (chat): en el mapa de Inglés.
 - 2026-12-05 **Maths: ¿número en palabras?** → Gabriel (chat): un Bonus por lección.
