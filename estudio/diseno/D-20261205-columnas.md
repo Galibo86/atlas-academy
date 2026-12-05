@@ -1,0 +1,168 @@
+---
+id: D-20261205-columnas
+titulo: Add & subtract in columns (sumas y restas en columna, con problemas)
+idioma: en (Maths se trabaja en inglés en clase)
+origen: deberes 2026-12-05 (ficha de Maths, como ejemplo de destreza y dificultad; ningún ejercicio copiado)
+estado: propuesta
+---
+
+## Objetivo de aprendizaje
+Al acabar, Feli suma y resta en columna números de hasta 3 cifras **con llevadas**, también **dos llevadas seguidas en la resta** (lo que hoy le cuesta), **coloca bien cada cifra en su columna** («Be careful how you write the numbers!») y resuelve problemas de una y dos operaciones escribiendo la **frase de solución**.
+Sale de *Cambridge Primary Mathematics Stage 3* (suma y resta de 3 cifras) y de la hoja del 2026-12-05.
+
+### Qué le cuesta a Feli (de la nota de los deberes) y cómo lo trabaja la ficha
+| lo que se ve en la hoja | qué hace el nivel |
+|---|---|
+| 263−128 → escribió 136 (falló la llevada en las unidades) | etapa 2 entera para **una** llevada en la resta, paso a paso, con pista de Atlas cuando resta «al revés» (8−3 en vez de 13−8) o cuando no le quita 1 a la decena |
+| 422−379 a medias: dos llevadas seguidas | **etapa 3 entera** para dos llevadas seguidas (decenas y centenas), con ceros en las unidades (530−274), que es donde se atasca |
+| 79−52: solo escribió una cifra | la casilla de cada columna se comprueba; con «Check» se ve qué columna falta o está mal |
+| problemas sin hacer | etapa 4: primero solo **elegir la operación**, luego una operación, luego dos, siempre con frase de solución |
+
+## Contenido
+Todas las cuentas están comprobadas (resultado y número de llevadas). Ninguna es de la hoja. Resultados siempre por debajo de 1000 (3 casillas). En inglés británico.
+
+### Etapa 1 · Adding with carrying (sumas con llevada)
+| suma | resultado | llevadas |
+|---|---|---|
+| 58 + 37 | 95 | unidades |
+| 245 + 138 | 383 | unidades |
+| 362 + 175 | 537 | decenas |
+| 86 + 47 | 133 | unidades y decenas |
+| 458 + 276 | 734 | unidades y decenas |
+| 167 + 285 | 452 | unidades y decenas |
+| 589 + 243 | 832 | unidades y decenas |
+| 125 + 64 + 93 | 282 | unidades y decenas (3 sumandos) |
+| 236 + 48 + 57 | 341 | **llevada de 2** en las unidades (3 sumandos) |
+| 348 + 217 + 156 | 721 | **llevada de 2** en las unidades (3 sumandos) |
+
+### Etapa 2 · Take away: one exchange (restas con una llevada)
+Dos restas **sin** llevada a propósito: Feli tiene que decidir cuándo hace falta y cuándo no.
+| resta | resultado | llevada |
+|---|---|---|
+| 87 − 54 | 33 | ninguna |
+| 468 − 235 | 233 | ninguna |
+| 74 − 38 | 36 | de decenas a unidades |
+| 92 − 57 | 35 | de decenas a unidades |
+| 453 − 127 | 326 | de decenas a unidades |
+| 381 − 145 | 236 | de decenas a unidades |
+| 562 − 238 | 324 | de decenas a unidades |
+| 528 − 164 | 364 | de centenas a decenas |
+| 715 − 342 | 373 | de centenas a decenas |
+| 634 − 281 | 353 | de centenas a decenas |
+
+### Etapa 3 · Take away: two exchanges (restas con dos llevadas seguidas)
+| resta | resultado | nota |
+|---|---|---|
+| 532 − 187 | 345 | |
+| 621 − 358 | 263 | |
+| 743 − 469 | 274 | |
+| 815 − 537 | 278 | |
+| 342 − 176 | 166 | |
+| 924 − 678 | 246 | |
+| 761 − 395 | 366 | |
+| 530 − 274 | 256 | 0 en las unidades |
+| 470 − 185 | 285 | 0 en las unidades |
+| 650 − 283 | 367 | 0 en las unidades |
+
+Fuera de esta ficha (a `backlog.md`): restas con **0 en las decenas** (503 − 168, la llevada «cruza» el cero). Es el paso siguiente, pero es Year 4.
+
+### Etapa 4 · Word problems (problemas)
+Texto del problema, operación, cuenta y frase de solución. En la frase, el número va en cifras y el nombre (la última palabra con hueco) se copia del problema.
+
+**Una operación**
+| # | problem | op. | cuenta | solution sentence |
+|---|---|---|---|---|
+| 1 | Atlas has got 146 dog biscuits in his tin. Feli gives him 38 more. How many dog biscuits has Atlas got now? | + | 146 + 38 = 184 | Atlas has got **184** dog **biscuits**. |
+| 2 | The school choir sells 275 Christmas cards on Monday and 158 on Tuesday. How many cards do they sell altogether? | + | 275 + 158 = 433 | They sell **433** **cards** altogether. |
+| 3 | There are 324 children in the hall for the Christmas show. After the show, 147 children go back to their classrooms. How many children are still in the hall? | − | 324 − 147 = 177 | There are **177** **children** in the hall. |
+| 4 | A toy shop has got 512 teddy bears. It sells 286 before Christmas. How many teddy bears are left? | − | 512 − 286 = 226 | There are **226** teddy **bears** left. |
+| 5 | Year 3 collects 63 tins of food on Monday and 89 tins on Tuesday for the food bank. How many tins do they collect altogether? | + | 63 + 89 = 152 | They collect **152** **tins** altogether. |
+| 6 | A Christmas tree has got 250 lights. 76 lights stop working. How many lights are still working? | − | 250 − 76 = 174 | **174** **lights** are still working. |
+
+**Dos operaciones**
+| # | problem | op. | cuentas | solution sentence |
+|---|---|---|---|---|
+| 7 | At 5 pm there are 438 people at the Christmas market. Then 165 people go home and 247 more people arrive. How many people are at the market now? | − luego + | 438 − 165 = 273 · 273 + 247 = 520 | There are **520** **people** at the market now. |
+| 8 | A baker makes 360 mince pies. She sells 185 in the morning and 97 in the afternoon. How many mince pies are left? | − luego − | 360 − 185 = 175 · 175 − 97 = 78 | There are **78** mince **pies** left. |
+| 9 | Feli has got 125 stickers. He gets 48 more for Christmas. Then he gives 36 to his friend. How many stickers has Feli got now? | + luego − | 125 + 48 = 173 · 173 − 36 = 137 | Feli has got **137** **stickers**. |
+| 10 | There are 284 passengers on a train. At the station, 96 people get off and 135 people get on. How many passengers are on the train now? | − luego + | 284 − 96 = 188 · 188 + 135 = 323 | There are **323** **passengers** on the train. |
+| 11 | On Saturday, 156 people visit the Christmas lights in the park. On Sunday, 218 people visit, and on Monday, 95 more. How many people visit the lights altogether? | + luego + | 156 + 218 = 374 · 374 + 95 = 469 | **469** **people** visit the lights altogether. |
+
+Revisado como maestro: ortografía británica, «has got» (uso británico), «altogether», «mince pies», «food bank», «5 pm». Cada hueco tiene una sola respuesta (el número es único y el nombre es la palabra del problema que encaja delante del resto de la frase). En el 1 «biscuits» enlaza con las galletas del juego (en inglés, *biscuits*).
+
+## Mecánica y progresión
+4 etapas (3 de cálculo + problemas) y etapa final, como Comparatives. **6 ejercicios por lección** (una cuenta en columna es más larga que una palabra). Va en el mapa de Inglés (ver pregunta 1).
+
+### Lo nuevo para desarrollo: la cuadrícula en columnas (un solo tipo de ejercicio nuevo, `column`)
+Pantalla en horizontal, Atlas a la derecha como siempre; a la izquierda la cuadrícula:
+
+```
+          100 | 10 |  1          <- cabeceras como en la hoja de clase
+   llev.  [ ] | [ ] |            <- casillas pequeñas de llevada (encima de cada columna)
+            4 |  5  |  8
+   +        2 |  7  |  6
+   ------------------------
+          [ ] | [ ] | [ ]        <- casillas del resultado (grandes)
+```
+- **Teclado de cifras** 0-9 en lugar del de letras (misma mecánica: tocar o arrastrar; con el teclado de verdad también valen las cifras). Es la única pieza de interfaz nueva.
+- Se rellena **de derecha a izquierda**: el cursor empieza en las unidades y, al escribir una cifra, salta a la casilla de llevada que toque y luego a la columna siguiente. Se puede tocar cualquier casilla para corregir.
+- **Resta, «exchange» (pedir prestado) tocando**: Feli toca la cifra de arriba de la columna de la izquierda; esa cifra se tacha y aparece encima la cifra con uno menos, y a la cifra de su derecha le sale un «1» pequeño delante (3 → 13). Se deshace volviendo a tocar. Es lo que hace a lápiz, sin tener que escribir números pequeños.
+- **Casilla vacía al principio vale**: en 58 + 37 la casilla de las centenas se deja vacía. Un «0» al principio se marca en rojo con la pista «We don’t write 0 at the front.»
+- «Check» y huesos como siempre. **3 huesos** por cuenta; **4** en los problemas de dos operaciones; en la final, 5 compartidos.
+
+### Pistas de Atlas según el error (en el bocadillo, en inglés)
+Las detecta el juego comparando lo que escribe con los errores típicos:
+| error | ejemplo | Atlas dice |
+|---|---|---|
+| resta «al revés» en una columna | 263−128, unidades: escribe 5 (8−3) | «3 take away 8? Not enough! Exchange a ten first.» |
+| hizo la llevada pero no le quitó 1 a la columna de la izquierda | 263−128 → 145 | «You exchanged a ten. Is there one ten less now?» |
+| se olvidó de sumar la llevada | 458+276 → 624 | «Don’t forget the carry!» |
+| hizo llevada donde no hacía falta | 468−235 | «8 take away 5? You don’t need to exchange.» |
+| cifra en la columna equivocada (lección 3) | 64 escrito como 64_ | «Ones go under ones. Start from the right!» |
+
+### Etapas 1, 2 y 3: tres lecciones cada una
+| lección | nombre (en) | qué hace | qué se comprueba |
+|---|---|---|---|
+| 1 | **Step by step** | Los números ya están colocados. Se resuelve **columna a columna**: la columna activa se ilumina; Check comprueba esa columna (cifra y llevada) y pasa a la siguiente. En la resta, la cifra de la izquierda parpadea si hace falta «exchange». | cada columna y su llevada |
+| 2 | **The whole sum** | Los números ya están colocados. Hace la cuenta entera y pulsa Check al final. Las casillas de llevada están pero no cuentan (son su borrador). | solo el resultado; en rojo las columnas mal |
+| 3 | **Write the numbers in the columns** | La cuenta se da **en línea** («245 + 138»). Primero coloca cada número en su columna (escribe las cifras en la cuadrícula) y Check; luego resuelve. Así se entrena lo de «Be careful how you write the numbers». Las de 2 y 3 cifras mezcladas (125 + 64 + 93) son las que más fallan. | primero la colocación, después el resultado |
+
+### Etapa 4: problemas
+| lección | nombre (en) | qué hace |
+|---|---|---|
+| 1 | **+ or −?** | Lee el problema y **solo elige la operación** (elección, como en Comparatives). En dos operaciones, 4 opciones: «+ then +», «+ then −», «− then +», «− then −». Fallo → Atlas señala la palabra clave: «‘altogether’ means add», «‘left’ means take away», «‘go home’ means take away». |
+| 2 | **Solve it** | Problemas de una operación: elige + o −, coloca los números en las columnas (como la lección 3), resuelve, y escribe la **frase de solución**: el número (teclado de cifras) y el nombre (teclado de letras, con la frase dada: «There are ___ teddy ___ left.»). |
+| 3 | **Two steps** | Problemas de dos operaciones: dos cuadrículas seguidas; el resultado de la primera lo escribe él en la segunda. Termina con la frase de solución. |
+
+### Etapa final
+10 al azar con **5 huesos compartidos**: 3 sumas, 4 restas (al menos 2 con dos llevadas) y 3 problemas (1 de una operación y 2 de dos). Las cuentas se dan en línea (modo lección 3).
+
+### Escribir bien: el número en palabras (ver pregunta 2)
+Year 3 en el cole británico ya pide leer y escribir los números hasta 1000 en cifras y en palabras. Propuesta: al final de cada lección, un **Bonus** (el que ya existe en los números) que pide escribir **en palabras** uno de los resultados: «Write 324 in words» → `three hundred and twenty-four` (espacios y guion ya puestos, como en Francés). Une este nivel con el de los números y es lo central del juego: escribir bien. Errores típicos que vigila: *fourty*, *ninty*, olvidar el *and*.
+
+## Reacciones de Atlas
+Las de siempre, sin assets nuevos:
+- Columna o cuenta bien: `happy` + «Well done, Feli!»; perfecta a la primera: `celebrate`.
+- Error: `worried` con la pista de la tabla de arriba; último hueso: `sad` + «Careful, Feli… one bone left.»
+- Al empezar la etapa 3: `curious` + «Two exchanges in a row! Let’s go slowly.»
+- En los problemas, `curious` mientras lee: «Read it twice. What happens to the number?»
+- Etapa y nivel terminados: `celebrate` y video de celebración, como en los otros niveles.
+
+## Premios
+Los de la economía actual, sin nada nuevo (`decisiones.md` §9):
+- Lección: 2 galletas (3 si todo perfecto). Práctica de un nivel terminado: 1.
+- Etapa completada: +5 galletas y el gorro de etapa del orden si aún le queda alguno.
+- Etapa final: estrella del nivel en el mapa y +10 galletas.
+- Bonus «en palabras»: no da nada extra (como el Bonus de los números): es un reto.
+
+## Assets que necesita
+Ninguno. La cuadrícula, el teclado de cifras y el tachado son interfaz (HTML/CSS). Atlas usa las poses y videos que ya existen.
+
+## Preguntas para Gabriel
+1. **¿Dónde va?** A) En el mapa de Inglés, junto a Comparatives (es como lo dan en clase; sin pantallas nuevas). B) Una asignatura nueva «Maths» en la portada (hace falta su tarjeta y quizá un icono).
+2. **El número en palabras:** A) Solo cifras (nivel de cálculo puro). B) Un Bonus por lección que pide escribir un resultado en palabras (*recomendado*). C) Todos los resultados en cifras y en palabras.
+3. **¿Cómo lo llaman en clase?** La hoja no lo dice. A) *exchange* (lo más común hoy en los coles británicos). B) *borrow* / *carry*. C) Otra palabra (dímela; Feli tiene que leer lo mismo que oye en clase).
+
+## Hilo
+- 2026-12-05 Gabriel (chat): «Para que armemos más niveles. Tómalos de ejemplo, no para que copies y repitas lo mismo.»
+- 2026-12-05 designer: propuesta inicial a partir de la hoja de Maths del 2026-12-05 (contenido nuevo; todas las cuentas comprobadas).
