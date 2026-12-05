@@ -349,3 +349,27 @@ h1{margin:0}
 /* test panel */
 .devsw{align-items:center}.devsw span{flex:1;font:800 16px/1 Nunito,sans-serif}.dvsel{flex:1.3;font:700 15px Nunito,sans-serif;padding:8px;border-radius:10px;border:2px solid var(--line)}
 .hatdog{isolation:isolate}
+/* shop (Gabriel, 2026-12-05): drawings, "New!", seasonal item on top, set progress, Atlas tries it on */
+.rslot.lock .rpic.sil img{filter:brightness(0);opacity:.22}
+.rslot.buy{cursor:pointer}
+.rnew{position:absolute;top:-14px;right:-8px;z-index:2;background:#E8414F;color:#fff;font:800 13px/1 Nunito,sans-serif;letter-spacing:.03em;padding:6px 10px 5px;border-radius:99px;box-shadow:0 3px 0 #B52C38;transform:rotate(4deg);white-space:nowrap}
+.rnew.inline{position:static;transform:rotate(-3deg);font-size:16px;align-self:center}
+.rprog{font:800 17px/1 Nunito,sans-serif;color:var(--muted);background:#E9EFF9;border-radius:99px;padding:6px 12px}.rprog.done{background:#DDF3E6;color:var(--green-d)}
+.rempty{font:800 28px/1 'Baloo 2',sans-serif;color:var(--muted);text-align:center;margin-top:120px}
+.rfeat{position:relative;flex:none;display:flex;align-items:center;gap:18px;margin-top:14px;padding:14px 22px 14px 14px;min-height:190px;border-radius:26px;text-align:left;
+  background:linear-gradient(120deg,#FFF4DE 0,#FFE3E3 55%,#E5F4E9 100%);border:3px solid #F2C46B;box-shadow:0 6px 0 #E4B04F}
+.rfeat.on{border-color:var(--green);box-shadow:0 6px 0 #9ED7B7}
+.rftag{position:absolute;top:-14px;left:18px;background:#C9302C;color:#fff;font:800 14px/1 Nunito,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:7px 12px 6px;border-radius:99px;box-shadow:0 3px 0 #8E1F1C}
+.rfeat .rnew{right:18px}.rfeat .rbar.ok i{background:var(--green)}
+.rfeat .hatdog.fdog{height:170px;flex:none}
+.rfinfo{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.rfname{font:800 28px/1.05 'Baloo 2',sans-serif}.rfinfo .rbar{width:100%;max-width:240px}.rfinfo .rcount{font:800 14px/1 Nunito,sans-serif}
+.rftry,.rfown{margin-top:4px;background:var(--blue);color:#fff;font:800 20px/1 'Baloo 2',sans-serif;padding:10px 20px 8px;border-radius:12px;box-shadow:0 4px 0 var(--blue-d)}
+.rftry.ready{background:var(--green);box-shadow:0 4px 0 var(--green-d)}.rfown.on{background:#fff;color:var(--green-d);border:3px solid var(--green);box-shadow:none}
+/* Atlas tries it on: big Atlas on the left, price and buttons on the right */
+.hatnew .card.tryon{width:860px;flex-direction:row;align-items:stretch;gap:30px;padding:30px 40px}
+.tryon .tleft{flex:none;width:340px;display:flex;align-items:flex-end;justify-content:center;background:#F2F6FD;border-radius:26px;padding:14px 0 18px}
+.tryon .hatdog.tdog{height:430px}
+.tryon .tright{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.tryon .rbar.tbar{width:80%;height:14px}.tryon .rbar.tbar.ok i{background:var(--green)}
+.tryon .rcount{font:800 17px/1.2 Nunito,sans-serif;color:var(--ink)}

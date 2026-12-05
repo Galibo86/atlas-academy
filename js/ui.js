@@ -48,16 +48,16 @@
   const SX = {
     en: { sweets: 'Biscuits', got: (n) => `+${n} ${n === 1 ? 'biscuit' : 'biscuits'}`, more: (n) => `${n} more to go`, goal: 'My goal', enough: (the) => `You’ve got enough biscuits for ${the}!`,
       bag: 'A bag of biscuits for you, Feli!', swap: 'Swap', confirm: (n, the) => `Swap ${n} biscuits for ${the}?`, yes: 'Yes!', no: 'Not now', newClothes: 'New clothes!', wearIt: 'Put it on Atlas',
-      set: (nm) => `${nm} set complete!`, all: 'Put it all on', off: 'Take off', soon: 'Coming soon', hats: 'Hats', clothes: 'Clothes', anyScarf: 'One-colour scarf', anyHint: 'Any one from Scarves', bigBag: 'Big bag of biscuits', stageBag: 'Stage complete', levelBag: 'Level complete' },
+      set: (nm) => `${nm} set complete!`, all: 'Put it all on', off: 'Take off', soon: 'Coming soon', hats: 'Hats', clothes: 'Clothes', anyScarf: 'One-colour scarf', anyHint: 'Any one from Scarves', bigBag: 'Big bag of biscuits', stageBag: 'Stage complete', levelBag: 'Level complete', newTag: 'New!', season: 'This season', of: (a, b) => `${a} of ${b}`, tryOn: 'Try it on', back: 'Back', },
     es: { sweets: 'Galletas', got: (n) => `+${n} ${n === 1 ? 'galleta' : 'galletas'}`, more: (n) => `Te faltan ${n}`, goal: 'Mi objetivo', enough: (the) => `¡Ya tienes galletas para ${the}!`,
       bag: '¡Una bolsa de galletas para ti, Feli!', swap: 'Cambiar', confirm: (n, the) => `¿Cambias ${n} galletas por ${the}?`, yes: '¡Sí!', no: 'Ahora no', newClothes: '¡Ropa nueva!', wearIt: 'Pónselo a Atlas',
-      set: (nm) => `¡Conjunto de ${nm} completo!`, all: 'Ponérselo todo', off: 'Quitar', soon: 'Próximamente', hats: 'Gorros', clothes: 'Ropa', anyScarf: 'Bufanda de un color', anyHint: 'Cualquiera de Bufandas', bigBag: 'Bolsa grande de galletas', stageBag: 'Etapa completada', levelBag: 'Nivel completado' },
+      set: (nm) => `¡Conjunto de ${nm} completo!`, all: 'Ponérselo todo', off: 'Quitar', soon: 'Próximamente', hats: 'Gorros', clothes: 'Ropa', anyScarf: 'Bufanda de un color', anyHint: 'Cualquiera de Bufandas', bigBag: 'Bolsa grande de galletas', stageBag: 'Etapa completada', levelBag: 'Nivel completado', newTag: '¡Nuevo!', season: 'De temporada', of: (a, b) => `${a} de ${b}`, tryOn: 'Probar', back: 'Volver', },
     ca: { sweets: 'Galetes', got: (n) => `+${n} ${n === 1 ? 'galeta' : 'galetes'}`, more: (n) => `Te’n falten ${n}`, goal: 'El meu objectiu', enough: (the) => `Ja tens prou galetes per a ${the}!`,
       bag: 'Una bossa de galetes per a tu, Feli!', swap: 'Canviar', confirm: (n, the) => `Canvies ${n} galetes per ${the}?`, yes: 'Sí!', no: 'Ara no', newClothes: 'Roba nova!', wearIt: 'Posa-li a l’Atlas',
-      set: (nm) => `Conjunt de ${nm} complet!`, all: 'Posar-li-ho tot', off: 'Treure', soon: 'Properament', hats: 'Barrets', clothes: 'Roba', anyScarf: 'Bufanda d’un color', anyHint: 'Qualsevol de Bufandes', bigBag: 'Bossa gran de galetes', stageBag: 'Etapa completada', levelBag: 'Nivell completat' },
+      set: (nm) => `Conjunt de ${nm} complet!`, all: 'Posar-li-ho tot', off: 'Treure', soon: 'Properament', hats: 'Barrets', clothes: 'Roba', anyScarf: 'Bufanda d’un color', anyHint: 'Qualsevol de Bufandes', bigBag: 'Bossa gran de galetes', stageBag: 'Etapa completada', levelBag: 'Nivell completat', newTag: 'Nou!', season: 'De temporada', of: (a, b) => `${a} de ${b}`, tryOn: 'Provar', back: 'Tornar', },
     fr: { sweets: 'Biscuits', got: (n) => `+${n} ${n === 1 ? 'biscuit' : 'biscuits'}`, more: (n) => `Il t’en manque ${n}`, goal: 'Mon objectif', enough: (the) => `Tu as assez de biscuits pour ${the} !`,
       bag: 'Un sac de biscuits pour toi, Feli !', swap: 'Échanger', confirm: (n, the) => `Tu échanges ${n} biscuits contre ${the} ?`, yes: 'Oui !', no: 'Pas maintenant', newClothes: 'De nouveaux vêtements !', wearIt: 'Mets-le à Atlas',
-      set: (nm) => `Tenue de ${nm} complète !`, all: 'Tout lui mettre', off: 'Enlever', soon: 'Bientôt', hats: 'Chapeaux', clothes: 'Vêtements', anyScarf: 'Écharpe d’une couleur', anyHint: 'N’importe laquelle des Écharpes', bigBag: 'Grand sac de biscuits', stageBag: 'Étape terminée', levelBag: 'Niveau terminé' } };
+      set: (nm) => `Tenue de ${nm} complète !`, all: 'Tout lui mettre', off: 'Enlever', soon: 'Bientôt', hats: 'Chapeaux', clothes: 'Vêtements', anyScarf: 'Écharpe d’une couleur', anyHint: 'N’importe laquelle des Écharpes', bigBag: 'Grand sac de biscuits', stageBag: 'Étape terminée', levelBag: 'Niveau terminé', newTag: 'Nouveau !', season: 'De saison', of: (a, b) => `${a} sur ${b}`, tryOn: 'Essayer', back: 'Retour', } };
   const LG = () => (['en', 'es', 'ca', 'fr'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en');
   const SL = () => new Proxy(SX[LG()], { get: (o, k) => swapName(o[k]) });
   // the sweet: its drawing when it exists (assets/ui/chuche.png), otherwise an emoji
@@ -137,7 +137,10 @@
     const head = `<div class="head"><button class="back" id="back" aria-label="Back">${BACK}</button><h1>${esc(x.wardrobe)}</h1></div>${tabs}
       <div class="pill sweets wsweets">${CHU()}<b>${c.n}</b></div>${dogHTML('wdog', true, true)}`;
     if (tab === 'ropa') {
-      view.innerHTML = `<section class="screen lang wardrobe ropa">${head}<div class="rpanel" id="rpanel">${RO.SETS.map((st) => setRow(st)).join('')}</div></section>`;
+      // only what has a drawing (Gabriel, 2026-12-05): rows with nothing to show are left out
+      const rows = RO.SETS.filter((st) => st.pieces.some((p) => RO.pieceVisible(LE.db, p))).map((st) => setRow(st)).join('');
+      const feat = featured();
+      view.innerHTML = `<section class="screen lang wardrobe ropa">${head}<div class="rpanel" id="rpanel">${feat}${rows || (feat ? '' : `<p class="rempty">${esc(sx.soon)}</p>`)}</div></section>`;
     } else {
       const won = HT.ORDER.filter((id) => s.owned.includes(id)).length;
       const bday = HT.birthdayOf(LE.player());
@@ -161,22 +164,37 @@
     view.querySelectorAll('[data-hat]').forEach((b) => (b.onclick = () => { const id = b.dataset.hat; HT.wear(LE.db, s.worn === id ? null : id); LE.save(); keep(); }));
     view.querySelectorAll('[data-goal]').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); RO.setGoal(LE.db, b.dataset.goal); LE.save(); keep(); }));
     view.querySelectorAll('[data-swap]').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); swapFlow(b.dataset.swap, keep); }));
+    view.querySelectorAll('[data-try]').forEach((b) => (b.onclick = () => tryOn(b.dataset.try, keep)));
     view.querySelectorAll('[data-set]').forEach((b) => (b.onclick = () => { RO.wearSet(LE.db, b.dataset.set); LE.save(); keep(); }));
   }
   function hatHint(h) { const x = HL();
     return h.season === 'christmas' ? x.dec : h.season === 'reyes' ? x.jan : h.gift === 'birthday' ? x.bdayHint : h.prize === 'fr' ? x.frHint : h.later ? x.soon : x.locked; }
   // one row per set: its name (★ when complete) and its pieces
   function setRow(st) {
-    const sx = SL(), lang = LG(), done = RO.setComplete(LE.db, st.id);
-    return `<div class="rrow" data-row="${st.id}"><div class="rhead"><b>${esc(st.name[lang] || st.name.en)}</b>${done ? `<span class="rstar" aria-hidden="true">★</span><button class="rall" data-set="${st.id}">${esc(sx.all)}</button>` : ''}</div>
-      <div class="rtiles">${st.pieces.map(pieceTile).join('')}</div></div>`;
+    const sx = SL(), lang = LG(), done = RO.setComplete(LE.db, st.id), pr = RO.setProgress(LE.db, st.id);
+    const count = st.row ? '' : `<span class="rprog${done ? ' done' : ''}">${esc(sx.of(pr.have, pr.of))}</span>`;
+    return `<div class="rrow" data-row="${st.id}"><div class="rhead"><b>${esc(st.name[lang] || st.name.en)}</b>${count}${done ? `<span class="rstar" aria-hidden="true">★</span><button class="rall" data-set="${st.id}">${esc(sx.all)}</button>` : ''}</div>
+      <div class="rtiles">${st.pieces.filter((p) => RO.pieceVisible(LE.db, p)).map(pieceTile).join('')}</div></div>`;
+  }
+  // the seasonal item, big at the top of the shop (in colour, so it is easy to want); tap = Atlas tries it on
+  function featured() {
+    const it = RO.seasonal(LE.db); if (!it) return '';
+    const sx = SL(), lang = LG(), db = LE.db, nm = esc(nameOf(it)), own = RO.owns(db, it.id), on = own && RO.wearing(db, it.id);
+    const n = RO.sweets(db).n, ok = n >= it.price;
+    const look = Object.assign({}, RO.state(db).worn, { [it.slot]: it.id });
+    const right = own ? `<span class="rfown${on ? ' on' : ''}">${esc(on ? sx.off : sx.wearIt)}</span>`
+      : `<span class="rprice">${CHU()}${it.price}</span><span class="rbar${ok ? ' ok' : ''}"><i style="width:${Math.min(100, Math.round(n / it.price * 100))}%"></i></span>
+        <small class="rcount">${Math.min(n, it.price)} / ${it.price}</small><span class="rftry${ok ? ' ready' : ''}">${esc(sx.tryOn)}</span>`;
+    return `<button class="rfeat${on ? ' on' : ''}" ${own ? `data-item="${it.id}"` : `data-try="${it.id}"`} aria-label="${nm}">
+      <span class="rftag">${esc(sx.season)}</span>${RO.isNew(it) && !own ? `<span class="rnew">${esc(sx.newTag)}</span>` : ''}
+      ${RO.dog(worn(true), look, 'fdog', '')}${RO.pic(it, lang, 'mid')}<span class="rfinfo"><b class="rfname">${nm}</b>${right}</span></button>`;
   }
   function pieceTile(p) {
     const sx = SL(), lang = LG(), db = LE.db, r = RO.state(db);
     if (p.startsWith('hat:')) {                 // hats of a set: won as always (never bought), shown with their usual hint
       const h = HT.get(p.slice(4)), hs = HT.state(db), has = hs.owned.includes(h.id), img = HT.src(h), nm = esc(h.name[lang] || h.name.en);
       return `<button class="rslot rhat${has ? '' : ' lock'}${hs.worn === h.id ? ' on' : ''}" ${has ? `data-hat="${h.id}"` : 'disabled'} aria-label="${nm}">
-        ${img && !h.later ? `<span class="rpic"><img src="${img}" alt="" draggable="false"></span>` : '<span class="q">?</span>'}<b class="rname">${nm}</b>${has ? (hs.worn === h.id ? `<small class="roff">${esc(sx.off)}</small>` : '') : `<small>${esc(hatHint(h))}</small>`}</button>`;
+        ${img && !h.later ? `<span class="rpic${has ? '' : ' sil'}"><img src="${img}" alt="" draggable="false"></span>` : '<span class="q">?</span>'}<b class="rname">${nm}</b>${has ? (hs.worn === h.id ? `<small class="roff">${esc(sx.off)}</small>` : '') : `<small>${esc(hatHint(h))}</small>`}</button>`;
     }
     if (p === 'anyscarf') {                     // any one-colour scarf: the one he wears or owns, otherwise a hint
       const sc = RO.isScarf(r.worn.neck) ? r.worn.neck : r.owned.find(RO.isScarf);
@@ -187,16 +205,39 @@
   }
   function itemTile(it) {
     const sx = SL(), lang = LG(), db = LE.db, nm = esc(nameOf(it));
-    if (!RO.buyable(it) && !RO.owns(db, it.id)) return `<div class="rslot lock soon"><span class="q">?</span><b class="rname">${nm}</b><small>${esc(sx.soon)}</small></div>`;
+    // drawn but not for sale yet: its silhouette and "Coming soon" (undrawn ones only appear with the test switch on)
+    if (!RO.buyable(it) && !RO.owns(db, it.id)) return `<div class="rslot lock soon">${RO.drawn(it) ? RO.pic(it, lang, 'sil') : '<span class="q">?</span>'}<b class="rname">${nm}</b><small>${esc(sx.soon)}</small></div>`;
     const label = RO.drawn(it) ? `<b class="rname">${nm}</b>` : '';
+    const fresh = RO.isNew(it) && !RO.owns(db, it.id) ? `<span class="rnew">${esc(sx.newTag)}</span>` : '';
     if (RO.owns(db, it.id)) { const on = RO.wearing(db, it.id);
       return `<button class="rslot own${on ? ' on' : ''}" data-item="${it.id}" aria-label="${nm}">${RO.pic(it, lang)}${label}${on ? `<small class="roff">${esc(sx.off)}</small>` : ''}</button>`; }
     const n = RO.sweets(db).n, ok = n >= it.price, g = RO.goal(db), isGoal = g && g.id === it.id;
-    return `<div class="rslot buy${ok ? ' ready' : ''}${isGoal ? ' goal' : ''}">${isGoal ? `<span class="rgoaltag">${esc(sx.goal)}</span>` : ''}
+    return `<div class="rslot buy${ok ? ' ready' : ''}${isGoal ? ' goal' : ''}" data-try="${it.id}" role="button" tabindex="0" aria-label="${nm}">${isGoal ? `<span class="rgoaltag">${esc(sx.goal)}</span>` : ''}${fresh}
       <button class="rgoal${RO.state(db).goal === it.id ? ' on' : ''}" data-goal="${it.id}" aria-label="${esc(sx.goal)}">🎯</button>
       ${RO.pic(it, lang, 'sil')}${label}<span class="rprice">${CHU()}${it.price}</span>
       <span class="rbar"><i style="width:${Math.min(100, Math.round(n / it.price * 100))}%"></i></span><small class="rcount">${Math.min(n, it.price)} / ${it.price}</small>
       ${ok ? `<button class="rswap" data-swap="${it.id}">${esc(sx.swap)}</button>` : `<small class="rmore">${esc(sx.more(it.price - n))}</small>`}</div>`;
+  }
+  // Atlas tries an item on, big, without buying it (Gabriel, 2026-12-05): his outfit now + this item in its slot.
+  // "Swap" goes on to the usual confirmation; "Back" closes. Its drawing (or name box) is shown too, in case
+  // there is no layer for the sitting Atlas yet.
+  function tryOn(id, after) {
+    const it = RO.get(id), sx = SL(), lang = LG(), db = LE.db; if (!it) return;
+    const n = RO.sweets(db).n, ok = RO.canBuy(db, id), nm = esc(nameOf(it));
+    const look = Object.assign({}, RO.state(db).worn, { [it.slot]: id });
+    const el = document.createElement('div'); el.className = 'overlay hatnew';
+    el.innerHTML = `<div class="card tryon" role="dialog" aria-modal="true">
+      <div class="tleft">${RO.dog(worn(true), look, 'tdog', 'Atlas', { scene: true })}</div>
+      <div class="tright"><div class="ovtitle sm">${nm}</div>${RO.isNew(it) ? `<span class="rnew inline">${esc(sx.newTag)}</span>` : ''}
+        ${RO.pic(it, lang, 'mid')}
+        <div class="rprice big">${CHU()}${it.price}</div>
+        <span class="rbar tbar${ok ? ' ok' : ''}"><i style="width:${Math.min(100, Math.round(n / it.price * 100))}%"></i></span>
+        <small class="rcount">${Math.min(n, it.price)} / ${it.price}${ok ? '' : ` · ${esc(sx.more(it.price - n))}`}</small>
+        ${ok ? `<button class="btn primary green" data-a="swap">${esc(sx.swap)}</button>` : ''}
+        <button class="btn secondary" data-a="back">${esc(sx.back)}</button></div></div>`;
+    el.addEventListener('click', (e) => { const a = e.target.closest('[data-a]'); if (!a && e.target !== el) return; el.remove();
+      if (a && a.dataset.a === 'swap') swapFlow(id, after); });
+    stage.appendChild(el);
   }
   // Swap sweets for a clothes item: confirm (a tap by mistake must not spend them) → "New clothes!" → Atlas wearing it → set complete
   function swapFlow(id, after) {
@@ -1091,10 +1132,11 @@
       <div class="devrow"><button id="dvGo" class="dvb main">Ir al mapa</button><button id="dvPlay" class="dvb">Jugar ya</button></div>
       <div class="devrow"><button id="dvSkip" class="dvb">Saltar ejercicio</button><button id="dvReset" class="dvb warn">Borrar progreso</button></div>
       <div class="devrow">Jugador ahora: <b>${LE.player() ? esc(NAME()) : 'ninguno'}</b></div>
-      <div class="devrow"><button id="dvHat" class="dvb">Dar gorro</button><button id="dvXmas" class="dvb">Regalo de temporada</button><button id="dvBday" class="dvb">Cumpleaños</button></div>
+      <div class="devrow"><button id="dvHat" class="dvb">Dar gorro</button><button id="dvXmas" class="dvb">Regalo de temporada</button><button id="dvBday" class="dvb">Cumpleaños</button><button id="dvReyes" class="dvb">Reyes (6 ene)</button></div>
       <div class="devrow devsw"><span>Galletas: <strong>${LE.player() ? RO.sweets(LE.db).n : '–'}</strong></span><button id="dvC10" class="dvb">+10 galletas</button><button id="dvC50" class="dvb">+50 galletas</button><button id="dvC0" class="dvb">A 0</button></div>
       <div class="devrow"><select id="dvItem" class="dvsel">${RO.ITEMS.filter((it) => !it.soon).map((it) => `<option value="${it.id}">${esc(it.name.es)}${LE.player() && RO.owns(LE.db, it.id) ? ' ✓' : ''}</option>`).join('')}</select>
         <button id="dvGive" class="dvb">Dar prenda</button><button id="dvTake" class="dvb">Quitar prenda</button></div>
+      <div class="devrow devsw"><span>Tienda: ${RO.seeAll ? 'se ve <strong>todo</strong> (también sin dibujo)' : 'solo lo que tiene dibujo (como Feli)'}</span><button id="dvAll" class="dvb">${RO.seeAll ? 'Ver como Feli' : 'Ver todo'}</button></div>
       <div class="devrow"><button id="dvBag" class="dvb">Repetir bolsa de bienvenida</button><button id="dvTold" class="dvb">Repetir avisos y conjuntos</button></div>
       <div class="devrow"><button id="dvSave" class="dvb">Guardar copia</button><button id="dvLoad" class="dvb">Cargar copia</button></div>
       <input type="file" id="dvFile" accept=".json,application/json" hidden>
@@ -1136,6 +1178,7 @@
       } else earnHat();
       document.querySelectorAll('.screen.game').length ? overlay({ title: 'Gorro dado', sub: 'Saldrá al volver al mapa (nunca en medio de un ejercicio).', primary: 'Vale', onPrimary: () => {} }) : showNewHats(); };
     $('dvBday').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); HT.give(LE.db, 'party-blue', true); LE.save(); showNewHats(refreshDogs); };
+    $('dvReyes').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); HT.checkSeason(LE.db, new Date(new Date().getFullYear() + 1, 0, 6)); LE.save(); showNewHats(refreshDogs); };
     $('dvXmas').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); HT.checkSeason(LE.db, new Date(new Date().getFullYear(), 11, 1)); LE.save(); showNewHats(refreshDogs); };
     // sweets and clothes: try everything without playing (cards wait for the map, never over an exercise)
     const inGame = () => !!document.querySelector('.screen.game');
@@ -1149,6 +1192,7 @@
       LE.save(); if (inGame()) return after('Prenda dada'); newClothes(id, () => { if (redraw) redraw(); }); };
     $('dvTake').onclick = () => { if (!LE.player()) return needPlayer(); const id = $('dvItem').value; el.remove(); RO.take(LE.db, id);
       const r = RO.state(LE.db); r.sets = r.sets.filter((sid) => RO.setComplete(LE.db, sid)); LE.save(); if (redraw && !inGame()) redraw(); };
+    $('dvAll').onclick = () => { el.remove(); RO.setSeeAll(!RO.seeAll); if (redraw && !inGame()) redraw(); };
     $('dvBag').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); RO.sweets(LE.db).bag = null; RO.welcome(LE.db); LE.save();
       after(RO.sweets(LE.db).bag === 'given' ? 'Bolsa de bienvenida' : 'Sin bolsa: este jugador no tiene ninguna etapa terminada'); };
     $('dvTold').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); const r = RO.state(LE.db); r.told = []; r.sets = []; LE.save(); after('Avisos repetidos'); };
@@ -1187,5 +1231,5 @@
   document.addEventListener('contextmenu', (e) => e.preventDefault());
   window.addEventListener('resize', fit);
   LE.loadPlayers(); LE.load(); fit(); welcome();
-  window.__atlas = { get G() { return G; }, map, language, welcome, game, levels, tmap, tgame, LE, HT, RO, wardrobe, showNewHats, devSkip, enter };   // used by automated tests
+  window.__atlas = { get G() { return G; }, map, language, welcome, game, levels, tmap, tgame, LE, HT, RO, wardrobe, showNewHats, devSkip, enter, tryOn };   // used by automated tests
 })();

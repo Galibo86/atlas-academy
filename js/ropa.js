@@ -11,11 +11,21 @@ window.ROPA = (function () {
   // Add the name here when the artist's picture arrives (like the hat lists in hats.js): no 404s, no guessing.
   const CHUCHE_ART = true;                // true when assets/ui/galleta.png exists (until then: 🍪). The currency is shown as biscuits / galletas / galetes / biscuits
   const ART = {
-    // 'scarf-xmas': ['loose', 'sitting'],
+    'scarf-xmas': ['loose', 'sitting'],       // P-20261204-01 (fase 1), 2026-12-05
   };
-  // Staging / test mode: clothes without a drawing can already be swapped (shown with a placeholder) so Gabriel can try it.
-  // On Feli's site (main) a clothes item without its drawing shows "Coming soon", as the design says.
-  const PREVIEW = /^staging--/.test(location.hostname) || /[?&]dev\b/.test(location.search) || location.hash === '#dev';
+  // Shop (Gabriel, 2026-12-05): only what has a drawing is shown. Drawn and for sale → can be swapped;
+  // drawn but not for sale yet ('soon') → "Coming soon"; no drawing at all → not shown (the shop must not look empty).
+  // Test mode only (staging / ?dev / #dev): the PRUEBA panel has a "see everything" switch that shows every item,
+  // drawn or not, and lets the undrawn ones be swapped with a placeholder. Off by default, also in staging.
+  const PREVIEW_OK = !(/[?&]nino\b/.test(location.search) || location.hash === '#nino') && (/^staging--/.test(location.hostname) || /[?&]dev\b/.test(location.search) || location.hash === '#dev');
+  const SEE_ALL_KEY = 'atlas-ver-todo';
+  let seeAll = false; try { seeAll = PREVIEW_OK && localStorage.getItem(SEE_ALL_KEY) === '1'; } catch (e) { /* private mode */ }
+  function setSeeAll(v) { seeAll = PREVIEW_OK && !!v; try { localStorage.setItem(SEE_ALL_KEY, seeAll ? '1' : '0'); } catch (e) { /* ignore */ } }
+  // Just arrived: "New!" tag until NEW_DAYS days after the date (or until he has it).
+  const NEW = { 'scarf-xmas': '2026-12-05' };
+  const NEW_DAYS = 21;
+  // Seasonal item, shown big at the top of the shop during its season (month 12 = December; to = last day, month 1).
+  const SEASONAL = [{ id: 'scarf-xmas', from: [12, 1], to: [1, 5] }];
 
   // slots: drawing order, back to front. 'scene' goes behind Atlas; the rest on top of him (and his hat).
   const SLOTS = ['scene', 'body', 'back', 'neck', 'ears', 'eyes', 'paw'];
@@ -55,7 +65,16 @@ window.ROPA = (function () {
   const art = (it) => ART[it.id] || [];
   const drawn = (it) => art(it).includes('loose');
   const src = (it) => `assets/ropa/${it.id}.png`;
-  const buyable = (it) => !!it && !it.soon && (drawn(it) || PREVIEW);
+  const buyable = (it) => !!it && !it.soon && (drawn(it) || seeAll);
+  // shown in the shop: drawn, or already his (bought before), or everything with the test switch on
+  const visible = (db, it) => !!it && (seeAll || drawn(it) || state(db).owned.includes(it.id));
+  function isNew(it, now) { const d = it && NEW[it.id]; if (!d) return false; const t = (now || new Date()).getTime() - new Date(d + 'T00:00:00').getTime(); return t >= 0 && t < NEW_DAYS * 864e5; }
+  // the seasonal item for this date (only if it can be shown); md = month * 100 + day, the season may cross New Year
+  function seasonal(db, now) {
+    const d = now || new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
+    const s = SEASONAL.find((x) => { const a = x.from[0] * 100 + x.from[1], b = x.to[0] * 100 + x.to[1]; return a <= b ? md >= a && md <= b : md >= a || md <= b; });
+    const it = s && get(s.id); return it && visible(db, it) ? it : null;
+  }
   const isScarf = (id) => /^scarf-/.test(id) && !!(get(id) || {}).color;
 
   // ---------- per-player state (in the player's saved data) ----------
@@ -116,6 +135,14 @@ window.ROPA = (function () {
     if (p === 'anyscarf') return state(db).owned.some(isScarf);
     return owns(db, p);
   }
+  // a piece of a set can be shown in the shop: hats with their picture, clothes that are visible, any scarf if one is
+  function pieceVisible(db, p) {
+    if (p.startsWith('hat:')) { const h = HT.get(p.slice(4)); return !!h && (seeAll || (!h.later && !!HT.src(h)) || hatOwned(db, h.id)); }
+    if (p === 'anyscarf') return seeAll || ITEMS.some((it) => isScarf(it.id) && visible(db, it));
+    return visible(db, get(p));
+  }
+  // "1 of 3": pieces he has of the set, out of all its pieces (also the ones not drawn yet)
+  function setProgress(db, setId) { const st = getSet(setId); return st ? { have: st.pieces.filter((p) => pieceOwned(db, p)).length, of: st.pieces.length } : null; }
   function setComplete(db, setId) { const st = getSet(setId); return !!st && !st.row && st.pieces.every((p) => pieceOwned(db, p)); }
   // put on every piece of a set (the hat too); for "any scarf" the one he is wearing, or the first he owns
   function wearSet(db, setId) {
@@ -176,6 +203,6 @@ window.ROPA = (function () {
     return `<span class="rpic ph ${cls || ''}"><em>${nm}</em></span>`;
   }
 
-  return { REWARD, ART, CHUCHE_ART, PREVIEW, SLOTS, ITEMS, SETS, HIDDEN_BY, get, getSet, drawn, buyable, src, isScarf, sweets, state, add, hadProgress, welcome, reward,
+  return { REWARD, ART, CHUCHE_ART, PREVIEW_OK, get PREVIEW() { return seeAll; }, get seeAll() { return seeAll; }, setSeeAll, NEW, SEASONAL, visible, isNew, seasonal, pieceVisible, setProgress, SLOTS, ITEMS, SETS, HIDDEN_BY, get, getSet, drawn, buyable, src, isScarf, sweets, state, add, hadProgress, welcome, reward,
     owns, give, take, canBuy, buy, wear, takeOff, wearing, pieceOwned, setComplete, wearSet, setsOf, newSets, goal, setGoal, takeCards, layers, dog, pic };
 })();
