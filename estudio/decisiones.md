@@ -139,3 +139,4 @@ Una línea por decisión nueva: `- AAAA-MM-DD: decisión (dónde se aplica)`.
 - 2026-12-05: palabra para «llevar» en Maths: **exchange**, en sumas y restas; **decidido por el designer por delegación de Gabriel** (§2, ficha D-20261205-columnas).
 - 2026-12-05: orden de desarrollo: **primero D-20261205-columnas (Maths), después D-20261205-carta**; decidido por el designer por delegación de Gabriel (tablero).
 - 2026-12-05: en vez de bufandas de 8 colores, **bufandas de países**; Gabriel ya ha pasado las imágenes al artista.
+- 2026-12-05: bufandas de países por idioma: Argentina y España en castellano; Francia solo en francés; Cataluña solo en catalán. La bufanda de Navidad, este mes cuando lo indique el designer. Estrella del rock y Biblioteca tienen bufanda propia (la dibuja Gabriel).
