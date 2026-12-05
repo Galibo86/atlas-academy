@@ -42,7 +42,7 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 - 2026-12-04: bicornios de color (8 poses, videos), Francés solo con bicornios, galletas, pestaña Ropa y teclado de verdad en `main`.
 
 ## Preguntas para Gabriel
-- **Bufandas de países: contestado (2026-12-05).** Argentina y España en castellano; Francia solo en francés; Cataluña solo en catalán; Navidad este mes cuando lo indique el designer. Estrella del rock y Biblioteca: bufanda propia que dibuja Gabriel. → Designer: encajarlas en la economía (¿premio por etapa del idioma o compra con galletas solo en ese idioma?) y abrir los pedidos; después, desarrollo cambia las bufandas roja y azul del código.
+- **Bufandas de países: contestado (2026-12-05).** Argentina y España en castellano; Francia solo en francés; Cataluña solo en catalán; Navidad este mes cuando lo indique el designer. Estrella del rock y Biblioteca: bufanda propia, **ya dibujada por Gabriel** (2026-12-05). → Designer: encajarlas en la economía (¿premio por etapa del idioma o compra con galletas solo en ese idioma?) y abrir los pedidos; después, desarrollo cambia las bufandas roja y azul del código.
 Contesta debajo de cada pregunta con `→ Gabriel: …`.
 
 1. **«Ya la armé, la voy a dejar»: ¿qué corona?** A) La **Corona de Reyes**: ya tienes el dibujo y lo dejas en `AI-Studio/referencias/ejemplos/` (entonces el artista empieza ya). B) La corona **`crown`** (la dorada de los gorros): la dejas aparcada (entonces la quito de la cola). *(Mientras, `crown` está en la cola, la última.)*
