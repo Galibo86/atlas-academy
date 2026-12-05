@@ -123,6 +123,10 @@
   // a stage was completed: the next hat in the order (shown on the celebration screen)
   function earnHat() { if (LE.player()) { HT.stageCompleted(LE.db); LE.save(); } }
   // sweets for a finished session (every language): lesson 2 (3 if all perfect), practice 1, stage +5, star +10
+  // «¡Nuevo!» on the Ropa tab and on the wardrobe buttons while a new item is in the shop and not bought yet
+  // (Gabriel, 2026-12-05: to catch Feli's eye). It goes away by itself after NEW_DAYS or once he buys it.
+  const ropaNew = () => !!LE.player() && RO.ITEMS.some((it) => RO.visible(LE.db, it) && RO.isNew(it) && !RO.owns(LE.db, it.id));
+  const newBadge = () => (ropaNew() ? `<span class="rnew tabnew">${esc(SL().newTag)}</span>` : '');
   function earnSweets(r) { if (!LE.player()) return null; const out = RO.reward(LE.db, r); LE.save(); return out; }
   // "+3 sweets" tile next to Exercises / Perfect, and the extra rows for stage / level / French big bag
   const sweetTile = (n) => (n ? `<div class="tile stile"><span class="lbl">${esc(SL().sweets)}</span><span class="big orange">${CHU()}+${n}</span></div>` : '');
@@ -133,7 +137,7 @@
     tab = wardTab = tab || wardTab; redraw = () => wardrobe(back, tab);
     const x = HL(), sx = SL(), s = HT.state(LE.db), lang = document.documentElement.lang;
     const c = RO.sweets(LE.db); c.shown = c.n; LE.save();          // spent or not: in the wardrobe the counter is just the number
-    const tabs = `<div class="wtabs" role="tablist"><button class="wtab${tab === 'hats' ? ' on' : ''}" data-tab="hats" role="tab">${esc(sx.hats)}</button><button class="wtab${tab === 'ropa' ? ' on' : ''}" data-tab="ropa" role="tab">${esc(sx.clothes)}</button></div>`;
+    const tabs = `<div class="wtabs" role="tablist"><button class="wtab${tab === 'hats' ? ' on' : ''}" data-tab="hats" role="tab">${esc(sx.hats)}</button><button class="wtab${tab === 'ropa' ? ' on' : ''}" data-tab="ropa" role="tab">${esc(sx.clothes)}${newBadge()}</button></div>`;
     const head = `<div class="head"><button class="back" id="back" aria-label="Back">${BACK}</button><h1>${esc(x.wardrobe)}</h1></div>${tabs}
       <div class="pill sweets wsweets">${CHU()}<b>${c.n}</b></div>${dogHTML('wdog', true, true)}`;
     if (tab === 'ropa') {
@@ -486,7 +490,7 @@
       <div class="topbar"><button class="back" id="back" aria-label="Back">${BACK}</button>
         <div class="mtitle"><div>${esc(t.level)}</div><small>${esc(t.numbers)}</small></div>
         ${LE.player() ? sweetsPill(RO.sweets(LE.db).shown) : ''}
-        ${LE.player() ? `<button class="pill wardpill" id="ward">${HANGER}${esc(HX[lang].open)}</button>` : ''}
+        ${LE.player() ? `<button class="pill wardpill" id="ward">${HANGER}${esc(HX[lang].open)}${newBadge()}</button>` : ''}
         <button class="pill" id="change"><span class="lc">${lang.toUpperCase()}</span>${esc(t.change)}</button>
         <div class="pill star" role="img" aria-label="${esc(st.finalDone ? t.starDone : t.starTodo)}">${starSvg(st.finalDone ? 4 : st.stagesDone)}<span>${esc(st.finalDone ? t.starDone : t.starTodo)}</span></div></div>
       ${paws}${stages}${nodes}
@@ -876,7 +880,7 @@
       <p class="sub">${esc(t.langName)}</p>
       <div class="cards">${cards.join('')}</div>
       <p class="sub soon">${esc(x.soon)}</p>
-      ${LE.player() ? `<button class="pill wardbtn" id="ward">${HANGER}${esc(HX[lang].open)}</button>${sweetsPill(RO.sweets(LE.db).shown).replace('pill sweets', 'pill sweets lsweets')}` : ''}
+      ${LE.player() ? `<button class="pill wardbtn" id="ward">${HANGER}${esc(HX[lang].open)}${newBadge()}</button>${sweetsPill(RO.sweets(LE.db).shown).replace('pill sweets', 'pill sweets lsweets')}` : ''}
       ${atlasHTML('curious', 'corner', 'Atlas lying down, curious')}</section>`;
     $('back').onclick = language; backHome = () => levels(lang); redraw = backHome; if ($('ward')) $('ward').onclick = () => wardrobe(backHome); flySweets();
     view.querySelectorAll('.lv').forEach((b) => (b.onclick = () => (b.dataset.id === 'numbers' ? map(lang) : tmap(lang, b.dataset.id))));
@@ -914,7 +918,7 @@
       <div class="topbar"><button class="back" id="back" aria-label="Back">${BACK}</button>
         <div class="mtitle"><div>${esc(lv.title)}</div><small>${esc(lv.sub)}</small></div>
         ${LE.player() ? sweetsPill(RO.sweets(LE.db).shown) : ''}
-        ${LE.player() ? `<button class="pill wardpill" id="ward">${HANGER}${esc(HX[lang].open)}</button>` : ''}
+        ${LE.player() ? `<button class="pill wardpill" id="ward">${HANGER}${esc(HX[lang].open)}${newBadge()}</button>` : ''}
         <button class="pill" id="change"><span class="lc">${lang.toUpperCase()}</span>${esc(t.change)}</button>
         <div class="pill star" role="img">${starSvg(st.finalDone ? 4 : 0)}<span>${esc(st.finalDone ? x.star : x.finalTitle)}</span></div></div>
       ${paws}${stages}${nodes}<span class="stg final" style="left:46px;top:450px">${esc(x.finalTitle)}</span>${card}

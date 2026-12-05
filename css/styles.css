@@ -353,6 +353,8 @@ h1{margin:0}
 .rslot.lock .rpic.sil img{filter:brightness(0);opacity:.22}
 .rslot.buy{cursor:pointer}
 .rnew{position:absolute;top:-14px;right:-8px;z-index:2;background:#E8414F;color:#fff;font:800 13px/1 Nunito,sans-serif;letter-spacing:.03em;padding:6px 10px 5px;border-radius:99px;box-shadow:0 3px 0 #B52C38;transform:rotate(4deg);white-space:nowrap}
+.wtab,.wardpill{position:relative}.rnew.tabnew{top:-12px;right:-14px;font-size:12px;padding:5px 8px 4px;animation:newpulse 1.6s ease-in-out infinite}
+@keyframes newpulse{0%,100%{transform:rotate(6deg) scale(1)}50%{transform:rotate(6deg) scale(1.12)}}
 .rnew.inline{position:static;transform:rotate(-3deg);font-size:16px;align-self:center}
 .rprog{font:800 17px/1 Nunito,sans-serif;color:var(--muted);background:#E9EFF9;border-radius:99px;padding:6px 12px}.rprog.done{background:#DDF3E6;color:var(--green-d)}
 .rempty{font:800 28px/1 'Baloo 2',sans-serif;color:var(--muted);text-align:center;margin-top:120px}
