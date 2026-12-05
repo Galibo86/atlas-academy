@@ -2,6 +2,11 @@
 
 Para Gabriel y para el artista. Las especificaciones exactas (rutas y tamaños) están en cada pedido de `estudio/pedidos/`; aquí está **cómo pedirlas a un generador de imágenes** (Gemini u otro).
 
+## Quién hace qué (lo que pidió el artista el 2026-12-04)
+- **Gabriel** genera en Gemini/ChatGPT **solo el dibujo nuevo** de cada prenda o gorro (prompt A) y lo guarda en `AI-Studio/referencias/ejemplos/`.
+- **El artista** lo recorta, limpia el contorno, mide y lo coloca en Atlas en todas las poses, y saca las capas y los videos. Para la ropa tiene que aprender a medir cuello y cuerpo (hoy solo mide la cabeza): lo hará al llegar los primeros dibujos.
+- El prompt B (Atlas con la prenda) **no hace falta** con este flujo; queda solo como plan B si el artista no consigue colocar una prenda.
+
 ## Qué hay que hacer por cada prenda
 
 | # | Imagen | Para qué | Fase |
@@ -60,6 +65,8 @@ Same canvas size as the attached image.
 | `book` | magenta | an open hardback book with a blue cover and white pages | an open blue book held between the dog's front paws, in front of the chest |
 | `earmuffs` | magenta | fluffy white earmuffs with a light blue headband | fluffy white earmuffs with a light blue headband over the dog's ears; the ears stay visible around them |
 | `rocketpack` | magenta | a cartoon rocket backpack, silver with red fins and two small orange flames at the bottom | a silver rocket backpack with red fins on the dog's back, straps over the shoulders, two small orange flames at the bottom |
+
+| `reyes` (gorro) | magenta | a tall ornate Three Kings' crown (Spanish Reyes Magos style), gold with red velvet lining showing inside, coloured jewels (red, green, blue) and points topped with small balls, clearly different from a simple king's crown | — (el artista la coloca) |
 
 Colores de bufanda (8, se sueltan poco a poco): red, orange, yellow, green, light blue, blue, purple, pink.
 
