@@ -14,7 +14,7 @@ window.HATS = (function () {
     { id: 'astro', later: true, name: { en: 'Space helmet', es: 'Casco de astronauta', ca: 'Casc d’astronauta' }, x: 51, y: 45, w: 98, r: 6 },
     // seasonal gifts: given on the date, kept forever
     { id: 'santa', season: 'christmas', name: { en: 'Santa hat', es: 'Gorro de Papá Noel', ca: 'Barret de Pare Noel' }, x: 55, y: 17.5, w: 64, r: 12 },
-    { id: 'reyes', season: 'reyes', img: null, name: { en: 'Three Kings crown', es: 'Corona de Reyes', ca: 'Corona de Reis' }, x: 56, y: 15, w: 44, r: 12 },
+    { id: 'reyes', season: 'reyes', name: { en: 'Three Kings crown', es: 'Corona de Reyes', ca: 'Corona de Reis', fr: 'Couronne des Rois' }, x: 56, y: 15, w: 44, r: 12 },
     // prize for finishing French level 1 (only French gives bicornes)
     { id: 'bicorne', prize: 'fr', name: { en: 'Bicorne', es: 'Bicornio', ca: 'Bicorn', fr: 'Bicorne' }, x: 55, y: 17, w: 68, r: 12 },
     // birthday present: only for the player whose birthday it is (see BIRTHDAYS)
@@ -46,7 +46,7 @@ window.HATS = (function () {
   // (assets/atlas-<pose>.png, size in SIZE) on a bigger canvas: MX px more on each side and MY px more on top,
   // with Atlas in exactly the same place. Video stills and videos only grow on top (no side margin).
   // When a pose/hat pair is missing, Atlas is shown without the hat.
-  const ALL = ['santa', 'bicorne', 'chef', 'party', 'pirate', 'tophat', 'viking', 'party-blue'].concat(Object.keys(COLORS).map((c) => `bicorne-${c}`));
+  const ALL = ['santa', 'reyes', 'bicorne', 'chef', 'party', 'pirate', 'tophat', 'viking', 'party-blue'].concat(Object.keys(COLORS).map((c) => `bicorne-${c}`));
   const POSED = { sitting: ALL, happy: ALL, curious: ALL, worried: ALL, sad: ALL, verysad: ALL, celebrate: ALL, bone: ALL,
     restStart: ALL, restEnd: ALL, celebStart: ALL, sadStart: ALL };
   const VIDEOS = { rest: ALL, celebrate: ALL, sad: ALL };
