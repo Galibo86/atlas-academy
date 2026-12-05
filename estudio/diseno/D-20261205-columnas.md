@@ -3,7 +3,7 @@ id: D-20261205-columnas
 titulo: Add & subtract in columns (sumas y restas en columna, con problemas)
 idioma: en (Maths se trabaja en inglés en clase; vive en el mapa de Inglés)
 origen: deberes 2026-12-05 (ficha de Maths, como ejemplo de destreza y dificultad; ningún ejercicio copiado)
-estado: en-desarrollo
+estado: en-staging
 ---
 
 ## Objetivo de aprendizaje
@@ -172,3 +172,4 @@ Ninguno. La cuadrícula, el teclado de cifras y el tachado son interfaz (HTML/CS
 - 2026-12-05 designer: propuesta inicial a partir de la hoja de Maths del 2026-12-05 (contenido nuevo; todas las cuentas comprobadas).
 - 2026-12-05 Gabriel (chat): «apruébalo». Maths va **en el mapa de Inglés**; números en palabras: **un Bonus por lección** («sí»); cómo lo llaman en clase (exchange / carry / borrow): «no sé» → que lo decida el designer; orden entre Maths y English: «que decida el game designer». **Ficha aprobada.**
 - 2026-12-05 designer: por delegación de Gabriel, **exchange** en sumas y restas (pista de la llevada olvidada cambiada a «10 ones make 1 ten. Don’t forget to exchange!»; etapa 1 renombrada «Adding with exchanges») y **esta ficha va primero** para desarrollo. Añadido dónde vive en el mapa de Inglés. Lista para desarrollo.
+- 2026-12-05 dev: **en `staging`** con todo su alcance (4 etapas, Bonus en palabras, final). Decisiones de desarrollo a confirmar por Gabriel: en «Two steps» no se elige la operación (la ficha no lo pide; en «Solve it» y en la final sí); «Two steps» tiene 5 problemas (solo hay 5 de dos pasos); las cifras se tocan, no se arrastran; Bonus perdido = se sigue sin repetir (como en Números); al colocar una suma vale cualquier orden de sumandos, en la resta el mayor arriba («The bigger number goes on top.»); en «Step by step» también se comprueba el exchange y la llevada vacía cuenta como 0; 4 huesos para todo un problema de dos pasos (elegir, dos cuentas y frase), 3 en los de uno; etiquetas cortas en el mapa (Adding, One exchange, Two exchanges, Problems); palabras clave de los problemas sin ejemplo en la ficha escritas por desarrollo («‘more’ means add», «‘go back’ means take away», «‘stop working’ means take away», «‘get off’/‘get on’»…).

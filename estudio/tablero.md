@@ -9,8 +9,7 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 
 ### Por hacer (por prioridad)
 **Desarrollo**
-1. **[D-20261205-columnas](diseno/D-20261205-columnas.md)** · Maths en columna (mapa de Inglés) · prioridad **alta** · *la primera*.
-2. [D-20261205-carta](diseno/D-20261205-carta.md) · carta de los pingüinos · prioridad media.
+1. [D-20261205-carta](diseno/D-20261205-carta.md) · carta de los pingüinos · prioridad media.
 
 Integración de assets (va antes que las fichas, por el kanban: Reyes y Navidad pasan delante):
 - **Corona de Reyes** ([P-20261203-01](pedidos/P-20261203-01-reyes.md)): `revisado`, 16 archivos en `assets/`. Integrar (id `reyes` en `js/hats.js`) en cuanto Gabriel dé el OK; se puede preparar en `staging` ya.
@@ -35,6 +34,7 @@ Integración de assets (va antes que las fichas, por el kanban: Reyes y Navidad 
 - [P-20261204-01-navidad-f1](pedidos/P-20261204-01-navidad-f1.md) · artista · `en-curso`: **bufanda entregada y revisada (lista para integrar)**; falta el **abrigo** de Papá Noel, en iteración con Gabriel.
 
 ### Revisado / en staging
+- [D-20261205-columnas](diseno/D-20261205-columnas.md) · Maths en columna · **`en-staging`**: pruébalo y da el OK (8 decisiones de desarrollo a confirmar en su Hilo).
 - [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) · Corona de Reyes (dibujo, 8 poses, 3 videos, 4 fotos) · **`revisado`**: pasa el primer filtro; espera tu OK.
 - Bufanda navideña (`assets/ropa/`) · **bufanda revisada, lista para integrar**; espera tu OK formal (ya la viste sobre Atlas sentado).
 - [D-20261203-ropa](diseno/D-20261203-ropa.md) · ropa y galletas · `en-staging` (lo que no depende de dibujos ya está en `main`; faltan los dibujos de la ropa).
@@ -59,7 +59,7 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`.
 ## Fichas de diseño
 | ficha | idioma | estado | prioridad | nota |
 |---|---|---|---|---|
-| [D-20261205-columnas](diseno/D-20261205-columnas.md) | en (Maths, mapa de Inglés) | aprobada | **alta: 1.ª** | sumas y restas de 3 cifras en columna con *exchange* (etapa 3: dos seguidas) + problemas con frase de solución; Bonus «en palabras»; cuadrícula 100\|10\|1 y teclado de cifras nuevos; sin assets. **Lista para desarrollo.** |
+| [D-20261205-columnas](diseno/D-20261205-columnas.md) | en (Maths, mapa de Inglés) | **en-staging** | **alta: 1.ª** | sumas y restas de 3 cifras en columna con *exchange* (etapa 3: dos seguidas) + problemas con frase de solución; Bonus «en palabras»; cuadrícula 100\|10\|1 y teclado de cifras nuevos; sin assets. **Lista para desarrollo.** |
 | [D-20261205-carta](diseno/D-20261205-carta.md) | en | aprobada | media: 2.ª | carta de Christmas Jumper Day y el pingüino Pebble: partes de la carta, elegir, contestar, carta de respuesta; solo minúsculas; sin assets |
 | [D-20261203-ropa](diseno/D-20261203-ropa.md) | todos (premio) | en-staging | — | ropa por ranuras y sets + galletas; faltan los dibujos de la ropa |
 
@@ -89,6 +89,7 @@ Para aprobar: cambia `revisado` → `aprobado` en el pedido, o escribe `→ Gabr
 Ver `devolver/LEEME.md`. A 5 de diciembre: nada (Reyes y la bufanda pasan el primer filtro) (`devolver/` está vacío; la chistera de colores volvió corregida y está arriba, esperando tu OK).
 
 ## Desarrollo
+- 2026-12-05 tarde [dev] (ronda automática): **en `staging` para probar: Maths en columna** ([D-20261205-columnas](diseno/D-20261205-columnas.md)). Inglés → «Add & subtract in columns». Cuadrícula 100|10|1 con teclado de cifras (también el de verdad), *exchange* tocando la cifra de arriba en las restas, pistas de Atlas según el error, 4 etapas + Bonus «en palabras» al final de cada lección + etapa final. Para saltar: PRUEBA → Inglés → «Add & subtract in columns» → etapa y lección → «Jugar ya». Probado con Playwright (las 4 etapas, errores y pistas, Bonus, final con estrella, y lo básico: portada, Números, Comparatives, Hiato, Francés, armario), cero errores de consola. 8 decisiones de desarrollo a confirmar (Hilo de la ficha). Sin assets nuevos que integrar: Reyes y bufanda ya están en `main`; abrigo y gafas aún no entregados. Siguiente ronda: la carta (D-20261205-carta).
 - 2026-12-05 13:10 [dev]: **todo `staging` a `main`** (pedido de Gabriel): tienda nueva, bufanda navideña a la venta y Corona de Reyes. `main` = `staging`.
 - 2026-12-05 12:35 [dev]: **en `staging` para probar**: tienda nueva del armario (dibujos reales, «¡Nuevo!» 21 días, bufanda de Navidad destacada del 1-12 al 5-1, Atlas se prueba la prenda, progreso de conjuntos, lo que no tiene dibujo no se ve; en PRUEBA «Ver todo»), **bufanda navideña** a la venta (40) y **Corona de Reyes** con todas sus poses y videos. 5 decisiones de desarrollo a confirmar por Gabriel (chat del 2026-12-05).
 - 2026-12-05 [dev]: **en `main`** (pedido de Gabriel: «todo a producción»): teclado QWERTY español (Ñ junto a la L en castellano) y la galleta dibujada. `staging` = `main`. No se pasa la rama `atlas-sin-foto` (era la lista de trabajo de las 56 fotos con gorro, ya hechas) ni la chistera de colores (espera tu OK y un uso).
