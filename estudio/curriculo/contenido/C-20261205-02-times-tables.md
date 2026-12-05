@@ -3,8 +3,8 @@ id: C-20261205-02-times-tables
 idioma: en
 curriculo: Year 3 · Multiplication and division · «recall and use multiplication and division facts for the 3, 4 and 8 multiplication tables» y problemas (National Curriculum in England, Mathematics)
 prioridad: alta
-estado: para-designer
-ficha:
+estado: en-ficha
+ficha: ../../diseno/D-20261205-times-tables.md
 ---
 
 ## Objetivo
@@ -59,3 +59,4 @@ Mecánica: se ve la operación y se escribe el resultado (teclado de cifras de M
 
 ## Hilo
 - 2026-12-05 especialista: nota escrita a partir del mapa curricular (prioridad 3 de la cola).
+- 2026-12-05 designer: ficha [D-20261205-times-tables](../../diseno/D-20261205-times-tables.md) en `propuesta`, con el contenido de esta nota sin cambios. Espera tu OK educativo; si hay preguntas para ti, están en la ficha.
