@@ -1,6 +1,6 @@
 # Tablero del estudio
 
-Última ronda del designer: 2026-12-05 (respuestas de Gabriel aplicadas: fichas de Maths y carta aprobadas, Maths va primero, *exchange*, tablero en kanban; astronauta, gorra, corona `crown` y gafas fase 1 pasan a `pendiente`)
+Última ronda del designer: 2026-12-05 (primer filtro: Corona de Reyes `revisado`; bufanda navideña revisada, lista para integrar; el abrigo sigue en curso)
 
 ## Cómo funciona la cola (kanban, Gabriel 2026-12-05)
 Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a que se acabe lo anterior. **Desarrollo y el artista cogen siempre lo de más arriba en «Por hacer» que puedan hacer.** Nada pasa por delante de la Corona de Reyes ni del set de Navidad fase 1: si llega su dibujo, se hacen primero.
@@ -12,6 +12,10 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 1. **[D-20261205-columnas](diseno/D-20261205-columnas.md)** · Maths en columna (mapa de Inglés) · prioridad **alta** · *la primera*.
 2. [D-20261205-carta](diseno/D-20261205-carta.md) · carta de los pingüinos · prioridad media.
 
+Integración de assets (va antes que las fichas, por el kanban: Reyes y Navidad pasan delante):
+- **Corona de Reyes** ([P-20261203-01](pedidos/P-20261203-01-reyes.md)): `revisado`, 16 archivos en `assets/`. Integrar (id `reyes` en `js/hats.js`) en cuanto Gabriel dé el OK; se puede preparar en `staging` ya.
+- **Bufanda navideña** (`assets/ropa/scarf-xmas.png` + capa `atlas-sitting-scarf-xmas.png`, [P-20261204-01](pedidos/P-20261204-01-navidad-f1.md)): **bufanda revisada, lista para integrar** (dar de alta en `js/ropa.js`); no esperar al abrigo.
+
 **Artista** (los que no esperan a nadie; Reyes y Navidad fase 1 van antes en cuanto lleguen sus dibujos)
 1. [P-20261203-04-astronauta](pedidos/P-20261203-04-astronauta.md) · casco `astro` · media · dibujo ya hecho.
 2. [P-20261203-02-gorra](pedidos/P-20261203-02-gorra.md) · gorra `cap` · baja · dibujo ya hecho.
@@ -20,19 +24,19 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 
 ### Esperando a Gabriel
 **Un dibujo tuyo** (Gemini/ChatGPT → `AI-Studio/referencias/ejemplos/`; ver `estudio/prompts-ropa.md`). En cuanto llegue, el artista lo hace con esta prioridad:
-1. [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) · Corona de Reyes (regalo del 6 de enero) · **alta** · `pendiente`.
-2. [P-20261204-01-navidad-f1](pedidos/P-20261204-01-navidad-f1.md) · bufanda navideña + abrigo, fase 1 · **alta** · `pendiente`.
-3. [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) · gafas de sol, de leer y de estrellas, fase 1 · media · `pendiente`.
+1. [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) · gafas de sol, de leer y de estrellas, fase 1 · media · `pendiente`.
 
 **Una respuesta tuya**
 - [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md) · Navidad, las otras 11 poses · alta · `borrador` (pregunta 2).
 
-**Tu OK** (ver «Esperando OK de Gabriel», abajo): galleta (`P-20261204-02`, ya en `main`) y chistera de colores (B8).
+**Tu OK** (ver «Esperando OK de Gabriel», abajo): **Corona de Reyes** (`revisado`), **bufanda navideña**, galleta (`P-20261204-02`, ya en `main`) y chistera de colores (B8).
 
 ### En curso
-- (nada: ningún pedido en `en-curso`, ninguna ficha en `en-desarrollo`)
+- [P-20261204-01-navidad-f1](pedidos/P-20261204-01-navidad-f1.md) · artista · `en-curso`: **bufanda entregada y revisada (lista para integrar)**; falta el **abrigo** de Papá Noel, en iteración con Gabriel.
 
 ### Revisado / en staging
+- [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) · Corona de Reyes (dibujo, 8 poses, 3 videos, 4 fotos) · **`revisado`**: pasa el primer filtro; espera tu OK.
+- Bufanda navideña (`assets/ropa/`) · **bufanda revisada, lista para integrar**; espera tu OK formal (ya la viste sobre Atlas sentado).
 - [D-20261203-ropa](diseno/D-20261203-ropa.md) · ropa y galletas · `en-staging` (lo que no depende de dibujos ya está en `main`; faltan los dibujos de la ropa).
 - [P-20261204-02-chuche](pedidos/P-20261204-02-chuche.md) · galleta `assets/ui/galleta.png` · `revisado`; ya está en `main` con tu «todo a producción».
 - Chistera de colores (B8) · pasa el primer filtro; sin uso decidido.
@@ -45,7 +49,7 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 - **Bufandas de países: contestado (2026-12-05).** Argentina y España en castellano; Francia solo en francés; Cataluña solo en catalán; Navidad este mes cuando lo indique el designer. Estrella del rock y Biblioteca: bufanda propia, **ya dibujada por Gabriel** (2026-12-05). → Designer: encajarlas en la economía (¿premio por etapa del idioma o compra con galletas solo en ese idioma?) y abrir los pedidos; después, desarrollo cambia las bufandas roja y azul del código.
 Contesta debajo de cada pregunta con `→ Gabriel: …`.
 
-1. **«Ya la armé, la voy a dejar»: ¿qué corona?** A) La **Corona de Reyes**: ya tienes el dibujo y lo dejas en `AI-Studio/referencias/ejemplos/` (entonces el artista empieza ya). B) La corona **`crown`** (la dorada de los gorros): la dejas aparcada (entonces la quito de la cola). *(Mientras, `crown` está en la cola, la última.)*
+1. *(Resuelta por los hechos: el artista usó tu dibujo para la Corona de Reyes, ya entregada. La `crown` dorada sigue en la cola, la última; si la quieres aparcar, dilo.)* **«Ya la armé, la voy a dejar»: ¿qué corona?** A) La **Corona de Reyes**: ya tienes el dibujo y lo dejas en `AI-Studio/referencias/ejemplos/` (entonces el artista empieza ya). B) La corona **`crown`** (la dorada de los gorros): la dejas aparcada (entonces la quito de la cola). *(Mientras, `crown` está en la cola, la última.)*
 2. **Set de Navidad, fase 2 (las otras 11 poses) → [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md)**, en `borrador`. Te lo explicamos en el chat: fase 1 = Atlas con la ropa en el armario, las tarjetas y la portada; fase 2 = también en los ejercicios. ¿Cuándo entra?
    - **A)** Justo después de la fase 1, para que Atlas lleve la ropa de Navidad en todo el juego estas fiestas.
    - **B)** Más tarde, como «más ropa», detrás del astronauta.
@@ -64,8 +68,8 @@ Por qué Maths primero (designer, por delegación de Gabriel): trabaja lo que a 
 ## Pedidos al artista
 | orden | pedido | para | prioridad | estado | columna |
 |---|---|---|---|---|---|
-| 1 | [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) | Corona de Reyes (6 de enero) | alta | pendiente | esperando tu dibujo |
-| 2 | [P-20261204-01-navidad-f1](pedidos/P-20261204-01-navidad-f1.md) | D-20261203-ropa: bufanda navideña + abrigo, fase 1 | alta | pendiente | esperando tu dibujo |
+| 1 | [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) | Corona de Reyes (6 de enero) | alta | **revisado** | esperando tu OK; desarrollo puede prepararla |
+| 2 | [P-20261204-01-navidad-f1](pedidos/P-20261204-01-navidad-f1.md) | D-20261203-ropa: bufanda navideña + abrigo, fase 1 | alta | en-curso | bufanda revisada, lista para integrar; abrigo en iteración |
 | 3 | [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md) | D-20261203-ropa: Navidad, fase 2 (11 poses) | alta | borrador | esperando tu respuesta (pregunta 2) y la fase 1 |
 | 4 | [P-20261203-04-astronauta](pedidos/P-20261203-04-astronauta.md) | gorro `astro` | media | **pendiente** | por hacer (el artista puede empezar ya) |
 | 5 | [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) | D-20261203-ropa: gafas, fase 1 | media | **pendiente** | esperando tu dibujo |
@@ -76,11 +80,13 @@ Por qué Maths primero (designer, por delegación de Gabriel): trabaja lo que a 
 
 ## Esperando OK de Gabriel
 Para aprobar: cambia `revisado` → `aprobado` en el pedido, o escribe `→ Gabriel: OK` / `→ Gabriel: devolver, <motivo>` debajo.
+- **Corona de Reyes** ([P-20261203-01](pedidos/P-20261203-01-reyes.md)): 16/16 técnico; Atlas idéntico al original; corona por encima de las cejas en las 8 poses y pegada a la cabeza en los 3 videos; se distingue bien de `crown.png`. Tres cosas que mirar tú (no bloquean): el terciopelo rojo asoma poco; es más ancha que `crown.png`, no más alta; y tiene más brillo y volumen que el trazo plano de `santa.png`, con contorno marrón oscuro en vez de negro.
+- **Bufanda navideña** (`assets/ropa/scarf-xmas.png` y la capa): pasa; montada sobre Atlas sentado sin gorro y con Papá Noel, vikingo y Reyes, queda en el cuello sin pisar nada. Detalle menor: los extremos suben por los hombros como dos «cuernos».
 - **Galleta** `assets/ui/galleta.png` ([P-20261204-02](pedidos/P-20261204-02-chuche.md)): pasa el primer filtro y ya está en `main` (con tu «todo a producción» del 2026-12-05). Si te vale, escribe `→ Gabriel: OK` y la doy por aprobada.
 - **Chistera de colores** (8 colores: `assets/hats/tophat-<color>.png` y `assets/atlas-sitting-tophat-<color>.png`, backlog B8): el artista la rehizo; ahora el contorno es continuo (visto ampliado) y los colores son tan vivos como los del bicornio aprobado. Si das el OK, ¿para qué se usa? Hoy no tiene uso decidido (igual que los colores de fiesta, pirata y Papá Noel, B9).
 
 ## Devuelto al artista
-Ver `devolver/LEEME.md`. A 4 de diciembre: nada (`devolver/` está vacío; la chistera de colores volvió corregida y está arriba, esperando tu OK).
+Ver `devolver/LEEME.md`. A 5 de diciembre: nada (Reyes y la bufanda pasan el primer filtro) (`devolver/` está vacío; la chistera de colores volvió corregida y está arriba, esperando tu OK).
 
 ## Desarrollo
 - 2026-12-05 [dev]: **en `main`** (pedido de Gabriel: «todo a producción»): teclado QWERTY español (Ñ junto a la L en castellano) y la galleta dibujada. `staging` = `main`. No se pasa la rama `atlas-sin-foto` (era la lista de trabajo de las 56 fotos con gorro, ya hechas) ni la chistera de colores (espera tu OK y un uso).
