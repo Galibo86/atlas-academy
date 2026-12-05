@@ -1,6 +1,6 @@
 # Tablero del estudio
 
-Última ronda del designer: 2026-12-05 tarde (sin novedades: ninguna entrega nueva, sin deberes nuevos y preguntas 1, 2 y 3 aún sin respuesta)
+Última ronda del designer: 2026-12-05 noche (encargo de Gabriel: 2 fichas nuevas a partir de los deberes del 2026-12-05; preguntas 1, 2 y 3 aún sin respuesta)
 
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`.
@@ -10,6 +10,17 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`.
    - **A)** Justo después de la fase 1 (antes del astronauta), para que Atlas lleve la ropa de Navidad en todo el juego estas fiestas.
    - **B)** En su sitio de «más ropa», detrás del astronauta (en diciembre la ropa de Navidad se vería solo en el armario, las tarjetas y la portada).
 3. **Dibujos que te pide el artista (bloquean la cola).** La Corona de Reyes ([P-20261203-01](pedidos/P-20261203-01-reyes.md)) y la bufanda + abrigo de Navidad ([P-20261204-01](pedidos/P-20261204-01-navidad-f1.md)) necesitan un **dibujo nuevo** hecho por ti en Gemini/ChatGPT y guardado en `AI-Studio/referencias/ejemplos/`: el artista coloca y limpia, pero no dibuja ilustraciones con volumen. Para Reyes (6 de enero) va justo de tiempo. ¿Puedes generarlos? (Contesta con `→ Gabriel: hecho` cuando estén.)
+4. **Ficha [D-20261205-columnas](diseno/D-20261205-columnas.md) (Maths: sumas y restas en columna + problemas).** Cuentas nuevas; la etapa 3 entera es para dos llevadas seguidas en la resta, lo que le cuesta a Feli. Sin assets.
+   - 4a. **¿Dónde va?** A) en el mapa de Inglés, junto a Comparatives (*recomendado*) · B) asignatura nueva «Maths» en la portada.
+   - 4b. **¿El número en palabras?** A) solo cifras · B) un Bonus por lección: «Write 324 in words» (*recomendado*) · C) todos los resultados también en palabras.
+   - 4c. **¿Cómo lo llaman en clase?** A) *exchange* · B) *borrow* / *carry* · C) otra (dímela).
+   - 4d. ¿Aprobada? (`propuesta` → `aprobada`, o dime qué cambiar.)
+5. **Ficha [D-20261205-carta](diseno/D-20261205-carta.md) (English: carta nueva, Christmas Jumper Day y el pingüino Pebble).** Partes de la carta → elegir → contestar → escribir la carta de respuesta. Sin assets.
+   - 5a. **La carta:** A) me vale · B) otro tema (¿cuál?).
+   - 5b. **Mayúsculas y puntos:** A) solo palabras en minúscula; nombres y frases enteras se eligen (*recomendado*, sale ya) · B) añadir tecla de mayúscula y puntuación ya (más trabajo; hoy en el backlog, B18).
+   - 5c. ¿Aprobada?
+6. **¿Cuál primero?** A) Maths (lo que le cuesta ahora) · B) English · C) las dos a la vez.
+7. **Catalán:** la tercera hoja del 5 de diciembre no se lee. Si mandas otra foto (sin nombres), sale de ahí el primer nivel de Catalán por temas (backlog B22).
 
 ## Desarrollo
 - 2026-12-04 noche [dev] (ronda automática): **en `staging` para probar**: la galleta dibujada (`assets/ui/galleta.png`, P-20261204-02) sustituye al 🍪 en el contador, los precios de la ropa, la casilla de fin de lección, la bolsa de bienvenida y la lluvia de galletas. Para verla: PRUEBA → «+10 galletas», mapa y Armario → Ropa. Si das el OK al dibujo, pasa a `main` contigo; si no, se vuelve al 🍪 con una línea (`CHUCHE_ART`). La chistera de colores no se integra: aún sin OK ni uso decidido. Probado con Playwright, sin errores de consola. `staging` = `main` + esto.
@@ -38,6 +49,8 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`.
 | ficha | idioma | estado | nota |
 |---|---|---|---|
 | [D-20261203-ropa](diseno/D-20261203-ropa.md) | todos (premio) | en-staging | ropa por ranuras y sets + chuches: en `staging` para que Gabriel la pruebe; faltan los dibujos (P-20261204-01/02) |
+| [D-20261205-columnas](diseno/D-20261205-columnas.md) | en (Maths) | propuesta | sumas y restas de 3 cifras en columna con llevadas (etapa 3: dos llevadas seguidas) + problemas de 1 y 2 operaciones con frase de solución; cuadrícula 100\|10\|1 y teclado de cifras nuevos; sin assets (preguntas 4 y 6) |
+| [D-20261205-carta](diseno/D-20261205-carta.md) | en | propuesta | carta nueva (Christmas Jumper Day, pingüino Pebble): partes de la carta, cloze con elección, respuestas escritas y carta de respuesta; sin assets (preguntas 5 y 6) |
 
 ## Pedidos al artista
 | pedido | para | prioridad | estado |
