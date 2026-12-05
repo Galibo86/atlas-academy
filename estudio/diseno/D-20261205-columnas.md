@@ -3,7 +3,7 @@ id: D-20261205-columnas
 titulo: Add & subtract in columns (sumas y restas en columna, con problemas)
 idioma: en (Maths se trabaja en inglés en clase)
 origen: deberes 2026-12-05 (ficha de Maths, como ejemplo de destreza y dificultad; ningún ejercicio copiado)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -166,3 +166,4 @@ Ninguno. La cuadrícula, el teclado de cifras y el tachado son interfaz (HTML/CS
 ## Hilo
 - 2026-12-05 Gabriel (chat): «Para que armemos más niveles. Tómalos de ejemplo, no para que copies y repitas lo mismo.»
 - 2026-12-05 designer: propuesta inicial a partir de la hoja de Maths del 2026-12-05 (contenido nuevo; todas las cuentas comprobadas).
+- 2026-12-05 Gabriel (chat): «apruébalo». Maths va **en el mapa de Inglés**; números en palabras: **un Bonus por lección** («sí»); cómo lo llaman en clase (exchange / carry / borrow): «no sé» → que lo decida el designer; orden entre Maths y English: «que decida el game designer». **Ficha aprobada.**

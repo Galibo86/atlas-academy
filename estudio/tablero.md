@@ -2,6 +2,11 @@
 
 Última ronda del designer: 2026-12-05 (ronda automática, sin novedades: ninguna entrega, ninguna respuesta tuya; las preguntas 1-7 siguen abiertas)
 
+## Respuestas de Gabriel del 2026-12-05 (chat, apuntadas por dev; el designer las ordena)
+- Fichas **D-20261205-columnas** y **D-20261205-carta: aprobadas** («apruébalo»). Maths en el mapa de Inglés · Bonus de número en palabras por lección · exchange/carry/borrow: «no sé» (decide el designer) · pingüinos: sí · solo minúsculas: sí · cuál primero: «que decida el game designer».
+- Corona (`crown`) en la cola: «ya la armé, la voy a dejar; también puede trabajar a modo kanban: tiene sus prioridades, pero si entran cosas las pueden trabajar».
+- Navidad fase 2: Gabriel pregunta qué es la fase 2 (se le explica en el chat); sigue abierta.
+
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`.
 
