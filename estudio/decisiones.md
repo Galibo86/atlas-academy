@@ -28,7 +28,7 @@
 
 ## 2. Para quién y para qué
 
-- Feli, 8 años, 3.º de primaria (Year 3) en un colegio británico en España. En la app se le llama **«Feli»** («Well done, Feli!»).
+- Feli, 8 años, **Year 3 en EIS Barcelona** (confirmado por Gabriel el 2026-12-05); 3.º de primaria en el sistema español. En la app se le llama **«Feli»** («Well done, Feli!»).
 - Objetivo central: **escribir bien**. Reconocer y elegir son pasos de apoyo hacia escribir.
 - El contenido crece **al ritmo del cole**: cada viernes Feli trae deberes y de ahí sale el contenido nuevo.
 - Libros de Feli (fuente del contenido): *Superletras* (castellano), *Superlletres* (catalán), *Cambridge Primary Mathematics Workbook Stage 3*, *Cambridge Global English Workbook 4*, *CLIC CLAC 1* (francés).
@@ -37,8 +37,10 @@
 
 ## 3. Cómo se trabaja
 
-- **Primero maqueta/diseño, luego código.** Nada se programa sin aprobación explícita de Gabriel.
-- Todo cambio se prueba primero en `staging`; solo pasa a `main` (Feli) cuando Gabriel lo ha visto.
+- **Primero maqueta/diseño, luego código.** Nada se programa sin aprobación explícita.
+- **Contenido educativo delegado (2026-12-05)**: «Tú haz los contenidos proactivos, yo no participo en nada, tú confirmas autónomo todo; yo, si veo algo, te lo diré sobre lo que está en prod.» El **especialista educativo** (`.claude/agents/especialista-educativo.md`) decide qué se aprende y en qué orden (`estudio/curriculo/`), da el **OK educativo** a las fichas de contenido en lugar de Gabriel y decide qué nivel de contenido pasa a `main`. Arte, gorros, ropa, galletas y economía de premios **siguen siendo de Gabriel**.
+- **Preguntas a Gabriel (2026-12-05)**: cualquier pregunta que tenga que responder se le pasa **copiada entera** en el resumen, con el enlace a donde contestar (el tablero), nunca solo «mira el tablero».
+- Todo cambio se prueba primero en `staging`. Pasa a `main` (Feli) cuando Gabriel lo ha visto, salvo los niveles de contenido que el especialista marca `lista-para-main`: esos los publica desarrollo sin esperar a Gabriel (2026-12-05).
 - Cada elemento del backlog dice qué assets necesita, para pedirlos al artista.
 - Imágenes y videos los hace el agente artista (AI-Studio, Claude Code en el ordenador de Gabriel). El designer hace el primer filtro; **el OK artístico final es siempre de Gabriel**. Lo rechazado va a `devolver/`.
 - Las variantes de color de los gorros se sueltan **poco a poco**, no todas a la vez.
@@ -141,3 +143,6 @@ Una línea por decisión nueva: `- AAAA-MM-DD: decisión (dónde se aplica)`.
 - 2026-12-05: en vez de bufandas de 8 colores, **bufandas de países**; Gabriel ya ha pasado las imágenes al artista.
 - 2026-12-05: bufandas de países por idioma: Argentina y España en castellano; Francia solo en francés; Cataluña solo en catalán. La bufanda de Navidad, este mes cuando lo indique el designer. Estrella del rock y Biblioteca tienen bufanda propia (la dibuja Gabriel).
 - 2026-12-05: OK de Gabriel a la **bufanda navideña** («queda linda»; las puntas por los hombros le valen). Aprobada (§9; pedido P-20261204-01, el abrigo sigue en curso).
+- 2026-12-05: Feli está en **Year 3 en EIS Barcelona** (§2).
+- 2026-12-05: **contenido educativo delegado en el especialista educativo**: notas de contenido, OK educativo de fichas y paso a `main` de niveles de contenido (`lista-para-main`); Gabriel revisa en producción. Arte y premios siguen en Gabriel (§3).
+- 2026-12-05: toda pregunta para Gabriel va copiada entera en el resumen y con el enlace a donde contestar (§3).

@@ -8,6 +8,7 @@ Nadie se habla en directo: cada parte lee y escribe aquí, y el historial de git
 | **Gabriel** | Dueño del producto | Deberes de Feli, aprobaciones, respuestas a preguntas |
 | **Game designer** | Agente `.claude/agents/game-designer.md`, corre solo cada 5 horas | Fichas de nivel, pedidos de assets, revisiones, tablero |
 | **Artista** | Agente AI-Studio (Claude Code en el ordenador de Gabriel) | Estado y notas de sus pedidos; los assets van a `assets/` |
+| **Especialista educativo** | Agente `.claude/agents/especialista-educativo.md`, corre solo una vez al día (y Claude en el chat del Proyecto) | Mapa curricular y notas de contenido en `curriculo/`; OK educativo de las fichas de contenido; decide qué nivel de contenido pasa a `main` |
 | **Desarrollo** | Agente `.claude/agents/desarrollo.md`, corre solo cada 5 horas (y Claude en el chat del Proyecto) | Estado de las fichas que programa; código solo en `staging` |
 
 ## Carpetas
@@ -21,6 +22,8 @@ estudio/
   ARTISTA.md          instrucciones para el agente artista
   revisar_assets.py   comprobación técnica de imágenes y videos
   deberes/AAAA-MM-DD/ fotos o notas de los deberes de Feli (las sube Gabriel)
+  curriculo/mapa.md   temario de Feli por idioma y cola de prioridades (especialista)
+  curriculo/contenido/ notas de contenido: qué se aprende, con todas sus palabras (especialista → designer)
   diseno/             fichas de nivel (una por nivel o cambio)
   pedidos/            pedidos de assets (uno por tanda)
 devolver/             assets que no pasan la revisión (convención que ya existía)
@@ -30,7 +33,14 @@ devolver/             assets que no pasan la revisión (convención que ya exist
 
 **Fichas de diseño** (`estudio/diseno/*.md`, campo `estado:`)
 
-`propuesta` → `aprobada` (Gabriel) o `cambios` (Gabriel pide cambios; el designer la rehace y la vuelve a poner en `propuesta`) → `en-desarrollo` (desarrollo) → `en-staging` (lista para que Gabriel la pruebe) → `publicada` (Gabriel dio el OK y está en la versión de Feli).
+`propuesta` → `aprobada` o `cambios` (el designer la rehace y la vuelve a poner en `propuesta`) → `en-desarrollo` (desarrollo) → `en-staging` → `lista-para-main` (solo fichas de contenido, la pone el especialista tras jugarla) → `publicada` (está en la versión de Feli).
+
+**Quién aprueba qué (desde el 2026-12-05):**
+- **Contenido educativo** (qué se aprende, palabras, frases, cuentas, pistas, progresión): el **especialista educativo**, por delegación de Gabriel. Él revisa después, en producción.
+- **Arte, gorros, ropa, galletas, economía de premios**: **Gabriel**, como siempre.
+- Una ficha con las dos cosas: el especialista aprueba el contenido y la parte de premios o assets espera a Gabriel en el tablero.
+
+**Preguntas a Gabriel**: en «Preguntas para Gabriel» del tablero, y además **copiadas enteras** en el resumen de quien la hace, con el enlace https://github.com/Galibo86/atlas-academy/blob/assets/estudio/tablero.md. Cada pregunta dice qué se hará si no contesta.
 
 **Pedidos de assets** (`estudio/pedidos/*.md`, campo `estado:`)
 
@@ -55,7 +65,7 @@ devolver/             assets que no pasan la revisión (convención que ya exist
 ## Reglas para todos
 
 - En cada archivo, el **Hilo** es la conversación: una línea por mensaje, con fecha y quién habla. No se borra lo de otros.
-- Commits con prefijo de quien los hace: `[designer]`, `[artista]`, `[gabriel]`, `[dev]`.
+- Commits con prefijo de quien los hace: `[designer]`, `[artista]`, `[gabriel]`, `[dev]`, `[educacion]`.
 - Siempre `git pull --rebase` antes de empezar y antes de hacer push. Commits pequeños.
 - Los assets aprobados no se sobrescriben sin un pedido nuevo.
-- El código de la app (`js/`, `css/`, `index.html`) y las ramas `main`/`staging` son solo de desarrollo.
+- El código de la app (`js/`, `css/`, `index.html`) y las ramas `main`/`staging` son solo de desarrollo. A `main` desarrollo solo sube lo que Gabriel pide o las fichas en `lista-para-main`.

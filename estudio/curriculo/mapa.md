@@ -1,0 +1,88 @@
+# Mapa curricular de Feli
+
+> Lo mantiene el **especialista educativo** (`.claude/agents/especialista-educativo.md`). El designer lo lee antes de diseñar.
+> Feli: **Year 3 en EIS Barcelona** (Gabriel, 2026-12-05); 3.º de primaria en el sistema español (Cataluña, ciclo medio).
+> Versión para leer con calma: el doc «Atlas Academy · Plan de contenidos educativos de Feli (3.º)» (https://claude.ai/artifact/WKF7D4MMNAdZbYueuwy9UW).
+
+Última revisión: 2026-12-05.
+
+## Cola de prioridades (lo siguiente que entra)
+
+| # | Idioma | Contenido | Por qué | Nota de contenido | Estado |
+|---|---|---|---|---|---|
+| 1 | en | Corregir pistas de Maths en columna (D-20261205-columnas) | «‘more’ means add» enseña un atajo falso | en el Hilo de la ficha | cambios |
+| 2 | en | Números en palabras hasta 1000 | Objetivo oficial de Year 3; la app solo llega a 20 | C-20261205-01-numbers-1000 | para-designer |
+| 3 | en | Tablas del 3, 4 y 8 (escribir resultados y problemas) | Siguiente bloque de Year 3 tras sumas y restas | C-20261205-02-times-tables | para-designer |
+| 4 | en | Spelling: prefijos (dis-, mis-, un-, re-, pre-) | Apéndice 1 de spelling, Year 3/4 | C-20261205-03-prefixes | para-designer |
+| 5 | es | Acentuación: sílaba tónica, agudas, llanas, esdrújulas | 2.º y 3.er trimestre de *Superletras 3*; sigue al hiato | (siguiente ronda) | — |
+| 6 | es | *c/qu/z* y *g/gu/gü* | 2.º trimestre de *Superletras 3* | (siguiente) | — |
+| 7 | ca | Números hasta 100 en palabras (*vint-i-u*, *trenta-cinc*) | Continuación de Números 1–20; guiones del IEC | (siguiente) | — |
+| 8 | fr | «J'aime, je n'aime pas»: comida, juguetes, transporte, siempre con artículo | Unidades 2 y 3 de *CLIC CLAC 1* | (siguiente) | — |
+| 9 | en | Gramática Year 3: *a/an*, conjunciones (when, because, so), present perfect | Apéndice 2 de gramática | (siguiente) | — |
+| 10 | it | Italiano nivel 1 «Ciao!» | Opcional; solo cuando Francés nivel 4 esté asentado | (más adelante) | aparcado |
+
+## Inglés · Maths (Year 3, currículo de Inglaterra)
+
+Fuente: https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study · orden habitual: White Rose Maths.
+
+| Bloque | Qué debe saber en julio | Trimestre habitual | En la app |
+|---|---|---|---|
+| Valor posicional | Leer y escribir hasta 1000 en cifras y palabras; comparar, ordenar; 10/100 más o menos | 1.º | Números 1–20 (`main`) |
+| Sumas y restas | Mental con centenas/decenas/unidades; columna hasta 3 cifras; estimar y comprobar | 1.º | Columnas (`staging`) |
+| Multiplicar y dividir | Tablas del 3, 4 y 8; 2 cifras × 1 cifra; problemas | 1.º–2.º | — |
+| Fracciones | Décimos; fracción de un grupo; equivalentes; sumar/restar mismo denominador | 2.º–3.º | — |
+| Longitud y perímetro | m, cm, mm; perímetro | 2.º | — |
+| Masa y capacidad | kg/g, l/ml | 2.º | — |
+| Dinero | Sumar, restar, cambio | 2.º–3.º | — |
+| La hora | Reloj de agujas, romanos I–XII, 12/24 h, días del mes | 3.º | — |
+| Figuras y datos | Ángulos rectos, paralelas/perpendiculares; barras y pictogramas | 3.º | — |
+
+## Inglés · English (Year 3)
+
+Fuentes: programa de English (gov.uk) y apéndices 1 (spelling) y 2 (gramática): https://assets.publishing.service.gov.uk/media/5a7de93840f0b62305b7f8ee/PRIMARY_national_curriculum_-_English_220714.pdf
+
+| Área | Qué entra | En la app |
+|---|---|---|
+| Spelling: reglas | Prefijos (dis-, mis-, in-/il-/im-/ir-, re-, sub-, inter-, super-, anti-, auto-); sufijos -ly, -ous, -ation, -tion/-sion/-ssion/-cian; /ʌ/ escrito *ou*; *y* interior (gym, myth); *ch* = /k/ (chorus) y /ʃ/ (chef); *-gue*, *-que*; *sc* (science) | — |
+| Spelling: lista oficial | 100 palabras de Year 3/4 (accident, address, believe, calendar, different, February, favourite, library…) | — |
+| Homófonos | accept/except, peace/piece, weather/whether, meet/meat… | — |
+| Gramática Year 3 | *a/an*; familias de palabras; prefijos para formar sustantivos; conjunciones/adverbios/preposiciones de tiempo, lugar y causa; párrafos y títulos; present perfect; comillas del estilo directo | — |
+| Lectura | Deducir sentimientos y motivos; buscar información; resumir | Carta (aprobada) |
+| Escritura | Párrafos, partes de una carta, mayúsculas y puntos | Carta (aprobada); B18, B19 |
+| Comparativos | Del libro de ESL (*Global English 4*), no del currículo inglés | `main`; no ampliar |
+
+## Castellano (3.º, *Superletras 3*)
+
+Fuente: muestra de Tekman con la tabla de contenidos; Decret 175/2022 (annex 2), ciclo medio.
+
+| Trimestre | Gramática | Ortografía | En la app |
+|---|---|---|---|
+| 1.º | Orden alfabético; sílaba y sílaba tónica; sustantivo | *bl/br*, *mp/mb*; coma y punto; *-d/-z/-y*; *r/rr*; ¿? ¡! | Hiato o diptongo (`main`) |
+| 2.º | Adjetivo; verbo (infinitivo, presente/pasado/futuro); artículo | *c/qu/z*; *ha/a*; *-aba*; *g/gu/gü*; agudas; *-ger/-gir* | — |
+| 3.º | Pronombres; concordancia; sujeto y predicado; irregulares | Llanas y esdrújulas; *ge/gi/je/ji*; *hie/hue* | — |
+
+Pendiente de confirmar con el índice real: el hiato no sale en la muestra pública.
+
+## Catalán (3.º, *Superlletres 3*)
+
+Sin índice público ni deberes legibles todavía. Mientras: números hasta 100 con guiones; *s/ss*, *c/ç*, *z*, *g/j*; apóstrofo (*l'*, *d'*). Decret 175/2022: ortografía básica, puntuación, concordancia. En la app: Números 1–20.
+
+## Francés (A1, *CLIC CLAC 1*)
+
+| Unidad | Contenido | En la app |
+|---|---|---|
+| 0 | Alfabeto, deletrear, órdenes de clase | Parte de «Salutations» |
+| 1 | Saludos, edad, 1–10, colores, familia; *s'appeler*, *avoir*; *mon/ma*; *le/la/l'* | Cubierto (falta el género) |
+| 2 | Juguetes, material, asignaturas, días; *un/une*; *être* + adjetivo; *aimer* | Escuela y días |
+| 3 | Transporte, comida; *aller à*, *prendre*; *j'adore/je déteste*; *ne… pas*; *il y a* | — |
+
+Regla para todos los niveles de francés: la palabra se escribe **con su artículo**.
+
+## Italiano (opcional, A1)
+
+6 niveles: 1 Ciao! · 2 Numeri 0–20 e colori · 3 Famiglia e animali · 4 A scuola · 5 Cibo e gusti · 6 Giorni, mesi e tempo. Trampas: *ch/ci*, dobles consonantes, *gli/gn*, acento final. Empieza cuando Francés nivel 4 esté asentado. Lectura extra con Gabriel: Fabulang A1 (no es para niños).
+
+## Pasar de curso
+
+- Parte española: de 3.º a 4.º se pasa automáticamente (LOMLOE); solo se repite al final de ciclo. En 4.º hay evaluación de diagnóstico.
+- Parte británica: sin examen oficial en Year 3; cuenta llegar a julio con los objetivos del año.

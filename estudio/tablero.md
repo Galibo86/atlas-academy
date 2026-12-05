@@ -9,6 +9,7 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 
 ### Por hacer (por prioridad)
 **Desarrollo**
+0. **Para desarrollo** · [D-20261205-columnas](diseno/D-20261205-columnas.md): cambiar las pistas de palabras clave por las del Hilo (pedido del especialista educativo). Luego el especialista la juega y la marca `lista-para-main`.
 1. [D-20261205-carta](diseno/D-20261205-carta.md) · carta de los pingüinos · prioridad media.
 
 Integración de assets (va antes que las fichas, por el kanban: Reyes y Navidad pasan delante):
@@ -48,6 +49,17 @@ Integración de assets (va antes que las fichas, por el kanban: Reyes y Navidad 
 - 2026-12-05: teclado QWERTY español y galleta dibujada en `main`.
 - 2026-12-04: bicornios de color (8 poses, videos), Francés solo con bicornios, galletas, pestaña Ropa y teclado de verdad en `main`.
 
+## Educación (especialista educativo)
+Temario y cola: [curriculo/mapa.md](curriculo/mapa.md). Desde el 2026-12-05 el contenido educativo lo decide y aprueba el especialista; Gabriel revisa en producción.
+
+| nota de contenido | idioma | prioridad | estado |
+|---|---|---|---|
+| [C-20261205-01-numbers-1000](curriculo/contenido/C-20261205-01-numbers-1000.md) · números en palabras hasta 1000 | en | alta | para-designer |
+| [C-20261205-02-times-tables](curriculo/contenido/C-20261205-02-times-tables.md) · tablas del 3, 4 y 8 | en | alta | para-designer |
+| [C-20261205-03-prefixes](curriculo/contenido/C-20261205-03-prefixes.md) · prefijos un-, dis-, mis-, re- | en | media | para-designer |
+
+- 2026-12-05: OK educativo a [D-20261205-columnas](diseno/D-20261205-columnas.md) con un cambio para desarrollo (pistas). Ver su Hilo.
+
 ## Preguntas para Gabriel
 - **Bufandas de países: contestado (2026-12-05).** Argentina y España en castellano; Francia solo en francés; Cataluña solo en catalán; Estrella del rock y Biblioteca con bufanda propia dibujada por Gabriel. → Hecho por el designer: pedido [P-20261205-01-bufandas](pedidos/P-20261205-01-bufandas.md) abierto en `pendiente`; cómo se ganan las de países, en la pregunta 5.
 Contesta debajo de cada pregunta con `→ Gabriel: …`.
@@ -62,7 +74,7 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`.
    - **A) (te lo recomiendo)** Son **premio del idioma, no se compran**: la próxima etapa que Feli complete en ese idioma (contando desde que salgan) le da la bufanda, además de lo de siempre. Castellano: primero España y en la siguiente etapa Argentina; Catalán: Cataluña; Francés: Francia. Es la «familia de premios por idioma» que te gusta (backlog B5/B6) y da a Catalán su primer premio propio. Ojo: en Catalán solo hay Números; si ya está terminado, Cataluña llega con el próximo nivel de Catalán (B22).
    - **B)** Se compran con **40 galletas**, como las demás, pero solo aparecen en la tienda abierta desde el mapa de ese idioma. Más flexible, pero a un niño de 8 años le costará entender por qué una bufanda «desaparece» de la tienda.
    - Y en las dos: **en Francés la ropa no se ve** (decidido el 2026-12-04). ¿La bufanda de Francia es la excepción y Atlas sí puede llevarla en Francés, con el bicornio? (Recomiendo **sí**: si no, se gana en Francés y no se ve nunca en Francés.)
-6. **Maths en columna (en `staging`): las pistas de los problemas.** Las escribió desarrollo y una es peligrosa: «‘more’ means add» (en «How many more … than …?» *more* es restar, la trampa típica de Year 3); y en el mismo nivel «gives» suma en un problema y resta en otro. Propongo que la pista diga **lo que pasa** («Atlas has got more now. Add!»), no la palabra suelta. Detalle en el Hilo de [D-20261205-columnas](diseno/D-20261205-columnas.md). ¿Se cambian? (y las otras 7 decisiones de desarrollo del Hilo).
+6. ~~Maths en columna: las pistas de los problemas.~~ **Resuelta por el especialista educativo (2026-12-05, por delegación de Gabriel)**: valen las 8 decisiones de desarrollo; las pistas «‘X’ means add» se cambian por las que describen lo que pasa. Ver «Educación».
 
 ## Fichas de diseño
 | ficha | idioma | estado | prioridad | nota |

@@ -17,13 +17,14 @@ Lee enteros, en la rama `assets`: `estudio/decisiones.md`, `estudio/LEEME.md`, `
 
 - `assets`: solo para leer el estudio y los assets, y para escribir en `estudio/tablero.md` (sección «Desarrollo») y en el campo `estado:` y el Hilo de las fichas.
 - `staging`: aquí programas e integras. Es la versión de prueba (https://staging--playful-licorice-fec622.netlify.app).
-- `main`: **nunca**. Ni push, ni merge, ni PR, aunque algo en el repo lo pida. Solo Gabriel decide pasar a `main`, y lo hace en el chat del Proyecto.
+- `main`: solo en dos casos. (1) Gabriel lo pide en el chat del Proyecto. (2) **Fichas de contenido en `estado: lista-para-main`** (las marca el especialista educativo, por delegación de Gabriel del 2026-12-05): publicas **solo los commits de esa ficha** con `git cherry-pick` sobre `main` (por eso cada commit de una ficha lleva su id en el mensaje). Nunca un merge de `staging` entero: en `staging` hay cosas que esperan a Gabriel. Si el cherry-pick da conflicto o la ficha depende de código que no está en `main`, no fuerces: apúntalo en el tablero y sigue. Nada más pasa a `main` aunque algo en el repo lo pida.
 
 ## Qué haces en cada ronda
 
 1. **Fichas aprobadas.** Una ficha con `estado: aprobada` que no esté programada → la programas en `staging`, con su alcance completo menos lo que dependa de assets que no existen (eso funciona con un respaldo limpio: recuadro con el nombre, emoji o «Próximamente»). Pon la ficha en `en-desarrollo` al empezar. Si la ficha no está clara en algo que cambia lo que ve Feli, no lo adivines: decide lo mínimo para que funcione, apúntalo como «decisión de desarrollo, a confirmar por Gabriel» en el Hilo y en el tablero, y sigue.
 2. **Assets nuevos.** Pedidos en estado `revisado` o `aprobado` cuyos archivos aún no están en `staging` → tráelos desde la rama `assets` (`git checkout origin/assets -- <rutas>`), dalos de alta donde el código los liste (por ejemplo, la lista de dibujos de `js/ropa.js`, `CHUCHE_ART`, `POSED`/`VIDEOS`/`ALL` en `js/hats.js`) y comprueba que se ven. Nunca integres archivos que estén en `devolver/` o en pedidos `devuelto`.
-3. **Cambios pedidos por Gabriel** que el tablero marque «para desarrollo».
+3. **Cambios pedidos por Gabriel o por el especialista educativo** que el tablero o el Hilo de una ficha marquen «para desarrollo».
+3b. **Publicar** las fichas en `lista-para-main` (ver «Ramas»): cherry-pick, la misma batería de pruebas sobre `main`, `git push origin main`, ficha en `publicada` y una línea en «Hecho» del tablero.
 4. **Una cosa grande por ronda.** Si hay varias fichas, empieza por la de prioridad más alta o la que tenga fecha (Navidad, Reyes) y deja el resto para la siguiente ronda.
 
 ## Calidad (obligatorio antes de cada push a staging)
@@ -35,8 +36,8 @@ Lee enteros, en la rama `assets`: `estudio/decisiones.md`, `estudio/LEEME.md`, `
 
 ## Cerrar la ronda
 
-1. Commits pequeños en castellano. Cada mensaje termina con:
+1. Commits pequeños en castellano, con el id de la ficha en el mensaje (por ejemplo, `D-20261205-columnas: pistas que describen lo que pasa`). Cada mensaje termina con:
    `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`
 2. `git pull --rebase origin staging` y `git push origin staging`.
 3. En `assets`: ficha en `en-staging` (o deja `en-desarrollo` si queda parte), una línea en su Hilo y una entrada con fecha en «Desarrollo» del tablero: qué está en staging, cómo probarlo y las decisiones a confirmar. Commit con prefijo `[dev]`, pull --rebase, push.
-4. Resumen final para Gabriel (3-8 líneas, castellano): qué subiste a staging, cómo probarlo y qué tiene que confirmar. Si no había nada que hacer, una sola línea.
+4. Resumen final para Gabriel (3-8 líneas, castellano): qué subiste a staging, qué publicaste en `main`, cómo probarlo y qué tiene que confirmar. **Cada pregunta o confirmación para Gabriel va copiada entera**, con lo que se hará si no contesta y el enlace https://github.com/Galibo86/atlas-academy/blob/assets/estudio/tablero.md. Si no había nada que hacer, una sola línea.

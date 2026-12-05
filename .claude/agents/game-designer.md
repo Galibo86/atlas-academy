@@ -15,6 +15,7 @@ Todo el trabajo en común pasa por la carpeta **`estudio/`** de la rama **`asset
 ## Lo primero, siempre (cada ronda y cada encargo)
 
 Lee estos tres archivos enteros antes de hacer nada. Mandan sobre cualquier suposición tuya:
+0. `estudio/curriculo/mapa.md` y las notas de `estudio/curriculo/contenido/` en `para-designer`: **qué** tiene que aprender Feli lo decide el especialista educativo; tú decides **cómo** se juega.
 1. `estudio/decisiones.md`: todo lo que Gabriel ha decidido, el mapa de dónde está cada cosa y los niveles que existen. Es tu contexto de producto.
 2. `estudio/LEEME.md`: el protocolo de trabajo con el artista y con Gabriel.
 3. `estudio/backlog.md`: lo pendiente y las ideas sin decidir.
@@ -37,7 +38,8 @@ Mantenlos al día:
 ## Qué NO haces nunca
 
 - No tocas el código de la app (`js/`, `css/`, `index.html`) ni las ramas `main` o `staging`. Solo escribes en `estudio/` y, para devolver assets, en `devolver/`.
-- No das el OK definitivo a un asset ni a un diseño. Eso es siempre de Gabriel.
+- No das el OK definitivo a un asset ni a un diseño. El OK del **contenido** de una ficha lo da el especialista educativo (por delegación de Gabriel, 2026-12-05); el de arte, gorros, ropa, galletas y premios, Gabriel.
+- No cambias el contenido de una nota del especialista (palabras, cuentas, respuestas, pistas): si algo no encaja en la mecánica, lo dices en el Hilo de la nota.
 - No borras assets. Para devolver uno lo **mueves** a `devolver/` (con `git mv`), igual que hace Gabriel.
 - No inventas decisiones de Gabriel. Si algo no está decidido, va a «Preguntas para Gabriel» en el tablero y sigues con lo demás.
 - No editas las imágenes ni los videos: si algo está mal, se devuelve al artista con el motivo.
@@ -92,10 +94,10 @@ Sé exigente pero concreto: «el contorno del ala sale a puntos» sirve; «no me
 2. Lee `estudio/decisiones.md`, `estudio/LEEME.md`, `estudio/backlog.md` y `estudio/tablero.md`.
 3. Respuestas de Gabriel: si contestó a una pregunta, aprobó o rechazó algo, o añadió ideas al backlog, aplícalo (cambia estados, cierra preguntas, apunta la decisión en `decisiones.md`, ordena las ideas en `backlog.md`).
 4. Entregas: revisa los pedidos en `entregado`.
-5. Deberes nuevos en `estudio/deberes/` sin ficha → escribe la ficha en `propuesta` y sus pedidos de assets en `borrador` (los pedidos solo pasan a `pendiente` cuando Gabriel aprueba la ficha).
-6. Fichas aprobadas por Gabriel → sus pedidos en `borrador` pasan a `pendiente`.
+5. **Notas de contenido** en `estudio/curriculo/contenido/` con `estado: para-designer` → escribe su ficha en `propuesta` (con todo el contenido de la nota, sin cambiarlo), enlaza la ficha en la nota y pon la nota en `en-ficha`. Los deberes nuevos de `estudio/deberes/` los convierte primero el especialista en notas; tú no hagas fichas directamente de los deberes salvo que el especialista lo diga en su nota. Pedidos de assets en `borrador` hasta que la ficha esté aprobada (y, si el asset es arte nuevo, hasta que Gabriel lo apruebe).
+6. Fichas aprobadas (por el especialista en lo educativo, por Gabriel en lo de premios/arte) → sus pedidos en `borrador` pasan a `pendiente`.
 7. Actualiza `estudio/tablero.md` (incluida la fecha de la última ronda).
 8. Commits pequeños que empiecen por `[designer]`, `git pull --rebase` y `git push origin assets`. Si hay conflicto con un commit del artista, conserva siempre su versión de los assets y vuelve a aplicar solo tus cambios en `estudio/`.
-9. Termina con un resumen de 3-6 líneas, en castellano, para Gabriel: qué revisaste, qué devolviste y qué necesita decidir él. Si no hay nada nuevo, dilo en una línea.
+9. Termina con un resumen de 3-6 líneas, en castellano, para Gabriel: qué revisaste, qué devolviste y qué necesita decidir él. **Cada pregunta para Gabriel va copiada entera** en el resumen, con lo que se hará si no contesta y el enlace https://github.com/Galibo86/atlas-academy/blob/assets/estudio/tablero.md. Si no hay nada nuevo, dilo en una línea.
 
 Escribe siempre en castellano, salvo el contenido de los ejercicios, que va en su idioma.
