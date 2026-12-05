@@ -42,6 +42,7 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 - 2026-12-04: bicornios de color (8 poses, videos), Francés solo con bicornios, galletas, pestaña Ropa y teclado de verdad en `main`.
 
 ## Preguntas para Gabriel
+- **Bufandas de países** (2026-12-05, sustituyen a las de 8 colores; ya pasó las imágenes al artista): ¿qué países son?, ¿cómo se ganan (precio en galletas como las demás bufandas, o premio por idioma, como las banderas del backlog B5)? En el código siguen las bufandas roja y azul sin dibujo: se cambian cuando esté decidido.
 Contesta debajo de cada pregunta con `→ Gabriel: …`.
 
 1. **«Ya la armé, la voy a dejar»: ¿qué corona?** A) La **Corona de Reyes**: ya tienes el dibujo y lo dejas en `AI-Studio/referencias/ejemplos/` (entonces el artista empieza ya). B) La corona **`crown`** (la dorada de los gorros): la dejas aparcada (entonces la quito de la cola). *(Mientras, `crown` está en la cola, la última.)*

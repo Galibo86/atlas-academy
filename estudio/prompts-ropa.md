@@ -55,7 +55,7 @@ Same canvas size as the attached image.
 | `scarf-xmas` | magenta | a knitted Christmas scarf in red and green with small white snowflakes, loosely looped, both ends hanging down with short fringes | a knitted red and green Christmas scarf with small white snowflakes, wrapped once around the dog's neck, both ends hanging down the chest with short fringes |
 | `santacoat` | magenta | a red Santa Claus coat with fluffy white fur trim on the collar, cuffs and bottom edge, black belt with a gold buckle, same red as a classic Santa hat | a red Santa Claus coat with fluffy white fur trim on the collar, cuffs and bottom edge and a black belt with a gold buckle, covering the dog's chest, back and upper front legs; paws, head and ears stay uncovered |
 | `scarf-stripes` | magenta | a knitted scarf with wide red and white horizontal stripes, short fringes | a knitted scarf with wide red and white stripes wrapped around the dog's neck, ends hanging down the chest |
-| `scarf-<color>` | magenta (verde croma para pink y purple) | a plain knitted [COLOUR] scarf with a simple rib texture and short fringes | a plain knitted [COLOUR] scarf wrapped around the dog's neck, ends hanging down the chest |
+| `scarf-<país>` | magenta (verde croma si la bandera lleva magenta o rosa) | a knitted football-style scarf in the colours of the [COUNTRY] flag, with the flag pattern, short fringes | a knitted [COUNTRY] flag scarf wrapped around the dog's neck, ends hanging down the chest |
 | `sunglasses` | magenta | cartoon black sunglasses with round dark lenses and a white shine on each lens | cartoon black sunglasses with dark lenses sitting on the dog's eyes and snout, eyes hidden behind the lenses |
 | `readglasses` | magenta | cartoon round reading glasses with thin brown frames and clear lenses | round reading glasses with thin brown frames and clear lenses on the dog's snout, eyes visible through the lenses |
 | `starglasses` | verde croma | cartoon rock star glasses with two big star-shaped pink frames | rock star glasses with big star-shaped pink frames on the dog's eyes |
@@ -68,7 +68,7 @@ Same canvas size as the attached image.
 
 | `reyes` (gorro) | magenta | a tall ornate Three Kings' crown (Spanish Reyes Magos style), gold with red velvet lining showing inside, coloured jewels (red, green, blue) and points topped with small balls, clearly different from a simple king's crown | — (el artista la coloca) |
 
-Colores de bufanda (8, se sueltan poco a poco): red, orange, yellow, green, light blue, blue, purple, pink.
+Bufandas de países (decisión del 2026-12-05; sustituyen a las de 8 colores): Gabriel ya ha pasado las imágenes al artista.
 
 ## Comprobaciones antes de entregar
 1. La prenda suelta y la puesta son la misma (colores y dibujo).
