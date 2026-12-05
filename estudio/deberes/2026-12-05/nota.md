@@ -2,6 +2,9 @@
 
 Gabriel mandó 3 fotos por el chat del Proyecto. **No se suben las fotos**: este repo es público y en ellas salen el nombre completo de Feli y el de su colegio. Esta nota es la transcripción (hecha por desarrollo, Claude, el 2026-12-05).
 
+> **Instrucción de Gabriel (2026-12-05, chat): «Para que armemos más niveles. Tómalos de ejemplo, no para que copies y repitas lo mismo.»**
+> Es decir: los deberes marcan **qué destreza y qué nivel** trabaja Feli; los niveles se crean con **contenido nuevo** del mismo tipo y dificultad (otras cifras, otros problemas, otras cartas y frases), no copiando los ejercicios de la hoja.
+
 ## 1. Matemáticas (inglés): sumas y restas en columna
 Ficha «Write the numbers in the box and complete the sums. Be careful how you write the numbers!!!!». Columnas de centenas, decenas y unidades (100 | 10 | 1), con signo + o − a la izquierda.
 
