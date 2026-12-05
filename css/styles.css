@@ -373,3 +373,33 @@ h1{margin:0}
 .tryon .tright{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .tryon .rbar.tbar{width:80%;height:14px}.tryon .rbar.tbar.ok i{background:var(--green)}
 .tryon .rcount{font:800 17px/1.2 Nunito,sans-serif;color:var(--ink)}
+/* Maths in columns (ficha D-20261205-columnas): 100 | 10 | 1 grid on the left, digit keypad on the right */
+.question.prob{max-width:840px}.tprob{font:700 22px/1.3 Nunito,sans-serif;text-align:left;color:var(--ink)}.question.prob .tadj{margin-top:4px;font-size:20px;color:var(--blue-d)}
+.tsent.csum{font-size:56px;letter-spacing:.02em}.cnum{color:var(--blue);font-size:1.25em}
+.tool.col{left:60px;top:252px;width:500px;gap:14px}
+.cgrid{display:grid;grid-template-columns:56px repeat(3,96px);gap:8px 10px;align-items:center;justify-items:center;background:#fff;border-radius:26px;padding:12px 22px 16px;box-shadow:var(--card)}
+.cgrid .ch{font:800 20px/1 Nunito,sans-serif;color:var(--muted);padding-bottom:2px;border-bottom:3px solid var(--line);width:80px;text-align:center}
+.cgrid .ch.act{color:var(--blue);border-color:var(--blue)}
+.cgrid .cs{height:46px;display:flex;align-items:flex-end;justify-content:center}
+.cgrid .cs.nt{font:800 32px/1 'Baloo 2',sans-serif;color:#D2442B}.cgrid .cs.nt sup,.cgrid .cd sup{font-size:.55em;color:#D2442B;margin-right:1px;vertical-align:.7em}
+.cgrid .cd{height:62px;min-width:60px;display:flex;align-items:center;justify-content:center;font:800 56px/1 'Baloo 2',sans-serif;color:var(--ink);background:none;border:0;padding:0}
+.cgrid .cd.top:not([disabled]){border-radius:16px;background:#F2F6FD;box-shadow:inset 0 -3px 0 #DCE4F2}
+.cgrid .cd.top.x span{text-decoration:line-through;text-decoration-color:#D2442B;text-decoration-thickness:5px;color:#8FA3C7}
+.cgrid .cd.blink{animation:cpulse 1s ease-in-out infinite;background:#FFF1D6}
+@keyframes cpulse{50%{box-shadow:0 0 0 7px rgba(255,159,28,.45)}}
+.cgrid .csg{font:800 54px/1 'Baloo 2',sans-serif;color:var(--blue-d)}
+.cgrid .rule{grid-column:2/span 3;height:5px;width:100%;background:var(--ink);border-radius:3px}
+.cgrid .cc{border-radius:16px;border:3px dashed #B3C1D8;background:#fff;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--ink);padding:0;touch-action:none}
+.cgrid .cc.big{width:80px;height:68px;font-size:50px}
+.cgrid .cc.sm{width:50px;height:44px;font-size:30px;border-radius:12px;border-width:2px}
+.cgrid .cc.filled{border:3px solid var(--blue);background:#EEF3FF}.cgrid .cc.sm.filled{border-width:2px}
+.cgrid .cc.focus{box-shadow:0 0 0 7px rgba(47,111,237,.2);border-color:var(--blue)}
+.cgrid .cc.ok{border:3px solid var(--green);background:#E3F7EA;color:var(--green-d)}
+.cgrid .cc.bad{border:3px solid var(--red);background:#FFF1F0;color:#B4232A;animation:shake .4s}
+.cgrid .off{opacity:.3}.cgrid .cc.act:not(.ok):not(.bad){border-color:var(--blue)}
+.cgrid .cd.ghost{height:68px}
+.tool.col .check{height:70px;min-width:200px}
+.keyboard.digits{left:620px;top:262px;width:280px;gap:12px}
+.keyboard.digits .key{width:84px;height:76px;font-size:44px}
+.keyboard.digits .krow:last-child{gap:12px}.keyboard.digits .key.del{width:84px;background:#FFF1F0;border-color:#F5C9C5;box-shadow:0 6px 0 #E8A9A3;color:#B4232A;font-size:34px}
+.slots.two.wide{max-width:680px}.question.prob .tadj .cop{font:800 30px/1 'Baloo 2',sans-serif;vertical-align:-3px;margin-right:4px}

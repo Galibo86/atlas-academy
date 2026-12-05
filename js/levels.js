@@ -142,5 +142,114 @@
     finalDesc: 'Clasifica 10 palabras en dos cestas: Diptongo e Hiato. Atlas tiene 5 huesos para todo el reto.'
   };
 
-  window.LEVELS = { en: [COMPARE], es: [HIATO], ca: [] };
+  // ---------------- English · Maths: add & subtract in columns (ficha D-20261205-columnas) ----------------
+  // Feli does them on a 100 | 10 | 1 grid (kind 'column'); stage 4 are word problems (kind 'problem': steps that share the bones).
+  const SUMS = [
+    [[58, 37], [245, 138], [362, 175], [86, 47], [458, 276], [167, 285], [589, 243], [125, 64, 93], [236, 48, 57], [348, 217, 156]],
+    [[87, 54], [468, 235], [74, 38], [92, 57], [453, 127], [381, 145], [562, 238], [528, 164], [715, 342], [634, 281]],
+    [[532, 187], [621, 358], [743, 469], [815, 537], [342, 176], [924, 678], [761, 395], [530, 274], [470, 185], [650, 283]]
+  ];
+  const MINUS = '−';
+  const calc = (op, n) => (op === '+' ? n.reduce((a, b) => a + b, 0) : n[0] - n[1]);
+  const shown = (op, n) => n.join(` ${op === '-' ? MINUS : op} `);
+  const ONES = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+  const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  function inWords(n) {                        // British English: 324 → three hundred and twenty-four
+    const h = Math.floor(n / 100), r = n % 100;
+    const low = r < 20 ? ONES[r] : TENS[Math.floor(r / 10)] + (r % 10 ? '-' + ONES[r % 10] : '');
+    return [h ? ONES[h] + ' hundred' : '', h && r ? 'and' : '', low].filter(Boolean).join(' ');
+  }
+  function wordRows(s, max) {                  // break a long answer into rows of whole words ('|' = new row)
+    const rows = []; s.split(' ').forEach((w) => { const k = rows.length - 1;
+      if (k >= 0 && (rows[k] + ' ' + w).length <= max) rows[k] += ' ' + w; else rows.push(w); });
+    return rows.join('|');
+  }
+  function colEx(op, nums, mode, chip) {       // one sum on the grid
+    const res = calc(op, nums);
+    return { kind: 'column', id: shown(op, nums), op, nums, mode, chip,
+      prompt: `<div class="tsent csum">${esc(shown(op, nums))}</div>`,
+      answerText: `${shown(op, nums)} = ${res}`, explain: `${shown(op, nums)} = ${res}` };
+  }
+  function bonusEx(n) {                        // the number in words, like the Bonus of the numbers level
+    const w = inWords(n);
+    return { kind: 'write', bonus: true, id: 'w' + n, answer: wordRows(w, 17), answerText: w, chip: '★ Bonus · write it in words',
+      prompt: `<div class="tsent">Write <b class="cnum">${n}</b> in words</div>`, explain: `${n} = ${w}` };
+  }
+  // Word problems. op: '+', '-', or two of them ('-+' = take away, then add). sent: the solution sentence, ___ = number, ### = noun.
+  const PROBS = [
+    { op: '+', n: [146, 38], noun: 'biscuits', t: 'Atlas has got 146 dog biscuits in his tin. Feli gives him 38 more. How many dog biscuits has Atlas got now?', sent: 'Atlas has got ___ dog ###.', key: '‘more’ means add.' },
+    { op: '+', n: [275, 158], noun: 'cards', t: 'The school choir sells 275 Christmas cards on Monday and 158 on Tuesday. How many cards do they sell altogether?', sent: 'They sell ___ ### altogether.', key: '‘altogether’ means add.' },
+    { op: '-', n: [324, 147], noun: 'children', t: 'There are 324 children in the hall for the Christmas show. After the show, 147 children go back to their classrooms. How many children are still in the hall?', sent: 'There are ___ ### in the hall.', key: '‘go back’ means take away.' },
+    { op: '-', n: [512, 286], noun: 'bears', t: 'A toy shop has got 512 teddy bears. It sells 286 before Christmas. How many teddy bears are left?', sent: 'There are ___ teddy ### left.', key: '‘left’ means take away.' },
+    { op: '+', n: [63, 89], noun: 'tins', t: 'Year 3 collects 63 tins of food on Monday and 89 tins on Tuesday for the food bank. How many tins do they collect altogether?', sent: 'They collect ___ ### altogether.', key: '‘altogether’ means add.' },
+    { op: '-', n: [250, 76], noun: 'lights', t: 'A Christmas tree has got 250 lights. 76 lights stop working. How many lights are still working?', sent: '___ ### are still working.', key: '‘stop working’ means take away.' },
+    { op: '-+', n: [438, 165, 247], noun: 'people', t: 'At 5 pm there are 438 people at the Christmas market. Then 165 people go home and 247 more people arrive. How many people are at the market now?', sent: 'There are ___ ### at the market now.', key: '‘go home’ means take away. ‘arrive’ means add.' },
+    { op: '--', n: [360, 185, 97], noun: 'pies', t: 'A baker makes 360 mince pies. She sells 185 in the morning and 97 in the afternoon. How many mince pies are left?', sent: 'There are ___ mince ### left.', key: '‘left’ means take away.' },
+    { op: '+-', n: [125, 48, 36], noun: 'stickers', t: 'Feli has got 125 stickers. He gets 48 more for Christmas. Then he gives 36 to his friend. How many stickers has Feli got now?', sent: 'Feli has got ___ ###.', key: '‘more’ means add. ‘gives’ means take away.' },
+    { op: '-+', n: [284, 96, 135], noun: 'passengers', t: 'There are 284 passengers on a train. At the station, 96 people get off and 135 people get on. How many passengers are on the train now?', sent: 'There are ___ ### on the train now.', key: '‘get off’ means take away. ‘get on’ means add.' },
+    { op: '++', n: [156, 218, 95], noun: 'people', t: 'On Saturday, 156 people visit the Christmas lights in the park. On Sunday, 218 people visit, and on Monday, 95 more. How many people visit the lights altogether?', sent: '___ ### visit the lights altogether.', key: '‘altogether’ means add.' }
+  ];
+  const OPNAME = { '+': '+', '-': MINUS, '++': '+ then +', '+-': '+ then ' + MINUS, '-+': MINUS + ' then +', '--': MINUS + ' then ' + MINUS };
+  const pid = (p) => p.noun + p.n[0];
+  const probText = (p) => `<div class="tprob">${esc(p.t)}</div>`;
+  function probSums(p) {                       // the sums of a problem: [op, numbers] (the 2nd starts with the 1st result)
+    if (p.op.length === 1) return [[p.op, p.n]];
+    const a = calc(p.op[0], [p.n[0], p.n[1]]); return [[p.op[0], [p.n[0], p.n[1]]], [p.op[1], [a, p.n[2]]]];
+  }
+  function probResult(p) { const s = probSums(p); const [op, n] = s[s.length - 1]; return calc(op, n); }
+  function probChoice(p) {                     // stage 4 lesson 1 (and the first step of a problem): only choose the operation
+    const two = p.op.length === 2;
+    return { kind: 'choice', id: pid(p), prompt: probText(p), options: two ? ['++', '+-', '-+', '--'].map((o) => OPNAME[o]) : ['+', MINUS],
+      answer: OPNAME[p.op], hint: p.key, read: true, explain: `${OPNAME[p.op]} · ${p.key}`, chip: two ? 'Two steps: + or −?' : '+ or −?' };
+  }
+  function sentenceEx(p) {                     // the solution sentence: the number (digits) and the noun (letters)
+    const r = probResult(p), gap = (k, w) => `<span class="nw"><span class="gapn">${k}</span><span class="gapw">${w}</span></span>`;
+    return { kind: 'write', digits: true, answer: `${r}|${p.noun}`, answerText: p.sent.replace('___', r).replace('###', p.noun), chip: 'Write the answer sentence',
+      prompt: `<div class="tsent">${esc(p.sent).replace('___', gap(1, '___')).replace('###', gap(2, '_____'))}</div>` };
+  }
+  function probEx(p, choose) {                 // choose (lesson 2 and final) → put the numbers in the columns and solve each sum → sentence
+    const sums = probSums(p), steps = choose ? [probChoice(p)] : [];
+    sums.forEach(([op, n], i) => steps.push(Object.assign(colEx(op, n, 'place', sums.length > 1 ? `Step ${i + 1}: numbers in the columns` : 'Numbers in the columns'),
+      { prompt: probText(p) + `<div class="tadj">${sums.length > 1 ? `Step ${i + 1} · ` : ''}<b class="cop">${OPNAME[op]}</b> ${op === '+' ? 'add' : 'take away'}</div>` })));
+    steps.push(sentenceEx(p));
+    const answerText = steps[steps.length - 1].answerText;
+    return { kind: 'problem', id: pid(p), steps, bones: sums.length > 1 ? 4 : 3, result: probResult(p), answerText, explain: answerText };
+  }
+  const MLESSONS = ['Step by step', 'The whole sum', 'Write the numbers in the columns'];
+  const MATHS = {
+    id: 'columns', lang: 'en', title: 'Add & subtract in columns', sub: `245 + 138 · 532 ${MINUS} 187`, color: '#7A4FD8',
+    stages: [{ label: 'Adding' }, { label: 'One exchange' }, { label: 'Two exchanges' }, { label: 'Problems' }],   // short: they sit on the map
+    lessons: MLESSONS,
+    lessonDesc: ['One column at a time, starting with the ones', 'Do the whole sum, then press Check', 'Put each number in its columns, then solve'],
+    chip: MLESSONS,
+    stageLessons: [null, null, null, {          // stage 4 has its own three lessons
+      lessons: ['+ or −?', 'Solve it', 'Two steps'],
+      lessonDesc: ['Read the problem and choose + or −', 'Choose, put the numbers in the columns, solve and write the answer', 'Two sums, one after the other, and the answer'],
+      chip: ['+ or −?', 'Solve it', 'Two steps'] }],
+    plan(stage, lesson) {
+      let list;
+      if (stage < 3) {
+        const op = stage === 0 ? '+' : '-', noEx = (n) => n[0] % 10 >= n[1] % 10 && Math.floor(n[0] / 10) % 10 >= Math.floor(n[1] / 10) % 10;
+        const items = shuffle(SUMS[stage]).slice(0, 6);
+        if (stage === 1 && !items.some(noEx)) items[5] = rand(SUMS[1].filter(noEx));   // Feli has to decide when an exchange is not needed
+        list = items.map((n) => colEx(op, n, ['step', 'whole', 'place'][lesson], MLESSONS[lesson]));
+        if (stage === 2 && lesson === 0) list[0].start = 'Two exchanges in a row! Let’s go slowly.';
+      } else if (lesson === 0) list = shuffle(PROBS).slice(0, 6).map(probChoice);
+      else if (lesson === 1) list = shuffle(PROBS.filter((p) => p.op.length === 1)).map((p) => probEx(p, true));
+      else list = shuffle(PROBS.filter((p) => p.op.length === 2)).map((p) => probEx(p, false));
+      const results = list.map((e) => (e.kind === 'column' ? calc(e.op, e.nums) : e.kind === 'problem' ? e.result : probResult(PROBS.find((p) => pid(p) === e.id)))).filter((n) => n >= 100);
+      return list.concat(bonusEx(rand(results)));
+    },
+    // Final: 3 sums, 4 take aways (at least 2 with two exchanges) and 3 problems (1 with one step, 2 with two); sums given in a line
+    final() {
+      const sub2 = shuffle(SUMS[2]).slice(0, 2), sub = sub2.concat(shuffle(SUMS[1].concat(SUMS[2]).filter((n) => !sub2.includes(n))).slice(0, 2));
+      const sums = shuffle(SUMS[0]).slice(0, 3).map((n) => colEx('+', n, 'place', 'Numbers in the columns')).concat(sub.map((n) => colEx('-', n, 'place', 'Numbers in the columns')));
+      const probs = [rand(PROBS.filter((p) => p.op.length === 1))].concat(shuffle(PROBS.filter((p) => p.op.length === 2)).slice(0, 2)).map((p) => probEx(p, true));
+      return shuffle(sums.concat(probs));
+    },
+    finalDesc: '10 at random: sums, take aways and word problems. Atlas has 5 bones for the whole challenge.'
+  };
+
+  window.LEVELS = { en: [COMPARE, MATHS], es: [HIATO], ca: [] };
+  window.MATHS_TEST = { inWords, SUMS, PROBS, calc, probResult };   // for automated tests
 })();

@@ -534,7 +534,7 @@
   function buildKeyboard() {
     const kb = $('keyboard'); const qw = QWERTY(G.lang); const acc = C.keyboard[G.lang].accents.filter((c) => !qw.flat().includes(c));
     const row = (chars, accent) => `<div class="krow${accent ? ' accents' : ''}${accent && chars.length > 11 ? ' many' : ''}">${chars.map((ch) => `<button class="key${accent ? ' accent' : ''}" data-ch="${esc(ch)}" aria-label="Letter ${esc(ch)}">${esc(ch)}</button>`).join('')}</div>`;
-    kb.innerHTML = qw.map((r) => row(r)).join('') + (acc.length ? row(acc, true) : '');
+    kb.innerHTML = (G.ex && G.ex.digits ? row('1234567890'.split('')) : '') + qw.map((r) => row(r)).join('') + (acc.length ? row(acc, true) : '');
     kb.querySelectorAll('.key').forEach((k) => k.addEventListener('pointerdown', (e) => startDrag(e, { ch: k.dataset.ch, from: 'key' })));
   }
   function loadExercise() {
@@ -689,6 +689,7 @@
   }
   // put a letter in a box (on-screen key tap or real keyboard)
   function typeKey(ch) {
+    if (G.col) return colType(ch);
     if (G.isBonus) {                                               // Bonus: type at the cursor and move right along the same word
       const BX = CFG.bonusBoxes; let i = G.cursor;
       if (i != null) { const end = Math.floor(i / BX) * BX + BX; while (i < end && (G.typed[i] != null || G.locked[i])) i++;
@@ -707,12 +708,13 @@
     if (!kb || kb.hidden || !kb.querySelector('.key') || stage.querySelector('.overlay')) return;
     if (!G || !G.typed || G.done || G.phase !== 'play' || (G.bad && G.bad.length)) return;
     if (e.key === 'Enter') {
-      const b = G.isBonus ? $('btnCheckB') : $('btnCheck');
+      const b = G.col ? $('btnCol') : G.isBonus ? $('btnCheckB') : $('btnCheck');
       if (b && !b.disabled) { e.preventDefault(); b.click(); }
       return;
     }
     if (e.key === 'Backspace') {
       e.preventDefault();
+      if (G.col) { colBack(); return render(); }
       const from = G.cursor != null ? G.cursor - 1 : G.typed.length - 1;
       for (let i = from; i >= 0; i--) if (G.typed[i] != null && !G.locked[i]) { G.typed[i] = null; G.cursor = i; break; }
       return render();
@@ -857,6 +859,7 @@
     if (!db.topics[lang][id]) db.topics[lang][id] = { stage: 0, lesson: 0, finalDone: false, current: null };
     return db.topics[lang][id];
   }
+  const lessonInfo = (lv, s, l) => { const o = (lv.stageLessons && lv.stageLessons[s]) || lv; return { name: o.lessons[l], desc: o.lessonDesc[l], chip: o.chip[l] }; };
   function tProgress(lv, st) { const total = lv.stages.length * lv.lessons.length + 1; return st.finalDone ? 1 : (st.stage * lv.lessons.length + st.lesson) / total; }
 
   // ---------- levels menu ----------
@@ -896,14 +899,14 @@
       const status = curIdx === -1 || i < curIdx ? 'done' : i === curIdx ? 'cur' : 'lock';
       const size = status === 'cur' || fin ? 96 : 76;
       const inner = fin ? `<span>${starSvg(st.finalDone ? 4 : Math.round((Math.min(st.stage, lv.stages.length) / lv.stages.length) * 4))}</span>` : PAW(status === 'lock' ? '#A9B8D0' : '#fff');
-      return `<button class="node ${status}${fin ? ' fin' : ''}" style="left:${p.x}px;top:${p.y}px;width:${size}px;height:${size}px;margin:-${size / 2}px 0 0 -${size / 2}px" ${status === 'cur' ? 'data-toggle="1"' : 'disabled'} aria-label="${esc(fin ? x.finalTitle : lv.lessons[i % L])}">${inner}</button>`; }).join('');
+      return `<button class="node ${status}${fin ? ' fin' : ''}" style="left:${p.x}px;top:${p.y}px;width:${size}px;height:${size}px;margin:-${size / 2}px 0 0 -${size / 2}px" ${status === 'cur' ? 'data-toggle="1"' : 'disabled'} aria-label="${esc(fin ? x.finalTitle : lessonInfo(lv, Math.floor(i / L), i % L).name)}">${inner}</button>`; }).join('');
     let paws = '';
     for (let i = 0; i < n; i++) { const a = pts[i], b = pts[i + 1]; [0.36, 0.64].forEach((k) => { paws += `<span class="mpaw" style="left:${a.x + (b.x - a.x) * k - 11}px;top:${a.y + (b.y - a.y) * k - 11}px;opacity:${curIdx === -1 || i < curIdx ? 1 : 0.4}">${PAW('#7FBF8C')}</span>`; }); }
     const stages = lv.stages.map((sg, s) => { const p = pts[s * L]; const cls = s < st.stage || curIdx === -1 ? 'done' : s === st.stage ? 'cur' : 'lock';
       return `<span class="stg ${cls}" style="left:${Math.max(20, Math.min(980, p.x - 40))}px;top:${p.y < 400 ? 150 : 662}px">${esc(t.stage)} ${s + 1} · ${esc(sg.label)}</span>`; }).join('');
     let card = '';
     if (curIdx >= 0) { const p = pts[curIdx], fin = curIdx === n;
-      const title = fin ? x.finalTitle : lv.lessons[st.lesson], desc = fin ? lv.finalDesc : lv.lessonDesc[st.lesson];
+      const li = lessonInfo(lv, st.stage, st.lesson), title = fin ? x.finalTitle : li.name, desc = fin ? lv.finalDesc : li.desc;
       const eyebrow = fin ? x.allStages : `${t.stage} ${st.stage + 1} · ${st.lesson + 1}/${L}`;
       const resume = st.current && st.current.idx > 0 ? `<div class="rs">${esc(t.paw)} ${st.current.idx + 1} / ${st.current.plan.length}</div>` : '';
       card = `<div class="lcardmap" id="mcard" style="left:${Math.max(200, Math.min(1010, p.x - 115))}px;top:334px"><button class="mclose" aria-label="Close">×</button><div class="eb">${esc(eyebrow)}</div><div class="tt">${esc(title)}</div><div class="ds">${esc(tidy(desc))}</div>${resume}<button class="bigbtn blue sm" data-go="1">${esc(t.start)}</button></div>`; }
@@ -944,32 +947,42 @@
     tLoad();
   }
   function tLoad() {
-    const ex = G.cur.plan[G.cur.idx], fin = G.cur.final;
+    const item = G.cur.plan[G.cur.idx], fin = G.cur.final, prob = item.kind === 'problem' ? item : null, first = prob ? prob.steps[0] : item;
+    const max = fin ? CFG.finalBones : prob ? prob.bones : first.kind === 'write' ? CFG.livesFor(Array.from(first.answer).filter((c) => !FIXED.test(c)).length) : 3;
+    Object.assign(G, { prob, pstep: 0, max, lives: fin ? G.cur.bonesLeft : max, resets: 0, failed: false, hinted: false, ghost: false, isBonus: false });
+    tSetup(first);
+  }
+  function tSetup(ex) {                                           // one exercise, or one step of a word problem (the bones carry on)
     const letters = ex.kind === 'write' ? Array.from(ex.answer) : [];
     const fixed = (c) => FIXED.test(c);                           // spaces, row breaks, hyphens, apostrophes and ? ! are shown, not typed
-    const max = fin ? CFG.finalBones : ex.kind === 'write' ? CFG.livesFor(letters.filter((c) => !fixed(c)).length) : 3;
-    Object.assign(G, { ex, letters, max, lives: fin ? G.cur.bonesLeft : max, typed: letters.map((c) => (fixed(c) ? c : null)), locked: letters.map(fixed),
-      bad: [], wrongOpts: [], resets: 0, failed: false, hinted: false, ghost: false, cursor: null, done: false, phase: 'play', isBonus: false,
-      cuts: new Set(), cutsOk: new Set(), cutsBad: [], miss: false, splitDone: false, place: {}, sel: null, sortOk: new Set(), sortBad: [] });
-    $('keyboard').innerHTML = ''; if (ex.kind === 'write') buildKeyboard();
+    Object.assign(G, { ex, letters, typed: letters.map((c) => (fixed(c) ? c : null)), locked: letters.map(fixed),
+      bad: [], wrongOpts: [], cursor: null, done: false, phase: 'play',
+      cuts: new Set(), cutsOk: new Set(), cutsBad: [], miss: false, splitDone: false, place: {}, sel: null, sortOk: new Set(), sortBad: [],
+      col: ex.kind === 'column' ? colInit(ex) : null,
+      hint: ex.start && G.cur.idx === 0 ? { mood: 'curious', say: ex.start } : ex.read ? { mood: 'curious', say: 'Read it twice. What happens to the number?' } : null });
+    const kb = $('keyboard'); kb.innerHTML = ''; kb.className = 'keyboard' + (G.col ? ' digits' : '');
+    if (ex.kind === 'write') buildKeyboard(); else if (G.col) buildDigits();
     render();
   }
   function tRender() {
     const t = G.t, ex = G.ex, lv = G.lv, cur = G.cur;
     $('progress').innerHTML = cur.final && ex.kind === 'sort' ? `${esc(LX[G.lang].finalTitle)} · <b>${ex.words.filter((x) => G.place[x.w]).length} / ${ex.words.length}</b>`
-      : cur.final ? `${esc(LX[G.lang].finalTitle)} · <b>${cur.idx + 1} / ${cur.plan.length}</b>` : `${esc(t.stage)} ${cur.stage + 1} · <b>${esc(t.paw)} ${cur.idx + 1}</b>`;
-    $('chip').textContent = ex.chip || lv.chip[cur.lesson] || ''; $('chip').classList.remove('new');
+      : cur.final ? `${esc(LX[G.lang].finalTitle)} · <b>${cur.idx + 1} / ${cur.plan.length}</b>` : ex.bonus ? `${esc(t.stage)} ${cur.stage + 1} · <b>★ ${esc(t.bonus)}</b>`
+      : `${esc(t.stage)} ${cur.stage + 1} · <b>${esc(t.paw)} ${cur.idx + 1}</b>`;
+    $('chip').textContent = ex.chip || lessonInfo(lv, cur.stage, cur.lesson).chip || ''; $('chip').classList.remove('new');
     const q = $('question'); q.className = 'question topic'; q.innerHTML = ex.prompt.replace(/Feli/g, esc(NAME()));
-    const write = ex.kind === 'write', split = ex.kind === 'split', sort = ex.kind === 'sort';
+    const write = ex.kind === 'write', split = ex.kind === 'split', sort = ex.kind === 'sort', col = ex.kind === 'column';
+    q.classList.toggle('prob', /tprob/.test(ex.prompt));
     const showChoices = ex.kind === 'choice' || (split && G.splitDone && ex.decide);
-    document.querySelector('.game .row').hidden = !write; $('keyboard').hidden = !write; $('choices').hidden = !showChoices; $('bonus').hidden = true;
-    $('choices').classList.toggle('low', split); $('tool').hidden = !(split || sort); $('tool').className = 'tool' + (split ? ' split' + (ex.decide ? ' decide' : '') : sort ? ' sort' : '');
+    document.querySelector('.game .row').hidden = !write; $('keyboard').hidden = !(write || col); $('choices').hidden = !showChoices; $('bonus').hidden = true;
+    $('choices').classList.toggle('low', split); $('tool').hidden = !(split || sort || col); $('tool').className = 'tool' + (split ? ' split' + (ex.decide ? ' decide' : '') : sort ? ' sort' : col ? ' col' : '');
     let full = false;
     if (split) full = renderSplit();
     if (sort) full = renderSort();
+    if (col) full = renderCol();
     if (write) {
-      const rows = G.letters.join('').split('|'), n = Math.max(...rows.map((r) => r.length)), size = rows.length > 1 ? [42, 4, 32] : n <= 7 ? [76, 10, 52] : n <= 10 ? [60, 7, 42] : [50, 5, 36];
-      const slots = $('slots'); slots.style.gap = size[1] + 'px'; slots.classList.toggle('two', rows.length > 1);
+      const rows = G.letters.join('').split('|'), n = Math.max(...rows.map((r) => r.length)), size = ex.bonus ? [34, 3, 28] : rows.length > 1 ? [42, 4, 32] : n <= 7 ? [76, 10, 52] : n <= 10 ? [60, 7, 42] : [50, 5, 36];
+      const slots = $('slots'); slots.style.gap = size[1] + 'px'; slots.classList.toggle('two', rows.length > 1); slots.classList.toggle('wide', !!ex.bonus);
       let row = 1; const tag = () => (rows.length > 1 && /gapn/.test(G.ex.prompt) ? `<span class="gapn">${row}</span>` : '');
       slots.innerHTML = tag() + G.letters.map((c, i) => { if (c === '|') { row++; return `<div class="brk"></div>${tag()}`; } if (c === ' ') return `<div class="slot gap" style="width:${Math.round(size[0] / 2)}px"></div>`;
         if (FIXED.test(c)) return `<div class="slot gap punct" style="font-size:${size[2]}px">${esc(c)}</div>`;
@@ -992,6 +1005,7 @@
     if (G.done) { mood = 'celebrate'; say = t.wellDone; }
     else if (G.phase === 'reset') { mood = 'verysad'; say = t.resetTitle; warn = true; }
     else if (drag && drag.moved) { mood = 'curious'; say = t.drag; }
+    else if (G.hint) { mood = G.hint.warn && G.lives === 1 ? 'sad' : G.hint.mood || 'worried'; say = swapName(G.hint.say); warn = !!G.hint.warn; }
     else if (G.lives === 1 && G.max > 1) { mood = 'sad'; say = t.last; warn = true; }
     else if (split && G.splitDone && !G.wrongOpts.length) { mood = 'curious'; say = LX[G.lang].nowDecide; }
     else if (G.lives < G.max) { mood = 'worried'; say = G.miss ? LX[G.lang].missCut : write || sort || (split && !G.splitDone) ? t.lost1 : LX[G.lang].notThat; warn = true; }
@@ -1049,6 +1063,165 @@
     G.sortBad = bad; const out = tLoseBone(); render();
     setTimeout(() => { bad.forEach((w) => { G.place[w] = 0; }); G.sortBad = []; if (out) { G.phase = 'reset'; render(); tOut(); } else render(); }, 900);
   }
+  // ---- Maths in columns (ficha D-20261205-columnas): a 100 | 10 | 1 grid, a digit keypad, exchanges by tapping ----
+  // Columns are 0 = hundreds, 1 = tens, 2 = ones. Addition: carry[k] is the small box above column k (what comes from k+1).
+  // Take away: xc[k] = a ten (or hundred) exchanged from column k into column k+1, done by tapping the top digit of column k.
+  const PV = ['hundred', 'ten', 'one'];
+  const digitsOf = (n) => { const s = String(n); return [0, 1, 2].map((c) => { const k = s.length - 3 + c; return k >= 0 ? Number(s[k]) : null; }); };
+  function colPlan(op, nums) {                                   // what the right answer looks like: digits, carries, exchanges
+    const D = nums.map(digitsOf), res = op === '+' ? nums.reduce((a, b) => a + b, 0) : nums[0] - nums[1];
+    const P = { op, nums, D, res: digitsOf(res), carry: [0, 0], xc: [false, false], cin: [0, 0, 0] };
+    let c = 0;
+    for (let k = 2; k >= 0; k--) {
+      if (op === '+') { P.cin[k] = c; const sum = D.reduce((a, d) => a + (d[k] || 0), 0) + c; c = Math.floor(sum / 10); if (k > 0) P.carry[k - 1] = c; }
+      else { const v = (D[0][k] || 0) - c; if (v < (D[1][k] || 0)) { P.xc[k - 1] = true; c = 1; } else c = 0; }
+    }
+    P.cols = [0, 1, 2].filter((k) => k > 0 || D.some((d) => d[k] != null) || P.res[k] != null);   // columns that take part
+    return P;
+  }
+  function colInit(ex) {
+    const place = ex.mode === 'place', P = colPlan(ex.op, ex.nums);
+    return { P, phase: place ? 'place' : 'solve', pl: ex.nums.map(() => [null, null, null]), res: [null, null, null], carry: [null, null], xc: [false, false],
+      act: ex.mode === 'step' ? 2 : null, ok: new Set(), bad: [], focus: place ? 'pl-0-0' : 'res-2' };
+  }
+  const colTop = (S, k) => { const d = S.P.D[0][k]; return d == null ? null : d - (k < 2 && S.xc[k] ? 1 : 0) + (k > 0 && S.xc[k - 1] ? 10 : 0); };
+  function colOrder(S) {                                          // the order the cursor goes through the boxes
+    if (S.phase === 'place') return S.pl.flatMap((r, i) => [0, 1, 2].map((c) => `pl-${i}-${c}`));
+    const step = S.act != null, out = [];
+    [2, 1, 0].forEach((k) => { if (step && k !== S.act) return; out.push(`res-${k}`); if (S.P.op === '+' && k > 0) out.push(`car-${k - 1}`); });
+    return out.filter((key) => !S.ok.has(key));
+  }
+  const colGet = (S, key) => { const [r, a, b] = key.split('-'); return r === 'pl' ? S.pl[a][b] : r === 'res' ? S.res[a] : S.carry[a]; };
+  const colSet = (S, key, v) => { const [r, a, b] = key.split('-'); if (r === 'pl') S.pl[a][b] = v; else if (r === 'res') S.res[a] = v; else S.carry[a] = v; };
+  function colType(ch) {
+    const S = G.col; if (!S || G.done || S.bad.length) return;
+    if (ch === '⌫') return colBack();
+    const order = colOrder(S); let key = S.focus && order.includes(S.focus) ? S.focus : order.find((k) => colGet(S, k) == null);
+    if (!key) return;
+    colSet(S, key, ch); if (G.hint && !G.hint.warn) G.hint = null;
+    const i = order.indexOf(key); S.focus = order.slice(i + 1).find((k) => colGet(S, k) == null) || null;
+  }
+  function colBack() {
+    const S = G.col; if (!S || G.done || S.bad.length) return;
+    const order = colOrder(S), i = S.focus && order.includes(S.focus) ? order.indexOf(S.focus) : order.length;
+    if (S.focus && colGet(S, S.focus) != null) { colSet(S, S.focus, null); return; }
+    for (let j = i - 1; j >= 0; j--) if (colGet(S, order[j]) != null) { colSet(S, order[j], null); S.focus = order[j]; return; }
+  }
+  function buildDigits() {
+    const kb = $('keyboard');
+    kb.innerHTML = ['789', '456', '123', '0⌫'].map((r) => `<div class="krow">${Array.from(r).map((ch) => `<button class="key${ch === '⌫' ? ' del' : ''}" data-ch="${ch}" aria-label="${ch === '⌫' ? 'Delete' : 'Number ' + ch}">${ch}</button>`).join('')}</div>`).join('');
+    kb.querySelectorAll('.key').forEach((k) => k.addEventListener('pointerdown', (e) => { e.preventDefault(); colType(k.dataset.ch); render(); }));
+  }
+  function renderCol() {
+    const S = G.col, P = S.P, ex = G.ex, sub = P.op === '-', solve = S.phase === 'solve', step = S.act != null && solve;
+    const dim = (k) => (step && !P.cols.includes(k) ? ' off' : step && k === S.act ? ' act' : '');
+    const box = (key, cls, k) => { const v = colGet(S, key), on = S.focus === key && !G.done;
+      return `<button class="cc in ${cls}${S.ok.has(key) ? ' ok' : S.bad.includes(key) ? ' bad' : v != null ? ' filled' : ''}${on ? ' focus' : ''}${dim(k)}" data-k="${key}" aria-label="Box">${v != null ? esc(v) : ''}</button>`; };
+    const sign = sub ? '−' : '+';
+    let h = '<div class="cgrid"><span></span>' + ['100', '10', '1'].map((x, k) => `<span class="ch${dim(k)}">${x}</span>`).join('');
+    // the small row: carry boxes (adding) or the new top digits after an exchange (taking away)
+    h += '<span></span>' + [0, 1, 2].map((k) => {
+      if (!solve) return '<span class="cs"></span>';
+      if (!sub) return k < 2 ? box(`car-${k}`, 'sm', k + 1) : '<span class="cs"></span>';
+      return `<span class="cs nt${dim(k)}">${k < 2 && S.xc[k] ? `${k > 0 && S.xc[k - 1] ? '<sup>1</sup>' : ''}${P.D[0][k] - 1}` : ''}</span>`; }).join('');
+    // the numbers
+    S.pl.forEach((row, i) => {
+      h += `<span class="csg">${i === S.pl.length - 1 ? sign : ''}</span>`;
+      h += [0, 1, 2].map((k) => {
+        if (!solve) return box(`pl-${i}-${k}`, 'big', k);
+        const d = P.D[i][k]; if (d == null) return `<span class="cd${dim(k)}"></span>`;
+        if (!sub || i > 0) return `<span class="cd${dim(k)}">${d}</span>`;
+        const lost = k < 2 && S.xc[k], got = k > 0 && S.xc[k - 1], blink = (step && S.act === k + 1 && P.xc[k] && !S.xc[k]) || S.bad.includes(`need${k}`) || S.bad.includes(`x${k}`);
+        return `<button class="cd top${lost ? ' x' : ''}${blink ? ' blink' : ''}${dim(k)}" data-x="${k}" ${k < 2 ? '' : 'disabled'} aria-label="Exchange">${got && !lost ? '<sup>1</sup>' : ''}<span>${d}</span></button>`;
+      }).join('');
+    });
+    h += '<span></span><span class="rule"></span>';
+    h += '<span></span>' + [0, 1, 2].map((k) => (solve ? box(`res-${k}`, 'big res', k) : '<span class="cd ghost"></span>')).join('') + '</div>';
+    const full = S.phase === 'place' ? S.pl.every((r) => r.some((x) => x != null)) : step ? S.res[S.act] != null || S.act === 0 : S.res[2] != null && S.res[1] != null;
+    h += `<button id="btnCol" class="check" ${full && !S.bad.length && !G.done ? '' : 'disabled'}>${esc(G.t.check)}</button>`;
+    $('tool').innerHTML = h;
+    $('tool').querySelectorAll('.cc.in').forEach((b) => b.addEventListener('pointerdown', (e) => { e.preventDefault(); if (G.done || S.bad.length || S.ok.has(b.dataset.k)) return;
+      const k = b.dataset.k; if (!colOrder(S).includes(k)) return;
+      if (colGet(S, k) != null) colSet(S, k, null); S.focus = k; render(); }));
+    $('tool').querySelectorAll('.cd.top').forEach((b) => (b.onclick = () => colExchange(Number(b.dataset.x))));
+    $('btnCol').onclick = colCheck;
+    return full;
+  }
+  function colExchange(k) {                                        // tap the top digit of column k: exchange one of it into the column on its right
+    const S = G.col; if (G.done || S.bad.length || k > 1 || S.P.D[0][k] == null) return;
+    if (S.act != null && S.act < k + 1) return;                    // that column is already done
+    if (!S.xc[k] && colTop(S, k) < 1) return;
+    S.xc[k] = !S.xc[k]; if (G.hint && !G.hint.warn) G.hint = null; render();
+  }
+  function colFail(bad, say) {
+    const S = G.col; S.bad = bad; G.hint = { say: say || G.t.lost1, warn: true };
+    const out = tLoseBone(); render();
+    setTimeout(() => { bad.forEach((key) => { if (key[0] === 'x') S.xc[Number(key.slice(1))] = false; else if (!key.startsWith('need')) colSet(S, key, null); });
+      S.bad = []; S.focus = colOrder(S).find((key) => colGet(S, key) == null) || null;
+      if (out) { G.phase = 'reset'; render(); tOut(); } else render(); }, 900);
+  }
+  function colCheck() {
+    const S = G.col; if (!S || G.done || S.bad.length) return;
+    if (S.phase === 'place') return colCheckPlace();
+    const P = S.P, sub = P.op === '-', want = (k) => (P.res[k] == null ? null : String(P.res[k]));
+    const cols = S.act != null ? [S.act] : [2, 1, 0];
+    const bad = []; let say = null;
+    const hintFor = (k) => {                                       // Atlas's tip for the typical mistake in column k
+      const v = S.res[k];
+      if (k === 0 && v === '0' && P.res[0] == null) return 'We don’t write 0 at the front.';
+      if (!sub && P.cin[k] > 0 && v === String((P.D.reduce((a, d) => a + (d[k] || 0), 0)) % 10)) return `10 ${PV[k + 1]}s make 1 ${PV[k]}. Don’t forget to exchange!`;
+      if (sub && k < 2 && P.xc[k] && v === String(Number(want(k)) + 1)) return `You exchanged a ${PV[k]}. Is there one ${PV[k]} less now?`;
+      if (sub && k > 0 && P.xc[k - 1]) { const top = (P.D[0][k] || 0) - (k < 2 && P.xc[k] ? 1 : 0), bot = P.D[1][k] || 0;
+        if (v === String(Math.abs(top - bot))) return `${top} take away ${bot}? Not enough! Exchange a ${PV[k - 1]} first.`; }
+      return null;
+    };
+    cols.forEach((k) => {
+      if (S.act != null && sub && k > 0 && S.xc[k - 1] !== P.xc[k - 1]) {   // step by step: the exchange is checked too
+        const top = (P.D[0][k] || 0) - (k < 2 && S.xc[k] ? 1 : 0), bot = P.D[1][k] || 0;
+        if (P.xc[k - 1]) { say = say || `${top} take away ${bot}? Not enough! Exchange a ${PV[k - 1]} first.`; bad.push(`need${k - 1}`); }
+        else { say = say || `${top} take away ${bot}? You don’t need to exchange.`; bad.push(`x${k - 1}`); }
+        if (S.res[k] !== want(k)) bad.push(`res-${k}`);
+        return;
+      }
+      if ((S.res[k] == null ? null : S.res[k]) !== want(k)) { bad.push(`res-${k}`); say = say || hintFor(k); }
+      if (S.act != null && !sub && k > 0) {                           // step by step: the carry box above the next column
+        const c = S.carry[k - 1], need = P.carry[k - 1];
+        if (!(c === String(need) || (need === 0 && (c == null || c === '0')))) { bad.push(`car-${k - 1}`); say = say || `10 ${PV[k]}s make 1 ${PV[k - 1]}. Don’t forget to exchange!`; }
+      }
+    });
+    if (bad.length) {
+      if (S.act == null) cols.forEach((k) => { if (!bad.includes(`res-${k}`) && want(k) != null) S.ok.add(`res-${k}`); });
+      return colFail(bad, say);
+    }
+    if (S.act != null) {                                            // this column is right: on to the next one
+      S.ok.add(`res-${S.act}`); if (!sub && S.act > 0) S.ok.add(`car-${S.act - 1}`);
+      const next = P.cols.filter((k) => k < S.act).pop();
+      if (next != null) { S.act = next; S.focus = colOrder(S)[0] || null; G.hint = { mood: 'happy', say: G.t.wellDone }; return render(); }
+    }
+    [0, 1, 2].forEach((k) => { if (want(k) != null) S.ok.add(`res-${k}`); });
+    tComplete();
+  }
+  function colCheckPlace() {                                         // first the numbers in their columns, then the sum
+    const S = G.col, ex = G.ex, bad = []; let say = null;
+    const read = S.pl.map((r) => { const f = [0, 1, 2].filter((c) => r[c] != null), s = f.map((c) => r[c]).join('');
+      const tight = f.length && f[f.length - 1] - f[0] === f.length - 1;
+      return { s, n: Number(s), right: tight && f[f.length - 1] === 2, tight, zero: s.length > 1 && s[0] === '0' }; });
+    const pool = ex.nums.slice(), nums = [];
+    read.forEach((x, i) => {
+      let ok = x.right && !x.zero;
+      if (ok && ex.op === '-') ok = x.n === ex.nums[i];
+      else if (ok) { const j = pool.indexOf(x.n); ok = j >= 0; if (ok) pool.splice(j, 1); }
+      if (ok) { nums.push(x.n); return; }
+      [0, 1, 2].forEach((c) => bad.push(`pl-${i}-${c}`));
+      if (x.zero) say = say || 'We don’t write 0 at the front.';
+      else if (x.tight && !x.right && ex.nums.includes(x.n)) say = say || 'Ones go under ones. Start from the right!';
+      else if (ex.op === '-' && x.right && ex.nums.includes(x.n)) say = say || 'The bigger number goes on top.';
+    });
+    if (bad.length) return colFail(bad, say);
+    S.P = colPlan(ex.op, nums); S.phase = 'solve'; S.focus = 'res-2';
+    G.hint = { mood: 'happy', say: 'Good! Now work it out.' }; render();
+  }
+
   function tLoseBone() {
     G.failed = true; G.lives -= 1; if (G.cur.final) { G.cur.bonesLeft = G.lives; LE.save(); }
     return G.lives <= 0;
@@ -1056,7 +1229,8 @@
   function tChoose(o) {
     if (G.done) return;
     if (o === G.ex.answer) return tComplete();
-    G.wrongOpts.push(o); const out = tLoseBone(); render();
+    G.wrongOpts.push(o); if (G.ex.hint) G.hint = { say: G.ex.hint, warn: true };
+    const out = tLoseBone(); render();
     if (out) tOut();
   }
   function tCheckWrite() {
@@ -1069,17 +1243,23 @@
   function tOut() {
     const t = G.t;
     if (G.cur.final) return overlay({ side: true, title: t.finalOutTitle, sub: t.finalOutSub, primary: t.finalRetry, onPrimary: () => tgame(G.lang, G.id, true) });
+    if (G.ex.bonus) return overlay({ side: true, title: t.bonusLost, sub: `${LX[G.lang].rightAnswer}: ${G.ex.answerText}`, primary: t.next,   // the Bonus is a challenge: no retry, the lesson still counts
+      onPrimary: () => { G.cur.idx += 1; LE.save(); if (G.cur.idx >= G.cur.plan.length) tFinish(); else tLoad(); } });
     overlay({ side: true, title: t.resetTitle, sub: `${LX[G.lang].rightAnswer}: ${(G.ex.answerText || G.ex.answer).replace('|', ' … ')}`, primary: t.tryAgain, onPrimary: () => {
       G.resets += 1; G.typed = G.letters.map((c) => (FIXED.test(c) ? c : null)); G.locked = G.letters.map((c) => FIXED.test(c));
       Object.assign(G, { cuts: new Set(), cutsOk: new Set(), cutsBad: [], miss: false, splitDone: false, place: {}, sel: null, sortOk: new Set(), sortBad: [] });
-      G.wrongOpts = []; G.lives = G.max; G.phase = 'play'; render(); } });
+      G.wrongOpts = []; G.lives = G.max; G.phase = 'play'; G.hint = null; if (G.col) G.col = colInit(G.ex); render(); } });
   }
   function tComplete() {
+    if (G.prob && G.pstep < G.prob.steps.length - 1) {
+      G.done = true; G.hint = null; render();
+      return setTimeout(() => { if (!G.prob) return; G.pstep += 1; tSetup(G.prob.steps[G.pstep]); G.hint = { mood: 'happy', say: G.t.wellDone }; render(); }, 800);
+    }
     G.done = true; render();
     const perfect = !G.failed && G.resets === 0;
     if (perfect) G.cur.perfect += 1; G.cur.idx += 1; LE.save();
     const last = G.cur.idx >= G.cur.plan.length, t = G.t;
-    setTimeout(() => overlay({ side: true, title: t.wellDone, sub: `${perfect ? t.perfect : t.done} · ${G.ex.explain}`, primary: t.next, green: true,
+    setTimeout(() => overlay({ side: true, title: G.ex.bonus ? t.bonusWon : t.wellDone, sub: `${perfect ? t.perfect : t.done} · ${(G.prob || G.ex).explain}`, primary: t.next, green: true,
       onPrimary: () => (last ? tFinish() : tLoad()) }), 700);
   }
   function tFinish() {
@@ -1098,7 +1278,7 @@
     const t = T(lang), x = LX[lang], lv = getLevel(lang, id);
     const big = res.final || res.stageCompleted;
     const title = res.final ? x.levelDone : res.stageCompleted ? x.stageDone(res.stage + 1) : t.lessonDone;
-    const eyebrow = res.final ? lv.title : `${t.stage} ${res.stage + 1} · ${lv.lessons[res.lesson]}`;
+    const eyebrow = res.final ? lv.title : `${t.stage} ${res.stage + 1} · ${lessonInfo(lv, res.stage, res.lesson).name}`;
     const confetti = big ? Array.from({ length: 24 }, (_, i) => `<i style="left:${(i * 173) % 1240 + 10}px;top:${(i * 97) % 150 + (i % 3 ? 10 : 640)}px;width:${14 + (i % 3) * 6}px;background:${['#2F6FED', '#FF9F1C', '#22A86B', '#E5484D', '#FFC83D'][i % 5]};transform:rotate(${(i * 37) % 90 - 45}deg)"></i>`).join('') : '';
     view.innerHTML = `<section class="screen ${big ? 'sdone' : 'lend'}"><div class="confetti">${confetti}</div>${big ? '' : '<div class="disc"></div>'}
       ${atlasHTML(big ? 'celebrate' : 'bone', big ? 'hero' : 'bone', 'Atlas')}
@@ -1214,6 +1394,7 @@
   }
   function devSkip() {                 // answer the current exercise correctly
     if (!G || !document.querySelector('.screen.game')) return;
+    if (G.topic && G.ex.kind === 'column') return tComplete();
     if (G.topic && G.ex.kind === 'choice') return tChoose(G.ex.answer);
     if (G.topic && G.ex.kind === 'split') { if (!G.splitDone) { G.cuts = new Set(G.ex.cuts); checkSplit(); } if (G.ex.decide && !G.done) tChoose(G.ex.answer); return; }
     if (G.topic && G.ex.kind === 'sort') { G.ex.words.forEach((x) => { G.place[x.w] = x.bin; }); return checkSort(); }
