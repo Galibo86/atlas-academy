@@ -12,6 +12,9 @@ window.ROPA = (function () {
   const CHUCHE_ART = true;                // true when assets/ui/galleta.png exists (until then: 🍪). The currency is shown as biscuits / galletas / galetes / biscuits
   const ART = {
     'scarf-xmas': ['loose', 'sitting'],       // P-20261204-01 (fase 1), 2026-12-05
+    'santacoat': ['loose', 'sitting'],        // P-20261204-01 (fase 1), revisado 2026-12-05
+    'scarf-rock': ['loose', 'sitting'],       // P-20261205-01, revisado 2026-12-05
+    'scarf-library': ['loose', 'sitting'],    // P-20261205-01, revisado 2026-12-05
   };
   // Shop (Gabriel, 2026-12-05): only what has a drawing is shown. Drawn and for sale → can be swapped;
   // drawn but not for sale yet ('soon') → "Coming soon"; no drawing at all → not shown (the shop must not look empty).
@@ -22,7 +25,7 @@ window.ROPA = (function () {
   let seeAll = false; try { seeAll = PREVIEW_OK && localStorage.getItem(SEE_ALL_KEY) === '1'; } catch (e) { /* private mode */ }
   function setSeeAll(v) { seeAll = PREVIEW_OK && !!v; try { localStorage.setItem(SEE_ALL_KEY, seeAll ? '1' : '0'); } catch (e) { /* ignore */ } }
   // Just arrived: "New!" tag until NEW_DAYS days after the date (or until he has it).
-  const NEW = { 'scarf-xmas': '2026-12-05' };
+  const NEW = { 'scarf-xmas': '2026-12-05', 'santacoat': '2026-12-05', 'scarf-rock': '2026-12-05', 'scarf-library': '2026-12-05' };
   const NEW_DAYS = 21;
   // Seasonal item, shown big at the top of the shop during its season (month 12 = December; to = last day, month 1).
   const SEASONAL = [{ id: 'scarf-xmas', from: [12, 1], to: [1, 5] }];
@@ -38,6 +41,8 @@ window.ROPA = (function () {
     { id: 'parasol', slot: 'scene', price: 50, name: n4('Beach parasol', 'Sombrilla', 'Para-sol', 'Parasol'), the: n4('the beach parasol', 'la sombrilla', 'el para-sol', 'le parasol') },
     { id: 'starglasses', slot: 'eyes', price: 40, name: n4('Rock star glasses', 'Gafas de estrella del rock', 'Ulleres d’estrella del rock', 'Lunettes de rock star'), the: n4('the rock star glasses', 'las gafas de estrella del rock', 'les ulleres d’estrella del rock', 'les lunettes de rock star') },
     { id: 'readglasses', slot: 'eyes', price: 40, name: n4('Reading glasses', 'Gafas de leer', 'Ulleres de llegir', 'Lunettes de lecture'), the: n4('the reading glasses', 'las gafas de leer', 'les ulleres de llegir', 'les lunettes de lecture') },
+    { id: 'scarf-rock', slot: 'neck', price: 40, name: n4('Rock star scarf', 'Bufanda de estrella del rock', 'Bufanda d’estrella del rock', 'Écharpe de rock star'), the: n4('the rock star scarf', 'la bufanda de estrella del rock', 'la bufanda d’estrella del rock', 'l’écharpe de rock star') },
+    { id: 'scarf-library', slot: 'neck', price: 40, name: n4('Library scarf', 'Bufanda de biblioteca', 'Bufanda de biblioteca', 'Écharpe de bibliothèque'), the: n4('the library scarf', 'la bufanda de biblioteca', 'la bufanda de biblioteca', 'l’écharpe de bibliothèque') },
     { id: 'scarf-stripes', slot: 'neck', price: 40, name: n4('Striped scarf', 'Bufanda de rayas', 'Bufanda de ratlles', 'Écharpe à rayures'), the: n4('the striped scarf', 'la bufanda de rayas', 'la bufanda de ratlles', 'l’écharpe à rayures') },
     { id: 'scarf-red', slot: 'neck', price: 40, color: 'red', name: n4('Red scarf', 'Bufanda roja', 'Bufanda vermella', 'Écharpe rouge'), the: n4('the red scarf', 'la bufanda roja', 'la bufanda vermella', 'l’écharpe rouge') },
     { id: 'scarf-blue', slot: 'neck', price: 40, color: 'blue', name: n4('Blue scarf', 'Bufanda azul', 'Bufanda blava', 'Écharpe bleue'), the: n4('the blue scarf', 'la bufanda azul', 'la bufanda blava', 'l’écharpe bleue') },
@@ -51,8 +56,8 @@ window.ROPA = (function () {
   const SETS = [
     { id: 'xmas', name: n4('Christmas', 'Navidad', 'Nadal', 'Noël'), pieces: ['hat:santa', 'scarf-xmas', 'santacoat'] },
     { id: 'beach', name: n4('Beach', 'Playa', 'Platja', 'Plage'), pieces: ['sunglasses', 'duckring', 'parasol', 'hat:cap'] },
-    { id: 'rock', name: n4('Rock star', 'Estrella del rock', 'Estrella del rock', 'Star du rock'), pieces: ['starglasses', 'guitar', 'anyscarf'] },
-    { id: 'library', name: n4('Library', 'Biblioteca', 'Biblioteca', 'Bibliothèque'), pieces: ['readglasses', 'anyscarf', 'book'] },
+    { id: 'rock', name: n4('Rock star', 'Estrella del rock', 'Estrella del rock', 'Star du rock'), pieces: ['starglasses', 'guitar', 'scarf-rock'] },
+    { id: 'library', name: n4('Library', 'Biblioteca', 'Biblioteca', 'Bibliothèque'), pieces: ['readglasses', 'scarf-library', 'book'] },
     { id: 'winter', name: n4('Winter', 'Invierno', 'Hivern', 'Hiver'), pieces: ['scarf-stripes', 'earmuffs'] },
     { id: 'space', name: n4('Space', 'Espacio', 'Espai', 'Espace'), pieces: ['hat:astro', 'rocketpack'] },
     { id: 'scarves', row: true, name: n4('Scarves', 'Bufandas', 'Bufandes', 'Écharpes'), pieces: ['scarf-red', 'scarf-blue'] }   // not a set: just where the one-colour scarves live
