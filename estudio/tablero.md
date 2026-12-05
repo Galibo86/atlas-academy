@@ -1,6 +1,6 @@
 # Tablero del estudio
 
-Última ronda del designer: 2026-12-05 noche (encargo de Gabriel: 2 fichas nuevas a partir de los deberes del 2026-12-05; preguntas 1, 2 y 3 aún sin respuesta)
+Última ronda del designer: 2026-12-05 (ronda automática, sin novedades: ninguna entrega, ninguna respuesta tuya; las preguntas 1-7 siguen abiertas)
 
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`.
