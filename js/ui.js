@@ -37,32 +37,32 @@
   // ---------- hats ----------
   const HX = {
     en: { wardrobe: 'Atlas’s wardrobe', newHat: 'New hat!', earned: 'You finished a stage — this is for Atlas.', wearIt: 'Put it on Atlas', later: 'Later', great: 'Great!',
-      christmas: 'Merry Christmas! A present for Atlas.', reyes: 'The Three Kings brought Atlas a present!', none: 'No hat', locked: 'Finish a stage to win it', dec: 'Comes in December', jan: 'Comes on 6 January', bday: (n) => `Happy birthday${n ? ', ' + n : ''}! A present from Atlas.`, french: 'Bravo! You finished French level 1.', frStage: 'Bravo! You finished a French stage.', bdayHint: 'Comes on your birthday', frHint: 'Finish French level 1', soon: 'Coming soon', looks: 'Looking good, Atlas!', seeWard: 'Open the wardrobe',
+      christmas: 'Merry Christmas! A present for Atlas.', reyes: 'The Three Kings brought Atlas a present!', none: 'No hat', locked: 'Finish a stage to win it', dec: 'Comes in December', jan: 'Comes on 6 January', bday: (n) => `Happy birthday${n ? ', ' + n : ''}! A present from Atlas.`, french: 'Bravo! You finished French level 1.', frStage: 'Bravo! You finished a French stage.', finalHat: 'You won the star — a new top hat for Atlas!', bdayHint: 'Comes on your birthday', frHint: 'Finish French level 1', soon: 'Coming soon', looks: 'Looking good, Atlas!', seeWard: 'Open the wardrobe',
       count: (a, b) => `${a} of ${b} hats`, open: 'Wardrobe' },
     es: { wardrobe: 'El armario de Atlas', newHat: '¡Nuevo gorro!', earned: 'Has terminado una etapa: esto es para Atlas.', wearIt: 'Pónselo a Atlas', later: 'Luego', great: '¡Genial!',
-      christmas: '¡Feliz Navidad! Un regalo para Atlas.', reyes: '¡Los Reyes le han traído un regalo a Atlas!', none: 'Sin gorro', locked: 'Termina una etapa para ganarlo', dec: 'Llega en diciembre', jan: 'Llega el 6 de enero', bday: (n) => `¡Feliz cumpleaños${n ? ', ' + n : ''}! Un regalo de Atlas.`, french: '¡Bravo! Has terminado el nivel 1 de Francés.', frStage: '¡Bravo! Has terminado una etapa de Francés.', bdayHint: 'Llega en tu cumpleaños', frHint: 'Termina el nivel 1 de Francés', soon: 'Próximamente', looks: '¡Qué guapo está Atlas!', seeWard: 'Ver el armario',
+      christmas: '¡Feliz Navidad! Un regalo para Atlas.', reyes: '¡Los Reyes le han traído un regalo a Atlas!', none: 'Sin gorro', locked: 'Termina una etapa para ganarlo', dec: 'Llega en diciembre', jan: 'Llega el 6 de enero', bday: (n) => `¡Feliz cumpleaños${n ? ', ' + n : ''}! Un regalo de Atlas.`, french: '¡Bravo! Has terminado el nivel 1 de Francés.', frStage: '¡Bravo! Has terminado una etapa de Francés.', finalHat: '¡Has ganado la estrella: una chistera nueva para Atlas!', bdayHint: 'Llega en tu cumpleaños', frHint: 'Termina el nivel 1 de Francés', soon: 'Próximamente', looks: '¡Qué guapo está Atlas!', seeWard: 'Ver el armario',
       count: (a, b) => `${a} de ${b} gorros`, open: 'Armario' },
     ca: { wardrobe: 'L’armari de l’Atlas', newHat: 'Barret nou!', earned: 'Has acabat una etapa: això és per a l’Atlas.', wearIt: 'Posa-li a l’Atlas', later: 'Després', great: 'Genial!',
-      christmas: 'Bon Nadal! Un regal per a l’Atlas.', reyes: 'Els Reis li han portat un regal a l’Atlas!', none: 'Sense barret', locked: 'Acaba una etapa per guanyar-lo', dec: 'Arriba al desembre', jan: 'Arriba el 6 de gener', bday: (n) => `Per molts anys${n ? ', ' + n : ''}! Un regal de l’Atlas.`, french: 'Bravo! Has acabat el nivell 1 de Francès.', frStage: 'Bravo! Has acabat una etapa de Francès.', bdayHint: 'Arriba pel teu aniversari', frHint: 'Acaba el nivell 1 de Francès', soon: 'Properament', looks: 'Que guapo que està l’Atlas!', seeWard: 'Veure l’armari',
+      christmas: 'Bon Nadal! Un regal per a l’Atlas.', reyes: 'Els Reis li han portat un regal a l’Atlas!', none: 'Sense barret', locked: 'Acaba una etapa per guanyar-lo', dec: 'Arriba al desembre', jan: 'Arriba el 6 de gener', bday: (n) => `Per molts anys${n ? ', ' + n : ''}! Un regal de l’Atlas.`, french: 'Bravo! Has acabat el nivell 1 de Francès.', frStage: 'Bravo! Has acabat una etapa de Francès.', finalHat: 'Has guanyat l’estrella: un barret de copa nou per a l’Atlas!', bdayHint: 'Arriba pel teu aniversari', frHint: 'Acaba el nivell 1 de Francès', soon: 'Properament', looks: 'Que guapo que està l’Atlas!', seeWard: 'Veure l’armari',
       count: (a, b) => `${a} de ${b} barrets`, open: 'Armari' } };
   HX.fr = { wardrobe: 'L’armoire d’Atlas', newHat: 'Nouveau chapeau !', earned: 'Tu as fini une étape : c’est pour Atlas.', wearIt: 'Mets-le à Atlas', later: 'Plus tard', great: 'Super !',
-    christmas: 'Joyeux Noël ! Un cadeau pour Atlas.', reyes: 'Les Rois mages ont apporté un cadeau à Atlas !', none: 'Sans chapeau', locked: 'Finis une étape pour le gagner', dec: 'Arrive en décembre', jan: 'Arrive le 6 janvier', bday: (n) => `Joyeux anniversaire${n ? ', ' + n : ''} ! Un cadeau d’Atlas.`, french: 'Bravo ! Tu as fini le niveau 1 de français.', frStage: 'Bravo ! Tu as fini une étape de français.', bdayHint: 'Arrive pour ton anniversaire', frHint: 'Finis le niveau 1 de français', soon: 'Bientôt', looks: 'Qu’il est beau, Atlas !', seeWard: 'Voir l’armoire',
+    christmas: 'Joyeux Noël ! Un cadeau pour Atlas.', reyes: 'Les Rois mages ont apporté un cadeau à Atlas !', none: 'Sans chapeau', locked: 'Finis une étape pour le gagner', dec: 'Arrive en décembre', jan: 'Arrive le 6 janvier', bday: (n) => `Joyeux anniversaire${n ? ', ' + n : ''} ! Un cadeau d’Atlas.`, french: 'Bravo ! Tu as fini le niveau 1 de français.', frStage: 'Bravo ! Tu as fini une étape de français.', finalHat: 'Tu as gagné l’étoile : un nouveau haut-de-forme pour Atlas !', bdayHint: 'Arrive pour ton anniversaire', frHint: 'Finis le niveau 1 de français', soon: 'Bientôt', looks: 'Qu’il est beau, Atlas !', seeWard: 'Voir l’armoire',
     count: (a, b) => `${a} chapeaux sur ${b}`, open: 'Armoire' };
   const HL = () => HX[['en', 'es', 'ca', 'fr'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en'];
   // ---------- sweets and clothes (design D-20261203-ropa) ----------
   const SX = {
     en: { sweets: 'Biscuits', got: (n) => `+${n} ${n === 1 ? 'biscuit' : 'biscuits'}`, more: (n) => `${n} more to go`, goal: 'My goal', enough: (the) => `You’ve got enough biscuits for ${the}!`,
       bag: 'A bag of biscuits for you, Feli!', swap: 'Swap', confirm: (n, the) => `Swap ${n} biscuits for ${the}?`, yes: 'Yes!', no: 'Not now', newClothes: 'New clothes!', wearIt: 'Put it on Atlas',
-      set: (nm) => `${nm} set complete!`, all: 'Put it all on', off: 'Take off', soon: 'Coming soon', hats: 'Hats', clothes: 'Clothes', anyScarf: 'One-colour scarf', anyHint: 'Any one from Scarves', bigBag: 'Big bag of biscuits', stageBag: 'Stage complete', levelBag: 'Level complete', newTag: 'New!', season: 'This season', of: (a, b) => `${a} of ${b}`, tryOn: 'Try it on', back: 'Back', },
+      set: (nm) => `${nm} set complete!`, all: 'Put it all on', off: 'Take off', soon: 'Coming soon', hats: 'Hats', clothes: 'Clothes', anyScarf: 'One-colour scarf', anyHint: 'Any one from Scarves', bigBag: 'Big bag of biscuits', stageBag: 'Stage complete', levelBag: 'Level complete', newTag: 'New!', season: 'This season', of: (a, b) => `${a} of ${b}`, tryOn: 'Try it on', back: 'Back', langs: { es: 'Spanish', ca: 'Catalan', fr: 'French' }, prizeFrom: (l) => `A prize for playing in ${l}!`, earnIn: (l) => `Win it in ${l}`, },
     es: { sweets: 'Galletas', got: (n) => `+${n} ${n === 1 ? 'galleta' : 'galletas'}`, more: (n) => `Te faltan ${n}`, goal: 'Mi objetivo', enough: (the) => `¡Ya tienes galletas para ${the}!`,
       bag: '¡Una bolsa de galletas para ti, Feli!', swap: 'Cambiar', confirm: (n, the) => `¿Cambias ${n} galletas por ${the}?`, yes: '¡Sí!', no: 'Ahora no', newClothes: '¡Ropa nueva!', wearIt: 'Pónselo a Atlas',
-      set: (nm) => `¡Conjunto de ${nm} completo!`, all: 'Ponérselo todo', off: 'Quitar', soon: 'Próximamente', hats: 'Gorros', clothes: 'Ropa', anyScarf: 'Bufanda de un color', anyHint: 'Cualquiera de Bufandas', bigBag: 'Bolsa grande de galletas', stageBag: 'Etapa completada', levelBag: 'Nivel completado', newTag: '¡Nuevo!', season: 'De temporada', of: (a, b) => `${a} de ${b}`, tryOn: 'Probar', back: 'Volver', },
+      set: (nm) => `¡Conjunto de ${nm} completo!`, all: 'Ponérselo todo', off: 'Quitar', soon: 'Próximamente', hats: 'Gorros', clothes: 'Ropa', anyScarf: 'Bufanda de un color', anyHint: 'Cualquiera de Bufandas', bigBag: 'Bolsa grande de galletas', stageBag: 'Etapa completada', levelBag: 'Nivel completado', newTag: '¡Nuevo!', season: 'De temporada', of: (a, b) => `${a} de ${b}`, tryOn: 'Probar', back: 'Volver', langs: { es: 'castellano', ca: 'catalán', fr: 'francés' }, prizeFrom: (l) => `¡Un premio por jugar en ${l}!`, earnIn: (l) => `Se gana en ${l}`, },
     ca: { sweets: 'Galetes', got: (n) => `+${n} ${n === 1 ? 'galeta' : 'galetes'}`, more: (n) => `Te’n falten ${n}`, goal: 'El meu objectiu', enough: (the) => `Ja tens prou galetes per a ${the}!`,
       bag: 'Una bossa de galetes per a tu, Feli!', swap: 'Canviar', confirm: (n, the) => `Canvies ${n} galetes per ${the}?`, yes: 'Sí!', no: 'Ara no', newClothes: 'Roba nova!', wearIt: 'Posa-li a l’Atlas',
-      set: (nm) => `Conjunt de ${nm} complet!`, all: 'Posar-li-ho tot', off: 'Treure', soon: 'Properament', hats: 'Barrets', clothes: 'Roba', anyScarf: 'Bufanda d’un color', anyHint: 'Qualsevol de Bufandes', bigBag: 'Bossa gran de galetes', stageBag: 'Etapa completada', levelBag: 'Nivell completat', newTag: 'Nou!', season: 'De temporada', of: (a, b) => `${a} de ${b}`, tryOn: 'Provar', back: 'Tornar', },
+      set: (nm) => `Conjunt de ${nm} complet!`, all: 'Posar-li-ho tot', off: 'Treure', soon: 'Properament', hats: 'Barrets', clothes: 'Roba', anyScarf: 'Bufanda d’un color', anyHint: 'Qualsevol de Bufandes', bigBag: 'Bossa gran de galetes', stageBag: 'Etapa completada', levelBag: 'Nivell completat', newTag: 'Nou!', season: 'De temporada', of: (a, b) => `${a} de ${b}`, tryOn: 'Provar', back: 'Tornar', langs: { es: 'castellà', ca: 'català', fr: 'francès' }, prizeFrom: (l) => `Un premi per jugar en ${l}!`, earnIn: (l) => `Es guanya en ${l}`, },
     fr: { sweets: 'Biscuits', got: (n) => `+${n} ${n === 1 ? 'biscuit' : 'biscuits'}`, more: (n) => `Il t’en manque ${n}`, goal: 'Mon objectif', enough: (the) => `Tu as assez de biscuits pour ${the} !`,
       bag: 'Un sac de biscuits pour toi, Feli !', swap: 'Échanger', confirm: (n, the) => `Tu échanges ${n} biscuits contre ${the} ?`, yes: 'Oui !', no: 'Pas maintenant', newClothes: 'De nouveaux vêtements !', wearIt: 'Mets-le à Atlas',
-      set: (nm) => `Tenue de ${nm} complète !`, all: 'Tout lui mettre', off: 'Enlever', soon: 'Bientôt', hats: 'Chapeaux', clothes: 'Vêtements', anyScarf: 'Écharpe d’une couleur', anyHint: 'N’importe laquelle des Écharpes', bigBag: 'Grand sac de biscuits', stageBag: 'Étape terminée', levelBag: 'Niveau terminé', newTag: 'Nouveau !', season: 'De saison', of: (a, b) => `${a} sur ${b}`, tryOn: 'Essayer', back: 'Retour', } };
+      set: (nm) => `Tenue de ${nm} complète !`, all: 'Tout lui mettre', off: 'Enlever', soon: 'Bientôt', hats: 'Chapeaux', clothes: 'Vêtements', anyScarf: 'Écharpe d’une couleur', anyHint: 'N’importe laquelle des Écharpes', bigBag: 'Grand sac de biscuits', stageBag: 'Étape terminée', levelBag: 'Niveau terminé', newTag: 'Nouveau !', season: 'De saison', of: (a, b) => `${a} sur ${b}`, tryOn: 'Essayer', back: 'Retour', langs: { es: 'espagnol', ca: 'catalan', fr: 'français' }, prizeFrom: (l) => `Un cadeau pour avoir joué en ${l} !`, earnIn: (l) => `À gagner en ${l}`, } };
   const LG = () => (['en', 'es', 'ca', 'fr'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en');
   const SL = () => new Proxy(SX[LG()], { get: (o, k) => swapName(o[k]) });
   // the sweet: its drawing when it exists (assets/ui/chuche.png), otherwise an emoji
@@ -98,7 +98,7 @@
       // first: the hat on its own. After "Put it on Atlas" (or for a gift he already wears): Atlas wearing it.
       const showHat = () => { const on = HT.state(LE.db).worn === id;
         el.innerHTML = `<div class="card" role="dialog" aria-modal="true"><div class="ovtitle">${esc(x.newHat)}</div>
-        <div class="ovsub">${esc(h.season === 'christmas' ? x.christmas : h.season === 'reyes' ? x.reyes : h.gift === 'birthday' ? x.bday(NAME()) : h.color ? x.frStage : h.prize === 'fr' ? x.french : x.earned)}</div>
+        <div class="ovsub">${esc(h.season === 'christmas' ? x.christmas : h.season === 'reyes' ? x.reyes : h.gift === 'birthday' ? x.bday(NAME()) : h.prize === 'final' ? x.finalHat : h.color ? x.frStage : h.prize === 'fr' ? x.french : x.earned)}</div>
         <div class="hatshow"><img class="spin" src="${HT.src(h)}" alt="${nm}"><b>${nm}</b></div>
         <button class="btn primary green" data-a="p">${esc(on ? x.great : x.wearIt)}</button>${on ? '' : `<button class="btn secondary" data-a="s">${esc(x.later)}</button>`}</div>`; };
       const showWorn = () => { el.innerHTML = `<div class="card" role="dialog" aria-modal="true"><div class="ovtitle">${esc(x.looks)}</div>
@@ -116,7 +116,10 @@
   }
   function refreshDogs() { document.querySelectorAll('[data-dog]').forEach((d) => { d.outerHTML = dogHTML(d.dataset.dog, d.dataset.real === '1', d.dataset.scene === '1'); }); }
   // clothes Atlas has on: none in French (only bicornes there, design D-20261203-ropa), except in the wardrobe (real)
-  const clothes = (real) => (LE.player() && (real || document.documentElement.lang !== 'fr') ? RO.state(LE.db).worn : null);
+  // (D-20261205-premios-etapa: the France scarf is the exception, Atlas wears it in French with his bicorne)
+  const clothes = (real) => { if (!LE.player()) return null; const w = RO.state(LE.db).worn;
+    if (real || document.documentElement.lang !== 'fr') return w;
+    return RO.FRENCH_OK.includes(w.neck) ? { neck: w.neck } : null; };
   // the sitting Atlas with hat and clothes; scene = also the parasol behind him (only wardrobe and front page)
   const dogHTML = (cls, real, scene) => RO.dog(worn(real), clothes(real), cls, undefined, { scene }).replace('<div class="hatdog', `<div data-dog="${cls}"${real ? ' data-real="1"' : ''}${scene ? ' data-scene="1"' : ''} class="hatdog`);
   // Atlas in any pose, with his hat on when there is a picture of that pose with that hat (otherwise without hat)
@@ -125,8 +128,11 @@
     if (!p) return `<img class="${cls}" src="${IMG[pose]}" alt="${alt || ''}" draggable="false">`;
     return `<div class="hatpose ${cls}"><img class="hp-base" src="${IMG[pose]}" alt="${alt || ''}" draggable="false"><img class="hp-full" src="${p.src}" alt="" draggable="false" style="left:${p.left}%;top:${p.top}%;width:${p.width}%"></div>`;
   }
-  // a stage was completed: the next hat in the order (shown on the celebration screen)
-  function earnHat() { if (LE.player()) { HT.stageCompleted(LE.db); LE.save(); } }
+  // a stage (or a final) was completed: the next hat in the order; when none is left, a final gives a coloured top hat
+  // (D-20261205-premios-etapa). Returns true when nothing was given: then the session gives a bag of biscuits.
+  function earnHat(final) { if (!LE.player()) return false; const got = HT.stageCompleted(LE.db, !!final); LE.save(); return !got; }
+  // country scarf of this language (Spain, Argentina, Catalonia, France): its card waits for the map
+  function earnScarf(lang, r) { if (LE.player() && RO.countryPrize(LE.db, lang, r)) LE.save(); }
   // sweets for a finished session (every language): lesson 2 (3 if all perfect), practice 1, stage +5, star +10
   // «¡Nuevo!» on the Ropa tab and on the wardrobe buttons while a new item is in the shop and not bought yet
   // (Gabriel, 2026-12-05: to catch Feli's eye). It goes away by itself after NEW_DAYS or once he buys it.
@@ -214,6 +220,8 @@
   }
   function itemTile(it) {
     const sx = SL(), lang = LG(), db = LE.db, nm = esc(nameOf(it));
+    // country scarf not won yet: never sold; its silhouette, a lock and where it is won
+    if (it.prize && !RO.owns(db, it.id)) return `<div class="rslot lock prize">${RO.pic(it, lang, 'sil')}<b class="rname">${nm}</b><small>🔒 ${esc(sx.earnIn(sx.langs[it.prize]))}</small></div>`;
     // drawn but not for sale yet: its silhouette and "Coming soon" (undrawn ones only appear with the test switch on)
     if (!RO.buyable(it) && !RO.owns(db, it.id)) return `<div class="rslot lock soon">${RO.drawn(it) ? RO.pic(it, lang, 'sil') : '<span class="q">?</span>'}<b class="rname">${nm}</b><small>${esc(sx.soon)}</small></div>`;
     const label = RO.drawn(it) ? `<b class="rname">${nm}</b>` : '';
@@ -298,6 +306,21 @@
   function sweetCard(it, el, close, toWard) {
     const sx = SL(), x = HL();
     if (it.card === 'set') return setCard(it.id, el, close);
+    if (it.card === 'prize') {                   // a country scarf won by playing in its language
+      const item = RO.get(it.id), nm = esc(nameOf(item));
+      el.innerHTML = `<div class="card" role="dialog" aria-modal="true"><div class="ovtitle">${esc(sx.newClothes)}</div>
+        <div class="ovsub">${esc(sx.prizeFrom(sx.langs[item.prize]))}</div>
+        <div class="hatshow">${RO.pic(item, LG(), 'big spin')}<b>${nm}</b></div>
+        <button class="btn primary green" data-a="p">${esc(sx.wearIt)}</button><button class="btn secondary" data-a="ok">${esc(x.later)}</button></div>`;
+      el.addEventListener('click', (e) => { const a = e.target.closest('[data-a]'); if (!a) return;
+        if (a.dataset.a === 'p') { RO.wear(LE.db, it.id); LE.save(); refreshDogs();
+          el.innerHTML = `<div class="card" role="dialog" aria-modal="true"><div class="ovtitle">${esc(x.looks)}</div>
+            <div class="hatshow worn">${RO.dog(worn(), clothes(), 'cdog', 'Atlas')}<b>${nm}</b></div>
+            <button class="btn primary green" data-a="ok">${esc(x.great)}</button><button class="btn secondary" data-a="w">${esc(x.seeWard)}</button></div>`;
+          return; }
+        a.dataset.a === 'w' ? toWard() : close(); });
+      return;
+    }
     if (it.card === 'bag') {
       el.innerHTML = `<div class="card" role="dialog" aria-modal="true"><div class="ovtitle">${esc(tidy(sx.bag))}</div>
         <div class="bagshow">${CHU('big')}<b>${esc(sx.got(RO.REWARD.welcome))}</b></div>
@@ -813,8 +836,9 @@
       onPrimary: () => { if (!last) loadExercise(); else sessionEnd(LE.finishSession(G.lang)); } }), 900);
   }
   function sessionEnd(res) {
-    if (res.stageCompleted || res.levelCompleted) earnHat();
-    res.sweets = earnSweets({ kind: res.kind, allPerfect: res.perfect >= res.counted && res.bonus !== 'lost', stageCompleted: res.stageCompleted });
+    const bag = res.stageCompleted || res.levelCompleted ? earnHat(res.levelCompleted) : false;
+    earnScarf(G.lang, { stage: res.stageCompleted, final: res.levelCompleted, practice: res.kind === 'practice' });
+    res.sweets = earnSweets({ kind: res.kind, allPerfect: res.perfect >= res.counted && res.bonus !== 'lost', stageCompleted: res.stageCompleted, bag });
     if (res.levelCompleted) return levelDone(G.lang, res);
     lessonDone(G.lang, res);
   }
@@ -842,7 +866,7 @@
     view.innerHTML = `<section class="screen sdone"><div class="confetti">${confetti}</div>
       <div class="col"><div class="eb">${esc(t.level)}</div><h1>${esc(t.stageDone(s + 1))}</h1><div class="badge">${PAW('#fff')}</div>
         <div class="sub">${esc(t.stageSub)}</div>
-        ${res.sweets && res.sweets.stage ? `<div class="sgot">${CHU('mid')}<b>${esc(SL().got(res.sweets.stage))}</b></div>` : ''}
+        ${res.sweets && res.sweets.stage ? `<div class="sgot">${CHU('mid')}<b>${esc(SL().got(res.sweets.stage + (res.sweets.bag || 0)))}</b>${res.sweets.bag ? `<small>${esc(SL().bigBag)}</small>` : ''}</div>` : ''}
         <div class="chips">${LE.stageNums(s).map((n) => `<span class="chip2"><span class="ok">✓</span>${esc(LE.word(lang, n))}</span>`).join('')}</div>
         <div class="unlock">${PAW('#fff')}<div><small>${esc(t.unlocked)}</small><b>${next < 4 ? `${esc(t.stage)} ${next + 1} · ${CFG.stages[next][0]}–${CFG.stages[next][1]}` : esc(t.unlockedFinal)}</b></div></div>
         <button class="bigbtn orange" id="go">${esc(t.next)}</button></div>
@@ -859,7 +883,7 @@
     view.innerHTML = `<section class="screen ldone"><div class="confetti">${confetti}</div>
       <div class="col"><div class="head">${starSvg(4).replace('width="34" height="34"', 'width="110" height="110"')}<div><div class="eb">${esc(t.numbers)}</div><h1>${esc(t.levelDone)}</h1></div></div>
         <div class="tiles"><div class="tile"><span class="lbl">${esc(t.finalStage)}</span><span class="big">${esc(t.finalResult(res.bonesLeft))}</span></div>
-          <div class="tile"><span class="big gold">★ ${esc(t.youWon)}</span></div>${sweetTile(res.sweets && res.sweets.level)}</div>
+          <div class="tile"><span class="big gold">★ ${esc(t.youWon)}</span></div>${sweetTile(res.sweets && res.sweets.level + (res.sweets.bag || 0))}</div>
         <div class="lbl">${esc(t.canSpell)}</div>
         <div class="grid">${Array.from({ length: 20 }, (_, i) => i + 1).map((n) => `<div class="cell${weak.includes(n) ? ' weak' : ''}"><b>${esc(LE.word(lang, n))}</b><span>${n}</span></div>`).join('')}</div>
         <div class="btns"><button class="bigbtn white" id="prac">${esc(t.practise)}</button><button class="bigbtn orange" id="go">${esc(t.backMap)}</button></div></div>
@@ -1334,11 +1358,13 @@
     st.current = null;
     if (cur.final) st.finalDone = true;
     else { st.lesson += 1; if (st.lesson >= nLessons(lv, st.stage)) { st.stage += 1; st.lesson = 0; res.stageCompleted = true; } }
+    let bag = false;
     if (lang === 'fr') HT.frenchPrizes(LE.db);   // French gives only its own hats: level 1 → bicorne, stages 1-3 → coloured bicornes, then one yes one no
-    else if (res.stageCompleted || cur.final) earnHat();
+    else if (res.stageCompleted || cur.final) bag = earnHat(cur.final);
+    earnScarf(lang, { stage: res.stageCompleted, final: cur.final });
     // French, from the 4th stage (level 2 on): the stages without a bicorne give a big bag of +10 sweets
     const frBag = lang === 'fr' && res.stageCompleted && !HT.FRENCH[id] && HT.frenchSweetStage(HT.frenchStages(LE.db));
-    res.sweets = earnSweets({ kind: cur.final ? 'final' : 'lesson', allPerfect: cur.perfect >= cur.plan.length, stageCompleted: res.stageCompleted, frBag });
+    res.sweets = earnSweets({ kind: cur.final ? 'final' : 'lesson', allPerfect: cur.perfect >= cur.plan.length, stageCompleted: res.stageCompleted, frBag, bag });
     LE.save(); tEnd(lang, id, res);
   }
   function tEnd(lang, id, res) {
@@ -1353,7 +1379,7 @@
         <div class="tiles"><div class="tile"><span class="lbl">${esc(t.exercises)}</span><span class="big">${res.total}/${res.total}</span></div>
           <div class="tile"><span class="lbl">${esc(t.perfectN)}</span><span class="big green">${res.perfect}</span></div>${sweetTile(res.sweets && res.sweets.lesson)}</div>
         ${res.final ? `<div class="tile bossrow"><span class="big gold">★ ${esc(x.star)}</span></div>` : ''}
-        ${res.sweets ? sweetRow(res.sweets.stage, SL().stageBag) + sweetRow(res.sweets.frBag, SL().bigBag) + sweetRow(res.sweets.level, SL().levelBag) : ''}
+        ${res.sweets ? sweetRow(res.sweets.stage, SL().stageBag) + sweetRow(res.sweets.frBag, SL().bigBag) + sweetRow(res.sweets.level, SL().levelBag) + sweetRow(res.sweets.bag, SL().bigBag) : ''}
         <button class="bigbtn ${big ? 'orange' : 'green'}" id="go">${esc(t.backMap)}</button></div></section>`;
     $('go').onclick = () => tmap(lang, id);
     if (big) setTimeout(() => showNewHats(), 1200);
@@ -1424,7 +1450,7 @@
         const next = HT.FRENCH_ALL.find((id) => !HT.state(LE.db).owned.includes(id));
         if (!next) return overlay({ title: 'No quedan bicornios', sub: 'Ya tiene todos los bicornios que se pueden ganar.', primary: 'Vale', onPrimary: () => {} });
         HT.give(LE.db, next, false); LE.save();
-      } else earnHat();
+      } else earnHat(true);
       document.querySelectorAll('.screen.game').length ? overlay({ title: 'Gorro dado', sub: 'Saldrá al volver al mapa (nunca en medio de un ejercicio).', primary: 'Vale', onPrimary: () => {} }) : showNewHats(); };
     $('dvBday').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); HT.give(LE.db, 'party-blue', true); LE.save(); showNewHats(refreshDogs); };
     $('dvReyes').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); HT.checkSeason(LE.db, new Date(new Date().getFullYear() + 1, 0, 6)); LE.save(); showNewHats(refreshDogs); };

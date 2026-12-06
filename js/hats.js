@@ -3,14 +3,15 @@
 // in % of the picture; w = hat width in % of the picture; r = tilt in degrees.
 window.HATS = (function () {
   const LIST = [
-    // won one per completed stage, in this order
-    { id: 'cap', later: true, name: { en: 'Cap', es: 'Gorra', ca: 'Gorra' }, x: 56, y: 17.5, w: 56, r: 12 },
+    // won one per completed stage, in this order (D-20261205-premios-etapa: astronaut helmet and cap come back
+    // as the 6th and 7th once their pictures are approved; until then they stay 'later')
     { id: 'party', name: { en: 'Party hat', es: 'Gorro de fiesta', ca: 'Barret de festa' }, x: 58, y: 14.5, w: 30, r: 14 },
     { id: 'chef', name: { en: 'Chef’s hat', es: 'Gorro de chef', ca: 'Barret de xef' }, x: 56, y: 17.5, w: 48, r: 12 },
     { id: 'pirate', name: { en: 'Pirate hat', es: 'Sombrero pirata', ca: 'Barret pirata' }, x: 55, y: 16, w: 70, r: 12 },
     { id: 'viking', name: { en: 'Viking helmet', es: 'Casco vikingo', ca: 'Casc víking' }, x: 55, y: 18, w: 62, r: 12 },
     { id: 'tophat', name: { en: 'Top hat', es: 'Chistera', ca: 'Barret de copa' }, x: 56, y: 15.5, w: 48, r: 12 },
     { id: 'astro', later: true, name: { en: 'Space helmet', es: 'Casco de astronauta', ca: 'Casc d’astronauta' }, x: 51, y: 45, w: 98, r: 6 },
+    { id: 'cap', later: true, name: { en: 'Cap', es: 'Gorra', ca: 'Gorra' }, x: 56, y: 17.5, w: 56, r: 12 },
     // seasonal gifts: given on the date, kept forever
     { id: 'santa', season: 'christmas', name: { en: 'Santa hat', es: 'Gorro de Papá Noel', ca: 'Barret de Pare Noel' }, x: 55, y: 17.5, w: 64, r: 12 },
     { id: 'reyes', season: 'reyes', name: { en: 'Three Kings crown', es: 'Corona de Reyes', ca: 'Corona de Reis', fr: 'Couronne des Rois' }, x: 56, y: 15, w: 44, r: 12 },
@@ -25,6 +26,14 @@ window.HATS = (function () {
     pink: ['Pink', 'rosa', 'rosa', 'rose'], lightblue: ['Light blue', 'celeste', 'blau cel', 'bleu clair'] };
   Object.entries(COLORS).forEach(([c, [en, es, ca, fr]]) => LIST.push({ id: `bicorne-${c}`, prize: 'fr', color: c,
     name: { en: `${en} bicorne`, es: `Bicornio ${es}`, ca: `Bicorn ${ca}`, fr: `Bicorne ${fr}` }, x: 55, y: 17, w: 68, r: 12 }));
+  // coloured top hats (D-20261205-premios-etapa, approved 2026-12-06): when every stage hat is won, each final
+  // passed (star) gives the next one, in this order. Only the sitting Atlas has them (other poses: no hat).
+  const TOPHAT = { red: ['Red', 'roja', 'vermell'], orange: ['Orange', 'naranja', 'taronja'], yellow: ['Yellow', 'amarilla', 'groc'],
+    green: ['Green', 'verde', 'verd'], lightblue: ['Light blue', 'celeste', 'blau cel'], blue: ['Blue', 'azul', 'blau'],
+    purple: ['Purple', 'lila', 'lila'], pink: ['Pink', 'rosa', 'rosa'] };
+  Object.entries(TOPHAT).forEach(([c, [en, es, ca]]) => LIST.push({ id: `tophat-${c}`, prize: 'final', color: c,
+    name: { en: `${en} top hat`, es: `Chistera ${es}`, ca: `Barret de copa ${ca}`, fr: `Haut-de-forme ${COLORS[c][3]}` }, x: 56, y: 15.5, w: 48, r: 12 }));
+  const TOPHAT_COLORS = Object.keys(TOPHAT).map((c) => `tophat-${c}`);
   // later: hat put aside until its pictures are ready. Shown locked; players who had it get it back when it returns.
   const ORDER = LIST.filter((h) => !h.season && !h.prize && !h.gift && !h.later).map((h) => h.id);
   // French levels: finishing the level (its final stage) gives this hat. Stages of French give nothing else.
@@ -46,7 +55,7 @@ window.HATS = (function () {
   // with Atlas in exactly the same place. Video stills and videos only grow on top (no side margin).
   // When a pose/hat pair is missing, Atlas is shown without the hat.
   const ALL = ['santa', 'reyes', 'bicorne', 'chef', 'party', 'pirate', 'tophat', 'viking', 'party-blue'].concat(Object.keys(COLORS).map((c) => `bicorne-${c}`));
-  const POSED = { sitting: ALL, happy: ALL, curious: ALL, worried: ALL, sad: ALL, verysad: ALL, celebrate: ALL, bone: ALL,
+  const POSED = { sitting: ALL.concat(TOPHAT_COLORS), happy: ALL, curious: ALL, worried: ALL, sad: ALL, verysad: ALL, celebrate: ALL, bone: ALL,
     restStart: ALL, restEnd: ALL, celebStart: ALL, sadStart: ALL };
   const VIDEOS = { rest: ALL, celebrate: ALL, sad: ALL };
   const SIZE = { sitting: [365, 640], happy: [640, 344], curious: [640, 516], worried: [640, 357], sad: [640, 415],
@@ -93,10 +102,12 @@ window.HATS = (function () {
     const s = state(db); if (s.owned.includes(id)) return false;
     s.owned.push(id); s.pending.push(id); if (wear) s.worn = id; return true;
   }
-  // Call when a stage is completed: gives the next hat in the order.
-  function stageCompleted(db) {
+  // Call when a stage is completed (final = the level's final stage, passed): gives the next hat in the order;
+  // when they are all won, a final gives the next coloured top hat. Returns the hat given, or null (→ bag of biscuits).
+  function stageCompleted(db, final) {
     const s = state(db); s.earned += 1;
-    const next = ORDER.find((id) => !s.owned.includes(id));
+    let next = ORDER.find((id) => !s.owned.includes(id));
+    if (!next && final) next = TOPHAT_COLORS.find((id) => !s.owned.includes(id) && available(get(id)));
     return next ? give(db, next, false) && next : null;
   }
   // Call when the player starts playing: seasonal gifts; they are put on Atlas straight away.
@@ -132,5 +143,5 @@ window.HATS = (function () {
     const h = id && get(id); const hs = h && src(h);
     return `<div class="hatdog ${cls || ''}">${b}<img class="hd-dog" src="${AV('assets/atlas-sitting.webp')}" alt="${alt || 'Atlas'}" draggable="false">${hs ? `<img class="hd-hat" src="${hs}" alt="" draggable="false" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;transform:translate(-50%,-75%) rotate(${h.r}deg)">` : ''}${f}</div>`;
   }
-  return { LIST, ORDER, FRENCH, FRENCH_ALL, FRENCH_COLORS, frenchStages, bicornesFor, frenchSweetStage, box, get, src, available, seasonDue, birthdayOf, state, give, stageCompleted, checkSeason, frenchPrizes, isBicorne, frenchHat, wear, takePending, dog, posed, video };
+  return { LIST, ORDER, TOPHAT_COLORS, FRENCH, FRENCH_ALL, FRENCH_COLORS, frenchStages, bicornesFor, frenchSweetStage, box, get, src, available, seasonDue, birthdayOf, state, give, stageCompleted, checkSeason, frenchPrizes, isBicorne, frenchHat, wear, takePending, dog, posed, video };
 })();
