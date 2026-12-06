@@ -888,6 +888,9 @@
   function tProgress(lv, st) { const total = lessonBase(lv, lv.stages.length) + 1; return st.finalDone ? 1 : (lessonBase(lv, st.stage) + (st.stage < lv.stages.length ? st.lesson : 0)) / total; }
 
   // ---------- levels menu ----------
+  // the levels screen says which language it is and lets you change it right there (Gabriel, 2026-12-06: "Let's play" goes
+  // straight to the last language and it wasn't clear how to pick another one)
+  const CHLANG = { en: 'Change language', es: 'Cambiar idioma', ca: 'Canviar d’idioma', fr: 'Changer de langue' };
   function levels(lang) {
     setTimeout(() => showNewHats(), 600);
     document.documentElement.lang = lang;
@@ -898,12 +901,12 @@
         return `<button class="lcard lv" data-id="${lv.id}">${p === 0 ? `<span class="ribbon">${esc(x.newTag)}</span>` : ''}<span class="code" style="background:${lv.color}">${i + first}</span><span class="lname sm">${esc(lv.title)}</span><span class="meta">${esc(lv.sub)}</span><span class="bar"><span style="width:${Math.round(p * 100)}%;background:${lv.color}"></span></span></button>`; }));
     view.innerHTML = `<section class="screen lang">
       <div class="head"><button class="back" id="back" aria-label="Back">${BACK}</button><h1>${esc(x.choose)}</h1></div>
-      <p class="sub">${esc(t.langName)}</p>
+      <button class="langchip" id="chlang">${esc(t.langName)} · <u>${esc(CHLANG[lang] || CHLANG.en)}</u></button>
       <div class="cards">${cards.join('')}</div>
       <p class="sub soon">${esc(x.soon)}</p>
       ${LE.player() ? `<button class="pill wardbtn" id="ward">${HANGER}${esc(HX[lang].open)}${newBadge()}</button>${sweetsPill(RO.sweets(LE.db).shown).replace('pill sweets', 'pill sweets lsweets')}` : ''}
       ${atlasHTML('curious', 'corner', 'Atlas lying down, curious')}</section>`;
-    $('back').onclick = language; backHome = () => levels(lang); redraw = backHome; if ($('ward')) $('ward').onclick = () => wardrobe(backHome); flySweets();
+    $('back').onclick = language; $('chlang').onclick = language; backHome = () => levels(lang); redraw = backHome; if ($('ward')) $('ward').onclick = () => wardrobe(backHome); flySweets();
     view.querySelectorAll('.lv').forEach((b) => (b.onclick = () => (b.dataset.id === 'numbers' ? map(lang) : tmap(lang, b.dataset.id))));
   }
 

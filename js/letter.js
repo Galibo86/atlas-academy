@@ -64,8 +64,9 @@
     const html = esc(src).replace(/\{(\w+)\}/g, (m, w) => (w === word ? `<span class="gapw cur">_____</span>` : done.includes(w) ? `<b class="fill">${w}</b>` : '<span class="gapw dim">____</span>')).replace(/\n/g, '<br>');
     return `<div class="paper snip reply">${b === 'p' && i === 0 ? `<p class="rg">${esc(R.greet)}</p>` : ''}<p>${html}</p></div>`;
   }
+  // split into sentences without a regex lookbehind: older iPad Safari can't parse (?<=…) and the whole file fails
   const replySentence = (word) => { const [b, i] = GAPAT[word]; const src = b === 'p' ? R.paras[i] : b === 'e' ? R.end[0] : R.ps;
-    const s = src.split(/(?<=[.!?])\s+/).find((x) => x.includes('{' + word + '}')) || src; return s.replace(/\{(\w+)\}/g, '$1'); };
+    const s = (src.match(/[^.!?]+(?:[.!?]+|$)/g) || [src]).map((x) => x.trim()).find((x) => x.includes('{' + word + '}')) || src; return s.replace(/\{(\w+)\}/g, '$1'); };
   const bankChips = (first) => `<div class="wbank">${BANKORDER.map((w) => `<span>${esc(first ? w[0] + '___' : w)}</span>`).join('')}</div>`;
   let BANKORDER = BANK.slice();
 
