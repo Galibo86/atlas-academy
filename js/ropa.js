@@ -4,7 +4,9 @@
 window.ROPA = (function () {
   const HT = window.HATS;
   // How many sweets each thing gives (figures approved by Gabriel on 2026-12-04)
-  const REWARD = { lesson: 2, perfect: 3, practice: 1, stage: 5, level: 10, frBag: 10, welcome: 40 };
+  const REWARD = { lesson: 2, perfect: 3, practice: 1, stage: 5, level: 10, frBag: 10, welcome: 40,
+    // stage with no hat left to give: +5 more (bag); final with no hat or top hat left: +10 more (D-20261205-premios-etapa)
+    bag: 5, bigBag: 10 };
 
   // Pictures that exist, per item: 'loose' = assets/ropa/<id>.png (wardrobe, cards),
   // 'sitting' = assets/ropa/atlas-sitting-<id>.png (layer over the sitting Atlas).
@@ -15,6 +17,10 @@ window.ROPA = (function () {
     'santacoat': ['loose', 'sitting'],        // P-20261204-01 (fase 1), revisado 2026-12-05
     'scarf-rock': ['loose', 'sitting'],       // P-20261205-01, revisado 2026-12-05
     'scarf-library': ['loose', 'sitting'],    // P-20261205-01, revisado 2026-12-05
+    'scarf-spain': ['loose', 'sitting'],      // P-20261205-01, revisado 2026-12-05 (premio de castellano)
+    'scarf-argentina': ['loose', 'sitting'],  // P-20261205-01 (premio de castellano)
+    'scarf-catalonia': ['loose', 'sitting'],  // P-20261205-01 (premio de catalán)
+    'scarf-france': ['loose', 'sitting'],     // P-20261205-01 (premio de francés)
   };
   // Shop (Gabriel, 2026-12-05): only what has a drawing is shown. Drawn and for sale → can be swapped;
   // drawn but not for sale yet ('soon') → "Coming soon"; no drawing at all → not shown (the shop must not look empty).
@@ -44,8 +50,12 @@ window.ROPA = (function () {
     { id: 'scarf-rock', slot: 'neck', price: 40, name: n4('Rock star scarf', 'Bufanda de estrella del rock', 'Bufanda d’estrella del rock', 'Écharpe de rock star'), the: n4('the rock star scarf', 'la bufanda de estrella del rock', 'la bufanda d’estrella del rock', 'l’écharpe de rock star') },
     { id: 'scarf-library', slot: 'neck', price: 40, name: n4('Library scarf', 'Bufanda de biblioteca', 'Bufanda de biblioteca', 'Écharpe de bibliothèque'), the: n4('the library scarf', 'la bufanda de biblioteca', 'la bufanda de biblioteca', 'l’écharpe de bibliothèque') },
     { id: 'scarf-stripes', slot: 'neck', price: 40, name: n4('Striped scarf', 'Bufanda de rayas', 'Bufanda de ratlles', 'Écharpe à rayures'), the: n4('the striped scarf', 'la bufanda de rayas', 'la bufanda de ratlles', 'l’écharpe à rayures') },
-    { id: 'scarf-red', slot: 'neck', price: 40, color: 'red', name: n4('Red scarf', 'Bufanda roja', 'Bufanda vermella', 'Écharpe rouge'), the: n4('the red scarf', 'la bufanda roja', 'la bufanda vermella', 'l’écharpe rouge') },
-    { id: 'scarf-blue', slot: 'neck', price: 40, color: 'blue', name: n4('Blue scarf', 'Bufanda azul', 'Bufanda blava', 'Écharpe bleue'), the: n4('the blue scarf', 'la bufanda azul', 'la bufanda blava', 'l’écharpe bleue') },
+    // country scarves (D-20261205-premios-etapa, approved 2026-12-06): never sold, won by playing in their language
+    // (prize = that language). They replace the red and blue scarves (2026-12-05).
+    { id: 'scarf-spain', slot: 'neck', prize: 'es', name: n4('Spain scarf', 'Bufanda de España', 'Bufanda d’Espanya', 'Écharpe d’Espagne'), the: n4('the Spain scarf', 'la bufanda de España', 'la bufanda d’Espanya', 'l’écharpe d’Espagne') },
+    { id: 'scarf-argentina', slot: 'neck', prize: 'es', name: n4('Argentina scarf', 'Bufanda de Argentina', 'Bufanda de l’Argentina', 'Écharpe d’Argentine'), the: n4('the Argentina scarf', 'la bufanda de Argentina', 'la bufanda de l’Argentina', 'l’écharpe d’Argentine') },
+    { id: 'scarf-catalonia', slot: 'neck', prize: 'ca', name: n4('Catalonia scarf', 'Bufanda de Cataluña', 'Bufanda de Catalunya', 'Écharpe de Catalogne'), the: n4('the Catalonia scarf', 'la bufanda de Cataluña', 'la bufanda de Catalunya', 'l’écharpe de Catalogne') },
+    { id: 'scarf-france', slot: 'neck', prize: 'fr', name: n4('France scarf', 'Bufanda de Francia', 'Bufanda de França', 'Écharpe de France'), the: n4('the France scarf', 'la bufanda de Francia', 'la bufanda de França', 'l’écharpe de France') },
     // approved 2026-12-04 but not in this delivery (slots paw / ears / back): shown as "Coming soon"
     { id: 'guitar', slot: 'paw', price: 50, soon: true, name: n4('Toy guitar', 'Guitarra', 'Guitarra', 'Guitare'), the: n4('the toy guitar', 'la guitarra', 'la guitarra', 'la guitare') },
     { id: 'book', slot: 'paw', price: 40, soon: true, name: n4('Book', 'Libro', 'Llibre', 'Livre'), the: n4('the book', 'el libro', 'el llibre', 'le livre') },
@@ -60,17 +70,23 @@ window.ROPA = (function () {
     { id: 'library', name: n4('Library', 'Biblioteca', 'Biblioteca', 'Bibliothèque'), pieces: ['readglasses', 'scarf-library', 'book'] },
     { id: 'winter', name: n4('Winter', 'Invierno', 'Hivern', 'Hiver'), pieces: ['scarf-stripes', 'earmuffs'] },
     { id: 'space', name: n4('Space', 'Espacio', 'Espai', 'Espace'), pieces: ['hat:astro', 'rocketpack'] },
-    { id: 'scarves', row: true, name: n4('Scarves', 'Bufandas', 'Bufandes', 'Écharpes'), pieces: ['scarf-red', 'scarf-blue'] }   // not a set: just where the one-colour scarves live
+    { id: 'scarves', row: true, name: n4('Scarves', 'Bufandas', 'Bufandes', 'Écharpes'), pieces: ['scarf-spain', 'scarf-argentina', 'scarf-catalonia', 'scarf-france'] }   // not a set: where the country scarves live
   ];
   // the astronaut helmet covers glasses and earmuffs: they stay on and come back when the helmet comes off
   const HIDDEN_BY = { astro: ['eyes', 'ears'] };
+  // country scarves: which ones each language gives, in order (one per stage / final; Spain first, then Argentina)
+  const COUNTRY = { es: ['scarf-spain', 'scarf-argentina'], ca: ['scarf-catalonia'], fr: ['scarf-france'] };
+  // what Atlas may wear in French (there he wears no clothes, design D-20261203-ropa): the France scarf, with his bicorne
+  const FRENCH_OK = ['scarf-france'];
+  // items taken out of the shop: whoever had one gets its biscuits back (red and blue scarves, 2026-12-05)
+  const GONE = { 'scarf-red': 40, 'scarf-blue': 40 };
 
   const get = (id) => ITEMS.find((x) => x.id === id);
   const getSet = (id) => SETS.find((x) => x.id === id);
   const art = (it) => ART[it.id] || [];
   const drawn = (it) => art(it).includes('loose');
   const src = (it) => AV(`assets/ropa/${it.id}.webp`);
-  const buyable = (it) => !!it && !it.soon && (drawn(it) || seeAll);
+  const buyable = (it) => !!it && !it.soon && !it.prize && (drawn(it) || seeAll);
   // shown in the shop: drawn, or already his (bought before), or everything with the test switch on
   const visible = (db, it) => !!it && (seeAll || drawn(it) || state(db).owned.includes(it.id));
   function isNew(it, now) { const d = it && NEW[it.id]; if (!d) return false; const t = (now || new Date()).getTime() - new Date(d + 'T00:00:00').getTime(); return t >= 0 && t < NEW_DAYS * 864e5; }
@@ -90,6 +106,8 @@ window.ROPA = (function () {
   }
   function state(db) {
     const s = (db.ropa = db.ropa || { owned: [], worn: {}, goal: null, told: [], sets: [] });
+    (s.owned || []).filter((id) => GONE[id] && !get(id)).forEach((id) => { const c = sweets(db); c.n += GONE[id]; c.shown += GONE[id]; });
+    s.won = s.won || [];
     s.owned = s.owned.filter((id) => get(id)); s.told = s.told || []; s.sets = s.sets || []; s.worn = s.worn || {};
     Object.keys(s.worn).forEach((k) => { const it = get(s.worn[k]); if (!it || it.slot !== k || !s.owned.includes(it.id)) delete s.worn[k]; });
     if (s.goal && (!get(s.goal) || s.owned.includes(s.goal))) s.goal = null;
@@ -118,7 +136,8 @@ window.ROPA = (function () {
     if (res.stageCompleted) out.stage = REWARD.stage;
     if (res.kind === 'final') out.level = REWARD.level;
     if (res.frBag) out.frBag = REWARD.frBag;
-    out.total = add(db, out.lesson + out.stage + out.level + out.frBag);
+    if (res.bag) out.bag = res.kind === 'final' ? REWARD.bigBag : REWARD.bag;
+    out.total = add(db, out.lesson + out.stage + out.level + out.frBag + (out.bag || 0));
     return out;
   }
 
@@ -133,6 +152,16 @@ window.ROPA = (function () {
   function wear(db, id) { const s = state(db), it = get(id); if (!it || !s.owned.includes(id)) return; s.worn[it.slot] = id; }
   function takeOff(db, id) { const s = state(db), it = get(id); if (it && s.worn[it.slot] === id) delete s.worn[it.slot]; }
   const wearing = (db, id) => { const it = get(id); return !!it && state(db).worn[it.slot] === id; };
+
+  // Country scarf for a stage or final finished in its language (also a whole Practise in Catalan: Gabriel,
+  // 2026-12-06, so Catalan is not left without its prize once Numbers is finished). One per moment.
+  // r: { stage, final, practice }. Returns the scarf given, or null. Its card waits for the map.
+  function countryPrize(db, lang, r) {
+    if (!r || !(r.stage || r.final || (r.practice && lang === 'ca'))) return null;
+    const id = (COUNTRY[lang] || []).find((x) => !owns(db, x) && drawn(get(x)));
+    if (!id || !give(db, id)) return null;
+    state(db).won.push(id); return id;
+  }
 
   // ---------- sets ----------
   function pieceOwned(db, p) {
@@ -179,6 +208,7 @@ window.ROPA = (function () {
   // order after hats: welcome bag → "you've got enough sweets for…" → set complete
   function takeCards(db) {
     const c = sweets(db), s = state(db), out = [];
+    s.won.splice(0).forEach((id) => { if (get(id)) out.push({ card: 'prize', id }); });
     if (c.bagCard) { c.bagCard = false; out.push({ card: 'bag' }); }
     const g = goal(db);
     if (g && c.n >= g.price && !s.told.includes(g.id)) { s.told.push(g.id); out.push({ card: 'enough', id: g.id }); }
@@ -208,6 +238,6 @@ window.ROPA = (function () {
     return `<span class="rpic ph ${cls || ''}"><em>${nm}</em></span>`;
   }
 
-  return { REWARD, ART, CHUCHE_ART, PREVIEW_OK, get PREVIEW() { return seeAll; }, get seeAll() { return seeAll; }, setSeeAll, NEW, SEASONAL, visible, isNew, seasonal, pieceVisible, setProgress, SLOTS, ITEMS, SETS, HIDDEN_BY, get, getSet, drawn, buyable, src, isScarf, sweets, state, add, hadProgress, welcome, reward,
+  return { REWARD, ART, COUNTRY, FRENCH_OK, countryPrize, CHUCHE_ART, PREVIEW_OK, get PREVIEW() { return seeAll; }, get seeAll() { return seeAll; }, setSeeAll, NEW, SEASONAL, visible, isNew, seasonal, pieceVisible, setProgress, SLOTS, ITEMS, SETS, HIDDEN_BY, get, getSet, drawn, buyable, src, isScarf, sweets, state, add, hadProgress, welcome, reward,
     owns, give, take, canBuy, buy, wear, takeOff, wearing, pieceOwned, setComplete, wearSet, setsOf, newSets, goal, setGoal, takeCards, layers, dog, pic };
 })();
