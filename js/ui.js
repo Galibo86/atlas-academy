@@ -949,6 +949,19 @@
     $('btnClose').onclick = () => overlay({ title: G.t.leaveTitle, sub: G.cur.final ? '' : G.t.leaveSub(G.cur.idx + 1), primary: G.t.keep, secondary: G.t.toMap,
       onPrimary: () => {}, onSecondary: () => { if (G.cur.final) { st.current = null; LE.save(); } tmap(lang, id); } });
     tLoad();
+    if (lv.letter) {                             // the letter level (D-20261205-carta): a «Letter» button, and the letter first thing in each lesson
+      const b = document.createElement('button'); b.id = 'btnLetter'; b.className = 'pill letterbtn'; b.innerHTML = '<span aria-hidden="true">📄</span> Letter';
+      b.onclick = showLetter; view.querySelector('.game .topbar').appendChild(b);
+      if (G.cur.idx === 0) showLetter();
+    }
+  }
+  function showLetter() {
+    if (stage.querySelector('.overlay')) return;
+    const el = document.createElement('div'); el.className = 'overlay letterov';
+    el.innerHTML = `<div class="lpanel">${G.lv.letter()}<button class="bigbtn blue" id="lread">I’ve read it!</button></div>`;
+    stage.appendChild(el);
+    setAtlas('curious', swapName('A letter! Let’s read it together, Feli.'));
+    el.querySelector('#lread').onclick = () => { el.remove(); render(); };
   }
   function tLoad() {
     const item = G.cur.plan[G.cur.idx], fin = G.cur.final, prob = item.kind === 'problem' ? item : null, first = prob ? prob.steps[0] : item;
@@ -977,9 +990,11 @@
     const q = $('question'); q.className = 'question topic'; q.innerHTML = ex.prompt.replace(/Feli/g, esc(NAME()));
     const write = ex.kind === 'write', split = ex.kind === 'split', sort = ex.kind === 'sort', col = ex.kind === 'column';
     q.classList.toggle('prob', /tprob/.test(ex.prompt));
+    view.querySelector('.screen.game').classList.toggle('lt', !!ex.tall);     // a piece of the letter in the question: more room above
+    if ($('btnLetter')) $('btnLetter').classList.toggle('blink', ex.kind === 'choice' && G.wrongOpts.length > 0 && !G.done);
     const showChoices = ex.kind === 'choice' || (split && G.splitDone && ex.decide);
     document.querySelector('.game .row').hidden = !write; $('keyboard').hidden = !(write || col); $('choices').hidden = !showChoices; $('bonus').hidden = true;
-    $('choices').classList.toggle('low', split); $('tool').hidden = !(split || sort || col); $('tool').className = 'tool' + (split ? ' split' + (ex.decide ? ' decide' : '') : sort ? ' sort' : col ? ' col' : '');
+    $('choices').classList.toggle('low', split); $('tool').hidden = !(split || sort || col); $('tool').className = 'tool' + (split ? ' split' + (ex.decide ? ' decide' : '') : sort ? ' sort' + (ex.small ? ' small' : '') : col ? ' col' : '');
     let full = false;
     if (split) full = renderSplit();
     if (sort) full = renderSort();
@@ -1006,7 +1021,7 @@
     $('lives').innerHTML = Array.from({ length: G.max }, (_, i) => BONE(i >= G.lives ? 'lost' : '')).join('');
     $('lives').setAttribute('aria-label', t.bonesLeft(G.lives, G.max));
     let mood = 'happy', say = t.idle, warn = false;
-    if (G.done) { mood = 'celebrate'; say = t.wellDone; }
+    if (G.done) { mood = 'celebrate'; say = ex.doneSay || t.wellDone; }
     else if (G.phase === 'reset') { mood = 'verysad'; say = t.resetTitle; warn = true; }
     else if (drag && drag.moved) { mood = 'curious'; say = t.drag; }
     else if (G.hint) { mood = G.hint.warn && G.lives === 1 ? 'sad' : G.hint.mood || 'worried'; say = swapName(G.hint.say); warn = !!G.hint.warn; }
