@@ -250,6 +250,83 @@
     finalDesc: '10 at random: sums, take aways and word problems. Atlas has 5 bones for the whole challenge.'
   };
 
-  window.LEVELS = { en: [COMPARE, MATHS], es: [HIATO], ca: [] };
+  // ---------------- English · numbers to 1000 in words (ficha D-20261205-numbers-1000) ----------------
+  // Content from the note C-20261205-01 (education specialist), unchanged. inWords() above already gives the British form.
+  const N1000 = [
+    [20, 30, 40, 50, 60, 70, 80, 90, 14, 15, 18, 19],
+    [21, 34, 45, 58, 62, 77, 83, 99, 44, 91],
+    [100, 300, 600, 900, 105, 207, 310, 412, 513, 815],
+    [146, 258, 384, 415, 529, 671, 793, 940, 862, 1000]
+  ];
+  const nWord = (n) => (n === 1000 ? 'one thousand' : inWords(n));
+  // Atlas's tips for the typical mistakes (table of the note, word for word)
+  const NTIP = {
+    four: 'Four has a u, but forty does not: f-o-r-t-y.',
+    five: 'Five changes to fif-: fifty, fifteen.',
+    eight: 'Eight + y: e-i-g-h-t-y. Only one t.',
+    teen: '-teen is 13 to 19. -ty is the tens: ninety = 90.',
+    hyphen: 'Tens and ones are joined with a hyphen: twenty-one.',
+    hundreds: 'Hundred stays the same: three hundred.',
+    and: 'In British English we say and after hundred: two hundred and five.'
+  };
+  const TY_TEEN = [['twenty', 'twelve'], ['thirty', 'thirteen'], ['forty', 'fourteen'], ['fifty', 'fifteen'], ['sixty', 'sixteen'], ['seventy', 'seventeen'], ['eighty', 'eighteen'], ['ninety', 'nineteen']];
+  const hasW = (s, w) => new RegExp(`(^|[ -])${w}($|[ -])`).test(s);
+  function n1000Tip(typed, answer) {          // which typical mistake is in what Feli wrote (null = none of the table)
+    const s = String(typed).toLowerCase().replace(/\s+/g, ' ').trim();
+    if (/fourty/.test(s)) return NTIP.four;
+    if (/fivety|fivteen|fiveteen/.test(s)) return NTIP.five;
+    if (/eigth|eightt/.test(s)) return NTIP.eight;
+    if (TY_TEEN.some(([ty, teen]) => (hasW(answer, ty) && hasW(s, teen)) || (hasW(answer, teen) && hasW(s, ty)))) return NTIP.teen;
+    if (/hundreds|thousands/.test(s)) return NTIP.hundreds;
+    if (/hundred and/.test(answer) && /hundred(?! and)/.test(s) && /hundred ./.test(s)) return NTIP.and;
+    if (/[a-z]-[a-z]/.test(answer) && answer.replace(/-/g, ' ') === s.replace(/-/g, ' ') && s !== answer) return NTIP.hyphen;
+    if (TY_TEEN.some(([ty]) => answer.includes(ty + '-') && s.includes(ty + ' '))) return NTIP.hyphen;
+    const hy = answer.indexOf('-');            // «Write with help»: something else in the hyphen box
+    if (hy > 0 && s.length === answer.length && s[hy] !== '-') return NTIP.hyphen;
+    return null;
+  }
+  // The wrong options of «Choose»: only the typical mistakes of the table, never made up
+  function n1000Wrong(n) {
+    const w = nWord(n), out = new Set(), add = (x) => { if (x && x !== w) out.add(x); };
+    add(w.replace('forty', 'fourty')); add(w.replace('fifty', 'fivety')); add(w.replace('fifteen', 'fivteen'));
+    add(w.replace('eighty', 'eigthy')); add(w.replace('eighty', 'eightty'));
+    if (/^[a-z]+$/.test(w)) TY_TEEN.forEach(([ty, teen]) => { if (w === ty) add(teen); if (w === teen) add(ty); });   // whole tens ↔ teens
+    if (/-/.test(w)) {                         // no hyphen, and no hyphen + the tens misspelt (fourty five)
+      add(w.replace('-', ' '));
+      const sp = w.replace('forty', 'fourty').replace('fifty', 'fivety').replace('eighty', 'eigthy');
+      if (sp !== w) add(sp.replace('-', ' '));
+    }
+    if (/hundred/.test(w) && !/^one hundred/.test(w)) add(w.replace('hundred', 'hundreds'));
+    if (/^one hundred/.test(w)) add(w.replace(/^one hundred/, 'a hundred'));
+    if (n === 1000) { add('a thousand'); add('one thousands'); }
+    if (/hundred and/.test(w)) add(w.replace('hundred and', 'hundred'));
+    return Array.from(out);
+  }
+  const NUMS_PER_LESSON = 8;
+  function n1000Ex(n, lesson) {
+    const w = nWord(n), digit = `<div class="tsent"><b class="cnum big">${n}</b></div>`;
+    if (lesson === 0) {
+      const wrong = shuffle(n1000Wrong(n)).slice(0, 3), tips = {};
+      wrong.forEach((o) => { const t = n1000Tip(o, w); if (t) tips[o] = t; });
+      return { kind: 'choice', id: 'n' + n, prompt: digit, options: shuffle([w].concat(wrong)), answer: w, optHints: tips, explain: `${n} = ${w}` };
+    }
+    if (lesson === 1) return { kind: 'write', id: 'n' + n, prompt: digit, answer: w.length > 18 ? wordRows(w, 16) : w, answerText: w, typeHyphen: true, tips: 'n1000', explain: `${n} = ${w}` };
+    return { kind: 'free', id: 'n' + n, prompt: digit, answer: w, tips: 'n1000', explain: `${n} = ${w}` };
+  }
+  const NLESSONS = ['Choose', 'Write with help', 'Write it'];
+  const NUMBERS1000 = {
+    id: 'numbers1000', lang: 'en', title: 'Numbers to 1000', sub: 'forty-six · one hundred and five', color: '#E8590C',
+    stages: [{ label: 'Tens' }, { label: 'Tens and ones' }, { label: 'Hundreds' }, { label: 'Any number to 1000' }],
+    lessons: NLESSONS,
+    lessonDesc: ['Look at the number and choose the right words', 'Write the words: one box for each letter. You put the hyphen!', 'Write the whole number in words, with - and space'],
+    chip: ['Choose the right words', 'Write it in words', 'Write it in words'],
+    plan(stage, lesson) { return shuffle(N1000[stage]).slice(0, NUMS_PER_LESSON).map((n) => n1000Ex(n, lesson)); },
+    final() { return shuffle(N1000.slice(1).flat()).slice(0, 10).map((n) => n1000Ex(n, 2)); },
+    finalDesc: '10 numbers at random from stages 2–4. Write them in words. Atlas has 5 bones for the whole challenge.'
+  };
+  window.LEVEL_TIPS = { n1000: n1000Tip };
+
+  window.LEVELS = { en: [COMPARE, MATHS, NUMBERS1000], es: [HIATO], ca: [] };
   window.MATHS_TEST = { inWords, SUMS, PROBS, calc, probResult };   // for automated tests
+  window.N1000_TEST = { N1000, nWord, n1000Tip, n1000Wrong, NTIP };
 })();

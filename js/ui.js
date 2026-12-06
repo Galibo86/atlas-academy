@@ -538,7 +538,12 @@
   function buildKeyboard() {
     const kb = $('keyboard'); const qw = QWERTY(G.lang); const acc = C.keyboard[G.lang].accents.filter((c) => !qw.flat().includes(c));
     const row = (chars, accent) => `<div class="krow${accent ? ' accents' : ''}${accent && chars.length > 11 ? ' many' : ''}">${chars.map((ch) => `<button class="key${accent ? ' accent' : ''}" data-ch="${esc(ch)}" aria-label="Letter ${esc(ch)}">${esc(ch)}</button>`).join('')}</div>`;
-    kb.innerHTML = (G.ex && G.ex.digits ? row('1234567890'.split('')) : '') + qw.map((r) => row(r)).join('') + (acc.length ? row(acc, true) : '');
+    const extra = G.ex && G.ex.kind === 'free' ? ['-', '⌫'] : G.ex && G.ex.typeHyphen ? ['-'] : [];   // numbers to 1000: Feli types the hyphen (and the spaces)
+    const rows = qw.map((r, i) => (i === qw.length - 1 ? r.concat(extra) : r));
+    kb.innerHTML = (G.ex && G.ex.digits ? row('1234567890'.split('')) : '') + rows.map((r) => row(r)).join('') + (acc.length ? row(acc, true) : '')
+      + (G.ex && G.ex.kind === 'free' ? '<div class="krow"><button class="key space" data-ch=" " aria-label="Space">space</button></div>' : '');
+    kb.querySelectorAll('.key[data-ch="⌫"]').forEach((k) => { k.classList.add('del'); k.setAttribute('aria-label', 'Delete'); });
+    kb.querySelectorAll('.key[data-ch="-"]').forEach((k) => { k.classList.add('hyph'); k.setAttribute('aria-label', 'Hyphen'); });
     kb.querySelectorAll('.key').forEach((k) => k.addEventListener('pointerdown', (e) => startDrag(e, { ch: k.dataset.ch, from: 'key' })));
   }
   function loadExercise() {
@@ -672,7 +677,7 @@
   function onMove(e) {
     if (!drag || e.pointerId !== drag.id) return; const p = toStage(e);
     if (!drag.moved) {
-      if (!drag.ch || Math.hypot(p.x - drag.x0, p.y - drag.y0) < 10) return;
+      if (!drag.ch || G.free || Math.hypot(p.x - drag.x0, p.y - drag.y0) < 10) return;
       drag.moved = true; floating = document.createElement('div'); floating.className = 'floating'; floating.textContent = drag.ch; stage.appendChild(floating);
       if (drag.from === 'slot') G.typed[drag.idx] = null;
       render();
@@ -694,6 +699,7 @@
   // put a letter in a box (on-screen key tap or real keyboard)
   function typeKey(ch) {
     if (G.col) return colType(ch);
+    if (G.free) { if (ch === '⌫') G.typed.pop(); else if (G.typed.length < 40 && !(ch === ' ' && (!G.typed.length || G.typed[G.typed.length - 1] === ' '))) G.typed.push(ch); return; }
     if (G.isBonus) {                                               // Bonus: type at the cursor and move right along the same word
       const BX = CFG.bonusBoxes; let i = G.cursor;
       if (i != null) { const end = Math.floor(i / BX) * BX + BX; while (i < end && (G.typed[i] != null || G.locked[i])) i++;
@@ -719,6 +725,7 @@
     if (e.key === 'Backspace') {
       e.preventDefault();
       if (G.col) { colBack(); return render(); }
+      if (G.free) { G.typed.pop(); return render(); }
       const from = G.cursor != null ? G.cursor - 1 : G.typed.length - 1;
       for (let i = from; i >= 0; i--) if (G.typed[i] != null && !G.locked[i]) { G.typed[i] = null; G.cursor = i; break; }
       return render();
@@ -851,6 +858,8 @@
   // Topic levels (comparatives, hiato/diptongo…): levels menu, map, game
   // =====================================================================
   const FIXED = /^[ |\-’'?!]$/;
+  const isFixed = (ex, c) => FIXED.test(c) && !(ex && ex.typeHyphen && c === '-');   // numbers to 1000: the hyphen is a box Feli fills
+  const tipFor = (ex, typed) => (ex && ex.tips && window.LEVEL_TIPS && window.LEVEL_TIPS[ex.tips] ? window.LEVEL_TIPS[ex.tips](typed, ex.answerText || ex.answer) : null);
   const LX = {
     fr: { choose: 'Choisis un niveau', newTag: 'Nouveau', soon: 'D’autres niveaux arrivent bientôt', lvl: 'Niveau', stageDone: (n) => `Étape ${n} terminée !`, levelDone: 'Niveau terminé !', star: 'Tu as gagné l’étoile !', allStages: 'Toutes les étapes', finalTitle: 'Étape finale', rightAnswer: 'Bonne réponse', notThat: 'Pas celui-là — essaie un autre !', missCut: 'Il manque une coupure !', nowDecide: 'Maintenant, lequel ?' },
     en: { choose: 'Choose a level', newTag: 'New', soon: 'More levels coming soon', lvl: 'Level', stageDone: (n) => `Stage ${n} complete!`, levelDone: 'Level complete!', star: 'You won the star!', allStages: 'All stages', finalTitle: 'Final stage', rightAnswer: 'Right answer', notThat: 'Not that one — try another!', missCut: 'A cut is missing!', nowDecide: 'Now: which one is it?' },
@@ -965,20 +974,21 @@
   }
   function tLoad() {
     const item = G.cur.plan[G.cur.idx], fin = G.cur.final, prob = item.kind === 'problem' ? item : null, first = prob ? prob.steps[0] : item;
-    const max = fin ? CFG.finalBones : prob ? prob.bones : first.kind === 'write' ? CFG.livesFor(Array.from(first.answer).filter((c) => !FIXED.test(c)).length) : 3;
+    const max = fin ? CFG.finalBones : prob ? prob.bones : first.kind === 'write' || first.kind === 'free' ? CFG.livesFor(Array.from(first.answer).filter((c) => !FIXED.test(c)).length) : 3;
     Object.assign(G, { prob, pstep: 0, max, lives: fin ? G.cur.bonesLeft : max, resets: 0, failed: false, hinted: false, ghost: false, isBonus: false });
     tSetup(first);
   }
   function tSetup(ex) {                                           // one exercise, or one step of a word problem (the bones carry on)
     const letters = ex.kind === 'write' ? Array.from(ex.answer) : [];
-    const fixed = (c) => FIXED.test(c);                           // spaces, row breaks, hyphens, apostrophes and ? ! are shown, not typed
-    Object.assign(G, { ex, letters, typed: letters.map((c) => (fixed(c) ? c : null)), locked: letters.map(fixed),
+    const fixed = (c) => isFixed(ex, c);                          // spaces, row breaks, hyphens, apostrophes and ? ! are shown, not typed
+    Object.assign(G, { ex, letters, free: ex.kind === 'free', typed: letters.map((c) => (fixed(c) ? c : null)), locked: letters.map(fixed),
       bad: [], wrongOpts: [], cursor: null, done: false, phase: 'play',
       cuts: new Set(), cutsOk: new Set(), cutsBad: [], miss: false, splitDone: false, place: {}, sel: null, sortOk: new Set(), sortBad: [],
       col: ex.kind === 'column' ? colInit(ex) : null,
       hint: ex.start && G.cur.idx === 0 ? { mood: 'curious', say: ex.start } : ex.read ? { mood: 'curious', say: 'Read it twice. What happens to the number?' } : null });
     const kb = $('keyboard'); kb.innerHTML = ''; kb.className = 'keyboard' + (G.col ? ' digits' : '');
-    if (ex.kind === 'write') buildKeyboard(); else if (G.col) buildDigits();
+    if (ex.kind === 'free') G.typed = [];
+    if (ex.kind === 'write' || ex.kind === 'free') buildKeyboard(); else if (G.col) buildDigits();
     render();
   }
   function tRender() {
@@ -988,12 +998,12 @@
       : `${esc(t.stage)} ${cur.stage + 1} · <b>${esc(t.paw)} ${cur.idx + 1}</b>`;
     $('chip').textContent = ex.chip || lessonInfo(lv, cur.stage, cur.lesson).chip || ''; $('chip').classList.remove('new');
     const q = $('question'); q.className = 'question topic'; q.innerHTML = ex.prompt.replace(/Feli/g, esc(NAME()));
-    const write = ex.kind === 'write', split = ex.kind === 'split', sort = ex.kind === 'sort', col = ex.kind === 'column';
+    const write = ex.kind === 'write', free = ex.kind === 'free', split = ex.kind === 'split', sort = ex.kind === 'sort', col = ex.kind === 'column';
     q.classList.toggle('prob', /tprob/.test(ex.prompt));
     view.querySelector('.screen.game').classList.toggle('lt', !!ex.tall);     // a piece of the letter in the question: more room above
     if ($('btnLetter')) $('btnLetter').classList.toggle('blink', ex.kind === 'choice' && G.wrongOpts.length > 0 && !G.done);
     const showChoices = ex.kind === 'choice' || (split && G.splitDone && ex.decide);
-    document.querySelector('.game .row').hidden = !write; $('keyboard').hidden = !(write || col); $('choices').hidden = !showChoices; $('bonus').hidden = true;
+    document.querySelector('.game .row').hidden = !(write || free); $('keyboard').hidden = !(write || col || free); $('choices').hidden = !showChoices; $('bonus').hidden = true;
     $('choices').classList.toggle('low', split); $('tool').hidden = !(split || sort || col); $('tool').className = 'tool' + (split ? ' split' + (ex.decide ? ' decide' : '') : sort ? ' sort' + (ex.small ? ' small' : '') : col ? ' col' : '');
     let full = false;
     if (split) full = renderSplit();
@@ -1004,12 +1014,18 @@
       const slots = $('slots'); slots.style.gap = size[1] + 'px'; slots.classList.toggle('two', rows.length > 1); slots.classList.toggle('wide', !!ex.bonus);
       let row = 1; const tag = () => (rows.length > 1 && /gapn/.test(G.ex.prompt) ? `<span class="gapn">${row}</span>` : '');
       slots.innerHTML = tag() + G.letters.map((c, i) => { if (c === '|') { row++; return `<div class="brk"></div>${tag()}`; } if (c === ' ') return `<div class="slot gap" style="width:${Math.round(size[0] / 2)}px"></div>`;
-        if (FIXED.test(c)) return `<div class="slot gap punct" style="font-size:${size[2]}px">${esc(c)}</div>`;
+        if (isFixed(ex, c)) return `<div class="slot gap punct" style="font-size:${size[2]}px">${esc(c)}</div>`;
         const has = G.typed[i] != null;
         const cls = 'slot' + (G.locked[i] ? ' ok' : G.bad.includes(i) ? ' bad' : has ? ' filled' : '') + (G.cursor === i && !has ? ' target' : '');
         return `<div class="${cls}" data-i="${i}" style="width:${size[0]}px;font-size:${size[2]}px">${esc(has ? G.typed[i] : '')}</div>`; }).join('');
       slots.querySelectorAll('.slot:not(.gap)').forEach((d) => d.addEventListener('pointerdown', (e) => onSlotDown(e, Number(d.dataset.i))));
       full = G.typed.every((x) => x != null);
+      const btn = $('btnCheck'); btn.textContent = t.check; btn.disabled = !full || G.bad.length > 0 || G.done;
+    }
+    if (free) {                                                   // numbers to 1000, «Write it»: one free line (letters, - and spaces)
+      const slots = $('slots'); slots.style.gap = ''; slots.classList.remove('two', 'wide');
+      slots.innerHTML = `<div class="freeline${G.done ? ' ok' : ''}">${G.typed.map((c, i) => `<span class="${G.bad.includes(i) ? 'fbad' : ''}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}${G.done ? '' : '<span class="caret"></span>'}</div>`;
+      full = G.typed.join('').trim().length > 0;
       const btn = $('btnCheck'); btn.textContent = t.check; btn.disabled = !full || G.bad.length > 0 || G.done;
     }
     if (showChoices) {
@@ -1027,7 +1043,7 @@
     else if (G.hint) { mood = G.hint.warn && G.lives === 1 ? 'sad' : G.hint.mood || 'worried'; say = swapName(G.hint.say); warn = !!G.hint.warn; }
     else if (G.lives === 1 && G.max > 1) { mood = 'sad'; say = t.last; warn = true; }
     else if (split && G.splitDone && !G.wrongOpts.length) { mood = 'curious'; say = LX[G.lang].nowDecide; }
-    else if (G.lives < G.max) { mood = 'worried'; say = G.miss ? LX[G.lang].missCut : write || sort || (split && !G.splitDone) ? t.lost1 : LX[G.lang].notThat; warn = true; }
+    else if (G.lives < G.max) { mood = 'worried'; say = G.miss ? LX[G.lang].missCut : write || free || sort || (split && !G.splitDone) ? t.lost1 : LX[G.lang].notThat; warn = true; }
     else if (full) { mood = 'curious'; say = t.ready; }
     setAtlas(mood, say, warn);
   }
@@ -1248,16 +1264,26 @@
   function tChoose(o) {
     if (G.done) return;
     if (o === G.ex.answer) return tComplete();
-    G.wrongOpts.push(o); if (G.ex.hint) G.hint = { say: G.ex.hint, warn: true };
+    G.wrongOpts.push(o); const h = (G.ex.optHints && G.ex.optHints[o]) || G.ex.hint; G.hint = h ? { say: h, warn: true } : null;
     const out = tLoseBone(); render();
     if (out) tOut();
   }
   function tCheckWrite() {
-    if (G.done) return; const bad = [];
+    if (G.done) return; if (G.free) return tCheckFree(); const bad = [];
+    if (G.ex.tips) { const tip = tipFor(G.ex, G.letters.map((c, i) => (G.typed[i] == null ? '?' : G.typed[i])).join('').replace(/\|/g, ' ')); G.hint = tip ? { say: tip, warn: true } : null; }
     G.letters.forEach((c, i) => { if (G.locked[i]) return; if (G.typed[i] === c) G.locked[i] = true; else bad.push(i); });
     if (!bad.length) return tComplete();
     G.bad = bad; const out = tLoseBone(); render();
     setTimeout(() => { bad.forEach((i) => { G.typed[i] = null; }); G.bad = []; if (out) { G.phase = 'reset'; render(); tOut(); } else render(); }, 750);
+  }
+  function tCheckFree() {                                         // the whole line: the right start stays, the rest goes red and is rubbed out
+    const s = G.typed.join('').toLowerCase().replace(/\s+/g, ' ').trim(), want = G.ex.answer;
+    G.typed = Array.from(s);
+    if (s === want) return tComplete();
+    let k = 0; while (k < s.length && s[k] === want[k]) k++;
+    const tip = tipFor(G.ex, s); G.hint = tip ? { say: tip, warn: true } : null;
+    G.bad = Array.from({ length: s.length - k }, (_, i) => k + i); const out = tLoseBone(); render();
+    setTimeout(() => { G.typed = G.typed.slice(0, k); G.bad = []; if (out) { G.phase = 'reset'; render(); tOut(); } else render(); }, 750);
   }
   function tOut() {
     const t = G.t;
@@ -1265,7 +1291,7 @@
     if (G.ex.bonus) return overlay({ side: true, title: t.bonusLost, sub: `${LX[G.lang].rightAnswer}: ${G.ex.answerText}`, primary: t.next,   // the Bonus is a challenge: no retry, the lesson still counts
       onPrimary: () => { G.cur.idx += 1; LE.save(); if (G.cur.idx >= G.cur.plan.length) tFinish(); else tLoad(); } });
     overlay({ side: true, title: t.resetTitle, sub: `${LX[G.lang].rightAnswer}: ${(G.ex.answerText || G.ex.answer).replace('|', ' … ')}`, primary: t.tryAgain, onPrimary: () => {
-      G.resets += 1; G.typed = G.letters.map((c) => (FIXED.test(c) ? c : null)); G.locked = G.letters.map((c) => FIXED.test(c));
+      G.resets += 1; G.typed = G.free ? [] : G.letters.map((c) => (isFixed(G.ex, c) ? c : null)); G.locked = G.letters.map((c) => isFixed(G.ex, c));
       Object.assign(G, { cuts: new Set(), cutsOk: new Set(), cutsBad: [], miss: false, splitDone: false, place: {}, sel: null, sortOk: new Set(), sortBad: [] });
       G.wrongOpts = []; G.lives = G.max; G.phase = 'play'; G.hint = null; if (G.col) G.col = colInit(G.ex); render(); } });
   }
@@ -1416,6 +1442,7 @@
     if (G.topic && G.ex.kind === 'column') return tComplete();
     if (G.topic && G.ex.kind === 'choice') return tChoose(G.ex.answer);
     if (G.topic && G.ex.kind === 'split') { if (!G.splitDone) { G.cuts = new Set(G.ex.cuts); checkSplit(); } if (G.ex.decide && !G.done) tChoose(G.ex.answer); return; }
+    if (G.topic && G.ex.kind === 'free') { G.typed = Array.from(G.ex.answer); return check(); }
     if (G.topic && G.ex.kind === 'sort') { G.ex.words.forEach((x) => { G.place[x.w] = x.bin; }); return checkSort(); }
     if (G.isBonus) { G.rows.forEach((w, r) => w.forEach((c, i) => { G.typed[r * CFG.bonusBoxes + i] = c; })); return check(); }
     G.typed = G.letters.slice(); check();
