@@ -62,12 +62,12 @@ window.HATS = (function () {
   function posed(pose, id) {
     if (!id || !POSED[pose] || !POSED[pose].includes(id) || !SIZE[pose]) return null;
     const src = STILL[pose] ? `assets/atlas-${STILL[pose]}-${id}.jpg` : `assets/atlas-${pose}-${id}.webp`;
-    return Object.assign({ src }, box(pose));
+    return Object.assign({ src: AV(src) }, box(pose));
   }
   // videos with the hat on: same width as the plain one, MY px taller on top
-  function video(name, id) { return id && VIDEOS[name] && VIDEOS[name].includes(id) ? `assets/video/atlas-${name}-${id}.mp4` : null; }
+  function video(name, id) { return id && VIDEOS[name] && VIDEOS[name].includes(id) ? AV(`assets/video/atlas-${name}-${id}.mp4`) : null; }
   const get = (id) => LIST.find((h) => h.id === id);
-  const src = (h) => (h.img === null ? null : `assets/hats/${h.img || h.id}.webp`);
+  const src = (h) => (h.img === null ? null : AV(`assets/hats/${h.img || h.id}.webp`));
   const available = (h) => !!src(h) && !h.later;                      // Reyes needs its picture before it can be given
 
   // Which seasonal gifts are due on this date (month is 1-12).
@@ -128,9 +128,9 @@ window.HATS = (function () {
     if (id && (!get(id) || get(id).later)) id = null;
     const b = (extra && extra.back) || '', f = (extra && extra.front) || '';
     const p = posed('sitting', id);
-    if (p) return `<div class="hatdog ${cls || ''}">${b}<img class="hd-dog" src="assets/atlas-sitting.webp" alt="${alt || 'Atlas'}" draggable="false" style="visibility:hidden"><img class="hd-full" src="${p.src}" alt="" draggable="false" style="left:${p.left}%;top:${p.top}%;width:${p.width}%">${f}</div>`;
+    if (p) return `<div class="hatdog ${cls || ''}">${b}<img class="hd-dog" src="${AV('assets/atlas-sitting.webp')}" alt="${alt || 'Atlas'}" draggable="false" style="visibility:hidden"><img class="hd-full" src="${p.src}" alt="" draggable="false" style="left:${p.left}%;top:${p.top}%;width:${p.width}%">${f}</div>`;
     const h = id && get(id); const hs = h && src(h);
-    return `<div class="hatdog ${cls || ''}">${b}<img class="hd-dog" src="assets/atlas-sitting.webp" alt="${alt || 'Atlas'}" draggable="false">${hs ? `<img class="hd-hat" src="${hs}" alt="" draggable="false" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;transform:translate(-50%,-75%) rotate(${h.r}deg)">` : ''}${f}</div>`;
+    return `<div class="hatdog ${cls || ''}">${b}<img class="hd-dog" src="${AV('assets/atlas-sitting.webp')}" alt="${alt || 'Atlas'}" draggable="false">${hs ? `<img class="hd-hat" src="${hs}" alt="" draggable="false" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;transform:translate(-50%,-75%) rotate(${h.r}deg)">` : ''}${f}</div>`;
   }
   return { LIST, ORDER, FRENCH, FRENCH_ALL, FRENCH_COLORS, frenchStages, bicornesFor, frenchSweetStage, box, get, src, available, seasonDue, birthdayOf, state, give, stageCompleted, checkSeason, frenchPrizes, isBicorne, frenchHat, wear, takePending, dog, posed, video };
 })();

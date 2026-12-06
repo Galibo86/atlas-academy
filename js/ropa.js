@@ -69,7 +69,7 @@ window.ROPA = (function () {
   const getSet = (id) => SETS.find((x) => x.id === id);
   const art = (it) => ART[it.id] || [];
   const drawn = (it) => art(it).includes('loose');
-  const src = (it) => `assets/ropa/${it.id}.webp`;
+  const src = (it) => AV(`assets/ropa/${it.id}.webp`);
   const buyable = (it) => !!it && !it.soon && (drawn(it) || seeAll);
   // shown in the shop: drawn, or already his (bought before), or everything with the test switch on
   const visible = (db, it) => !!it && (seeAll || drawn(it) || state(db).owned.includes(it.id));
@@ -191,7 +191,7 @@ window.ROPA = (function () {
   // worn: { slot: id }; hat: the hat on his head; opts.scene: draw the parasol (only wardrobe and front page).
   function layers(worn, hat, opts) {
     opts = opts || {}; const box = HT.box('sitting'); const hide = HIDDEN_BY[hat] || [];
-    const img = (it, cls) => `<img class="hd-layer ${cls}" src="assets/ropa/atlas-sitting-${it.id}.webp" alt="" draggable="false" onerror="if(/\.webp$/.test(this.src))this.src=this.src.replace(/\.webp$/,'.png');else this.remove()" style="left:${box.left}%;top:${box.top}%;width:${box.width}%">`;
+    const img = (it, cls) => `<img class="hd-layer ${cls}" src="${AV(`assets/ropa/atlas-sitting-${it.id}.webp`)}" alt="" draggable="false" onerror="if(/\.webp(\?|$)/.test(this.src))this.src=this.src.replace(/\.webp(\?.*)?$/,'.png');else this.remove()" style="left:${box.left}%;top:${box.top}%;width:${box.width}%">`;
     let back = '', front = '';
     SLOTS.forEach((slot) => {
       const it = get(worn[slot]); if (!it || hide.includes(slot) || !art(it).includes('sitting')) return;   // no layer drawn yet: Atlas shows without it
@@ -204,7 +204,7 @@ window.ROPA = (function () {
   // the item on its own: its drawing, or a clean placeholder (its name in a dashed box) until the drawing exists
   function pic(it, lang, cls) {
     const nm = String(it.name[lang] || it.name.en).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    if (drawn(it)) return `<span class="rpic ${cls || ''}"><img src="${src(it)}" alt="${nm}" draggable="false" onerror="if(/\.webp$/.test(this.src))this.src=this.src.replace(/\.webp$/,'.png');else{this.parentNode.classList.add('ph');this.remove()}"><em>${nm}</em></span>`;
+    if (drawn(it)) return `<span class="rpic ${cls || ''}"><img src="${src(it)}" alt="${nm}" draggable="false" onerror="if(/\.webp(\?|$)/.test(this.src))this.src=this.src.replace(/\.webp(\?.*)?$/,'.png');else{this.parentNode.classList.add('ph');this.remove()}"><em>${nm}</em></span>`;
     return `<span class="rpic ph ${cls || ''}"><em>${nm}</em></span>`;
   }
 

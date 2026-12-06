@@ -6,10 +6,11 @@
   // Pictures are served as WebP (~15 % of the PNG weight, same look). If a .webp is missing (a new delivery not converted yet),
   // fall back to the .png the artist delivered. Images with their own onerror handle it themselves.
   document.addEventListener('error', (e) => { const t = e.target;
-    if (t && t.tagName === 'IMG' && !t.hasAttribute('onerror') && /\.webp$/.test(t.src)) t.src = t.src.replace(/\.webp$/, '.png'); }, true);
+    if (t && t.tagName === 'IMG' && !t.hasAttribute('onerror') && /\.webp(\?|$)/.test(t.src)) t.src = t.src.replace(/\.webp(\?.*)?$/, '.png'); }, true);
   const IMG = { happy: 'assets/atlas-happy.webp', curious: 'assets/atlas-curious.webp', worried: 'assets/atlas-worried.webp', sad: 'assets/atlas-sad.webp',
     verysad: 'assets/atlas-verysad.webp', celebrate: 'assets/atlas-celebrate.webp', sitting: 'assets/atlas-sitting.webp', bone: 'assets/atlas-bone.webp',
     restStart: 'assets/atlas-rest-start.jpg', restEnd: 'assets/atlas-rest-end.jpg', celebStart: 'assets/atlas-celebrate-start.jpg', sadStart: 'assets/atlas-sad-start.jpg' };
+  Object.keys(IMG).forEach((k) => { IMG[k] = AV(IMG[k]); });
   // stills cut from the first/last frame of each clip, so photo <-> video swaps don't jump (value = shown width)
   const FRAME = { restStart: 340, restEnd: 340, celebStart: 300, sadStart: 340 };
   Object.values(IMG).forEach((s) => { const i = new Image(); i.src = s; });
@@ -65,7 +66,7 @@
   const LG = () => (['en', 'es', 'ca', 'fr'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en');
   const SL = () => new Proxy(SX[LG()], { get: (o, k) => swapName(o[k]) });
   // the sweet: its drawing when it exists (assets/ui/chuche.png), otherwise an emoji
-  const CHU = (cls) => (RO.CHUCHE_ART ? `<img class="chu ${cls || ''}" src="assets/ui/galleta.webp" alt="" draggable="false">` : `<span class="chu ${cls || ''}" aria-hidden="true">🍪</span>`);
+  const CHU = (cls) => (RO.CHUCHE_ART ? `<img class="chu ${cls || ''}" src="${AV('assets/ui/galleta.webp')}" alt="" draggable="false">` : `<span class="chu ${cls || ''}" aria-hidden="true">🍪</span>`);
   const nameOf = (it) => it.name[LG()] || it.name.en;
   const theOf = (it) => it.the[LG()] || it.the.en;
   // the hat Atlas shows: in French only bicornes (none if not won yet); real = the player's own choice (wardrobe)
@@ -620,9 +621,9 @@
   // Animated clips (from the Gemini video). Each clip plays once and stays on its last frame.
   // Before it starts we show its own first frame, so there is no jump between photo and video.
   // The calm clip plays only once per session (not on every word), then Atlas keeps resting.
-  const VID = { happy: { name: 'rest', src: 'assets/video/atlas-rest.mp4', w: 340, still: 'restStart', end: 'restEnd', perSession: true },
-    celebrate: { name: 'celebrate', src: 'assets/video/atlas-celebrate.mp4', w: 300, still: 'celebStart' },
-    verysad: { name: 'sad', src: 'assets/video/atlas-sad.mp4', w: 340, still: 'sadStart' } };
+  const VID = { happy: { name: 'rest', src: AV('assets/video/atlas-rest.mp4'), w: 340, still: 'restStart', end: 'restEnd', perSession: true },
+    celebrate: { name: 'celebrate', src: AV('assets/video/atlas-celebrate.mp4'), w: 300, still: 'celebStart' },
+    verysad: { name: 'sad', src: AV('assets/video/atlas-sad.mp4'), w: 340, still: 'sadStart' } };
   const ATLAS_H = 290;                         // bubble and bones stay at a fixed height: no jumping around
   Object.values(VID).forEach((v) => { try { fetch(v.src).catch(() => {}); } catch (e) {} });
   const preloadHatClips = () => { const id = worn(); Object.values(VID).forEach((v) => { const s = HT.video(v.name, id); if (s) { try { fetch(s).catch(() => {}); } catch (e) {} } }); };
