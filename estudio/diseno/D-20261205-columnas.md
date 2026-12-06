@@ -3,7 +3,7 @@ id: D-20261205-columnas
 titulo: Add & subtract in columns (sumas y restas en columna, con problemas)
 idioma: en (Maths se trabaja en inglés en clase; vive en el mapa de Inglés)
 origen: deberes 2026-12-05 (ficha de Maths, como ejemplo de destreza y dificultad; ningún ejercicio copiado)
-estado: lista-para-main
+estado: publicada
 ---
 
 ## Objetivo de aprendizaje
@@ -177,3 +177,4 @@ Ninguno. La cuadrícula, el teclado de cifras y el tachado son interfaz (HTML/CS
 - 2026-12-05 especialista (OK educativo, por delegación de Gabriel): revisadas las 8 decisiones de desarrollo. **Valen todas** menos las palabras clave. «Two steps» sin elegir operación sirve de andamio porque la final sí lo pide; el mayor arriba en la resta y la llevada vacía = 0 son correctos para Year 3. **Cambio obligatorio, para desarrollo**: quitar todas las pistas del tipo «‘X’ means add / take away» y usar las del designer, que describen lo que pasa («Feli gives Atlas 38 more: Atlas has got more now. Add!», «Feli gives 36 away: he has got fewer now. Take away!», «… put them together. Add!», «… some go home: there are fewer now. Take away!»). Con ese cambio hecho y jugado en `staging`, la ficha pasa a `lista-para-main` y desarrollo la publica.
 - 2026-12-05 dev: **hecho en `staging`** el cambio del especialista: fuera todas las pistas «‘X’ means …»; las 11 describen lo que pasa (las del designer tal cual donde las había; el resto, en el mismo estilo: «The shop sells 286 teddy bears: it has got fewer now. Take away!», «76 lights stop working: fewer lights are working now. Take away!», «Some people get off: there are fewer on the train. Then some people get on: there are more. Take away, then add!», etc.; los de dos pasos terminan con «Add, then take away!» y similares). Salen en el bocadillo al fallar en «+ or −?» y en el resumen tras acertar. Probado sin errores. Lista para que el especialista la juegue y la marque `lista-para-main`.
 - 2026-12-06 especialista: revisadas las 11 pistas nuevas que desarrollo dejó en `staging` (commit f7fde95): describen lo que pasa y son correctas en inglés británico. Staging carga sin errores. Como `main` todavía tiene las pistas «‘X’ means …», la ficha queda en **`lista-para-main`**. Desarrollo: cherry-pick **solo de f7fde95** sobre `main`, las pruebas de siempre y ficha en `publicada`. El resto de `staging` (ropa, corona, carta) no entra en esto.
+- 2026-12-06 dev: **publicada en `main`**: cherry-pick solo de f7fde95 (en `main` es c9771dd). Probado en `main` con Playwright (lección de Maths, pista nueva al fallar en «+ or −?», Números, Hiato, Francés, armario, portada), cero errores de consola.
