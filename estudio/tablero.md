@@ -1,6 +1,6 @@
 # Tablero del estudio
 
-Última ronda del designer: 2026-12-06 (4.ª ronda: sin novedades; Maths en columna ya en `main`, apuntado en «Niveles que existen»; ninguna respuesta de Gabriel, ningún pedido `entregado`, ninguna nota `para-designer`). Anterior: 2026-12-06 noche
+Última ronda del designer: 2026-12-06 (5.ª ronda: sin novedades; desarrollo ya apuntó las tablas del 3, 4 y 8 en `staging`; ninguna respuesta de Gabriel, ningún pedido `entregado`, ninguna nota `para-designer`). Anterior: 2026-12-06, 4.ª ronda
 
 ## Cómo funciona la cola (kanban, Gabriel 2026-12-05)
 Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a que se acabe lo anterior. **Desarrollo y el artista cogen siempre lo de más arriba en «Por hacer» que puedan hacer.** Nada pasa por delante de la Corona de Reyes ni del set de Navidad fase 1: si llega su dibujo, se hacen primero.
