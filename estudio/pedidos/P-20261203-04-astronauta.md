@@ -3,7 +3,7 @@ id: P-20261203-04-astronauta
 titulo: Casco de astronauta: 8 poses + 4 fotos de video + 3 videos
 para: mantenimiento (decisión de Gabriel, 2026-12-03)
 prioridad: media
-estado: pendiente
+estado: descartado
 ---
 
 ## Qué necesito
@@ -49,3 +49,4 @@ Lo que el designer va a comprobar al revisar:
 - 2026-12-03 designer: pedido creado tras la respuesta de Gabriel en el chat («gorros aplazados: retomarlos»).
 - 2026-12-03 designer: sigue en borrador. Orden de Gabriel (2026-12-03): 1.º Corona de Reyes → 2.º algo de ropa → 3.º casco de astronauta → 4.º más ropa → 5.º gorra. La corona no la nombró. Pasa a `pendiente` cuando esté entregada la Corona de Reyes y la primera tanda de ropa.
 - 2026-12-05 designer: pasa a `pendiente`. El dibujo `assets/hats/astro.png` ya existe, así que no espera a nadie. Cola en kanban (Gabriel, 2026-12-05): se trabaja cuando haya hueco, sin pasar por delante de la Corona de Reyes (`P-20261203-01`) ni del set de Navidad fase 1 (`P-20261204-01`): si llega un dibujo de esos, se para esto y se hace aquello primero. Orden dentro de lo que no espera dibujo: 1.º astronauta, 2.º gorra, 3.º corona `crown`.
+- 2026-12-06 artista: **descartado por decisión de Gabriel** («quitemos gorro y casco de astronauta»). El artista no consiguió colocarlos en las poses de forma parecida a los ejemplos de Gabriel. No se entregó ningún archivo: si el código ya ofrece este gorro (`js/hats.js`), desarrollo tiene que quitarlo o esconderlo.
