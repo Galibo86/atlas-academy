@@ -699,7 +699,7 @@
   // put a letter in a box (on-screen key tap or real keyboard)
   function typeKey(ch) {
     if (G.col) return colType(ch);
-    if (G.free) { if (ch === '⌫') G.typed.pop(); else if (G.typed.length < 40 && !(ch === ' ' && (!G.typed.length || G.typed[G.typed.length - 1] === ' '))) G.typed.push(ch); return; }
+    if (G.free) { if (ch === '⌫') G.typed.pop(); else if (G.typed.length < (G.ex.numeric ? 3 : 40) && !(ch === ' ' && (!G.typed.length || G.typed[G.typed.length - 1] === ' '))) G.typed.push(ch); return; }
     if (G.isBonus) {                                               // Bonus: type at the cursor and move right along the same word
       const BX = CFG.bonusBoxes; let i = G.cursor;
       if (i != null) { const end = Math.floor(i / BX) * BX + BX; while (i < end && (G.typed[i] != null || G.locked[i])) i++;
@@ -873,7 +873,11 @@
     return db.topics[lang][id];
   }
   const lessonInfo = (lv, s, l) => { const o = (lv.stageLessons && lv.stageLessons[s]) || lv; return { name: o.lessons[l], desc: o.lessonDesc[l], chip: o.chip[l] }; };
-  function tProgress(lv, st) { const total = lv.stages.length * lv.lessons.length + 1; return st.finalDone ? 1 : (st.stage * lv.lessons.length + st.lesson) / total; }
+  // a stage can have its own number of lessons (stageLessons); otherwise all stages have lv.lessons
+  const nLessons = (lv, s) => ((lv.stageLessons && lv.stageLessons[s]) || lv).lessons.length;
+  const lessonBase = (lv, s) => { let k = 0; for (let i = 0; i < Math.min(s, lv.stages.length); i++) k += nLessons(lv, i); return k; };
+  const nodeAt = (lv, i) => { let s = 0; while (s < lv.stages.length - 1 && i >= lessonBase(lv, s + 1)) s++; return { s, l: i - lessonBase(lv, s) }; };
+  function tProgress(lv, st) { const total = lessonBase(lv, lv.stages.length) + 1; return st.finalDone ? 1 : (lessonBase(lv, st.stage) + (st.stage < lv.stages.length ? st.lesson : 0)) / total; }
 
   // ---------- levels menu ----------
   function levels(lang) {
@@ -906,21 +910,21 @@
     document.documentElement.lang = lang;        // first: Atlas's hat depends on the language (French: bicornes only)
     setTimeout(() => showNewHats(), 600);
     const lv = getLevel(lang, id), st = tState(lang, id), t = T(lang), x = LX[lang];
-    const L = lv.lessons.length, n = lv.stages.length * L, pts = snakePts(n);
-    const curIdx = st.finalDone ? -1 : st.stage >= lv.stages.length ? n : st.stage * L + st.lesson;
+    const n = lessonBase(lv, lv.stages.length), pts = snakePts(n);
+    const curIdx = st.finalDone ? -1 : st.stage >= lv.stages.length ? n : lessonBase(lv, st.stage) + st.lesson;
     const nodes = pts.map((p, i) => { const fin = i === n;
       const status = curIdx === -1 || i < curIdx ? 'done' : i === curIdx ? 'cur' : 'lock';
       const size = status === 'cur' || fin ? 96 : 76;
       const inner = fin ? `<span>${starSvg(st.finalDone ? 4 : Math.round((Math.min(st.stage, lv.stages.length) / lv.stages.length) * 4))}</span>` : PAW(status === 'lock' ? '#A9B8D0' : '#fff');
-      return `<button class="node ${status}${fin ? ' fin' : ''}" style="left:${p.x}px;top:${p.y}px;width:${size}px;height:${size}px;margin:-${size / 2}px 0 0 -${size / 2}px" ${status === 'cur' ? 'data-toggle="1"' : 'disabled'} aria-label="${esc(fin ? x.finalTitle : lessonInfo(lv, Math.floor(i / L), i % L).name)}">${inner}</button>`; }).join('');
+      return `<button class="node ${status}${fin ? ' fin' : ''}" style="left:${p.x}px;top:${p.y}px;width:${size}px;height:${size}px;margin:-${size / 2}px 0 0 -${size / 2}px" ${status === 'cur' ? 'data-toggle="1"' : 'disabled'} aria-label="${esc(fin ? x.finalTitle : lessonInfo(lv, nodeAt(lv, i).s, nodeAt(lv, i).l).name)}">${inner}</button>`; }).join('');
     let paws = '';
     for (let i = 0; i < n; i++) { const a = pts[i], b = pts[i + 1]; [0.36, 0.64].forEach((k) => { paws += `<span class="mpaw" style="left:${a.x + (b.x - a.x) * k - 11}px;top:${a.y + (b.y - a.y) * k - 11}px;opacity:${curIdx === -1 || i < curIdx ? 1 : 0.4}">${PAW('#7FBF8C')}</span>`; }); }
-    const stages = lv.stages.map((sg, s) => { const p = pts[s * L]; const cls = s < st.stage || curIdx === -1 ? 'done' : s === st.stage ? 'cur' : 'lock';
+    const stages = lv.stages.map((sg, s) => { const p = pts[lessonBase(lv, s)]; const cls = s < st.stage || curIdx === -1 ? 'done' : s === st.stage ? 'cur' : 'lock';
       return `<span class="stg ${cls}" style="left:${Math.max(20, Math.min(980, p.x - 40))}px;top:${p.y < 400 ? 150 : 662}px">${esc(t.stage)} ${s + 1} · ${esc(sg.label)}</span>`; }).join('');
     let card = '';
     if (curIdx >= 0) { const p = pts[curIdx], fin = curIdx === n;
       const li = lessonInfo(lv, st.stage, st.lesson), title = fin ? x.finalTitle : li.name, desc = fin ? lv.finalDesc : li.desc;
-      const eyebrow = fin ? x.allStages : `${t.stage} ${st.stage + 1} · ${st.lesson + 1}/${L}`;
+      const eyebrow = fin ? x.allStages : `${t.stage} ${st.stage + 1} · ${st.lesson + 1}/${nLessons(lv, st.stage)}`;
       const resume = st.current && st.current.idx > 0 ? `<div class="rs">${esc(t.paw)} ${st.current.idx + 1} / ${st.current.plan.length}</div>` : '';
       card = `<div class="lcardmap" id="mcard" style="left:${Math.max(200, Math.min(1010, p.x - 115))}px;top:334px"><button class="mclose" aria-label="Close">×</button><div class="eb">${esc(eyebrow)}</div><div class="tt">${esc(title)}</div><div class="ds">${esc(tidy(desc))}</div>${resume}<button class="bigbtn blue sm" data-go="1">${esc(t.start)}</button></div>`; }
     view.innerHTML = `<section class="screen map">
@@ -974,7 +978,7 @@
   }
   function tLoad() {
     const item = G.cur.plan[G.cur.idx], fin = G.cur.final, prob = item.kind === 'problem' ? item : null, first = prob ? prob.steps[0] : item;
-    const max = fin ? CFG.finalBones : prob ? prob.bones : first.kind === 'write' || first.kind === 'free' ? CFG.livesFor(Array.from(first.answer).filter((c) => !FIXED.test(c)).length) : 3;
+    const max = fin ? CFG.finalBones : prob ? prob.bones : first.bones ? first.bones : first.kind === 'write' || first.kind === 'free' ? CFG.livesFor(Array.from(first.answer).filter((c) => !FIXED.test(c)).length) : 3;
     Object.assign(G, { prob, pstep: 0, max, lives: fin ? G.cur.bonesLeft : max, resets: 0, failed: false, hinted: false, ghost: false, isBonus: false });
     tSetup(first);
   }
@@ -986,9 +990,9 @@
       cuts: new Set(), cutsOk: new Set(), cutsBad: [], miss: false, splitDone: false, place: {}, sel: null, sortOk: new Set(), sortBad: [],
       col: ex.kind === 'column' ? colInit(ex) : null,
       hint: ex.start && G.cur.idx === 0 ? { mood: 'curious', say: ex.start } : ex.read ? { mood: 'curious', say: 'Read it twice. What happens to the number?' } : null });
-    const kb = $('keyboard'); kb.innerHTML = ''; kb.className = 'keyboard' + (G.col ? ' digits' : '');
+    const kb = $('keyboard'); kb.innerHTML = ''; kb.className = 'keyboard' + (G.col ? ' digits' : ex.numeric ? ' digits numpad' : '');
     if (ex.kind === 'free') G.typed = [];
-    if (ex.kind === 'write' || ex.kind === 'free') buildKeyboard(); else if (G.col) buildDigits();
+    if (ex.numeric) buildDigits(true); else if (ex.kind === 'write' || ex.kind === 'free') buildKeyboard(); else if (G.col) buildDigits();
     render();
   }
   function tRender() {
@@ -998,13 +1002,14 @@
       : `${esc(t.stage)} ${cur.stage + 1} · <b>${esc(t.paw)} ${cur.idx + 1}</b>`;
     $('chip').textContent = ex.chip || lessonInfo(lv, cur.stage, cur.lesson).chip || ''; $('chip').classList.remove('new');
     const q = $('question'); q.className = 'question topic'; q.innerHTML = ex.prompt.replace(/Feli/g, esc(NAME()));
-    const write = ex.kind === 'write', free = ex.kind === 'free', split = ex.kind === 'split', sort = ex.kind === 'sort', col = ex.kind === 'column';
+    const write = ex.kind === 'write', free = ex.kind === 'free', split = ex.kind === 'split', sort = ex.kind === 'sort', col = ex.kind === 'column', tab = !!(ex.table && ex.table.length);
     q.classList.toggle('prob', /tprob/.test(ex.prompt));
     view.querySelector('.screen.game').classList.toggle('lt', !!ex.tall);     // a piece of the letter in the question: more room above
     if ($('btnLetter')) $('btnLetter').classList.toggle('blink', ex.kind === 'choice' && G.wrongOpts.length > 0 && !G.done);
     const showChoices = ex.kind === 'choice' || (split && G.splitDone && ex.decide);
     document.querySelector('.game .row').hidden = !(write || free); $('keyboard').hidden = !(write || col || free); $('choices').hidden = !showChoices; $('bonus').hidden = true;
-    $('choices').classList.toggle('low', split); $('tool').hidden = !(split || sort || col); $('tool').className = 'tool' + (split ? ' split' + (ex.decide ? ' decide' : '') : sort ? ' sort' + (ex.small ? ' small' : '') : col ? ' col' : '');
+    $('choices').classList.toggle('low', split); $('tool').hidden = !(split || sort || col || tab); $('tool').className = 'tool' + (split ? ' split' + (ex.decide ? ' decide' : '') : sort ? ' sort' + (ex.small ? ' small' : '') : col ? ' col' : tab ? ' ttab' : '');
+    if (tab) $('tool').innerHTML = `<div class="ttl">${ex.table.map((l) => `<div>${esc(l)}</div>`).join('')}</div>`;   // times tables: the ones already done / the table to help
     let full = false;
     if (split) full = renderSplit();
     if (sort) full = renderSort();
@@ -1024,7 +1029,7 @@
     }
     if (free) {                                                   // numbers to 1000, «Write it»: one free line (letters, - and spaces)
       const slots = $('slots'); slots.style.gap = ''; slots.classList.remove('two', 'wide');
-      slots.innerHTML = `<div class="freeline${G.done ? ' ok' : ''}">${G.typed.map((c, i) => `<span class="${G.bad.includes(i) ? 'fbad' : ''}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}${G.done ? '' : '<span class="caret"></span>'}</div>`;
+      slots.innerHTML = `<div class="freeline${ex.numeric ? ' num' : ''}${G.done ? ' ok' : ''}">${G.typed.map((c, i) => `<span class="${G.bad.includes(i) ? 'fbad' : ''}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}${G.done ? '' : '<span class="caret"></span>'}</div>`;
       full = G.typed.join('').trim().length > 0;
       const btn = $('btnCheck'); btn.textContent = t.check; btn.disabled = !full || G.bad.length > 0 || G.done;
     }
@@ -1142,10 +1147,10 @@
     if (S.focus && colGet(S, S.focus) != null) { colSet(S, S.focus, null); return; }
     for (let j = i - 1; j >= 0; j--) if (colGet(S, order[j]) != null) { colSet(S, order[j], null); S.focus = order[j]; return; }
   }
-  function buildDigits() {
+  function buildDigits(free) {                                   // free: the times tables, one answer line (not the column grid)
     const kb = $('keyboard');
     kb.innerHTML = ['789', '456', '123', '0⌫'].map((r) => `<div class="krow">${Array.from(r).map((ch) => `<button class="key${ch === '⌫' ? ' del' : ''}" data-ch="${ch}" aria-label="${ch === '⌫' ? 'Delete' : 'Number ' + ch}">${ch}</button>`).join('')}</div>`).join('');
-    kb.querySelectorAll('.key').forEach((k) => k.addEventListener('pointerdown', (e) => { e.preventDefault(); colType(k.dataset.ch); render(); }));
+    kb.querySelectorAll('.key').forEach((k) => k.addEventListener('pointerdown', (e) => { e.preventDefault(); if (free) { if (!G.done && G.phase === 'play' && !G.bad.length) typeKey(k.dataset.ch); } else colType(k.dataset.ch); render(); }));
   }
   function renderCol() {
     const S = G.col, P = S.P, ex = G.ex, sub = P.op === '-', solve = S.phase === 'solve', step = S.act != null && solve;
@@ -1281,7 +1286,7 @@
     G.typed = Array.from(s);
     if (s === want) return tComplete();
     let k = 0; while (k < s.length && s[k] === want[k]) k++;
-    const tip = tipFor(G.ex, s); G.hint = tip ? { say: tip, warn: true } : null;
+    const tip = tipFor(G.ex, s) || G.ex.hint; G.hint = tip ? { say: tip, warn: true } : null;
     G.bad = Array.from({ length: s.length - k }, (_, i) => k + i); const out = tLoseBone(); render();
     setTimeout(() => { G.typed = G.typed.slice(0, k); G.bad = []; if (out) { G.phase = 'reset'; render(); tOut(); } else render(); }, 750);
   }
@@ -1311,7 +1316,7 @@
     const { st, lv, cur, lang, id } = G; const res = { perfect: cur.perfect, total: cur.plan.length, stage: cur.stage, lesson: cur.lesson, final: cur.final, bonesLeft: cur.bonesLeft };
     st.current = null;
     if (cur.final) st.finalDone = true;
-    else { st.lesson += 1; if (st.lesson >= lv.lessons.length) { st.stage += 1; st.lesson = 0; res.stageCompleted = true; } }
+    else { st.lesson += 1; if (st.lesson >= nLessons(lv, st.stage)) { st.stage += 1; st.lesson = 0; res.stageCompleted = true; } }
     if (lang === 'fr') HT.frenchPrizes(LE.db);   // French gives only its own hats: level 1 → bicorne, stages 1-3 → coloured bicornes, then one yes one no
     else if (res.stageCompleted || cur.final) earnHat();
     // French, from the 4th stage (level 2 on): the stages without a bicorne give a big bag of +10 sweets
@@ -1348,7 +1353,7 @@
   function devPanel() {
     const langs = LE.LANGS; const old = document.getElementById('devpanel'); if (old) { old.remove(); return; }
     const el = document.createElement('div'); el.id = 'devpanel'; el.className = 'devpanel';
-    const levelsOf = (l) => (l === 'fr' ? [] : [{ id: 'numbers', title: 'Nivel 1 · Números', stages: 4, lessons: 4 }]).concat((window.LEVELS[l] || []).map((lv) => ({ id: lv.id, title: lv.title, stages: lv.stages.length, lessons: lv.lessons.length })));
+    const levelsOf = (l) => (l === 'fr' ? [] : [{ id: 'numbers', title: 'Nivel 1 · Números', stages: 4, lessons: 4 }]).concat((window.LEVELS[l] || []).map((lv) => ({ id: lv.id, title: lv.title, stages: lv.stages.length, lessons: lv.lessons.length, per: lv.stages.map((_, s) => nLessons(lv, s)) })));
     el.innerHTML = `<div class="devcard"><b>Modo prueba</b>
       <label>Idioma <select id="dvL">${langs.map((l) => `<option value="${l}">${({ en: 'English', es: 'Español', ca: 'Català', fr: 'Français' })[l]}</option>`).join('')}</select></label>
       <label>Nivel <select id="dvV"></select></label>
@@ -1377,9 +1382,11 @@
     const fillS = () => { const v = levelsOf($('dvL').value).find((x) => x.id === $('dvV').value);
       const ps = $('dvS').value, pn = $('dvN').value;
       $('dvS').innerHTML = Array.from({ length: v.stages }, (_, i) => `<option value="${i}">Etapa ${i + 1}</option>`).join('') + `<option value="${v.stages}">Etapa final</option>`;
-      $('dvN').innerHTML = Array.from({ length: v.lessons }, (_, i) => `<option value="${i}">Lección ${i + 1}</option>`).join('') + (v.id === 'numbers' ? '<option value="4">Repaso</option>' : '');
-      if (ps) keep('dvS', ps); if (pn) keep('dvN', pn); };
-    $('dvL').onchange = fill; $('dvV').onchange = fillS;
+      if (ps) keep('dvS', ps);
+      const nl = v.per && v.per[Number($('dvS').value)] ? v.per[Number($('dvS').value)] : v.lessons;
+      $('dvN').innerHTML = Array.from({ length: nl }, (_, i) => `<option value="${i}">Lección ${i + 1}</option>`).join('') + (v.id === 'numbers' ? '<option value="4">Repaso</option>' : '');
+      if (pn) keep('dvN', pn); };
+    $('dvL').onchange = fill; $('dvV').onchange = fillS; $('dvS').onchange = fillS;
     // start from where you are now (language and level on screen), not always English
     const here = document.documentElement.lang; $('dvL').value = LE.LANGS.includes(here) ? here : (LE.db.lastLang || 'en');
     fill(); if (G && G.id && G.lang === $('dvL').value) keep('dvV', G.id); fillS();

@@ -326,7 +326,109 @@
   };
   window.LEVEL_TIPS = { n1000: n1000Tip };
 
-  window.LEVELS = { en: [COMPARE, MATHS, NUMBERS1000], es: [HIATO], ca: [] };
+  // ---------------- English · Maths: the 3, 4 and 8 times tables (ficha D-20261205-times-tables) ----------------
+  // Content from the note C-20261205-02 (education specialist), unchanged. One answer line typed on the digit keypad (kind 'free', numeric).
+  const TIMES = '×', DIV = '÷', TABLES = [3, 4, 8], ROW12 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  const DIVS = [[21, 3], [27, 3], [36, 3], [28, 4], [32, 4], [44, 4], [24, 8], [56, 8], [72, 8], [96, 8]];
+  // Problems: [a, op, b] is the sum of the note's «Cuenta» column; sent: the solution sentence (___ = the number); key: Atlas's tip for choosing wrong
+  const TPROBS = [
+    { a: 3, op: TIMES, b: 7, t: 'Atlas eats 3 dog biscuits every day. How many biscuits does he eat in 7 days?', sent: 'Atlas eats ___ biscuits.', key: 'Atlas eats 3 biscuits on each of 7 days: that is lots of 3. Multiply!' },
+    { a: 8, op: TIMES, b: 4, t: 'A spider has got 8 legs. How many legs have 4 spiders got?', sent: '4 spiders have got ___ legs.', key: '4 spiders with 8 legs each: that is lots of 8. Multiply!' },
+    { a: 4, op: TIMES, b: 9, t: 'A car has got 4 wheels. How many wheels have 9 cars got?', sent: '9 cars have got ___ wheels.', key: '9 cars with 4 wheels each: that is lots of 4. Multiply!' },
+    { a: 24, op: DIV, b: 3, t: 'Feli shares 24 sweets equally between 3 friends. How many sweets does each friend get?', sent: 'Each friend gets ___ sweets.', key: 'The sweets are shared out, so each friend gets fewer. Divide!' },
+    { a: 32, op: DIV, b: 8, t: 'Feli puts 32 stickers in rows of 8. How many rows are there?', sent: 'There are ___ rows.', key: '32 stickers go into rows of 8: you are making groups. Divide!' },
+    { a: 4, op: TIMES, b: 6, t: 'There are 4 players in each team. How many players are there in 6 teams?', sent: 'There are ___ players.', key: '6 teams of 4 players: that is lots of 4. Multiply!' },
+    { a: 8, op: TIMES, b: 5, t: 'There are 8 crayons in a pack. How many crayons are there in 5 packs?', sent: 'There are ___ crayons.', key: '5 packs of 8 crayons: that is lots of 8. Multiply!' },
+    { a: 36, op: DIV, b: 4, t: '36 children get into groups of 4. How many groups are there?', sent: 'There are ___ groups.', key: '36 children get into groups of 4: you are making groups. Divide!' },
+    { a: 3, op: TIMES, b: 12, t: 'There are 3 rows of 12 chairs in the hall. How many chairs are there?', sent: 'There are ___ chairs.', key: '3 rows of 12 chairs: that is lots of 12. Multiply!' },
+    { a: 40, op: DIV, b: 8, t: 'Mum puts 40 biscuits into bags of 8. How many bags does she fill?', sent: 'She fills ___ bags.', key: '40 biscuits go into bags of 8: you are making groups. Divide!' }
+  ];
+  const ttRes = (a, op, b) => (op === TIMES ? a * b : a / b);
+  const ttLine = (a, op, b) => `${a} ${op} ${b} = ${ttRes(a, op, b)}`;
+  // Atlas's tips (table of the note), filled in with the numbers of the sum on the screen. t = the table, k = the other number.
+  function ttTip(t, k, swapped) {
+    if (swapped) return `${k} × ${t} is the same as ${t} × ${k}.`;
+    if (t === 4) return `4 times is double 2 times. 2 × ${k} = ${2 * k}, double it: ${4 * k}.`;
+    if (t === 8) return `8 times is double 4 times. 4 × ${k} = ${4 * k}, double it: ${8 * k}.`;
+    return null;                               // the 3 times table: no tip in the note (Atlas says the usual)
+  }
+  const ttGap = '<span class="gapw">?</span>';
+  function ttMul(t, k, swapped, table) {      // one multiplication: t × k (or k × t when swapped round)
+    const [a, b] = swapped ? [k, t] : [t, k];
+    return { kind: 'free', numeric: true, id: `${a}x${b}`, bones: 2, answer: String(t * k), table, hint: ttTip(t, k, swapped),
+      prompt: `<div class="tsent csum">${a} ${TIMES} ${b} = ${ttGap}</div>`, explain: ttLine(a, TIMES, b) };
+  }
+  function ttDiv([n, d], table) {
+    return { kind: 'free', numeric: true, id: `${n}d${d}`, bones: 2, answer: String(n / d), hint: `Think: ${d} times what makes ${n}?`,
+      table: table ? ROW12.map((k) => ttLine(d, TIMES, k)) : null, prompt: `<div class="tsent csum">${n} ${DIV} ${d} = ${ttGap}</div>`, explain: ttLine(n, DIV, d) };
+  }
+  const tpText = (p) => `<div class="tprob">${esc(p.t)}</div>`;
+  const tpOp = (p) => (p.op === TIMES ? '× multiply' : '÷ divide');
+  function tpChoice(p) {                       // «× or ÷?»: only choose the operation
+    return { kind: 'choice', id: 'p' + p.a + p.b, prompt: tpText(p), options: [TIMES, DIV], answer: p.op, hint: p.key, read: true,
+      explain: `${tpOp(p)} · ${p.key}`, chip: '× or ÷?' };
+  }
+  function tpSolve(p) {                        // «Solve it»: choose → the sum → the answer sentence (3 bones for the whole problem)
+    const r = ttRes(p.a, p.op, p.b), answerText = p.sent.replace('___', r);
+    const sum = { kind: 'free', numeric: true, answer: String(r), chip: 'Work it out',
+      prompt: tpText(p) + `<div class="tadj tsum">${p.a} ${p.op} ${p.b} = ${ttGap}</div>` };
+    const sent = { kind: 'free', numeric: true, answer: String(r), chip: 'Write the answer sentence',
+      prompt: `<div class="tsent">${esc(p.sent).replace('___', '<span class="gapw">___</span>')}</div>` };
+    return { kind: 'problem', id: 'p' + p.a + p.b, steps: [tpChoice(p), sum, sent], bones: 3, result: r, answerText,
+      explain: `${ttLine(p.a, p.op, p.b)} · ${answerText}` };
+  }
+  function ttBonus(list) {                     // the Bonus: one result of the lesson in words, with the hyphen key (as in Numbers to 1000)
+    const res = list.map((e) => Number(e.answer)), big = res.filter((n) => n > 12);
+    const n = rand(big.length ? big : res);
+    return Object.assign(bonusEx(n), { typeHyphen: true, tips: 'n1000' });
+  }
+  const TT_PER_LESSON = 6;
+  const TLESSONS = ['In order: × 1 to × 6', 'In order: × 7 to × 12', 'Mixed up', 'Swap it round'];
+  const tableLessons = {
+    lessons: TLESSONS,
+    lessonDesc: ['The table from the top, one by one. Look at the pattern!', 'The rest of the table, one by one', 'The table all mixed up', 'Mixed up, and the other way round too: 7 × 3'],
+    chip: ['In order', 'In order', 'Mixed up', 'Swap it round'] };
+  const TIMESTABLES = {
+    id: 'timestables', lang: 'en', title: 'Times tables: 3, 4 and 8', sub: `3 ${TIMES} 7 · 56 ${DIV} 8`, color: '#0E9384',
+    stages: [{ label: '3 times table' }, { label: '4 times table' }, { label: '8 times table' }, { label: 'Divide' }, { label: 'Problems' }],
+    lessons: TLESSONS, lessonDesc: tableLessons.lessonDesc, chip: tableLessons.chip,
+    stageLessons: [tableLessons, tableLessons, tableLessons,
+      { lessons: ['Divide with the table', 'Divide'], lessonDesc: ['Divide: the times table is there to help you', 'Divide, without the table'], chip: ['Divide', 'Divide'] },
+      { lessons: ['× or ÷?', 'Solve it'], lessonDesc: ['Read the problem and choose × or ÷', 'Choose × or ÷, work it out and write the answer'], chip: ['× or ÷?', 'Solve it'] }],
+    plan(stage, lesson) {
+      if (stage < 3) {
+        const t = TABLES[stage];
+        if (lesson < 2) {                      // in order; the ones already done stay in a column on the left
+          const ks = ROW12.slice(lesson * 6, lesson * 6 + 6);
+          return ks.map((k) => ttMul(t, k, false, ROW12.filter((j) => j < k).map((j) => ttLine(t, TIMES, j))));
+        }
+        const ks = shuffle(ROW12).slice(0, TT_PER_LESSON);
+        let list;
+        if (lesson === 2) list = ks.map((k) => ttMul(t, k, false));
+        else {                                 // swap it round: half of them the other way (never 3 × 3: it looks the same)
+          const sw = shuffle(ks.filter((k) => k !== t)).slice(0, TT_PER_LESSON / 2);
+          list = ks.map((k) => ttMul(t, k, sw.includes(k)));
+          list[0].start = 'Same answer, new order!';
+        }
+        return list.concat(ttBonus(list));
+      }
+      if (stage === 3) {
+        const list = shuffle(DIVS).slice(0, TT_PER_LESSON).map((x) => ttDiv(x, lesson === 0));
+        return lesson === 0 ? list : list.concat(ttBonus(list));
+      }
+      return lesson === 0 ? shuffle(TPROBS).slice(0, TT_PER_LESSON).map(tpChoice) : shuffle(TPROBS).slice(0, TT_PER_LESSON).map(tpSolve);
+    },
+    // Final: 6 sums from stages 1–4 (4 multiplications, half of them swapped round, and 2 divisions) and 4 problems «Solve it»
+    final() {
+      const muls = shuffle(TABLES.flatMap((t) => ROW12.map((k) => [t, k]))).slice(0, 4).map(([t, k], i) => ttMul(t, k, i % 2 === 1 && k !== t));
+      const divs = shuffle(DIVS).slice(0, 2).map((x) => ttDiv(x, false));
+      return shuffle(muls.concat(divs, shuffle(TPROBS).slice(0, 4).map(tpSolve)));
+    },
+    finalDesc: '10 at random: times tables, divisions and word problems. Atlas has 5 bones for the whole challenge.'
+  };
+
+  window.LEVELS = { en: [COMPARE, MATHS, NUMBERS1000, TIMESTABLES], es: [HIATO], ca: [] };
+  window.TIMES_TEST = { TABLES, DIVS, TPROBS, ttTip, ttRes };
   window.MATHS_TEST = { inWords, SUMS, PROBS, calc, probResult };   // for automated tests
   window.N1000_TEST = { N1000, nWord, n1000Tip, n1000Wrong, NTIP };
 })();
