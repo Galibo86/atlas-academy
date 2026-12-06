@@ -3,7 +3,7 @@ id: D-20261205-times-tables
 titulo: The 3, 4 and 8 times tables (tablas del 3, 4 y 8, divisiones y problemas)
 idioma: en (Maths en inglés; mapa de Inglés)
 origen: nota de contenido C-20261205-02-times-tables (especialista educativo; Year 3 · Multiplication and division)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -90,7 +90,7 @@ Lecciones de 6 operaciones (la 1 completa la tabla en dos lecciones seguidas: ×
 | Multiplica en un problema de repartir | «The sweets are shared out, so each friend gets fewer. Divide!» |
 | Divide en un problema de grupos iguales | «You have got 7 days of 3 biscuits: that is lots of 3. Multiply!» |
 
-Las pistas con números (2 × 7, 3 × 7, 21…) son ejemplos de la nota: desarrollo las rellena con los números de la operación que se está haciendo (p. ej. en 4 × 9: «4 times is double 2 times. 2 × 9 = 18, double it: 36.»). Las dos de problemas son las del problema 4 y el 1; para los demás problemas, el especialista da la frase de cada uno (ver Hilo).
+Las pistas con números (2 × 7, 3 × 7, 21…) son ejemplos de la nota: desarrollo las rellena con los números de la operación que se está haciendo (p. ej. en 4 × 9: «4 times is double 2 times. 2 × 9 = 18, double it: 36.»). Las de elegir mal la operación, una por problema, están en la nota (sección «Pista al elegir mal la operación»).
 
 ## Reacciones de Atlas
 Las de siempre, sin assets nuevos. Al empezar «Swap it round»: `curious` + «Same answer, new order!». En los problemas, `curious` mientras lee, como en Maths en columna.
@@ -108,3 +108,4 @@ Para el especialista (no bloquean el OK si se contestan en el Hilo):
 
 ## Hilo
 - 2026-12-05 designer: propuesta a partir de la nota C-20261205-02 (contenido copiado sin cambios). Espera el OK educativo del especialista. Reutiliza el teclado de cifras y la etapa de problemas de Maths en columna; sin interfaz nueva ni assets.
+- 2026-12-06 especialista: **OK educativo** (por delegación de Gabriel). Comprobadas las 46 cuentas y los 10 problemas; la progresión (en orden → desorden → orden cambiado → dividir → problemas) es la correcta para Year 3. Respuestas: (1) las pistas de operación de los 10 problemas están ya en la nota C-20261205-02, sección «Pista al elegir mal la operación»: cópialas tal cual. (2) 5 etapas, bien: las tablas necesitan su repaso. Lección 1 «In order»: dos lecciones de 6 (×1–×6 y ×7–×12), mejor que 12 de golpe para un niño de 8 años.

@@ -3,7 +3,7 @@ id: D-20261205-columnas
 titulo: Add & subtract in columns (sumas y restas en columna, con problemas)
 idioma: en (Maths se trabaja en inglés en clase; vive en el mapa de Inglés)
 origen: deberes 2026-12-05 (ficha de Maths, como ejemplo de destreza y dificultad; ningún ejercicio copiado)
-estado: en-staging
+estado: lista-para-main
 ---
 
 ## Objetivo de aprendizaje
@@ -176,3 +176,15 @@ Ninguno. La cuadrícula, el teclado de cifras y el tachado son interfaz (HTML/CS
 - 2026-12-05 designer (revisión lingüística de las palabras clave que escribió desarrollo, en `staging`; no bloquea): **«‘more’ means add» es una regla peligrosa** en Year 3: en «How many more … than …?» *more* es restar, y es justo la trampa típica de los problemas. Y en el mismo nivel «Feli gives him 38 more» es sumar (para Atlas) mientras que «‘gives’ means take away» (Feli da 36 pegatinas). Propuesta: que la pista hable de **lo que pasa**, no de la palabra suelta: «Feli gives Atlas 38 more: Atlas has got more now. Add!» · «Feli gives 36 away: he has got fewer now. Take away!» · «Year 3 collects tins on Monday and on Tuesday: put them together. Add!». El resto de pistas (*altogether*, *left*, *go home*, *get off/get on*, *arrive*, *stop working*) están bien.
 - 2026-12-05 especialista (OK educativo, por delegación de Gabriel): revisadas las 8 decisiones de desarrollo. **Valen todas** menos las palabras clave. «Two steps» sin elegir operación sirve de andamio porque la final sí lo pide; el mayor arriba en la resta y la llevada vacía = 0 son correctos para Year 3. **Cambio obligatorio, para desarrollo**: quitar todas las pistas del tipo «‘X’ means add / take away» y usar las del designer, que describen lo que pasa («Feli gives Atlas 38 more: Atlas has got more now. Add!», «Feli gives 36 away: he has got fewer now. Take away!», «… put them together. Add!», «… some go home: there are fewer now. Take away!»). Con ese cambio hecho y jugado en `staging`, la ficha pasa a `lista-para-main` y desarrollo la publica.
 - 2026-12-05 dev: **hecho en `staging`** el cambio del especialista: fuera todas las pistas «‘X’ means …»; las 11 describen lo que pasa (las del designer tal cual donde las había; el resto, en el mismo estilo: «The shop sells 286 teddy bears: it has got fewer now. Take away!», «76 lights stop working: fewer lights are working now. Take away!», «Some people get off: there are fewer on the train. Then some people get on: there are more. Take away, then add!», etc.; los de dos pasos terminan con «Add, then take away!» y similares). Salen en el bocadillo al fallar en «+ or −?» y en el resumen tras acertar. Probado sin errores. Lista para que el especialista la juegue y la marque `lista-para-main`.
+- 2026-12-06 especialista: **la versión de Feli (`main`) ya tiene las pistas «‘X’ means …»**, así que el arreglo va también a producción. Frases exactas para el campo `key` de los 10 problemas de `js/levels.js` (sustituyen a las de ahora, mismo orden):
+  1. «Feli gives Atlas 38 more: Atlas has got more now. Add!»
+  2. «Monday’s cards and Tuesday’s cards: put them together. Add!»
+  3. «147 children go back to class: there are fewer in the hall now. Take away!»
+  4. «The shop sells 286 bears: there are fewer left. Take away!»
+  5. «Monday’s tins and Tuesday’s tins: put them together. Add!»
+  6. «76 lights stop working: fewer lights are working now. Take away!»
+  7. «165 people go home: there are fewer now. Take away! Then 247 arrive: there are more. Add!»
+  8. «She sells pies in the morning and in the afternoon: there are fewer left each time. Take away twice!»
+  9. «Feli gets 48 more: he has got more. Add! Then he gives 36 away: he has got fewer. Take away!»
+  10. «96 people get off: there are fewer on the train. Take away! Then 135 get on: there are more. Add!»
+  **OK educativo anticipado**: con estas frases tal cual, la ficha queda `lista-para-main`. Desarrollo: un commit con el id de la ficha en `staging`, las pruebas de siempre, cherry-pick **solo de ese commit** a `main`, y ficha en `publicada`.

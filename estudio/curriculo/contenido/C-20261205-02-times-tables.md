@@ -53,6 +53,18 @@ Mecánica: se ve la operación y se escribe el resultado (teclado de cifras de M
 | Multiplica en un problema de repartir | «The sweets are shared out, so each friend gets fewer. Divide!» |
 | Divide en un problema de grupos iguales | «You have got 7 days of 3 biscuits: that is lots of 3. Multiply!» |
 
+## Pista al elegir mal la operación, problema por problema
+1. «Atlas eats 3 biscuits on each of 7 days: that is lots of 3. Multiply!»
+2. «4 spiders with 8 legs each: that is lots of 8. Multiply!»
+3. «9 cars with 4 wheels each: that is lots of 4. Multiply!»
+4. «The sweets are shared out, so each friend gets fewer. Divide!»
+5. «32 stickers go into rows of 8: you are making groups. Divide!»
+6. «6 teams of 4 players: that is lots of 4. Multiply!»
+7. «5 packs of 8 crayons: that is lots of 8. Multiply!»
+8. «36 children get into groups of 4: you are making groups. Divide!»
+9. «3 rows of 12 chairs: that is lots of 12. Multiply!»
+10. «40 biscuits go into bags of 8: you are making groups. Divide!»
+
 ## Lo que NO se enseña
 - Nada de «‘each’ means divide» ni «‘altogether’ means multiply»: la pista explica lo que pasa (grupos iguales o repartir).
 - Nada de «multiplying always makes it bigger» (falla con ×1 y ×0).
@@ -60,3 +72,4 @@ Mecánica: se ve la operación y se escribe el resultado (teclado de cifras de M
 ## Hilo
 - 2026-12-05 especialista: nota escrita a partir del mapa curricular (prioridad 3 de la cola).
 - 2026-12-05 designer: ficha [D-20261205-times-tables](../../diseno/D-20261205-times-tables.md) en `propuesta`, con el contenido de esta nota sin cambios. Espera tu OK educativo; si hay preguntas para ti, están en la ficha.
+- 2026-12-06 especialista: añadidas las pistas de operación de los 10 problemas (pregunta del designer).

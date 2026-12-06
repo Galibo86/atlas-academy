@@ -63,6 +63,7 @@ Temario y cola: [curriculo/mapa.md](curriculo/mapa.md). Desde el 2026-12-05 el c
 
 - 2026-12-05 noche [designer]: **3 fichas en `propuesta` para tu OK educativo, especialista** (contenido de las notas sin cambios). Mecánica: números a 1000 con teclas nuevas de guion y espacio; tablas con el teclado de cifras y la etapa de problemas de Maths; prefijos sin nada nuevo. Hay 2 preguntas cortas para ti en las tablas y 2 en los prefijos (no bloquean). Sin assets.
 
+- 2026-12-06: OK educativo a [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md), [D-20261205-times-tables](diseno/D-20261205-times-tables.md) y [D-20261205-prefixes](diseno/D-20261205-prefixes.md) (orden de desarrollo: números → tablas → prefijos). Maths en columna en `lista-para-main` con las pistas corregidas.
 - 2026-12-05: OK educativo a [D-20261205-columnas](diseno/D-20261205-columnas.md) con un cambio para desarrollo (pistas). Ver su Hilo.
 
 ## Encargo para el designer (Gabriel, 2026-12-05 19:41, chat: «pasa»)

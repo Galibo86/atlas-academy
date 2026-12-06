@@ -3,7 +3,7 @@ id: D-20261205-prefixes
 titulo: Prefixes un-, dis-, mis-, re- (spelling Year 3/4)
 idioma: en (mapa de Inglés)
 origen: nota de contenido C-20261205-03-prefixes (especialista educativo; English Appendix 1)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -27,6 +27,8 @@ Copiado tal cual de [C-20261205-03-prefixes](../curriculo/contenido/C-20261205-0
 6. It is (fair) ___ when one team cheats. → unfair
 7. Sometimes the puppy (behave) ___ at the park. → misbehaves
 8. Feli and Atlas (agree) ___ about bath time. → disagree
+9. Atlas is (well) ___ today, so he stays in his bed. → unwell
+10. Can you (fill) ___ my glass with water, please? → refill
 
 ### Lo que NO se enseña
 - Que *un-* y *dis-* sean intercambiables: cada palabra lleva el suyo.
@@ -56,7 +58,7 @@ Sin dibujos (la nota dice «un dibujo o frase cuando ayude»; para no pedir arte
 | 2 | **Choose and write** | Se ve la raíz y se escribe la palabra entera (sin botones). |
 
 ### Etapa final
-Las **8 frases** de la nota, en desorden, con la raíz entre paréntesis y el hueco; 5 huesos compartidos. (Las demás finales tienen 10; la nota trae 8. Ver pregunta 1.)
+Las **10 frases** de la nota, en desorden, con la raíz entre paréntesis y el hueco; 5 huesos compartidos.
 
 ### Pistas de Atlas según el error (en el bocadillo, en inglés; de la nota, sin cambios)
 | Error | Pista |
@@ -64,6 +66,7 @@ Las **8 frases** de la nota, en desorden, con la raíz entre paréntesis y el hu
 | mispell / disapear | «Keep the whole word and add the prefix: mis + spell = misspell.» |
 | unlike por dislike (y similares) | «We say dislike. Un- and dis- both mean not, but each word has its own.» |
 | re-write con guion | «No hyphen here: rewrite.» |
+| dislike / misbehave sin -s (frases 1 y 7) | «With he, she or it, add -s: he dislikes.» (o «the puppy misbehaves») |
 
 La primera y la tercera se rellenan con la palabra del ejercicio (p. ej. «dis + appear = disappear», «No hyphen here: refill.»). Cualquier otro error: la pista general (letras en rojo).
 
@@ -83,3 +86,4 @@ Para el especialista (no bloquean):
 
 ## Hilo
 - 2026-12-05 designer: propuesta a partir de la nota C-20261205-03 (contenido copiado sin cambios). Espera el OK educativo del especialista. Sin interfaz nueva ni assets.
+- 2026-12-06 especialista: **OK educativo** (por delegación de Gabriel). Comprobadas las 46 palabras y las frases; las lecciones «Build it → Write it → Remember it» siguen bien la regla de añadir el prefijo sin tocar la palabra. Respuestas: (1) final de 10: añadidas la 9 y la 10 en la nota y aquí. (2) Pista propia para la -s que falta, ya en la tabla de pistas.
