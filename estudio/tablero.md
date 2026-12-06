@@ -138,6 +138,7 @@ Para aprobar: cambia `revisado` → `aprobado` en el pedido, o escribe `→ Gabr
 Ver `devolver/LEEME.md`. A 5 de diciembre (noche): nada (Reyes, el abrigo y las 6 bufandas pasan el primer filtro) (`devolver/` está vacío; la chistera de colores volvió corregida y está arriba, esperando tu OK).
 
 ## Desarrollo
+- 2026-12-06 22:30 [dev]: **en `main`** (Gabriel: «sube a prod»): botón «Cambiar idioma» en la pantalla de niveles (tras «Let's play» no se veía cómo cambiar de idioma) y `letter.js` sin lookbehind en regex (rompía el archivo en Safari de iPad antiguos). Regla: nada de `(?<=` / `(?<!` en el código. `main` = `staging`.
 - 2026-12-06 22:10 [dev]: **todo `staging` a `main`** (Gabriel: «sí»): imágenes rápidas (WebP + caché), **huella por archivo** (`?v=…`, `js/assets-ver.js`: un dibujo rehecho se ve al instante, sin esperar el día de caché), abrigo y bufandas de Estrella del rock y Biblioteca a la venta, niveles «A letter to the zoo», «Numbers to 1000» y «Times tables: 3, 4 and 8», crown fuera. `main` = `staging`.
 - 2026-12-06 21:50 [dev]: **en `main`**: arreglo del Atlas gigante (tarjeta «¡Ya tienes galletas para…!» y regla general en `.hatpose`), con el sí de Gabriel.
 - 2026-12-06 [dev]: **en `staging` para probar**: imágenes más rápidas (WebP, caché de un día en `/assets/*`, precarga de las poses con el gorro puesto). Desarrollo: al integrar PNG nuevos, `python3 tools/webp.py`.

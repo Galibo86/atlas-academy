@@ -31,7 +31,8 @@ Lee enteros, en la rama `assets`: `estudio/decisiones.md`, `estudio/LEEME.md`, `
 
 - No rompas lo que ya existe: progreso guardado de los jugadores (sin perder datos al actualizar), perfiles con código, gorros, Francés con bicornios, chuches.
 - Prueba con Playwright en Python: sirve la carpeta con `python3 -m http.server <puerto>` y recorre lo que has cambiado y lo básico (portada, elegir jugador, una lección, mapa, armario, Francés), con **cero errores de consola** (las fuentes de Google bloqueadas por el entorno no cuentan). `window.__atlas` expone funciones para tests. Haz capturas de lo nuevo y míralas.
-- `node --check` de cada JS tocado.
+- `node --check` de **cada** JS tocado, uno por uno (`node --check a.js b.js` solo comprueba el primero).
+- Nada de sintaxis que no entienda el Safari de un iPad antiguo: sin lookbehind en expresiones regulares (`(?<=`, `(?<!`).
 - Si una prueba falla y no lo arreglas, **no hagas push**: déjalo explicado en el tablero.
 
 ## Cerrar la ronda
