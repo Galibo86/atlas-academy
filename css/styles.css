@@ -250,7 +250,7 @@ h1{margin:0}
 .hatdog .hd-dog{display:block;height:100%;width:auto}
 .hatdog .hd-hat{position:absolute;height:auto;pointer-events:none}
 .hatdog .hd-full,.hatpose>.hp-full{position:absolute;max-width:none;height:auto;pointer-events:none}
-.hatpose{pointer-events:none}.hatpose>.hp-base{display:block;width:100%;height:auto;visibility:hidden}.hatpose.hero>.hp-base{width:auto;height:100%}
+:where(.hatpose){position:relative}.hatpose{pointer-events:none}.hatpose>.hp-base{display:block;width:100%;height:auto;visibility:hidden}.hatpose.hero>.hp-base{width:auto;height:100%}
 .hatdog.whero{position:absolute;right:170px;bottom:70px;height:600px}
 .hatdog.hero{position:absolute;right:70px;bottom:40px;height:470px}.ldone .hatdog.hero{height:520px;right:80px}
 .pcard .hatdog.pdog{height:150px;margin-top:4px}
