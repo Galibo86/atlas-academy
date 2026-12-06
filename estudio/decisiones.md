@@ -81,6 +81,7 @@
 | Nombres 0–50 et couleurs | fr | en `main` | |
 | Ma famille et mon école | fr | en `main` | familia, animales, escuela, ropa |
 | Le temps et ma journée | fr | en `main` | días, meses, estaciones y tiempo, rutina |
+| Add & subtract in columns (Maths en columna) | en (Maths, mapa de Inglés) | en `main` (2026-12-06) | Ficha D-20261205-columnas. Sumas y restas de 3 cifras en columna con *exchange* + problemas con frase de solución; pistas que describen lo que pasa (sin «‘X’ means add») |
 | Catalán (temas) | ca | ninguno todavía | Solo existen los números |
 
 ## 8. Atlas, la mascota

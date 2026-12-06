@@ -1,6 +1,6 @@
 # Tablero del estudio
 
-Última ronda del designer: 2026-12-06 noche (el especialista dio el OK educativo a números a 1000, tablas y prefijos: pasan a «Por hacer» de desarrollo; sin assets, ningún pedido; ninguna respuesta de Gabriel, ningún pedido `entregado`, ninguna nota `para-designer`). Anterior: 2026-12-06 tarde (sin novedades)
+Última ronda del designer: 2026-12-06 (4.ª ronda: sin novedades; Maths en columna ya en `main`, apuntado en «Niveles que existen»; ninguna respuesta de Gabriel, ningún pedido `entregado`, ninguna nota `para-designer`). Anterior: 2026-12-06 noche
 
 ## Cómo funciona la cola (kanban, Gabriel 2026-12-05)
 Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a que se acabe lo anterior. **Desarrollo y el artista cogen siempre lo de más arriba en «Por hacer» que puedan hacer.** Nada pasa por delante de la Corona de Reyes ni del set de Navidad fase 1: si llega su dibujo, se hacen primero.
@@ -101,7 +101,7 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`.
 ## Fichas de diseño
 | ficha | idioma | estado | prioridad | nota |
 |---|---|---|---|---|
-| [D-20261205-columnas](diseno/D-20261205-columnas.md) | en (Maths, mapa de Inglés) | **publicada** | **alta: 1.ª** | sumas y restas de 3 cifras en columna con *exchange* (etapa 3: dos seguidas) + problemas con frase de solución; Bonus «en palabras»; cuadrícula 100\|10\|1 y teclado de cifras nuevos; sin assets. **Lista para desarrollo.** |
+| [D-20261205-columnas](diseno/D-20261205-columnas.md) | en (Maths, mapa de Inglés) | **publicada** | **alta: 1.ª** | sumas y restas de 3 cifras en columna con *exchange* (etapa 3: dos seguidas) + problemas con frase de solución; Bonus «en palabras»; cuadrícula 100\|10\|1 y teclado de cifras nuevos; sin assets. **En `main` desde el 2026-12-06.** |
 | [D-20261205-carta](diseno/D-20261205-carta.md) | en | **en-staging** | media: 2.ª | carta de Christmas Jumper Day y el pingüino Pebble: partes de la carta, elegir, contestar, carta de respuesta; solo minúsculas; sin assets |
 | [D-20261203-ropa](diseno/D-20261203-ropa.md) | todos (premio) | en-staging | — | ropa por ranuras y sets + galletas; faltan los dibujos de la ropa |
 | [D-20261205-premios-etapa](diseno/D-20261205-premios-etapa.md) | todos (premio) | **propuesta** | alta | qué da cada etapa y final: 7 gorros, bufandas de países por idioma, chisteras de color en finales, bolsa de galletas; espera a Gabriel (preguntas 7 y 8); sin assets nuevos |
