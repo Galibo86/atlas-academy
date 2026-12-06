@@ -3,7 +3,7 @@ id: D-20261205-premios-etapa
 titulo: Premios por etapa: que cada etapa y cada final den algo (gorros, bufandas de países, chisteras de color, bolsa de galletas)
 idioma: todos (premio)
 origen: encargo de Gabriel (chat, 2026-12-05 19:41: «pasa»)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo
@@ -104,3 +104,4 @@ Ninguno nuevo.
 ## Hilo
 - 2026-12-05 Gabriel (chat, 19:41): encargo «tapar el hueco de premios por etapa», dirección aprobada («pasa»).
 - 2026-12-05 designer: propuesta inicial. Sale también de la pregunta 5 del tablero (cómo se ganan las bufandas de países), que queda dentro de esta ficha.
+- 2026-12-06 Gabriel (chat), respuestas: **A) «sí»** («pero las estamos generando»: gorra y casco de astronauta están en marcha con el artista). «Bufandas de países por idiomas, y las que no, en cualquier lado» (bufandas que no son de país: en la tienda de cualquier idioma). «Las etapas sin gorro dan más cookies, sí.» La chistera de colores entra como dice la ficha (OK a B8 con el sí a la ficha). **Bufanda de Francia visible en Francés con el bicornio: sí.** **B) Cataluña con un Repaso completo en catalán: sí.** **Ficha aprobada.**

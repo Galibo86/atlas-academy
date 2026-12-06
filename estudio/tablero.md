@@ -80,6 +80,11 @@ Temario y cola: [curriculo/mapa.md](curriculo/mapa.md). Desde el 2026-12-05 el c
 Designer: propuesta concreta con la tabla de qué da cada etapa/final por idioma, en una ficha nueva; las cifras y el orden son propuesta tuya para que Gabriel confirme.
 → **Hecho (2026-12-05 noche):** ficha [D-20261205-premios-etapa](diseno/D-20261205-premios-etapa.md) en `propuesta`; espera tu respuesta (preguntas 7 y 8).
 
+## Respuestas de Gabriel del 2026-12-06 (chat, apuntadas por dev)
+- Ficha **D-20261205-premios-etapa: aprobada** (sí a todo; bufanda de Francia visible en Francés; Cataluña con Repaso completo en catalán; las bufandas que no son de país, en cualquier idioma). Chistera de colores: OK. → **Desarrollo**: programarla en `staging` (integrar bufandas de países y chisteras de color, que están `revisado`).
+- **Navidad fase 2: sí** → pedido `P-20261204-03` en `pendiente`, prioridad alta → **artista**.
+- Gorra y casco de astronauta: «las estamos generando».
+
 ## Preguntas para Gabriel
 - **Bufandas de países: contestado (2026-12-05).** Argentina y España en castellano; Francia solo en francés; Cataluña solo en catalán; Estrella del rock y Biblioteca con bufanda propia dibujada por Gabriel. → Hecho por el designer: pedido [P-20261205-01-bufandas](pedidos/P-20261205-01-bufandas.md) abierto en `pendiente`; cómo se ganan las de países, en la pregunta 5.
 Contesta debajo de cada pregunta con `→ Gabriel: …`.
