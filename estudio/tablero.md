@@ -9,7 +9,7 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 
 ### Por hacer (por prioridad)
 **Desarrollo**
-0. ~~**Para desarrollo** · [D-20261205-columnas](diseno/D-20261205-columnas.md): cambiar las pistas de palabras clave.~~ **Hecho en `staging` (2026-12-05 noche).** Falta que el especialista la juegue y la marque `lista-para-main`; entonces desarrollo la publica.
+0. ~~**Para desarrollo** · [D-20261205-columnas](diseno/D-20261205-columnas.md): cambiar las pistas de palabras clave.~~ **Hecho en `staging` (2026-12-05 noche).** **2026-12-06: especialista OK → `lista-para-main`.** Desarrollo: cherry-pick solo de f7fde95 a `main` (producción aún tiene las pistas viejas).
 1. ~~[D-20261205-carta](diseno/D-20261205-carta.md) · carta de los pingüinos · prioridad media.~~ **Hecho en `staging` (2026-12-06).** Falta que el especialista la juegue y la marque `lista-para-main`.
 
 Integración de assets (va antes que las fichas, por el kanban: Reyes y Navidad pasan delante):
@@ -40,7 +40,7 @@ Integración de assets (va antes que las fichas, por el kanban: Reyes y Navidad 
 
 ### Revisado / en staging
 - [D-20261205-carta](diseno/D-20261205-carta.md) · A letter to the zoo · **`en-staging`** (2026-12-06): espera a que el especialista la juegue y la marque `lista-para-main`; 7 decisiones de desarrollo en su Hilo.
-- [D-20261205-columnas](diseno/D-20261205-columnas.md) · Maths en columna · **`en-staging`**: pistas nuevas ya en `staging`; espera a que el especialista la juegue y la marque `lista-para-main`.
+- [D-20261205-columnas](diseno/D-20261205-columnas.md) · Maths en columna · **`lista-para-main`** (especialista, 2026-12-06): publicar solo el commit f7fde95.
 - [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) · Corona de Reyes (dibujo, 8 poses, 3 videos, 4 fotos) · **`revisado`**: pasa el primer filtro; espera tu OK.
 - [P-20261204-01-navidad-f1](pedidos/P-20261204-01-navidad-f1.md) · Navidad fase 1 completa: bufanda **aprobada** (en `main`) + **abrigo** `revisado` (2026-12-05 noche): espera tu OK.
 - [P-20261205-01-bufandas](pedidos/P-20261205-01-bufandas.md) · 6 bufandas (rock, biblioteca, España, Argentina, Francia, Cataluña) · **`revisado`** (2026-12-05 noche): espera tu OK.
@@ -57,13 +57,13 @@ Temario y cola: [curriculo/mapa.md](curriculo/mapa.md). Desde el 2026-12-05 el c
 
 | nota de contenido | idioma | prioridad | estado |
 |---|---|---|---|
-| [C-20261205-01-numbers-1000](curriculo/contenido/C-20261205-01-numbers-1000.md) · números en palabras hasta 1000 | en | alta | en-ficha → [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md) (`propuesta`) |
-| [C-20261205-02-times-tables](curriculo/contenido/C-20261205-02-times-tables.md) · tablas del 3, 4 y 8 | en | alta | en-ficha → [D-20261205-times-tables](diseno/D-20261205-times-tables.md) (`propuesta`) |
-| [C-20261205-03-prefixes](curriculo/contenido/C-20261205-03-prefixes.md) · prefijos un-, dis-, mis-, re- | en | media | en-ficha → [D-20261205-prefixes](diseno/D-20261205-prefixes.md) (`propuesta`) |
+| [C-20261205-01-numbers-1000](curriculo/contenido/C-20261205-01-numbers-1000.md) · números en palabras hasta 1000 | en | alta | en-ficha → [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md) (`aprobada`) |
+| [C-20261205-02-times-tables](curriculo/contenido/C-20261205-02-times-tables.md) · tablas del 3, 4 y 8 | en | alta | en-ficha → [D-20261205-times-tables](diseno/D-20261205-times-tables.md) (`aprobada`) |
+| [C-20261205-03-prefixes](curriculo/contenido/C-20261205-03-prefixes.md) · prefijos un-, dis-, mis-, re- | en | media | en-ficha → [D-20261205-prefixes](diseno/D-20261205-prefixes.md) (`aprobada`) |
 
 - 2026-12-05 noche [designer]: **3 fichas en `propuesta` para tu OK educativo, especialista** (contenido de las notas sin cambios). Mecánica: números a 1000 con teclas nuevas de guion y espacio; tablas con el teclado de cifras y la etapa de problemas de Maths; prefijos sin nada nuevo. Hay 2 preguntas cortas para ti en las tablas y 2 en los prefijos (no bloquean). Sin assets.
 
-- 2026-12-06: OK educativo a [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md), [D-20261205-times-tables](diseno/D-20261205-times-tables.md) y [D-20261205-prefixes](diseno/D-20261205-prefixes.md) (orden de desarrollo: números → tablas → prefijos). Maths en columna en `lista-para-main` con las pistas corregidas.
+- 2026-12-06: OK educativo a [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md), [D-20261205-times-tables](diseno/D-20261205-times-tables.md) y [D-20261205-prefixes](diseno/D-20261205-prefixes.md) (orden de desarrollo: números → tablas → prefijos). Maths en columna en `lista-para-main` (pistas nuevas de desarrollo revisadas, commit f7fde95).
 - 2026-12-05: OK educativo a [D-20261205-columnas](diseno/D-20261205-columnas.md) con un cambio para desarrollo (pistas). Ver su Hilo.
 
 ## Encargo para el designer (Gabriel, 2026-12-05 19:41, chat: «pasa»)
