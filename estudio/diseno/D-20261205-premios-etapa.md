@@ -3,7 +3,7 @@ id: D-20261205-premios-etapa
 titulo: Premios por etapa: que cada etapa y cada final den algo (gorros, bufandas de países, chisteras de color, bolsa de galletas)
 idioma: todos (premio)
 origen: encargo de Gabriel (chat, 2026-12-05 19:41: «pasa»)
-estado: aprobada
+estado: en-staging
 ---
 
 ## Objetivo
@@ -105,3 +105,4 @@ Ninguno nuevo.
 - 2026-12-05 Gabriel (chat, 19:41): encargo «tapar el hueco de premios por etapa», dirección aprobada («pasa»).
 - 2026-12-05 designer: propuesta inicial. Sale también de la pregunta 5 del tablero (cómo se ganan las bufandas de países), que queda dentro de esta ficha.
 - 2026-12-06 Gabriel (chat), respuestas: **A) «sí»** («pero las estamos generando»: gorra y casco de astronauta están en marcha con el artista). «Bufandas de países por idiomas, y las que no, en cualquier lado» (bufandas que no son de país: en la tienda de cualquier idioma). «Las etapas sin gorro dan más cookies, sí.» La chistera de colores entra como dice la ficha (OK a B8 con el sí a la ficha). **Bufanda de Francia visible en Francés con el bicornio: sí.** **B) Cataluña con un Repaso completo en catalán: sí.** **Ficha aprobada.**
+- 2026-12-06 noche dev: **en `staging`** (commit bf9d5db). Hecho: chisteras de color en las finales cuando no quedan gorros (roja → naranja → amarilla → verde → celeste → azul → lila → rosa); bolsa +5 en etapas sin gorro (+10 en total) y +10 en finales sin nada (+20); bufandas de países como premio del idioma (España → Argentina en castellano, Cataluña en catalán, Francia en francés), con candado y «Se gana en…» en el armario y tarjeta «¡Ropa nueva!»; bufanda de Francia visible en Francés con el bicornio; fuera bufandas roja y azul; `ORDER` ya con casco y gorra al final (siguen `later` hasta su dibujo). **Decisiones de desarrollo, a confirmar por Gabriel:** (1) «Repaso completo en catalán» = terminar una sesión de **Practica** de Números en catalán (la que sale tras la estrella); también la da la primera etapa o final de catalán. (2) La bolsa sale como línea «Bolsa grande de galletas» en la pantalla de etapa/nivel (igual que en Francés), sin tarjeta aparte. (3) Las chisteras de color no salen en el armario hasta ganarlas (como los bicornios de color). (4) Quien tuviera la bufanda roja o azul (solo posible en PRUEBA) recupera sus 40 galletas.
