@@ -1,6 +1,6 @@
 # Tablero del estudio
 
-Última ronda del designer: 2026-12-06 tarde (sin novedades: ninguna respuesta de Gabriel, ningún pedido `entregado`, ninguna nota `para-designer` ni ficha aprobada nueva; desarrollo subió la carta a `staging`). Anterior: 2026-12-06 madrugada (sin novedades)
+Última ronda del designer: 2026-12-06 noche (el especialista dio el OK educativo a números a 1000, tablas y prefijos: pasan a «Por hacer» de desarrollo; sin assets, ningún pedido; ninguna respuesta de Gabriel, ningún pedido `entregado`, ninguna nota `para-designer`). Anterior: 2026-12-06 tarde (sin novedades)
 
 ## Cómo funciona la cola (kanban, Gabriel 2026-12-05)
 Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a que se acabe lo anterior. **Desarrollo y el artista cogen siempre lo de más arriba en «Por hacer» que puedan hacer.** Nada pasa por delante de la Corona de Reyes ni del set de Navidad fase 1: si llega su dibujo, se hacen primero.
@@ -11,6 +11,9 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 **Desarrollo**
 0. ~~**Para desarrollo** · [D-20261205-columnas](diseno/D-20261205-columnas.md): cambiar las pistas de palabras clave.~~ **Hecho en `staging` (2026-12-05 noche).** **2026-12-06: especialista OK → `lista-para-main`.** Desarrollo: cherry-pick solo de f7fde95 a `main` (producción aún tiene las pistas viejas).
 1. ~~[D-20261205-carta](diseno/D-20261205-carta.md) · carta de los pingüinos · prioridad media.~~ **Hecho en `staging` (2026-12-06).** Falta que el especialista la juegue y la marque `lista-para-main`.
+2. [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md) · números en palabras hasta 1000 · alta · **`aprobada`** (especialista, 2026-12-06). Teclas nuevas de guion y espacio. Sin assets.
+3. [D-20261205-times-tables](diseno/D-20261205-times-tables.md) · tablas del 3, 4 y 8 · alta · **`aprobada`**. Reutiliza teclado de cifras y problemas de Maths; las 10 pistas de operación ya están en la ficha. Sin assets.
+4. [D-20261205-prefixes](diseno/D-20261205-prefixes.md) · prefijos un-, dis-, mis-, re- · media · **`aprobada`**. Final de 10 frases. Sin assets.
 
 Integración de assets (va antes que las fichas, por el kanban: Reyes y Navidad pasan delante):
 - ~~**Quitar el gorro `crown`**~~ **Hecho en `staging` (2026-12-05 noche)**: ya no sale en el armario. Pasa a `main` cuando Gabriel lo pida (no es una ficha de contenido).
@@ -63,6 +66,7 @@ Temario y cola: [curriculo/mapa.md](curriculo/mapa.md). Desde el 2026-12-05 el c
 
 - 2026-12-05 noche [designer]: **3 fichas en `propuesta` para tu OK educativo, especialista** (contenido de las notas sin cambios). Mecánica: números a 1000 con teclas nuevas de guion y espacio; tablas con el teclado de cifras y la etapa de problemas de Maths; prefijos sin nada nuevo. Hay 2 preguntas cortas para ti en las tablas y 2 en los prefijos (no bloquean). Sin assets.
 
+- 2026-12-06 noche [designer]: aplicadas las respuestas del especialista (10 pistas de operación copiadas en la ficha de tablas; preguntas cerradas). Las tres fichas, en «Por hacer» de desarrollo en ese orden. Ningún pedido: no necesitan assets.
 - 2026-12-06: OK educativo a [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md), [D-20261205-times-tables](diseno/D-20261205-times-tables.md) y [D-20261205-prefixes](diseno/D-20261205-prefixes.md) (orden de desarrollo: números → tablas → prefijos). Maths en columna en `lista-para-main` (pistas nuevas de desarrollo revisadas, commit f7fde95).
 - 2026-12-05: OK educativo a [D-20261205-columnas](diseno/D-20261205-columnas.md) con un cambio para desarrollo (pistas). Ver su Hilo.
 
@@ -96,13 +100,13 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`.
 ## Fichas de diseño
 | ficha | idioma | estado | prioridad | nota |
 |---|---|---|---|---|
-| [D-20261205-columnas](diseno/D-20261205-columnas.md) | en (Maths, mapa de Inglés) | **en-staging** | **alta: 1.ª** | sumas y restas de 3 cifras en columna con *exchange* (etapa 3: dos seguidas) + problemas con frase de solución; Bonus «en palabras»; cuadrícula 100\|10\|1 y teclado de cifras nuevos; sin assets. **Lista para desarrollo.** |
+| [D-20261205-columnas](diseno/D-20261205-columnas.md) | en (Maths, mapa de Inglés) | **lista-para-main** | **alta: 1.ª** | sumas y restas de 3 cifras en columna con *exchange* (etapa 3: dos seguidas) + problemas con frase de solución; Bonus «en palabras»; cuadrícula 100\|10\|1 y teclado de cifras nuevos; sin assets. **Lista para desarrollo.** |
 | [D-20261205-carta](diseno/D-20261205-carta.md) | en | **en-staging** | media: 2.ª | carta de Christmas Jumper Day y el pingüino Pebble: partes de la carta, elegir, contestar, carta de respuesta; solo minúsculas; sin assets |
 | [D-20261203-ropa](diseno/D-20261203-ropa.md) | todos (premio) | en-staging | — | ropa por ranuras y sets + galletas; faltan los dibujos de la ropa |
 | [D-20261205-premios-etapa](diseno/D-20261205-premios-etapa.md) | todos (premio) | **propuesta** | alta | qué da cada etapa y final: 7 gorros, bufandas de países por idioma, chisteras de color en finales, bolsa de galletas; espera a Gabriel (preguntas 7 y 8); sin assets nuevos |
-| [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md) | en | **propuesta** | alta | números en palabras hasta 1000; teclas de guion y espacio; espera OK del especialista; sin assets |
-| [D-20261205-times-tables](diseno/D-20261205-times-tables.md) | en (Maths) | **propuesta** | alta | tablas del 3, 4 y 8, divisiones y problemas; teclado de cifras de Maths; espera OK del especialista; sin assets |
-| [D-20261205-prefixes](diseno/D-20261205-prefixes.md) | en | **propuesta** | media | prefijos un-, dis-, mis-, re-; espera OK del especialista; sin assets |
+| [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md) | en | **aprobada** | alta: 3.ª | números en palabras hasta 1000; teclas de guion y espacio; OK del especialista (2026-12-06); **lista para desarrollo**; sin assets |
+| [D-20261205-times-tables](diseno/D-20261205-times-tables.md) | en (Maths) | **aprobada** | alta: 4.ª | tablas del 3, 4 y 8, divisiones y problemas; teclado de cifras de Maths; OK del especialista (2026-12-06); **lista para desarrollo**; sin assets |
+| [D-20261205-prefixes](diseno/D-20261205-prefixes.md) | en | **aprobada** | media: 5.ª | prefijos un-, dis-, mis-, re-; final de 10; OK del especialista (2026-12-06); **lista para desarrollo**; sin assets |
 
 Por qué Maths primero (designer, por delegación de Gabriel): trabaja lo que a Feli le cuesta **ahora** (dos llevadas en la resta, problemas sin hacer) y lo está dando en clase; la carta reutiliza mecánicas, sale rápida cuando haya hueco y su tema sirve todo diciembre.
 

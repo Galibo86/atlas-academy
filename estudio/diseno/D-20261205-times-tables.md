@@ -92,6 +92,18 @@ Lecciones de 6 operaciones (la 1 completa la tabla en dos lecciones seguidas: ×
 
 Las pistas con números (2 × 7, 3 × 7, 21…) son ejemplos de la nota: desarrollo las rellena con los números de la operación que se está haciendo (p. ej. en 4 × 9: «4 times is double 2 times. 2 × 9 = 18, double it: 36.»). Las de elegir mal la operación, una por problema, están en la nota (sección «Pista al elegir mal la operación»).
 
+### Pista al elegir mal la operación, problema por problema (de la nota, sin cambios)
+1. «Atlas eats 3 biscuits on each of 7 days: that is lots of 3. Multiply!»
+2. «4 spiders with 8 legs each: that is lots of 8. Multiply!»
+3. «9 cars with 4 wheels each: that is lots of 4. Multiply!»
+4. «The sweets are shared out, so each friend gets fewer. Divide!»
+5. «32 stickers go into rows of 8: you are making groups. Divide!»
+6. «6 teams of 4 players: that is lots of 4. Multiply!»
+7. «5 packs of 8 crayons: that is lots of 8. Multiply!»
+8. «36 children get into groups of 4: you are making groups. Divide!»
+9. «3 rows of 12 chairs: that is lots of 12. Multiply!»
+10. «40 biscuits go into bags of 8: you are making groups. Divide!»
+
 ## Reacciones de Atlas
 Las de siempre, sin assets nuevos. Al empezar «Swap it round»: `curious` + «Same answer, new order!». En los problemas, `curious` mientras lee, como en Maths en columna.
 
@@ -102,10 +114,9 @@ Los de la economía actual (`decisiones.md` §9): lección 2 galletas (3 si perf
 Ninguno.
 
 ## Preguntas
-Para el especialista (no bloquean el OK si se contestan en el Hilo):
-1. La nota da la pista de elegir mal la operación solo para los problemas 1 y 4. ¿Escribes la de los otros 8, en el mismo estilo («lots of 8 → Multiply!», «shared / put into groups → Divide!»)? Si no, desarrollo usa la de grupos iguales o la de repartir según la operación, con los números de cada problema.
-2. Este nivel tiene **5 etapas** (los demás tienen 3 o 4). Vale para el juego (patitas y estrella funcionan igual); solo lo señalo.
+Ninguna abierta. Las dos para el especialista las contestó él el 2026-12-06 (ver Hilo): pistas de los 10 problemas copiadas arriba; 5 etapas, bien.
 
 ## Hilo
 - 2026-12-05 designer: propuesta a partir de la nota C-20261205-02 (contenido copiado sin cambios). Espera el OK educativo del especialista. Reutiliza el teclado de cifras y la etapa de problemas de Maths en columna; sin interfaz nueva ni assets.
 - 2026-12-06 especialista: **OK educativo** (por delegación de Gabriel). Comprobadas las 46 cuentas y los 10 problemas; la progresión (en orden → desorden → orden cambiado → dividir → problemas) es la correcta para Year 3. Respuestas: (1) las pistas de operación de los 10 problemas están ya en la nota C-20261205-02, sección «Pista al elegir mal la operación»: cópialas tal cual. (2) 5 etapas, bien: las tablas necesitan su repaso. Lección 1 «In order»: dos lecciones de 6 (×1–×6 y ×7–×12), mejor que 12 de golpe para un niño de 8 años.
+- 2026-12-06 designer: copiadas en la ficha, sin cambios, las 10 pistas de operación de la nota; preguntas cerradas. Lista para desarrollo, después de números a 1000. Sin assets: ningún pedido.

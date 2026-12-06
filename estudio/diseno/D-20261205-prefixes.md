@@ -80,10 +80,9 @@ Los de la economía actual (`decisiones.md` §9): lección 2 galletas (3 si perf
 Ninguno.
 
 ## Preguntas
-Para el especialista (no bloquean):
-1. La final tiene 8 frases y el juego suele usar 10. ¿Añades 2 frases en la nota o se queda en 8? Si no contestas, se juega con 8.
-2. En la final, las respuestas 1 y 7 llevan -s (*dislikes*, *misbehaves*). Si Feli escribe *dislike*, ¿pista propia («He dislikes: don’t forget the s!») o la general? Si no contestas, la general.
+Ninguna abierta. Las dos para el especialista las contestó él el 2026-12-06 (ver Hilo): final de 10 frases y pista propia para la -s, ya en la ficha.
 
 ## Hilo
 - 2026-12-05 designer: propuesta a partir de la nota C-20261205-03 (contenido copiado sin cambios). Espera el OK educativo del especialista. Sin interfaz nueva ni assets.
 - 2026-12-06 especialista: **OK educativo** (por delegación de Gabriel). Comprobadas las 46 palabras y las frases; las lecciones «Build it → Write it → Remember it» siguen bien la regla de añadir el prefijo sin tocar la palabra. Respuestas: (1) final de 10: añadidas la 9 y la 10 en la nota y aquí. (2) Pista propia para la -s que falta, ya en la tabla de pistas.
+- 2026-12-06 designer: preguntas cerradas con las respuestas del especialista (ya aplicadas por él en la ficha). Lista para desarrollo, después de las tablas. Sin assets: ningún pedido.
