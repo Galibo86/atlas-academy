@@ -3,8 +3,12 @@
   const C = window.CONTENT, CFG = C.config, LE = window.LEARN, HT = window.HATS, RO = window.ROPA;
   const $ = (id) => document.getElementById(id);
   const stage = $('stage'), view = $('view');
-  const IMG = { happy: 'assets/atlas-happy.png', curious: 'assets/atlas-curious.png', worried: 'assets/atlas-worried.png', sad: 'assets/atlas-sad.png',
-    verysad: 'assets/atlas-verysad.png', celebrate: 'assets/atlas-celebrate.png', sitting: 'assets/atlas-sitting.png', bone: 'assets/atlas-bone.png',
+  // Pictures are served as WebP (~15 % of the PNG weight, same look). If a .webp is missing (a new delivery not converted yet),
+  // fall back to the .png the artist delivered. Images with their own onerror handle it themselves.
+  document.addEventListener('error', (e) => { const t = e.target;
+    if (t && t.tagName === 'IMG' && !t.hasAttribute('onerror') && /\.webp$/.test(t.src)) t.src = t.src.replace(/\.webp$/, '.png'); }, true);
+  const IMG = { happy: 'assets/atlas-happy.webp', curious: 'assets/atlas-curious.webp', worried: 'assets/atlas-worried.webp', sad: 'assets/atlas-sad.webp',
+    verysad: 'assets/atlas-verysad.webp', celebrate: 'assets/atlas-celebrate.webp', sitting: 'assets/atlas-sitting.webp', bone: 'assets/atlas-bone.webp',
     restStart: 'assets/atlas-rest-start.jpg', restEnd: 'assets/atlas-rest-end.jpg', celebStart: 'assets/atlas-celebrate-start.jpg', sadStart: 'assets/atlas-sad-start.jpg' };
   // stills cut from the first/last frame of each clip, so photo <-> video swaps don't jump (value = shown width)
   const FRAME = { restStart: 340, restEnd: 340, celebStart: 300, sadStart: 340 };
@@ -61,7 +65,7 @@
   const LG = () => (['en', 'es', 'ca', 'fr'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en');
   const SL = () => new Proxy(SX[LG()], { get: (o, k) => swapName(o[k]) });
   // the sweet: its drawing when it exists (assets/ui/chuche.png), otherwise an emoji
-  const CHU = (cls) => (RO.CHUCHE_ART ? `<img class="chu ${cls || ''}" src="assets/ui/galleta.png" alt="" draggable="false">` : `<span class="chu ${cls || ''}" aria-hidden="true">🍪</span>`);
+  const CHU = (cls) => (RO.CHUCHE_ART ? `<img class="chu ${cls || ''}" src="assets/ui/galleta.webp" alt="" draggable="false">` : `<span class="chu ${cls || ''}" aria-hidden="true">🍪</span>`);
   const nameOf = (it) => it.name[LG()] || it.name.en;
   const theOf = (it) => it.the[LG()] || it.the.en;
   // the hat Atlas shows: in French only bicornes (none if not won yet); real = the player's own choice (wardrobe)
@@ -374,7 +378,10 @@
     };
     draw(); stage.appendChild(el);
   }
-  const start = () => { HT.checkSeason(LE.db, null, LE.player()); HT.frenchPrizes(LE.db); RO.welcome(LE.db); LE.save(); LE.db.lastLang ? levels(LE.db.lastLang) : language(); showNewHats(); };
+  // warm the cache: Atlas's poses with the hat he wears, quietly in the background, so screens open at once
+  const preloadLook = () => { const id = worn(true); if (!id) return;
+    Object.keys(IMG).forEach((pose) => { const p = HT.posed(pose, id); if (p) { const i = new Image(); i.src = p.src; } }); };
+  const start = () => { HT.checkSeason(LE.db, null, LE.player()); HT.frenchPrizes(LE.db); RO.welcome(LE.db); LE.save(); LE.db.lastLang ? levels(LE.db.lastLang) : language(); showNewHats(); setTimeout(preloadLook, 1500); };
 
   // ---------- 1b · who is playing / what's your name ----------
   const PCOL = ['#2F6FED', '#22A86B', '#FF9F1C', '#E5484D', '#8B5CF6', '#0EA5B7'];

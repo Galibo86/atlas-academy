@@ -1,2 +1,9 @@
 [build]
   publish = "."
+
+# Pictures and videos: the tablet keeps them for a day without asking again (and up to a week while it checks
+# in the background). A redone picture with the same name can take up to a day to show.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
