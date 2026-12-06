@@ -1,6 +1,6 @@
 # Tablero del estudio
 
-Última ronda del designer: 2026-12-06 (sin novedades: ninguna respuesta de Gabriel, ningún pedido `entregado`, ninguna nota `para-designer` ni ficha aprobada nueva). Anterior: 2026-12-05 noche (abrigo de Papá Noel y 6 bufandas: pasan el primer filtro; 3 fichas nuevas de las notas del especialista; ficha de premios por etapa para Gabriel)
+Última ronda del designer: 2026-12-06 tarde (sin novedades: ninguna respuesta de Gabriel, ningún pedido `entregado`, ninguna nota `para-designer` ni ficha aprobada nueva; desarrollo subió la carta a `staging`). Anterior: 2026-12-06 madrugada (sin novedades)
 
 ## Cómo funciona la cola (kanban, Gabriel 2026-12-05)
 Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a que se acabe lo anterior. **Desarrollo y el artista cogen siempre lo de más arriba en «Por hacer» que puedan hacer.** Nada pasa por delante de la Corona de Reyes ni del set de Navidad fase 1: si llega su dibujo, se hacen primero.
