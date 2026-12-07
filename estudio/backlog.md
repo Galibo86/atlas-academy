@@ -25,12 +25,12 @@ Estados: `idea` (sin pensar) · `para-ficha` (Gabriel quiere que el designer lo 
 
 | # | Elemento | Origen | Assets que necesitaría | Estado |
 |---|---|---|---|---|
-| B5 | Banderas de idioma como premio en el armario; el 2026-12-03 Gabriel añade **escarapelas de países** y le gustan las familias de premios por idioma | Gabriel | una bandera o escarapela por idioma (en-GB, ca, es, fr), en el estilo de los gorros; decidir si Atlas las «lleva» o solo se coleccionan | idea; las bufandas de países como premio del idioma están en la ficha `D-20261205-premios-etapa` (propuesta) |
+| B5 | Banderas de idioma como premio en el armario; el 2026-12-03 Gabriel añade **escarapelas de países** y le gustan las familias de premios por idioma | Gabriel | una bandera o escarapela por idioma (en-GB, ca, es, fr), en el estilo de los gorros; decidir si Atlas las «lleva» o solo se coleccionan | idea; las bufandas de países como premio del idioma ya son realidad (ficha `D-20261205-premios-etapa`, aprobada el 2026-12-06); banderas y escarapelas siguen como idea |
 | B6 | Premios propios para Catalán y Francés (más allá de los bicornios) | Gabriel | según lo que se elija | idea |
-| B8 | Chistera de colores | el artista la hizo; devuelta 2 veces por el contorno; rehecha el 2026-12-04 | `hats/tophat-<color>.png` y `atlas-sitting-tophat-<color>.png` (8 colores, ya en `assets/`) | pasa el primer filtro (2026-12-04): espera OK de Gabriel; uso propuesto el 2026-12-05 en la ficha `D-20261205-premios-etapa` (premio de las finales cuando ya no quedan gorros) |
 | B9 | Uso de los gorros sueltos de color de fiesta, pirata y Papá Noel (ya existen en `assets/hats/`) | dibujos ya hechos, sin uso decidido | Atlas con cada color en todas las poses y videos | idea |
 | B10 | Premios de color para el nivel 4 de Francés (Le temps et ma journée) | hoy no da nada | según lo que se elija | idea |
 
+> B8 (chistera de colores) salió del backlog el 2026-12-06: Gabriel aprobó la ficha `D-20261205-premios-etapa` y con ella las chisteras de color (premio de las finales cuando no quedan gorros).
 > B20 (números en palabras hasta 1000) salió del backlog el 2026-12-05: el especialista escribió la nota C-20261205-01 y el designer la ficha `D-20261205-numbers-1000`.
 > B4 (Corona de Reyes) y B7 (gorra, corona, casco) salieron del backlog el 2026-12-03: Gabriel los aprobó y están en el tablero como pedidos.
 > B13 (ropa y chuches) salió del backlog el 2026-12-04: Gabriel aprobó la ficha `D-20261203-ropa`.

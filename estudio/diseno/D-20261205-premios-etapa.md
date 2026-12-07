@@ -89,10 +89,10 @@ Con las 46 etapas y finales de las fichas que hay: 7 gorros + 8 chisteras + 3 bu
 ## Assets que necesita
 | asset | ¿existe ya? | pedido |
 |---|---|---|
-| Casco de astronauta (todas las poses) | no | [P-20261203-04](../pedidos/P-20261203-04-astronauta.md), `pendiente` |
-| Gorra (todas las poses) | no | [P-20261203-02](../pedidos/P-20261203-02-gorra.md), `pendiente` |
+| Casco de astronauta (todas las poses) | no | [P-20261203-04](../pedidos/P-20261203-04-astronauta.md), **`descartado`** (Gabriel, 2026-12-06) |
+| Gorra (todas las poses) | no | [P-20261203-02](../pedidos/P-20261203-02-gorra.md), **`descartado`** (Gabriel, 2026-12-06) |
 | Bufandas España, Argentina, Francia, Cataluña (dibujo + Atlas sentado) | sí | [P-20261205-01](../pedidos/P-20261205-01-bufandas.md), `revisado` |
-| Chisteras de color (dibujo + Atlas sentado) | sí | B8, espera OK de Gabriel |
+| Chisteras de color (dibujo + Atlas sentado) | sí | B8, OK de Gabriel con el sí a esta ficha (2026-12-06) |
 
 Ninguno nuevo.
 
@@ -107,3 +107,4 @@ Ninguno nuevo.
 - 2026-12-06 Gabriel (chat), respuestas: **A) «sí»** («pero las estamos generando»: gorra y casco de astronauta están en marcha con el artista). «Bufandas de países por idiomas, y las que no, en cualquier lado» (bufandas que no son de país: en la tienda de cualquier idioma). «Las etapas sin gorro dan más cookies, sí.» La chistera de colores entra como dice la ficha (OK a B8 con el sí a la ficha). **Bufanda de Francia visible en Francés con el bicornio: sí.** **B) Cataluña con un Repaso completo en catalán: sí.** **Ficha aprobada.**
 - 2026-12-06 noche dev: **en `staging`** (commit bf9d5db). Hecho: chisteras de color en las finales cuando no quedan gorros (roja → naranja → amarilla → verde → celeste → azul → lila → rosa); bolsa +5 en etapas sin gorro (+10 en total) y +10 en finales sin nada (+20); bufandas de países como premio del idioma (España → Argentina en castellano, Cataluña en catalán, Francia en francés), con candado y «Se gana en…» en el armario y tarjeta «¡Ropa nueva!»; bufanda de Francia visible en Francés con el bicornio; fuera bufandas roja y azul; `ORDER` ya con casco y gorra al final (siguen `later` hasta su dibujo). **Decisiones de desarrollo, a confirmar por Gabriel:** (1) «Repaso completo en catalán» = terminar una sesión de **Practica** de Números en catalán (la que sale tras la estrella); también la da la primera etapa o final de catalán. (2) La bolsa sale como línea «Bolsa grande de galletas» en la pantalla de etapa/nivel (igual que en Francés), sin tarjeta aparte. (3) Las chisteras de color no salen en el armario hasta ganarlas (como los bicornios de color).
 - 2026-12-06 Gabriel (chat): «no había bufandas rojas o azules» → correcto: solo eran una línea del código, sin dibujo, y Feli nunca las vio. Se quita esa decisión: no hay nada que confirmar. Chistera = sombrero de copa (el gorro `tophat`).
+- 2026-12-07 designer: **gorra y casco de astronauta, descartados por Gabriel** (2026-12-06, «quitemos gorro y casco de astronauta»; pedidos `P-20261203-02` y `-04` en `descartado`). El punto 1 queda en **5 gorros de etapa** (fiesta → chef → pirata → vikingo → chistera); lo demás de la ficha no cambia: al acabarse los 5, finales con chistera de color y etapas con bolsa, que es justo para lo que está pensado. **Para desarrollo:** quitar `astro` y `cap` de `ORDER` en `js/hats.js` (hoy están al final como `later`) y que no salgan en el armario ni en «Próximamente»; comprobar que con los 5 gorros ganados las finales ya dan chistera de color. Las 3 decisiones de desarrollo de arriba (Repaso en catalán = terminar una Practica de Números en catalán; bolsa como línea en la pantalla de etapa; chisteras ocultas hasta ganarlas) son de premios: van a Gabriel en el tablero (pregunta 9).
