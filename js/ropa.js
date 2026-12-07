@@ -65,15 +65,15 @@ window.ROPA = (function () {
   // Sets, one row each in the wardrobe. 'hat:<id>' = a hat (won as always, never bought); 'anyscarf' = any one-colour scarf.
   const SETS = [
     { id: 'xmas', name: n4('Christmas', 'Navidad', 'Nadal', 'Noël'), pieces: ['hat:santa', 'scarf-xmas', 'santacoat'] },
-    { id: 'beach', name: n4('Beach', 'Playa', 'Platja', 'Plage'), pieces: ['sunglasses', 'duckring', 'parasol', 'hat:cap'] },
+    { id: 'beach', name: n4('Beach', 'Playa', 'Platja', 'Plage'), pieces: ['sunglasses', 'duckring', 'parasol'] },
     { id: 'rock', name: n4('Rock star', 'Estrella del rock', 'Estrella del rock', 'Star du rock'), pieces: ['starglasses', 'guitar', 'scarf-rock'] },
     { id: 'library', name: n4('Library', 'Biblioteca', 'Biblioteca', 'Bibliothèque'), pieces: ['readglasses', 'scarf-library', 'book'] },
     { id: 'winter', name: n4('Winter', 'Invierno', 'Hivern', 'Hiver'), pieces: ['scarf-stripes', 'earmuffs'] },
-    { id: 'space', name: n4('Space', 'Espacio', 'Espai', 'Espace'), pieces: ['hat:astro', 'rocketpack'] },
+    { id: 'space', name: n4('Space', 'Espacio', 'Espai', 'Espace'), pieces: ['rocketpack'] },   // the astronaut helmet was dropped (Gabriel, 2026-12-06)
     { id: 'scarves', row: true, name: n4('Scarves', 'Bufandas', 'Bufandes', 'Écharpes'), pieces: ['scarf-spain', 'scarf-argentina', 'scarf-catalonia', 'scarf-france'] }   // not a set: where the country scarves live
   ];
-  // the astronaut helmet covers glasses and earmuffs: they stay on and come back when the helmet comes off
-  const HIDDEN_BY = { astro: ['eyes', 'ears'] };
+  // hats that cover other slots (none now: the astronaut helmet, which covered glasses and earmuffs, was dropped)
+  const HIDDEN_BY = {};
   // country scarves: which ones each language gives, in order (one per stage / final; Spain first, then Argentina)
   const COUNTRY = { es: ['scarf-spain', 'scarf-argentina'], ca: ['scarf-catalonia'], fr: ['scarf-france'] };
   // what Atlas may wear in French (there he wears no clothes, design D-20261203-ropa): the France scarf, with his bicorne

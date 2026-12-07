@@ -3,15 +3,13 @@
 // in % of the picture; w = hat width in % of the picture; r = tilt in degrees.
 window.HATS = (function () {
   const LIST = [
-    // won one per completed stage, in this order (D-20261205-premios-etapa: astronaut helmet and cap come back
-    // as the 6th and 7th once their pictures are approved; until then they stay 'later')
+    // won one per completed stage, in this order (5 hats: the astronaut helmet and the cap were dropped by Gabriel,
+    // 2026-12-06; when they are all won, finals give a coloured top hat and stages a bag of biscuits)
     { id: 'party', name: { en: 'Party hat', es: 'Gorro de fiesta', ca: 'Barret de festa' }, x: 58, y: 14.5, w: 30, r: 14 },
     { id: 'chef', name: { en: 'Chef’s hat', es: 'Gorro de chef', ca: 'Barret de xef' }, x: 56, y: 17.5, w: 48, r: 12 },
     { id: 'pirate', name: { en: 'Pirate hat', es: 'Sombrero pirata', ca: 'Barret pirata' }, x: 55, y: 16, w: 70, r: 12 },
     { id: 'viking', name: { en: 'Viking helmet', es: 'Casco vikingo', ca: 'Casc víking' }, x: 55, y: 18, w: 62, r: 12 },
     { id: 'tophat', name: { en: 'Top hat', es: 'Chistera', ca: 'Barret de copa' }, x: 56, y: 15.5, w: 48, r: 12 },
-    { id: 'astro', later: true, name: { en: 'Space helmet', es: 'Casco de astronauta', ca: 'Casc d’astronauta' }, x: 51, y: 45, w: 98, r: 6 },
-    { id: 'cap', later: true, name: { en: 'Cap', es: 'Gorra', ca: 'Gorra' }, x: 56, y: 17.5, w: 56, r: 12 },
     // seasonal gifts: given on the date, kept forever
     { id: 'santa', season: 'christmas', name: { en: 'Santa hat', es: 'Gorro de Papá Noel', ca: 'Barret de Pare Noel' }, x: 55, y: 17.5, w: 64, r: 12 },
     { id: 'reyes', season: 'reyes', name: { en: 'Three Kings crown', es: 'Corona de Reyes', ca: 'Corona de Reis', fr: 'Couronne des Rois' }, x: 56, y: 15, w: 44, r: 12 },
