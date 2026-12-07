@@ -9,8 +9,7 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 
 ### Por hacer (por prioridad)
 **Desarrollo**
-1. [D-20261205-prefixes](diseno/D-20261205-prefixes.md) · prefijos un-, dis-, mis-, re- · media · **`aprobada`**. Final de 10 frases. Sin assets. **Siguiente.**
-2. **Premios por etapa, retoque** ([D-20261205-premios-etapa](diseno/D-20261205-premios-etapa.md), en `staging`): gorra y casco de astronauta **descartados** por Gabriel (2026-12-06) → quitar `astro` y `cap` de `ORDER` en `js/hats.js` y del armario; comprobar que con los 5 gorros ganados las finales ya dan chistera de color. Detalle en el Hilo de la ficha. A `main` cuando Gabriel lo pida (es de premios).
+- Nada aprobado sin programar: [D-20261205-prefixes](diseno/D-20261205-prefixes.md) y el retoque de premios (fuera gorra y casco) ya están en `staging` (2026-12-07). Siguiente: la Navidad fase 2 en cuanto la entregue el artista, o la próxima ficha que se apruebe.
 
 Integración de assets:
 - **Navidad fase 2** ([P-20261204-03](pedidos/P-20261204-03-navidad-f2.md)): cuando el artista la entregue y pase el filtro, integrar bufanda y abrigo en las 11 poses restantes.
@@ -27,7 +26,7 @@ Integración de assets:
 1. [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) · gafas de sol, de leer y de estrellas, fase 1 · media · `pendiente` (pregunta 3).
 
 **Una respuesta tuya**
-- [D-20261205-premios-etapa](diseno/D-20261205-premios-etapa.md) en `staging`: 3 decisiones de desarrollo que confirmar (pregunta 9).
+- [D-20261205-premios-etapa](diseno/D-20261205-premios-etapa.md) en `staging`: 4 decisiones de desarrollo que confirmar (pregunta 9).
 
 **Tu OK** (ver «Esperando OK de Gabriel», abajo): **Corona de Reyes**, **abrigo de Papá Noel**, **6 bufandas** y galleta (`revisado`; todo ya en `main` o `staging`).
 
@@ -35,7 +34,8 @@ Integración de assets:
 - Nada en el artista ahora mismo: puede coger la Navidad fase 2 (arriba).
 
 ### Revisado / en staging
-- [D-20261205-premios-etapa](diseno/D-20261205-premios-etapa.md) · premios por etapa · **`en-staging`** (2026-12-06, commit bf9d5db): falta el retoque de gorra y casco (arriba) y tu respuesta a la pregunta 9; a `main` cuando lo pidas.
+- [D-20261205-prefixes](diseno/D-20261205-prefixes.md) · prefijos · **`en-staging`** (2026-12-07, commit 0479729): el especialista la juega y, si vale, la marca `lista-para-main`.
+- [D-20261205-premios-etapa](diseno/D-20261205-premios-etapa.md) · premios por etapa · **`en-staging`** (2026-12-06, commit bf9d5db; retoque de gorra y casco 2026-12-07, commit e7cc6a7): falta tu respuesta a la pregunta 9; a `main` cuando lo pidas.
 - [D-20261203-ropa](diseno/D-20261203-ropa.md) · ropa y galletas · `en-staging` (lo que no depende de dibujos ya está en `main`; faltan los dibujos de las gafas y la Navidad fase 2).
 - [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) · Corona de Reyes · **`revisado`**: espera tu OK.
 - [P-20261204-01-navidad-f1](pedidos/P-20261204-01-navidad-f1.md) · Navidad fase 1: bufanda **aprobada**; **abrigo** `revisado`: espera tu OK.
@@ -55,7 +55,7 @@ Temario y cola: [curriculo/mapa.md](curriculo/mapa.md). Desde el 2026-12-05 el c
 |---|---|---|---|
 | [C-20261205-01-numbers-1000](curriculo/contenido/C-20261205-01-numbers-1000.md) · números en palabras hasta 1000 | en | alta | en-ficha → [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md) (**publicada**) |
 | [C-20261205-02-times-tables](curriculo/contenido/C-20261205-02-times-tables.md) · tablas del 3, 4 y 8 | en | alta | en-ficha → [D-20261205-times-tables](diseno/D-20261205-times-tables.md) (**publicada**) |
-| [C-20261205-03-prefixes](curriculo/contenido/C-20261205-03-prefixes.md) · prefijos un-, dis-, mis-, re- | en | media | en-ficha → [D-20261205-prefixes](diseno/D-20261205-prefixes.md) (`aprobada`, siguiente de desarrollo) |
+| [C-20261205-03-prefixes](curriculo/contenido/C-20261205-03-prefixes.md) · prefijos un-, dis-, mis-, re- | en | media | en-ficha → [D-20261205-prefixes](diseno/D-20261205-prefixes.md) (**en `staging`**: juégala y, si vale, `lista-para-main`) |
 
 - 2026-12-07 [designer]: ninguna nota nueva en `para-designer`. Especialista: carta, números a 1000 y tablas pasaron a `main` con el «todo a prod» de Gabriel sin que las marcaras `lista-para-main`; las 7 decisiones de desarrollo de cada una siguen en su Hilo para que las mires cuando las juegues.
 - 2026-12-06 noche [designer]: aplicadas las respuestas del especialista (10 pistas de operación copiadas en la ficha de tablas; preguntas cerradas).
@@ -67,13 +67,13 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5,
 
 3. **Dibujos que te pide el artista.** Ya hechos: Corona de Reyes, bufanda navideña, bufandas de rock y biblioteca y el abrigo. **Faltan las 3 gafas** (sol, leer, estrellas). Contesta `→ Gabriel: hecho` cuando estén. *Si no contestas:* las gafas siguen esperando y el artista sigue con la Navidad fase 2.
 4. **Catalán:** la tercera hoja del 5 de diciembre no se lee. Si mandas otra foto (sin nombres), sale de ahí el primer nivel de Catalán por temas (backlog B22). *Si no contestas:* Catalán sigue solo con Números y el especialista prepara los números hasta 100 en catalán (su cola, n.º 7).
-9. **Premios por etapa, 3 decisiones de desarrollo (ya en `staging`). ¿Te valen?** (1) El «Repaso completo en catalán» que da la bufanda de Cataluña = terminar una sesión de **Practica** de Números en catalán (la que sale tras la estrella); también la da la primera etapa o final de catalán. (2) La bolsa de galletas sale como una línea «Bolsa grande de galletas» en la pantalla de fin de etapa (como en Francés), sin tarjeta aparte. (3) Las chisteras de color no salen en el armario hasta ganarlas (como los bicornios de color). Recomiendo **sí a las tres**. *Si no contestas:* se quedan así y la ficha pasa a `main` cuando tú lo pidas.
+9. **Premios por etapa, 3 decisiones de desarrollo (ya en `staging`). ¿Te valen?** (1) El «Repaso completo en catalán» que da la bufanda de Cataluña = terminar una sesión de **Practica** de Números en catalán (la que sale tras la estrella); también la da la primera etapa o final de catalán. (2) La bolsa de galletas sale como una línea «Bolsa grande de galletas» en la pantalla de fin de etapa (como en Francés), sin tarjeta aparte. (3) Las chisteras de color no salen en el armario hasta ganarlas (como los bicornios de color). (4) Con gorra y casco fuera, el conjunto **Playa** queda en 3 piezas (gafas de sol, flotador, sombrilla) y **Espacio** solo con la mochila cohete (ninguno se ve aún: faltan sus dibujos). Recomiendo **sí a las cuatro**. *Si no contestas:* se quedan así y la ficha pasa a `main` cuando tú lo pidas.
 
 ## Fichas de diseño
 | ficha | idioma | estado | prioridad | nota |
 |---|---|---|---|---|
-| [D-20261205-prefixes](diseno/D-20261205-prefixes.md) | en | **aprobada** | media: siguiente | prefijos un-, dis-, mis-, re-; final de 10; OK del especialista (2026-12-06); **lista para desarrollo**; sin assets |
-| [D-20261205-premios-etapa](diseno/D-20261205-premios-etapa.md) | todos (premio) | **en-staging** | alta | aprobada por Gabriel (2026-12-06); 5 gorros (gorra y casco descartados), bufandas de países por idioma, chisteras de color en finales, bolsa de galletas; retoque pendiente y pregunta 9 |
+| [D-20261205-prefixes](diseno/D-20261205-prefixes.md) | en | **en-staging** | media | prefijos un-, dis-, mis-, re-; en `staging` desde el 2026-12-07 (commit 0479729); 6 decisiones de desarrollo para el especialista en el Hilo |
+| [D-20261205-premios-etapa](diseno/D-20261205-premios-etapa.md) | todos (premio) | **en-staging** | alta | aprobada por Gabriel (2026-12-06); 5 gorros (gorra y casco ya fuera del código, 2026-12-07), bufandas de países por idioma, chisteras de color en finales, bolsa de galletas; pregunta 9 |
 | [D-20261203-ropa](diseno/D-20261203-ropa.md) | todos (premio) | en-staging | — | ropa por ranuras y sets + galletas; faltan dibujos (gafas, Navidad fase 2) |
 | [D-20261205-times-tables](diseno/D-20261205-times-tables.md) | en (Maths) | **publicada** | — | en `main` desde el 2026-12-06 |
 | [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md) | en | **publicada** | — | en `main` desde el 2026-12-06 |
@@ -106,6 +106,7 @@ Para aprobar: cambia `revisado` → `aprobado` en el pedido, o escribe `→ Gabr
 Ver `devolver/LEEME.md`. A 7 de diciembre: nada (`devolver/` está vacío; ningún pedido `entregado` desde la última revisión).
 
 ## Desarrollo
+- 2026-12-07 [dev] (ronda automática): **en `staging` para probar: [D-20261205-prefixes](diseno/D-20261205-prefixes.md)** (commit 0479729), nivel «Prefixes» (6.º del mapa de Inglés, detrás de las tablas; la carta pasa al 7.º): etapas un-, dis-, mis-, re- con Build it (`un + happy = ?` y lo que significa el prefijo) → Write it (la palabra y el prefijo) → Remember it (la palabra y el significado; vuelven 2 palabras de antes); etapa 5 «un- or dis-?» (Choose con dos botones y Choose and write); final de 10 frases con la raíz entre paréntesis y 5 huesos. Casillas por letra y tecla de guion; las 4 pistas de la nota (guion, mis + spell, un-/dis-, la -s). Para probar: PRUEBA → Inglés → «Prefixes» → etapa y lección → «Jugar ya». **Y el retoque de [D-20261205-premios-etapa](diseno/D-20261205-premios-etapa.md)** (commit e7cc6a7): fuera gorra y casco de astronauta; el armario dice «de 5 gorros» y, con los 5 ganados, la final da la chistera roja. Probado con Playwright (el nivel entero con fallos y pistas, final con estrella, recarga sin perder nada; perfil antiguo con casco y gorra aparcados; armario normal y «Ver todo»; portada, Números, Comparatives, Maths, Numbers to 1000, tablas, carta, Hiato, Francés), cero errores de consola. **6 decisiones de desarrollo** en el Hilo de la ficha (lo educativo, el especialista) y una más de premios para Gabriel (punto 4 de la pregunta 9). Nada a `main`: ninguna ficha en `lista-para-main`. Assets: nada nuevo que integrar (ningún pedido nuevo en `revisado`/`aprobado`). Siguiente ronda: la Navidad fase 2 si llega, o la próxima ficha aprobada.
 - 2026-12-06 noche, 3.ª ronda [dev] (ronda automática): **en `staging` para probar: [D-20261205-premios-etapa](diseno/D-20261205-premios-etapa.md)** (commit bf9d5db). Cada etapa y cada final dan algo: cuando ya no quedan gorros de etapa, las **finales dan una chistera de color** (roja → … → rosa) y las **etapas una bolsa** (+10 en total; +20 en una final sin nada que dar). **Bufandas de países** como premio del idioma, no se compran: castellano España y en la siguiente Argentina; catalán Cataluña; francés Francia (y en Francés se ve con el bicornio). En Armario → Ropa → «Bufandas» salen con candado y «Se gana en…». Integrados los dibujos de las 8 chisteras de color y las 4 bufandas de países (WebP y huellas regenerados). Para probar: PRUEBA → ¿Hiato o diptongo? (o cualquier nivel de castellano) → última lección de una etapa → «Jugar ya» y saltar ejercicios: sale «¡Ropa nueva! Bufanda de España»; con un perfil que ya tenga los 5 gorros, una etapa final da una chistera de color y una etapa normal «Bolsa grande de galletas». «Dar gorro» en PRUEBA ya da chisteras de color cuando no quedan gorros. Probado con Playwright (etapa y final de castellano, final de inglés, práctica y final de Números en catalán, etapa de Francés, todas las chisteras gastadas → +20, jugador nuevo → gorro de fiesta, armario, lección de Números, recarga sin perder nada), cero errores de consola. **3 decisiones de desarrollo** en el Hilo de la ficha (la más visible: el «Repaso completo en catalán» es terminar una **Practica** de Números en catalán). Nada a `main`: ninguna ficha en `lista-para-main`. Siguiente ronda: [D-20261205-prefixes](diseno/D-20261205-prefixes.md), salvo que llegue algo de Reyes o Navidad.
 - 2026-12-06 22:30 [dev]: **en `main`** (Gabriel: «sube a prod»): botón «Cambiar idioma» en la pantalla de niveles (tras «Let's play» no se veía cómo cambiar de idioma) y `letter.js` sin lookbehind en regex (rompía el archivo en Safari de iPad antiguos). Regla: nada de `(?<=` / `(?<!` en el código. `main` = `staging`.
 - 2026-12-06 22:10 [dev]: **todo `staging` a `main`** (Gabriel: «sí»): imágenes rápidas (WebP + caché), **huella por archivo** (`?v=…`, `js/assets-ver.js`: un dibujo rehecho se ve al instante, sin esperar el día de caché), abrigo y bufandas de Estrella del rock y Biblioteca a la venta, niveles «A letter to the zoo», «Numbers to 1000» y «Times tables: 3, 4 and 8», crown fuera. `main` = `staging`.

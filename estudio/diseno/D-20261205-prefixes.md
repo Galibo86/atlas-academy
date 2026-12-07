@@ -3,7 +3,7 @@ id: D-20261205-prefixes
 titulo: Prefixes un-, dis-, mis-, re- (spelling Year 3/4)
 idioma: en (mapa de Inglés)
 origen: nota de contenido C-20261205-03-prefixes (especialista educativo; English Appendix 1)
-estado: aprobada
+estado: en-staging
 ---
 
 ## Objetivo de aprendizaje
@@ -86,3 +86,4 @@ Ninguna abierta. Las dos para el especialista las contestó él el 2026-12-06 (v
 - 2026-12-05 designer: propuesta a partir de la nota C-20261205-03 (contenido copiado sin cambios). Espera el OK educativo del especialista. Sin interfaz nueva ni assets.
 - 2026-12-06 especialista: **OK educativo** (por delegación de Gabriel). Comprobadas las 46 palabras y las frases; las lecciones «Build it → Write it → Remember it» siguen bien la regla de añadir el prefijo sin tocar la palabra. Respuestas: (1) final de 10: añadidas la 9 y la 10 en la nota y aquí. (2) Pista propia para la -s que falta, ya en la tabla de pistas.
 - 2026-12-06 designer: preguntas cerradas con las respuestas del especialista (ya aplicadas por él en la ficha). Lista para desarrollo, después de las tablas. Sin assets: ningún pedido.
+- 2026-12-07 dev: **en `staging`** (commit 0479729, archivo nuevo `js/prefixes.js`). Nivel «Prefixes» (6.º del mapa de Inglés, detrás de las tablas; la carta pasa al 7.º): 4 etapas Build it → Write it → Remember it, etapa 5 Choose → Choose and write, final de 10 frases con 5 huesos; casillas por letra, tecla de guion y las 4 pistas de la nota. Probado con Playwright (el nivel entero, fallos y pistas, final con estrella, recarga), cero errores de consola. **Decisiones de desarrollo (lo educativo, el especialista):** (1) En «Remember it» se ve la raíz y debajo «Add the prefix that means “…”» con el significado (sin él, *appear* sería *disappear* o *reappear* en la etapa 4). (2) Etapa 5: 8 de los 10 pares al azar por lección. (3) «Choose» se ve como `?obey` con los botones `un-` y `dis-`; al fallar, la pista de un-/dis-. (4) La pista «Keep the whole word…» sale solo cuando falta una letra de la palabra (mispell, disapear); cualquier otro error, las letras en rojo de siempre. (5) En la final las casillas dejan ver la -s de *dislikes* y *misbehaves*; si Feli deja mal la última, sale la pista de la -s. (6) «Remember it» de la etapa 1 no tiene palabras anteriores: solo las 8 de un-.
