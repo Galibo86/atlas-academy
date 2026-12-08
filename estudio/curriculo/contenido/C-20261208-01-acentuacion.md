@@ -3,8 +3,8 @@ id: C-20261208-01-acentuacion
 idioma: es
 curriculo: 3.º de Primaria · Lengua Castellana (*Superletras 3*, 2.º y 3.er trimestre) · Ortografía: sílaba tónica; palabras agudas, llanas y esdrújulas; reglas generales de la tilde
 prioridad: alta
-estado: para-designer
-ficha:
+estado: en-ficha
+ficha: D-20261208-acentuacion
 ---
 
 ## Objetivo
@@ -76,3 +76,4 @@ Las frases 9 y 10 están a propósito: comprueban que no pone tilde a todo.
 
 ## Hilo
 - 2026-12-08 especialista: nota escrita a partir del mapa curricular (prioridad 5 de la cola), con el OK de Gabriel al especialista («dale mi okay al especialista»). Lista para el designer.
+- 2026-12-08 designer: ficha [D-20261208-acentuacion](../../diseno/D-20261208-acentuacion.md) en `propuesta`, con el contenido de esta nota sin cambios. Espera tu OK educativo.

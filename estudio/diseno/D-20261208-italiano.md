@@ -1,0 +1,99 @@
+---
+id: D-20261208-italiano
+titulo: Italiano, niveles 1 «Ciao!» y 2 «Numeri 0–20 e colori», con candado hasta terminar Francés nivel 4
+idioma: it (idioma nuevo)
+origen: nota de contenido C-20261208-03-italiano (especialista educativo) · decisión de Gabriel del 2026-12-08 («ponelo igual y lo dejamos con candado»)
+estado: propuesta
+---
+
+## Objetivo de aprendizaje
+*(De la nota, sin cambios.)* Igual que en Francés: Feli reconoce y **escribe bien** palabras y frases cortas de italiano A1, con la pista en castellano (e inglés debajo). Las trampas de ortografía del italiano para un niño que ya escribe castellano, catalán y francés:
+- **Dobles consonantes**: *quattro, sette, otto, arrivederci, piacere* (una sola c).
+- **ch / ci / ce**: *mi chiamo* (suena «ki»), *dieci, piacere, arancione* (suenan «chi/che»).
+- **Acento final escrito** (à è é ì ò ù): poco en los niveles 1–2.
+- **gli / gn**: niveles 3 y 4.
+
+**Candado (Gabriel, 2026-12-08):** el italiano se programa ya y sale en la app como idioma nuevo, cerrado. Se abre cuando Feli **termina el nivel 4 de Francés** («Le temps et ma journée», con la estrella de su final).
+
+## Contenido
+Copiado tal cual de [C-20261208-03-italiano](../curriculo/contenido/C-20261208-03-italiano.md). Si algo tiene que cambiar, se cambia primero en la nota. Formato: [italiano · castellano · inglés].
+
+### Nivel 1 · Ciao!
+**Etapa 1 · ciao, grazie…**: ciao · hola / adiós (con amigos) · hi / bye — buongiorno · buenos días · good morning — arrivederci · adiós · goodbye — grazie · gracias · thank you — per favore · por favor · please
+**Etapa 2 · come stai?**: come stai? · ¿qué tal? · how are you? — sto bene · estoy bien · I’m fine — buonasera · buenas tardes · buenas noches · good evening — a presto · hasta pronto · see you soon — buonanotte · buenas noches (al dormir) · good night
+**Etapa 3 · mi chiamo…**: mi chiamo · me llamo · my name is — come ti chiami? · ¿cómo te llamas? · what’s your name? — ho otto anni · tengo ocho años · I’m eight — quanti anni hai? · ¿cuántos años tienes? · how old are you? — piacere · encantado · nice to meet you
+
+### Nivel 2 · Numeri 0–20 e colori
+**Etapa 1 · 0 – 10**: zero · uno · due · tre · quattro · cinque · sei · sette · otto · nove · dieci
+**Etapa 2 · 11 – 20**: undici · dodici · tredici · quattordici · quindici · sedici · diciassette · diciotto · diciannove · venti
+**Etapa 3 · colori**: rosso · rojo — blu · azul — verde · verde — giallo · amarillo — nero · negro — bianco · blanco — rosa · rosa — arancione · naranja — grigio · gris — marrone · marrón
+(Colores en masculino, como en Francés. *Blu* sin acento; *azzurro* no se enseña aquí.)
+
+### Lo que NO se enseña (de la nota)
+Femeninos y plurales de los colores; artículos *il/lo/la/i/gli/le* (nivel 3); números del 21 en adelante.
+
+## Mecánica y progresión
+### Dónde vive
+- **Pantalla de idiomas**: una **quinta tarjeta, «Italiano»**, después de Francés, con su etiqueta de código como las demás (**IT**, en verde `#009246`). No hace falta bandera: hoy cada idioma es una etiqueta de color con su código.
+- **Cerrada**: la tarjeta se ve, más apagada, con 🔒 y la línea «Finish French level 4 to open» (la pantalla de idiomas está en inglés). Al tocarla, Atlas `curious` dice «Italian opens when you finish French level 4!» y no entra. En **PRUEBA** se puede jugar aunque esté cerrada.
+- **Se abre** cuando el nivel 4 de Francés tiene su estrella. La primera vez que Feli vuelve a la pantalla de idiomas después de abrirse: la tarjeta con «¡Nuevo!» (como en el armario) y Atlas `happy`: «Italian is open! Ciao, Feli!».
+- **Mapa de Italiano**: solo los niveles 1 y 2. Los niveles 3–6 **no se ven todavía** (decisión del designer, que la nota le deja): un candado dentro de otro candado es demasiada espera para un niño de 8 años, y su contenido aún no existe. Se añaden cuando el especialista escriba sus notas.
+- Interfaz del idioma (títulos de lección, botones, Atlas) en italiano sencillo, como Francés lo está en francés.
+
+### Lo que reutiliza: el motor de Francés, sin cambios (`js/french.js`)
+- Pista en castellano con el inglés debajo; en los números, la cifra; en los colores, **solo la mancha de color** (sin palabras), como en Francés.
+- Tres lecciones por etapa: **Scopri** (elegir entre 3 en la etapa 1 y entre 4 desde la 2) → **Scrivi** (una casilla por letra) → **A memoria** (escribir, mezclado con 2 palabras de etapas anteriores desde la etapa 2). Desde la etapa 2, **Bonus · ripasso** con 2 palabras de antes al final de cada lección.
+- Máximo 8 palabras por lección (las etapas 1 y 2 del nivel 2 tienen 11 y 10: 8 al azar).
+- Final de cada nivel: 10 palabras de todas sus etapas, 5 huesos compartidos.
+- Como en Francés, los espacios y los signos `?` de *come stai?*, *per favore*, *come ti chiami?* van ya puestos en las casillas; las respuestas largas, en dos filas.
+
+### Lo nuevo para desarrollo
+1. **Idioma `it`** en la lista de idiomas, con su color y sus textos (los de la tabla de abajo).
+2. **El candado** (arriba) y su comprobación: estrella del nivel 4 de Francés.
+3. **Teclado de italiano**: QWERTY como el de Francés, con **à è é ì ò ù** en la fila de acentos; sin ñ ni ç.
+
+### Textos de Atlas e interfaz (de la nota y del designer)
+| momento | texto |
+|---|---|
+| acierto | «Bravo, Feli!» (nota) |
+| ánimo tras fallo | «Ce la puoi fare, Feli!» (nota) |
+| letras en rojo | «Quasi! Correggi le lettere rosse.» (nota) |
+| lecciones | Scopri · Scrivi · A memoria |
+| descripción de lecciones | «Scegli la parola giusta in italiano» · «Scrivi la parola in italiano» · «Scrivi a memoria, insieme alle tappe di prima» |
+| final | «Tappa finale» · «10 parole di tutte le tappe. Atlas ha 5 ossi per tutta la sfida.» |
+| bonus | «Bonus · ripasso» |
+
+*(Especialista: los textos que no vienen de la nota son míos, en italiano sencillo; revísalos.)*
+
+### Pistas de Atlas según el error (de la nota, sin cambios; con la palabra de la pantalla)
+| Error | Pista (en italiano sencillo, con castellano debajo) |
+|---|---|
+| *quatro, sete, oto* | «Doppia t: quattro.» · *Con dos t.* |
+| *arriverderci*, *arrivedercci*, *arivederci* | «Arrivederci: doppia r, una c.» · *Dos r y una c.* |
+| *mi kiamo*, *mi ciamo* | «Ki si scrive chi: mi chiamo.» · *El sonido «ki» se escribe chi.* |
+| *dici*, *diechi* por *dieci* | «Dieci: d-i-e-c-i.» |
+| *buon giorno* (separado) | «Tutto attaccato: buongiorno.» · *Todo junto.* (igual *buonasera*, *buonanotte*) |
+| *gracie*, *grazzie* | «Grazie: una z.» · *Con una z.* |
+| *dicisette*, *diciasette* | «Dici + a + ssette: diciassette.» · *Dos s y dos t.* |
+| *naranja / arancio* por *arancione* | «In italiano: arancione.» |
+
+Las opciones falsas de «Scopri» son otras palabras de la misma etapa (como en Francés). Cualquier otro error al escribir: la pista general (letras en rojo).
+
+## Reacciones de Atlas
+Las de siempre, sin assets nuevos: acierto `happy`; perfecto `celebrate`; error `worried` con la pista; último hueso `sad`; etapa y nivel terminados `celebrate` y su video. El gorro que lleva Atlas en Italiano depende de la ficha de premios (abajo).
+
+## Premios
+- **Galletas**: las de siempre (lección 2, 3 si perfecta; práctica 1; etapa +5; final +10) y la estrella de cada nivel.
+- **Premios propios del Italiano** (sombrero y camiseta de gondolero, bufanda de Italia, bandera): ficha aparte, de Gabriel: [D-20261208-premios-italiano](D-20261208-premios-italiano.md). Esta ficha de contenido **no espera a esa**: si el italiano se programa antes de que lleguen los dibujos, sus etapas dan lo de la ficha de premios para «mientras no haya dibujo».
+- Momentos de premio: 8 (nivel 1: 3 etapas + final; nivel 2: 3 etapas + final).
+
+## Assets que necesita
+Ninguno para jugar (la etiqueta «IT» no es un dibujo). Los premios piden assets en su propia ficha.
+
+## Preguntas
+Ninguna para Gabriel en esta ficha (el candado ya lo decidió él; los premios van en su ficha). Para el especialista:
+1. Textos de interfaz y de Atlas que no venían en la nota (tabla de arriba): ¿bien así?
+2. Niveles 3–6 ocultos hasta que existan sus notas (en vez de verse con candado): ¿te vale? *Si no contestas:* ocultos.
+
+## Hilo
+- 2026-12-08 designer: propuesta a partir de la nota C-20261208-03 (contenido copiado sin cambios). Mecánica de Francés, sin cambios; nuevo: idioma `it`, candado hasta la estrella del nivel 4 de Francés y teclado con à è é ì ò ù. Premios en ficha aparte (Gabriel). Sin assets para jugar. Espera el OK educativo del especialista.
