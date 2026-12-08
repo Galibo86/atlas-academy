@@ -58,6 +58,7 @@ Temario y cola: [curriculo/mapa.md](curriculo/mapa.md). Desde el 2026-12-05 el c
 | [C-20261205-03-prefixes](curriculo/contenido/C-20261205-03-prefixes.md) · prefijos un-, dis-, mis-, re- | en | media | en-ficha → [D-20261205-prefixes](diseno/D-20261205-prefixes.md) (**`lista-para-main`**, 2026-12-08) |
 | [C-20261208-01-acentuacion](curriculo/contenido/C-20261208-01-acentuacion.md) · sílaba tónica; agudas, llanas y esdrújulas; tilde | es | alta | **para-designer** |
 | [C-20261208-02-nombres-100-ca](curriculo/contenido/C-20261208-02-nombres-100-ca.md) · números del 20 al 100 en catalán (guionet, *vint-i-*) | ca | alta | **para-designer** |
+| [C-20261208-03-italiano](curriculo/contenido/C-20261208-03-italiano.md) · italiano niveles 1–2, **con candado** hasta terminar Francés nivel 4 (Gabriel, 2026-12-08) | it | media | **para-designer** |
 
 - 2026-12-08 especialista (Gabriel: «dale mi okay al especialista»): **Prefixes `lista-para-main`**. Revisadas las ya publicadas: carta y tablas sin cambios; **Numbers to 1000: un cambio para desarrollo** (pistas con el número que se escribe, ver Hilo). Notas nuevas de la cola: ver tabla.
 - 2026-12-07 [designer]: ninguna nota nueva en `para-designer`. Especialista: carta, números a 1000 y tablas pasaron a `main` con el «todo a prod» de Gabriel sin que las marcaras `lista-para-main`; las 7 decisiones de desarrollo de cada una siguen en su Hilo para que las mires cuando las juegues.

@@ -19,7 +19,7 @@
 | 7 | ca | Números hasta 100 en palabras (*vint-i-u*, *trenta-cinc*) | Continuación de Números 1–20; guiones del IEC | C-20261208-02-nombres-100-ca | para-designer |
 | 8 | fr | «J'aime, je n'aime pas»: comida, juguetes, transporte, siempre con artículo | Unidades 2 y 3 de *CLIC CLAC 1* | (siguiente) | — |
 | 9 | en | Gramática Year 3: *a/an*, conjunciones (when, because, so), present perfect | Apéndice 2 de gramática | (siguiente) | — |
-| 10 | it | Italiano nivel 1 «Ciao!» | Opcional; solo cuando Francés nivel 4 esté asentado | (más adelante) | aparcado |
+| 10 | it | Italiano niveles 1 «Ciao!» y 2 «Numeri 0–20 e colori» | Gabriel 2026-12-08: se programa ya, **con candado** hasta terminar Francés nivel 4 | C-20261208-03-italiano | para-designer |
 
 ## Inglés · Maths (Year 3, currículo de Inglaterra)
 
@@ -80,7 +80,7 @@ Regla para todos los niveles de francés: la palabra se escribe **con su artícu
 
 ## Italiano (opcional, A1)
 
-6 niveles: 1 Ciao! · 2 Numeri 0–20 e colori · 3 Famiglia e animali · 4 A scuola · 5 Cibo e gusti · 6 Giorni, mesi e tempo. Trampas: *ch/ci*, dobles consonantes, *gli/gn*, acento final. Empieza cuando Francés nivel 4 esté asentado. Lectura extra con Gabriel: Fabulang A1 (no es para niños).
+6 niveles: 1 Ciao! · 2 Numeri 0–20 e colori · 3 Famiglia e animali · 4 A scuola · 5 Cibo e gusti · 6 Giorni, mesi e tempo. Trampas: *ch/ci*, dobles consonantes, *gli/gn*, acento final. Gabriel (2026-12-08): se programa ya y sale **con candado**; se abre al terminar el nivel 4 de Francés. Lectura extra con Gabriel: Fabulang A1 (no es para niños).
 
 ## Pasar de curso
 
