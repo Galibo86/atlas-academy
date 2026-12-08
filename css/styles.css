@@ -351,6 +351,7 @@ h1{margin:0}
 .hatdog{isolation:isolate}
 /* shop (Gabriel, 2026-12-05): drawings, "New!", seasonal item on top, set progress, Atlas tries it on */
 .rslot.lock .rpic.sil img{filter:brightness(0);opacity:.22}
+.rslot.lock.prize .rpic img{filter:none;opacity:1}   /* prizes to win: in colour, with the lock (Gabriel, 2026-12-08) */
 .rslot.buy{cursor:pointer}
 .rnew{position:absolute;top:-14px;right:-8px;z-index:2;background:#E8414F;color:#fff;font:800 13px/1 Nunito,sans-serif;letter-spacing:.03em;padding:6px 10px 5px;border-radius:99px;box-shadow:0 3px 0 #B52C38;transform:rotate(4deg);white-space:nowrap}
 .wtab,.wardpill{position:relative}.rnew.tabnew{top:-12px;right:-14px;font-size:12px;padding:5px 8px 4px;animation:newpulse 1.6s ease-in-out infinite}
