@@ -220,8 +220,8 @@
   }
   function itemTile(it) {
     const sx = SL(), lang = LG(), db = LE.db, nm = esc(nameOf(it));
-    // country scarf not won yet: never sold; its silhouette, a lock and where it is won
-    if (it.prize && !RO.owns(db, it.id)) return `<div class="rslot lock prize">${RO.pic(it, lang, 'sil')}<b class="rname">${nm}</b><small>🔒 ${esc(sx.earnIn(sx.langs[it.prize]))}</small></div>`;
+    // country scarf not won yet: never sold; in colour (Gabriel, 2026-12-08: he must see what he can win), a lock and where it is won
+    if (it.prize && !RO.owns(db, it.id)) return `<div class="rslot lock prize">${RO.pic(it, lang)}<b class="rname">${nm}</b><small>🔒 ${esc(sx.earnIn(sx.langs[it.prize]))}</small></div>`;
     // drawn but not for sale yet: its silhouette and "Coming soon" (undrawn ones only appear with the test switch on)
     if (!RO.buyable(it) && !RO.owns(db, it.id)) return `<div class="rslot lock soon">${RO.drawn(it) ? RO.pic(it, lang, 'sil') : '<span class="q">?</span>'}<b class="rname">${nm}</b><small>${esc(sx.soon)}</small></div>`;
     const label = RO.drawn(it) ? `<b class="rname">${nm}</b>` : '';
@@ -231,7 +231,7 @@
     const n = RO.sweets(db).n, ok = n >= it.price, g = RO.goal(db), isGoal = g && g.id === it.id;
     return `<div class="rslot buy${ok ? ' ready' : ''}${isGoal ? ' goal' : ''}" data-try="${it.id}" role="button" tabindex="0" aria-label="${nm}">${isGoal ? `<span class="rgoaltag">${esc(sx.goal)}</span>` : ''}${fresh}
       <button class="rgoal${RO.state(db).goal === it.id ? ' on' : ''}" data-goal="${it.id}" aria-label="${esc(sx.goal)}">🎯</button>
-      ${RO.pic(it, lang, 'sil')}${label}<span class="rprice">${CHU()}${it.price}</span>
+      ${RO.pic(it, lang)}${label}<span class="rprice">${CHU()}${it.price}</span>
       <span class="rbar"><i style="width:${Math.min(100, Math.round(n / it.price * 100))}%"></i></span><small class="rcount">${Math.min(n, it.price)} / ${it.price}</small>
       ${ok ? `<button class="rswap" data-swap="${it.id}">${esc(sx.swap)}</button>` : `<small class="rmore">${esc(sx.more(it.price - n))}</small>`}</div>`;
   }
@@ -337,7 +337,7 @@
   function sweetsPill(n) {
     const g = RO.goal(LE.db), sx = SL();
     return `<button class="pill sweets" id="sweets" aria-label="${esc(sx.sweets)}">${CHU()}<b id="swn">${n}</b>${g ? `<span class="sgoal"><small>${esc(sx.goal)}</small>
-      <span class="sbar"><i style="width:${Math.min(100, Math.round(n / g.price * 100))}%"></i></span><em>${Math.min(n, g.price)} / ${g.price}</em></span>${RO.pic(g, LG(), 'tiny' + (n >= g.price ? '' : ' sil'))}` : ''}</button>`;
+      <span class="sbar"><i style="width:${Math.min(100, Math.round(n / g.price * 100))}%"></i></span><em>${Math.min(n, g.price)} / ${g.price}</em></span>${RO.pic(g, LG(), 'tiny')}` : ''}</button>`;
   }
   // sweets won since the last visit fly into the counter and the number goes up (under 1 s)
   function flySweets() {
