@@ -39,6 +39,8 @@ Estados: `idea` (sin pensar) · `para-ficha` (Gabriel quiere que el designer lo 
 
 | B15 | Ropa típica francesa (por ejemplo, Atlas con uniforme de la Grande Armée) | Gabriel, 2026-12-04: «luego haremos ropa típica francesa» | según las prendas; mismas fases que la ropa | idea |
 
+| B23 | **Familia de premios del Italiano** (idioma con candado hasta terminar Francés nivel 4; nota `C-20261208-03-italiano`). Gabriel (2026-12-08) pide: (1) **bufanda de Italia** (verde, blanca y roja; familia de bufandas de países, premio del idioma, no se vende); (2) **sombrero de gondolero** (paglietta de paja con cinta; gorro del italiano, como el bicornio en Francés); (3) **camiseta de gondolero** a rayas blancas y azul marino (ranura cuerpo; con el sombrero forma el conjunto «Gondolero»); (4) **bandera italiana** (con B5: banderas/escarapelas de idioma). Ideas del especialista para completar la familia, a decidir por Gabriel: (5) **máscara de carnaval de Venecia** (antifaz, ranura gafas); (6) **cucurucho de gelato** en la pata (objeto de mano, como la guitarra o el libro); (7) **escarapela tricolor** (como la francesa del bicornio). Reparto propuesto, como en Francés: el sombrero en la etapa 1 del nivel 1, la bufanda como premio del idioma y el resto alternando con galletas. | Gabriel, 2026-12-08 (chat) | dibujo de cada pieza (Gabriel en Gemini/ChatGPT) + Atlas con ella en las poses (como la ropa: primero armario/Atlas sentado, luego el resto); el sombrero, como gorro, también en las poses y los 3 videos; bandera: icono del idioma en la pantalla de idiomas | **para-ficha** |
+
 ## Plataforma
 
 | # | Elemento | Origen | Assets que necesitaría | Estado |
