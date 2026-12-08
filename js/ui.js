@@ -644,9 +644,10 @@
   // Animated clips (from the Gemini video). Each clip plays once and stays on its last frame.
   // Before it starts we show its own first frame, so there is no jump between photo and video.
   // The calm clip plays only once per session (not on every word), then Atlas keeps resting.
-  const VID = { happy: { name: 'rest', src: AV('assets/video/atlas-rest.mp4'), w: 340, still: 'restStart', end: 'restEnd', perSession: true },
-    celebrate: { name: 'celebrate', src: AV('assets/video/atlas-celebrate.mp4'), w: 300, still: 'celebStart' },
-    verysad: { name: 'sad', src: AV('assets/video/atlas-sad.mp4'), w: 340, still: 'sadStart' } };
+  // bh = height / width of the clip without hat: the hat clips are taller (room for the hat on top), so the bones and bubble go up
+  const VID = { happy: { name: 'rest', src: AV('assets/video/atlas-rest.mp4'), w: 340, bh: 400 / 540, still: 'restStart', end: 'restEnd', perSession: true },
+    celebrate: { name: 'celebrate', src: AV('assets/video/atlas-celebrate.mp4'), w: 300, bh: 520 / 490, still: 'celebStart' },
+    verysad: { name: 'sad', src: AV('assets/video/atlas-sad.mp4'), w: 340, bh: 400 / 494, still: 'sadStart' } };
   const ATLAS_H = 290;                         // bubble and bones stay at a fixed height: no jumping around
   Object.values(VID).forEach((v) => { try { fetch(v.src).catch(() => {}); } catch (e) {} });
   const preloadHatClips = () => { const id = worn(); Object.values(VID).forEach((v) => { const s = HT.video(v.name, id); if (s) { try { fetch(s).catch(() => {}); } catch (e) {} } }); };
@@ -660,18 +661,21 @@
     if (p) { const cs = getComputedStyle(img), w = parseFloat(cs.width), r = parseFloat(cs.right) || 0;
       img.style.width = w * p.kw + 'px'; img.style.right = r - w * p.kx + 'px';
       lift = Math.round(w * p.ky * 0.9); }                    // the hat makes Atlas taller: lift the bones and the bubble for this picture
-    $('lives').style.bottom = ATLAS_H + 40 + lift + 'px'; $('bubble').style.bottom = ATLAS_H + 40 + 64 + lift + 'px';
+    placeTop(lift);
     const want = p ? p.src : IMG[key];
     if (!img.src.endsWith(want)) img.src = want;
     img.hidden = false; img.style.opacity = 1; vid.hidden = true; vid.pause();
   }
+  // bones and bubble sit above Atlas; with a hat picture/clip they go up (lift). Kept in atlasLift so a re-render
+  // while a hat clip is playing or resting on its last frame keeps them up (they used to drop behind the clip)
+  let atlasLift = 0;
+  function placeTop(lift) { atlasLift = lift; $('lives').style.bottom = ATLAS_H + 40 + lift + 'px'; $('bubble').style.bottom = ATLAS_H + 40 + 64 + lift + 'px'; }
   function setAtlas(mood, say, warn) {
     const img = $('atlasImg'), vid = $('atlasVid');
     const b = $('bubble'); b.textContent = say; b.classList.toggle('warn', !!warn);
-    $('lives').style.bottom = ATLAS_H + 40 + 'px'; b.style.bottom = ATLAS_H + 40 + 64 + 'px';
     const v = VID[mood];
     const key = v && v.perSession ? mood : mood + ':' + G.ex.n + ':' + G.cur.idx + ':' + G.resets;
-    if (v && G.clipKey === key) return;                       // this clip is running or resting on its last frame
+    if (v && G.clipKey === key) return placeTop(atlasLift);   // this clip is running or resting on its last frame: same height as before
     const done = (G.clipsDone = G.clipsDone || new Set());
     if (G.clipKey && G.clipKey !== key && VID[G.clipKey] && VID[G.clipKey].perSession) done.add(G.clipKey);   // calm clip interrupted: don't replay it this session
     if (v && !done.has(key)) {
@@ -680,7 +684,9 @@
       const hv = HT.video(v.name, worn());                     // same clip with his hat on, if we have it (its first frame is the still above)
       vid.style.width = v.w + 'px'; vid.loop = false; vid.style.opacity = 1; vid.src = hv || v.src;
       const fallback = () => { if (gen === atlasGen) { vid.pause(); vid.hidden = true; img.hidden = false; done.add(key); } };
-      vid.onplaying = () => { if (gen !== atlasGen) return; vid.hidden = false; img.hidden = true; };
+      vid.onplaying = () => { if (gen !== atlasGen) return; vid.hidden = false; img.hidden = true;
+        if (hv && vid.videoWidth) { const extra = v.w * (vid.videoHeight / vid.videoWidth - v.bh);   // the hat clip is taller: lift the bones and the bubble above it
+          placeTop(Math.max(atlasLift, Math.round(extra * 0.9))); } };
       vid.onended = () => { if (gen !== atlasGen) return; done.add(key); };
       vid.onerror = fallback;
       const pr = vid.play(); if (pr && pr.catch) pr.catch(fallback);

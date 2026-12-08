@@ -97,9 +97,9 @@ h1{margin:0}
 /* videos and their stills come with the game background (#F2F6FD) baked in: iPad Safari ignores mix-blend-mode on <video> */
 .atlas video{position:absolute;right:0;bottom:0;transition:opacity .5s}.atlas video[hidden],.atlas img[hidden]{display:none}
 .atlas img.celebrate{width:260px;right:40px}.atlas img.sitting{width:200px;right:70px}
-.lives{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:10px}
+.lives{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:2}   /* above Atlas: hat videos have the background baked in */
 .lives svg{width:66px;height:46px;transition:transform .5s,opacity .5s}.lives svg.lost{transform:translateY(26px) rotate(30deg);opacity:.25}
-.bubble{position:absolute;right:10px;max-width:320px;background:#fff;border-radius:22px;padding:14px 18px;font:800 22px/1.2 'Baloo 2',sans-serif;box-shadow:var(--card)}
+.bubble{position:absolute;z-index:2;right:10px;max-width:320px;background:#fff;border-radius:22px;padding:14px 18px;font:800 22px/1.2 'Baloo 2',sans-serif;box-shadow:var(--card)}
 .bubble.warn{color:#B4232A}
 .hint{position:absolute;left:48px;width:852px;top:262px;height:110px;display:flex;align-items:center;justify-content:center;background:rgba(242,246,253,.95);font:800 80px/1 'Baloo 2',sans-serif;color:var(--blue);letter-spacing:.06em;z-index:60}
 .hint[hidden]{display:none}
@@ -169,7 +169,7 @@ h1{margin:0}
 .tadj{font:800 22px/1.2 Nunito,sans-serif;color:var(--muted);text-align:center;margin-top:6px}
 .tword{font:800 92px/1 'Baloo 2',sans-serif;text-align:center}.vp{color:#E5484D}
 .choices{position:absolute;left:60px;top:400px;width:830px;display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
-.choices[hidden],.keyboard[hidden]{display:none}
+.choices[hidden],.keyboard[hidden]{display:none!important}   /* !important: the 4-option grid rule (:has) must not show old cards */
 .opt{min-width:240px;padding:26px 30px 22px;border-radius:24px;background:#fff;border:3px solid var(--line);box-shadow:0 7px 0 #C2CFE6;font:800 40px/1 'Baloo 2',sans-serif;color:var(--ink)}
 .opt:active{transform:translateY(4px)}
 .opt.wrong{background:#FFF1F0;border-color:var(--red);color:#B4232A;box-shadow:none;opacity:.7;animation:shake .4s}
