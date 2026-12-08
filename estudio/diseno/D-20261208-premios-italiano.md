@@ -1,0 +1,68 @@
+---
+id: D-20261208-premios-italiano
+titulo: Familia de premios del Italiano (sombrero y camiseta de gondolero, bufanda de Italia, banderita)
+idioma: it (premio)
+origen: backlog B23 (Gabriel, chat 2026-12-08, `para-ficha`)
+estado: propuesta
+---
+
+## Objetivo
+Darle al Italiano su **familia de premios**, como el bicornio en Francés, para que abrir el idioma (tras el nivel 4 de Francés) tenga algo propio que ganar. Lo pidió Gabriel el 2026-12-08: (1) **bufanda de Italia**, (2) **sombrero de gondolero** (gorro del italiano), (3) **camiseta de gondolero** a rayas blancas y azul marino, que con el sombrero forma el conjunto «Gondolero», y (4) **bandera italiana**. El especialista añadió tres ideas para que decida Gabriel: máscara de carnaval de Venecia, cucurucho de gelato y escarapela tricolor.
+
+Ficha de contenido del idioma: [D-20261208-italiano](D-20261208-italiano.md).
+
+## Las piezas
+| id | pieza | en / es / ca / it | ranura | quién la pidió |
+|---|---|---|---|---|
+| `gondolier` | sombrero de gondolero (paglietta de paja con cinta) | Gondolier hat / Sombrero de gondolero / Barret de gondoler / Cappello da gondoliere | cabeza (gorro) | Gabriel |
+| `scarf-italy` | bufanda de Italia, verde-blanca-roja | Italy scarf / Bufanda de Italia / Bufanda d'Itàlia / Sciarpa dell'Italia | cuello | Gabriel |
+| `shirt-gondolier` | camiseta de gondolero, rayas blancas y azul marino | Gondolier shirt / Camiseta de gondolero / Samarreta de gondoler / Maglia da gondoliere | cuerpo (como el abrigo) | Gabriel |
+| `flag-italy` | **banderita de Italia en la pata** (propuesta para «bandera italiana») | Italian flag / Banderita de Italia / Banderola d'Itàlia / Bandierina italiana | pata (como guitarra y libro) | Gabriel (cómo se ve: designer) |
+| `mask-venice` | antifaz de carnaval de Venecia | — | ojos (como las gafas) | especialista (idea) |
+| `gelato` | cucurucho de gelato | — | pata | especialista (idea) |
+| — | escarapela tricolor | — | (en el sombrero, como la del bicornio) | especialista (idea) |
+
+**Por qué la bandera es una banderita en la pata**: hoy no existe ningún premio «bandera» (B5 sigue sin diseñar) y en la pantalla de idiomas cada idioma es una etiqueta de color con su código (EN, CA, ES, FR; Italiano será «IT»), no una bandera. La ranura pata ya existe (guitarra, libro): Atlas sentado sujetando una banderita se entiende a la primera y no hace falta inventar nada. Si funciona, es el molde para las banderas de los demás idiomas (B5).
+
+**Conjunto «Gondolero»** (en la fila de conjuntos del armario): sombrero + camiseta. Con los dos: tarjeta «¡Conjunto de Gondolero completo!» y ★, como los demás conjuntos.
+
+## Cuándo se gana cada una
+Todas son **premio del idioma: no se venden** (como las bufandas de países). En el armario se ven en color con candado y «Se gana en Italiano» hasta ganarlas (como ya se ven los premios por ganar desde el 2026-12-08).
+
+El Italiano tiene 8 momentos de premio (niveles 1 y 2: 3 etapas + final cada uno). Reparto propuesto, como en Francés (lo propio del idioma primero; huecos con galletas):
+
+| momento | premio | si Gabriel dice no a las ideas del especialista |
+|---|---|---|
+| Nivel 1, etapa 1 | **sombrero de gondolero** | igual |
+| Nivel 1, etapa 2 | bolsa de galletas (+10) | igual |
+| Nivel 1, etapa 3 | **antifaz de Venecia** | bolsa (+10) |
+| Nivel 1, final | **bufanda de Italia** (+10 y estrella) | igual |
+| Nivel 2, etapa 1 | bolsa (+10) | igual |
+| Nivel 2, etapa 2 | **cucurucho de gelato** | bolsa (+10) |
+| Nivel 2, etapa 3 | **banderita de Italia** | igual |
+| Nivel 2, final | **camiseta de gondolero** → conjunto Gondolero completo (+10 y estrella) | igual |
+
+- La **escarapela tricolor** y lo que haga falta después se reservan para los niveles 3–6 (cuando existan).
+- Las lecciones dan las galletas de siempre (2, 3 si perfecta; práctica 1).
+- Como en Francés, el Italiano **no** da los gorros de etapa generales ni las chisteras de color: esos siguen siendo de inglés, castellano y catalán.
+- **Mientras no haya dibujo** de una pieza (el idioma puede programarse antes que los dibujos): ese momento da la bolsa (+10) y la pieza llega en el **siguiente** momento de Italiano que cierre Feli cuando ya exista (como se hizo con las chisteras de color).
+
+## Atlas en Italiano
+Propuesta: **igual que en Francés**. En Italiano Atlas lleva el **sombrero de gondolero** si lo tiene (si no, sin gorro), y de la ropa solo se ven las piezas italianas (como la bufanda de Francia en Francés). Fuera del Italiano, todas las piezas se pueden poner como cualquier gorro o prenda.
+
+## Assets que necesita
+Todas necesitan **un dibujo tuyo primero** (Gemini/ChatGPT → `AI-Studio/referencias/ejemplos/`), como la Corona de Reyes y las bufandas.
+
+| asset | ¿existe ya? | pedido |
+|---|---|---|
+| sombrero de gondolero: dibujo + 8 poses + 4 fotos de video + 3 videos | no | [P-20261208-01-gondolero](../pedidos/P-20261208-01-gondolero.md) (`borrador`) |
+| bufanda de Italia, camiseta de gondolero y banderita: dibujo suelto + capa de Atlas sentado (fase 1, armario) | no | [P-20261208-02-italia-armario](../pedidos/P-20261208-02-italia-armario.md) (`borrador`) |
+| antifaz de Venecia y gelato | no | se piden si dices sí |
+
+Las otras 11 poses de la ropa (fase 2), como con la Navidad, más adelante.
+
+## Preguntas para Gabriel
+10. **Premios del Italiano** ([esta ficha](D-20261208-premios-italiano.md)). (A) ¿Te vale el reparto: sombrero en la 1.ª etapa del nivel 1, bufanda de Italia en la final del nivel 1, banderita en la 3.ª etapa del nivel 2 y camiseta de gondolero en la final del nivel 2 (conjunto Gondolero = sombrero + camiseta), y bolsas de galletas en los demás? (B) Las ideas del especialista: ¿**antifaz de Venecia** (nivel 1, etapa 3) y **cucurucho de gelato** en la pata (nivel 2, etapa 2)? La escarapela tricolor quedaría para los niveles 3–6. (C) La «bandera italiana» como **banderita que Atlas sujeta en la pata** (ranura de la guitarra y el libro). (D) En Italiano, ¿Atlas solo con el sombrero de gondolero, como en Francés con los bicornios? Recomiendo **sí a A, C y D**; B a tu gusto (con sí hay menos bolsas). *Si no contestas:* queda como A, C y D, con bolsas donde irían el antifaz y el gelato; los pedidos siguen en `borrador` hasta tu sí y tus dibujos, y el Italiano puede programarse igual, dando bolsas hasta que lleguen.
+
+## Hilo
+- 2026-12-08 designer: propuesta a partir de B23 (`para-ficha`, Gabriel 2026-12-08). Reparto en los 8 momentos de los niveles 1–2, Italiano como Francés, bandera como banderita en la pata. Pedidos `P-20261208-01` y `-02` en `borrador`. Espera a Gabriel (pregunta 10).

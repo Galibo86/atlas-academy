@@ -1,0 +1,46 @@
+---
+id: P-20261208-02-italia-armario
+titulo: Italiano, fase 1 (armario): bufanda de Italia, camiseta de gondolero y banderita, dibujo suelto + capa de Atlas sentado
+para: D-20261208-premios-italiano
+prioridad: media
+estado: borrador
+---
+
+## Qué necesito
+Tres premios del Italiano en **fase 1** (como la Navidad y las bufandas): el dibujo suelto de cada uno y su **capa de Atlas sentado**. Con eso se ganan y Atlas los lleva en el armario, las tarjetas y la portada.
+
+- `scarf-italy` · **bufanda de Italia**: mismo molde que las bufandas de países (`scarf-france`, aprobada), franjas **verde – blanca – roja** en bloques a lo ancho, que se lean de un vistazo. Sin escudo.
+- `shirt-gondolier` · **camiseta de gondolero**: rayas horizontales **blancas y azul marino**, cuello redondo, ranura cuerpo (mismo sitio que el abrigo `santacoat`). Tiene que verse bien **con la bufanda encima** y con el sombrero de gondolero.
+- `flag-italy` · **banderita de Italia** que Atlas sujeta con una pata delantera (ranura pata, como la guitarra y el libro): palito y bandera verde-blanca-roja, pequeña, sin tapar la cara.
+
+**Bloqueado hasta** que Gabriel apruebe la ficha (pregunta 10) y deje sus dibujos en `AI-Studio/referencias/ejemplos/`.
+
+## Archivos
+| ruta exacta | tipo | tamaño | fondo | notas |
+|---|---|---|---|---|
+| assets/ropa/scarf-italy.png | PNG RGBA | ~180 px de ancho (como `scarf-france.png`) | transparente | dibujo suelto |
+| assets/ropa/atlas-sitting-scarf-italy.png | PNG RGBA | 405×800 | transparente | solo la bufanda, en el sitio de `scarf-france` |
+| assets/ropa/shirt-gondolier.png | PNG RGBA | ~180 px de ancho (como `santacoat.png`, 180×182) | transparente | dibujo suelto |
+| assets/ropa/atlas-sitting-shirt-gondolier.png | PNG RGBA | 405×800 | transparente | solo la camiseta, en el sitio de `santacoat` |
+| assets/ropa/flag-italy.png | PNG RGBA | ~180 px de ancho | transparente | dibujo suelto |
+| assets/ropa/atlas-sitting-flag-italy.png | PNG RGBA | 405×800 | transparente | solo la banderita (y lo que tape de la pata), sobre Atlas sentado en x=20, y=160 |
+
+Se puede entregar por partes (por ejemplo, la bufanda primero, que usa un molde ya aprobado); dilo en el Hilo.
+
+## Referencias de estilo
+- Bufanda: `assets/ropa/scarf-france.png` y su capa (molde y sitio).
+- Camiseta: `assets/ropa/santacoat.png` y `atlas-sitting-santacoat.png` (ranura cuerpo).
+- Trazo y color: `assets/hats/santa.png`, `party.png`, `viking.png`.
+- Atlas sentado: `assets/atlas-sitting.png` (405×800, Atlas en x=20, y=160).
+
+## Criterios de OK
+- [ ] Nombres y rutas exactos (6 archivos, o los de la parte entregada)
+- [ ] `revisar_assets.py` sin fallos en las capas; en los sueltos, RGBA, esquinas con alfa 0 y ~180 px de ancho
+- [ ] Mismo estilo que las bufandas aprobadas; contorno oscuro continuo y limpio; colores vivos
+- [ ] Cada capa solo contiene su pieza: ni Atlas, ni fondo, ni restos de croma
+- [ ] Montadas sobre `atlas-sitting.png` (y la bufanda sobre la camiseta): en su sitio, sin pisar la cara ni el gorro; la banderita no tapa la cara
+- [ ] Bandera verde-blanca-roja (en ese orden desde el palo); camiseta con rayas blancas y azul marino bien definidas
+- [ ] Dibujo suelto y capa son la misma pieza; se distinguen en la miniatura del armario (~60 px)
+
+## Hilo
+- 2026-12-08 designer: pedido creado en `borrador` para la ficha D-20261208-premios-italiano (B23, Gabriel 2026-12-08). Pasa a `pendiente` cuando Gabriel apruebe la ficha y haya dibujos suyos. El antifaz de Venecia y el gelato se piden aparte si dice sí.

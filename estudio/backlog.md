@@ -11,7 +11,7 @@ Estados: `idea` (sin pensar) · `para-ficha` (Gabriel quiere que el designer lo 
 
 | # | Elemento | Origen | Assets que necesitaría | Estado |
 |---|---|---|---|---|
-| B1 | Números hasta 100, por pasos claros (21–30, 31–50, decenas…) en en/ca/es | Gabriel, plan inicial | ninguno (reutiliza mapa y Atlas) | idea |
+| B1 | Números hasta 100, por pasos claros (21–30, 31–50, decenas…) en en/ca/es | Gabriel, plan inicial | ninguno (reutiliza mapa y Atlas) | idea; inglés ya cubierto por «Numbers to 1000»; catalán en ficha `D-20261208-nombres-100-ca` (2026-12-08); falta castellano |
 | B2 | Primer nivel de Catalán por temas (hoy solo hay números) | Gabriel: premios propios para Catalán | según el tema; premio de Catalán (ver B6) | idea |
 | B3 | Más niveles a partir de los deberes de los viernes | plan de crecer al ritmo del cole | según cada ficha | continuo |
 | B16 | Restas con 0 en las decenas (503 − 168: la llevada «cruza» el cero), siguiente paso de `D-20261205-columnas` | deberes 2026-12-05 (designer) | ninguno | idea |
@@ -30,6 +30,7 @@ Estados: `idea` (sin pensar) · `para-ficha` (Gabriel quiere que el designer lo 
 | B9 | Uso de los gorros sueltos de color de fiesta, pirata y Papá Noel (ya existen en `assets/hats/`) | dibujos ya hechos, sin uso decidido | Atlas con cada color en todas las poses y videos | idea |
 | B10 | Premios de color para el nivel 4 de Francés (Le temps et ma journée) | hoy no da nada | según lo que se elija | idea |
 
+> B23 (familia de premios del Italiano) salió del backlog el 2026-12-08: Gabriel la pidió (`para-ficha`) y el designer escribió la ficha `D-20261208-premios-italiano` (en `propuesta`, pregunta 10).
 > B8 (chistera de colores) salió del backlog el 2026-12-06: Gabriel aprobó la ficha `D-20261205-premios-etapa` y con ella las chisteras de color (premio de las finales cuando no quedan gorros).
 > B20 (números en palabras hasta 1000) salió del backlog el 2026-12-05: el especialista escribió la nota C-20261205-01 y el designer la ficha `D-20261205-numbers-1000`.
 > B4 (Corona de Reyes) y B7 (gorra, corona, casco) salieron del backlog el 2026-12-03: Gabriel los aprobó y están en el tablero como pedidos.
@@ -39,7 +40,6 @@ Estados: `idea` (sin pensar) · `para-ficha` (Gabriel quiere que el designer lo 
 
 | B15 | Ropa típica francesa (por ejemplo, Atlas con uniforme de la Grande Armée) | Gabriel, 2026-12-04: «luego haremos ropa típica francesa» | según las prendas; mismas fases que la ropa | idea |
 
-| B23 | **Familia de premios del Italiano** (idioma con candado hasta terminar Francés nivel 4; nota `C-20261208-03-italiano`). Gabriel (2026-12-08) pide: (1) **bufanda de Italia** (verde, blanca y roja; familia de bufandas de países, premio del idioma, no se vende); (2) **sombrero de gondolero** (paglietta de paja con cinta; gorro del italiano, como el bicornio en Francés); (3) **camiseta de gondolero** a rayas blancas y azul marino (ranura cuerpo; con el sombrero forma el conjunto «Gondolero»); (4) **bandera italiana** (con B5: banderas/escarapelas de idioma). Ideas del especialista para completar la familia, a decidir por Gabriel: (5) **máscara de carnaval de Venecia** (antifaz, ranura gafas); (6) **cucurucho de gelato** en la pata (objeto de mano, como la guitarra o el libro); (7) **escarapela tricolor** (como la francesa del bicornio). Reparto propuesto, como en Francés: el sombrero en la etapa 1 del nivel 1, la bufanda como premio del idioma y el resto alternando con galletas. | Gabriel, 2026-12-08 (chat) | dibujo de cada pieza (Gabriel en Gemini/ChatGPT) + Atlas con ella en las poses (como la ropa: primero armario/Atlas sentado, luego el resto); el sombrero, como gorro, también en las poses y los 3 videos; bandera: icono del idioma en la pantalla de idiomas | **para-ficha** |
 
 ## Plataforma
 
