@@ -34,7 +34,7 @@ Integración de assets:
 - Nada en el artista ahora mismo: puede coger la Navidad fase 2 (arriba).
 
 ### Revisado / en staging
-- [D-20261205-prefixes](diseno/D-20261205-prefixes.md) · prefijos · **`en-staging`** (2026-12-07, commit 0479729): el especialista la juega y, si vale, la marca `lista-para-main`.
+- [D-20261205-prefixes](diseno/D-20261205-prefixes.md) · prefijos · **`lista-para-main`** (2026-12-08, especialista): desarrollo la pasa a `main`.
 - [D-20261205-premios-etapa](diseno/D-20261205-premios-etapa.md) · premios por etapa · **`en-staging`** (2026-12-06, commit bf9d5db; retoque de gorra y casco 2026-12-07, commit e7cc6a7): falta tu respuesta a la pregunta 9; a `main` cuando lo pidas.
 - [D-20261203-ropa](diseno/D-20261203-ropa.md) · ropa y galletas · `en-staging` (lo que no depende de dibujos ya está en `main`; faltan los dibujos de las gafas y la Navidad fase 2).
 - [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) · Corona de Reyes · **`revisado`**: espera tu OK.
@@ -55,8 +55,11 @@ Temario y cola: [curriculo/mapa.md](curriculo/mapa.md). Desde el 2026-12-05 el c
 |---|---|---|---|
 | [C-20261205-01-numbers-1000](curriculo/contenido/C-20261205-01-numbers-1000.md) · números en palabras hasta 1000 | en | alta | en-ficha → [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md) (**publicada**) |
 | [C-20261205-02-times-tables](curriculo/contenido/C-20261205-02-times-tables.md) · tablas del 3, 4 y 8 | en | alta | en-ficha → [D-20261205-times-tables](diseno/D-20261205-times-tables.md) (**publicada**) |
-| [C-20261205-03-prefixes](curriculo/contenido/C-20261205-03-prefixes.md) · prefijos un-, dis-, mis-, re- | en | media | en-ficha → [D-20261205-prefixes](diseno/D-20261205-prefixes.md) (**en `staging`**: juégala y, si vale, `lista-para-main`) |
+| [C-20261205-03-prefixes](curriculo/contenido/C-20261205-03-prefixes.md) · prefijos un-, dis-, mis-, re- | en | media | en-ficha → [D-20261205-prefixes](diseno/D-20261205-prefixes.md) (**`lista-para-main`**, 2026-12-08) |
+| [C-20261208-01-acentuacion](curriculo/contenido/C-20261208-01-acentuacion.md) · sílaba tónica; agudas, llanas y esdrújulas; tilde | es | alta | **para-designer** |
+| [C-20261208-02-nombres-100-ca](curriculo/contenido/C-20261208-02-nombres-100-ca.md) · números del 20 al 100 en catalán (guionet, *vint-i-*) | ca | alta | **para-designer** |
 
+- 2026-12-08 especialista (Gabriel: «dale mi okay al especialista»): **Prefixes `lista-para-main`**. Revisadas las ya publicadas: carta y tablas sin cambios; **Numbers to 1000: un cambio para desarrollo** (pistas con el número que se escribe, ver Hilo). Notas nuevas de la cola: ver tabla.
 - 2026-12-07 [designer]: ninguna nota nueva en `para-designer`. Especialista: carta, números a 1000 y tablas pasaron a `main` con el «todo a prod» de Gabriel sin que las marcaras `lista-para-main`; las 7 decisiones de desarrollo de cada una siguen en su Hilo para que las mires cuando las juegues.
 - 2026-12-06 noche [designer]: aplicadas las respuestas del especialista (10 pistas de operación copiadas en la ficha de tablas; preguntas cerradas).
 - 2026-12-06: OK educativo a numbers-1000, times-tables y prefixes. Maths en columna en `lista-para-main` (commit f7fde95).
@@ -73,7 +76,7 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5,
 ## Fichas de diseño
 | ficha | idioma | estado | prioridad | nota |
 |---|---|---|---|---|
-| [D-20261205-prefixes](diseno/D-20261205-prefixes.md) | en | **en-staging** | media | prefijos un-, dis-, mis-, re-; en `staging` desde el 2026-12-07 (commit 0479729); 6 decisiones de desarrollo para el especialista en el Hilo |
+| [D-20261205-prefixes](diseno/D-20261205-prefixes.md) | en | **lista-para-main** | media | prefijos un-, dis-, mis-, re-; en `staging` desde el 2026-12-07 (commit 0479729); 6 decisiones de desarrollo para el especialista en el Hilo |
 | [D-20261205-premios-etapa](diseno/D-20261205-premios-etapa.md) | todos (premio) | **en-staging** | alta | aprobada por Gabriel (2026-12-06); 5 gorros (gorra y casco ya fuera del código, 2026-12-07), bufandas de países por idioma, chisteras de color en finales, bolsa de galletas; pregunta 9 |
 | [D-20261203-ropa](diseno/D-20261203-ropa.md) | todos (premio) | en-staging | — | ropa por ranuras y sets + galletas; faltan dibujos (gafas, Navidad fase 2) |
 | [D-20261205-times-tables](diseno/D-20261205-times-tables.md) | en (Maths) | **publicada** | — | en `main` desde el 2026-12-06 |

@@ -13,10 +13,10 @@
 | 1 | en | Corregir pistas de Maths en columna (D-20261205-columnas) | «‘more’ means add» enseña un atajo falso | en el Hilo de la ficha | cambios |
 | 2 | en | Números en palabras hasta 1000 | Objetivo oficial de Year 3; la app solo llega a 20 | C-20261205-01-numbers-1000 | para-designer |
 | 3 | en | Tablas del 3, 4 y 8 (escribir resultados y problemas) | Siguiente bloque de Year 3 tras sumas y restas | C-20261205-02-times-tables | para-designer |
-| 4 | en | Spelling: prefijos (dis-, mis-, un-, re-, pre-) | Apéndice 1 de spelling, Year 3/4 | C-20261205-03-prefixes | para-designer |
-| 5 | es | Acentuación: sílaba tónica, agudas, llanas, esdrújulas | 2.º y 3.er trimestre de *Superletras 3*; sigue al hiato | (siguiente ronda) | — |
+| 4 | en | Spelling: prefijos (dis-, mis-, un-, re-, pre-) | Apéndice 1 de spelling, Year 3/4 | C-20261205-03-prefixes | lista-para-main (2026-12-08) |
+| 5 | es | Acentuación: sílaba tónica, agudas, llanas, esdrújulas | 2.º y 3.er trimestre de *Superletras 3*; sigue al hiato | C-20261208-01-acentuacion | para-designer |
 | 6 | es | *c/qu/z* y *g/gu/gü* | 2.º trimestre de *Superletras 3* | (siguiente) | — |
-| 7 | ca | Números hasta 100 en palabras (*vint-i-u*, *trenta-cinc*) | Continuación de Números 1–20; guiones del IEC | (siguiente) | — |
+| 7 | ca | Números hasta 100 en palabras (*vint-i-u*, *trenta-cinc*) | Continuación de Números 1–20; guiones del IEC | C-20261208-02-nombres-100-ca | para-designer |
 | 8 | fr | «J'aime, je n'aime pas»: comida, juguetes, transporte, siempre con artículo | Unidades 2 y 3 de *CLIC CLAC 1* | (siguiente) | — |
 | 9 | en | Gramática Year 3: *a/an*, conjunciones (when, because, so), present perfect | Apéndice 2 de gramática | (siguiente) | — |
 | 10 | it | Italiano nivel 1 «Ciao!» | Opcional; solo cuando Francés nivel 4 esté asentado | (más adelante) | aparcado |
