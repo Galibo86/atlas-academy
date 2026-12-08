@@ -5,7 +5,7 @@
 > Cuando Gabriel decida algo nuevo, el designer lo añade aquí con fecha (sección «Registro», al final) y lo coloca en su apartado.
 > Si el código y este archivo no coinciden, manda el código de `main` para saber **qué hay**, y este archivo para saber **qué quiere Gabriel**; la diferencia se pregunta en el tablero.
 
-Última revisión: 2026-12-05 (fichas de Maths y carta aprobadas; cola en kanban; *exchange*).
+Última revisión: 2026-12-08 (OK al arte de Reyes, abrigo, 6 bufandas y galleta; premios por etapa en `main`; ropa en color; Italiano con candado y su familia de premios).
 
 ---
 
@@ -32,7 +32,7 @@
 - Objetivo central: **escribir bien**. Reconocer y elegir son pasos de apoyo hacia escribir.
 - El contenido crece **al ritmo del cole**: cada viernes Feli trae deberes y de ahí sale el contenido nuevo.
 - Libros de Feli (fuente del contenido): *Superletras* (castellano), *Superlletres* (catalán), *Cambridge Primary Mathematics Workbook Stage 3*, *Cambridge Global English Workbook 4*, *CLIC CLAC 1* (francés).
-- Idiomas: inglés británico (en-GB), catalán (ca-ES), castellano (es-ES), francés (fr-FR).
+- Idiomas: inglés británico (en-GB), catalán (ca-ES), castellano (es-ES), francés (fr-FR); e italiano (it-IT), opcional y con candado hasta terminar el nivel 4 de Francés (2026-12-08).
 - **Maths** va en inglés y **en el mapa de Inglés**, como un nivel más (2026-12-05). Para «llevar» (sumas y restas) se dice **exchange**: decidido por el designer por delegación de Gabriel (2026-12-05), por ser lo habitual hoy en Year 3 en los coles británicos.
 
 ## 3. Cómo se trabaja
@@ -85,7 +85,9 @@
 | A letter to the zoo | en | en `main` (2026-12-06) | Ficha D-20261205-carta. Carta de Christmas Jumper Day y el pingüino Pebble: partes de la carta, leer y elegir, contestar, completar la respuesta; solo minúsculas |
 | Numbers to 1000 | en | en `main` (2026-12-06) | Ficha D-20261205-numbers-1000 (nota C-20261205-01). Números en palabras hasta 1000; teclas de guion, espacio y borrar |
 | Times tables: 3, 4 and 8 | en (Maths, mapa de Inglés) | en `main` (2026-12-06) | Ficha D-20261205-times-tables (nota C-20261205-02). Tablas del 3, 4 y 8, divisiones y problemas; teclado de cifras |
-| Catalán (temas) | ca | ninguno todavía | Solo existen los números |
+| Prefixes | en | en `main` (2026-12-08) | Ficha D-20261205-prefixes (nota C-20261205-03). un-, dis-, mis-, re-; publicada por desarrollo con el `lista-para-main` del especialista |
+| Catalán (temas) | ca | ninguno todavía | Solo existen los números. En ficha: «Nombres fins a 100» (D-20261208-nombres-100-ca, propuesta) |
+| Italiano | it | en ficha (D-20261208-italiano, propuesta) | Gabriel (2026-12-08): se programa ya y sale **con candado**; se abre al terminar el nivel 4 de Francés. Niveles 1 «Ciao!» y 2 «Numeri 0–20 e colori» |
 
 ## 8. Atlas, la mascota
 
@@ -105,6 +107,10 @@
 - **Chuches** (2026-12-03, conversación con Gabriel): dar tantos gorros los diluye, así que habrá una moneda de premios, «chuches», que se acumula y **se cambia por ropa en el armario**. Una prenda vale más o menos lo que **4 gorros de etapa**. Chuches **por lección, en cantidades pequeñas, más un extra al cerrar una etapa**. Mezcla de chuches, ropa y gorros **en todos los idiomas**. Hay que calibrar la economía para un niño de 8 años, y Feli tiene que ver **cuántas chuches tiene y cuántas le faltan** para cada prenda. **Cifras aprobadas el 2026-12-04** (ficha `D-20261203-ropa`): lección terminada **2 chuches (3 si todas perfectas)**; práctica o repaso de un nivel ya terminado **1**; etapa completada **+5**; etapa final superada (estrella) **+10**; conjunto completo 0 (solo tarjeta y ★). Precios: bufandas, gafas, orejeras y libro **40**; abrigo de Papá Noel, flotador, sombrilla, guitarra y mochila de cohete **50**. **Bolsa de bienvenida de 40 chuches**, una sola vez, para cada jugador con al menos una etapa terminada; los nuevos empiezan en 0. Los gorros por etapa no cambian.
 - **Francés y chuches** (2026-12-03): gorros primero durante 2-3 etapas; luego alternar chuches y gorros, para estirar las entregas. **Concretado el 2026-12-04**: Francés da chuches igual que los demás idiomas; la escarapela sigue al terminar el nivel 1; se cuentan las etapas de Francés completadas a partir del nivel 2: las **etapas 1, 2 y 3 dan bicornio** (rojo, azul, amarillo) y desde la 4.ª **una sí y una no** (en las pares, **+10 chuches** en vez de bicornio); el orden de colores no cambia; quien ya tiene bicornios los conserva. En Francés la ropa no se ve.
 - **Premios por etapa (2026-12-05, «pasa»)**: dirección aprobada para que cada etapa y cada final den algo: gorra y casco de astronauta vuelven como gorros de etapa; bufandas de países como premio por etapa de su idioma. Detalle y cifras en la ficha `D-20261205-premios-etapa`, **aprobada el 2026-12-06** (en `staging`): bufandas de países como premio del idioma (no se compran; la de Francia se ve en Francés con el bicornio; Cataluña con un Repaso completo en catalán), las demás bufandas en cualquier idioma, chisteras de color en las finales sin gorro, bolsa de galletas en las etapas sin gorro. Con gorra y casco descartados ese mismo día, los gorros de etapa siguen siendo 5.
+- **Premios por etapa en `main`** (2026-12-08, «pregunta 9, ok» y «pásalo a main»): sí a las cuatro decisiones de desarrollo: la bufanda de Cataluña la da también terminar una Practica de Números en catalán; la bolsa de galletas es una línea en la pantalla de fin de etapa; las chisteras de color no salen en el armario hasta ganarlas; Playa queda en 3 piezas y Espacio solo con la mochila cohete.
+- **El armario en color** (2026-12-08, opción A, «pasa a prod»): la ropa que Feli no tiene y los premios por ganar se ven **en color** (con candado los premios), no en silueta gris; «Próximamente» sigue en silueta.
+- **OK al arte** (2026-12-08): Corona de Reyes, abrigo de Papá Noel, las 6 bufandas (la de Argentina sin sol vale, y la catalana también) y la galleta.
+- **Familia de premios del Italiano** (2026-12-08, `para-ficha`): bufanda de Italia (premio del idioma, no se vende), sombrero de gondolero (gorro del italiano, como el bicornio en Francés), camiseta de gondolero a rayas blancas y azul marino (con el sombrero, conjunto «Gondolero») y bandera italiana. Reparto y detalles: ficha `D-20261208-premios-italiano`, pendiente de Gabriel.
 - **Escarapelas de países** como premio (2026-12-03); a Gabriel le gustan las **familias de premios por idioma** (sin diseñar: backlog B5/B6).
 - **Ropa de Atlas** (ficha `D-20261203-ropa`, **aprobada el 2026-12-04**; siguiente paso: desarrollo en `staging`): la ropa se suelta **por fases: primero solo en el armario, después con fotos** (2026-12-03). El 2026-12-04 Gabriel decide: **ranuras** (gorro + gafas + bufanda + cuerpo a la vez); **videos sin ropa por ahora** (videos con ropa más adelante, backlog B14); aprobados los **6 sets** (Navidad, Playa, Estrella del rock, Biblioteca, Invierno, Espacio) y las **4 prendas nuevas** (guitarra, libro, orejeras, mochila de cohete); **el set de Navidad va primero**, para estas fiestas (antes que las gafas); el «patito de playa» es un **flotador de patito en la cintura**. La ropa se diseña junto con todos los premios existentes y **«no mata la economía del juego»**. **Bufanda navideña aprobada** por Gabriel el 2026-12-05 («queda linda»; las puntas por los hombros le valen).
 
@@ -157,3 +163,9 @@ Una línea por decisión nueva: `- AAAA-MM-DD: decisión (dónde se aplica)`.
 - 2026-12-06: sí a la fase 2 de Navidad (bufanda y abrigo en las 11 poses restantes).
 - 2026-12-06: carta, Numbers to 1000 y Times tables pasan a `main` (Gabriel: «sí, todo a prod») (§7).
 - 2026-12-06: **gorra y casco de astronauta descartados** (Gabriel: «quitemos gorro y casco de astronauta»): quedan 5 gorros de etapa (§9).
+- 2026-12-08: OK al arte de la Corona de Reyes, el abrigo de Papá Noel, las 6 bufandas (Argentina sin sol vale; «lo mismo con la catalana») y la galleta; pedidos `aprobado` (§9).
+- 2026-12-08: pregunta 9 OK (sí a las cuatro decisiones de desarrollo de los premios por etapa) y «pásalo a main»: D-20261205-premios-etapa publicada (§9).
+- 2026-12-08: el armario muestra en color la ropa que no tiene y los premios por ganar (opción A, «pasa a prod»); sustituye la silueta gris de D-20261203-ropa (§9).
+- 2026-12-08: «dale mi okay al especialista»: Prefixes pasa a `main` con el `lista-para-main` del especialista (§7).
+- 2026-12-08: Italiano: «si es que Felipe llegue a nivel X de francés, ponelo igual y lo dejamos con candado»: se programa ya y se abre al terminar el nivel 4 de Francés (§7; nota C-20261208-03, ficha D-20261208-italiano).
+- 2026-12-08: familia de premios del Italiano a ficha: bufanda de Italia, sombrero de gondolero, camiseta de gondolero y bandera italiana (§9; ficha D-20261208-premios-italiano, pregunta 10).
