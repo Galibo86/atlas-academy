@@ -3,7 +3,7 @@ id: D-20261205-premios-etapa
 titulo: Premios por etapa: que cada etapa y cada final den algo (gorros, bufandas de países, chisteras de color, bolsa de galletas)
 idioma: todos (premio)
 origen: encargo de Gabriel (chat, 2026-12-05 19:41: «pasa»)
-estado: en-staging
+estado: publicada
 ---
 
 ## Objetivo
@@ -109,3 +109,4 @@ Ninguno nuevo.
 - 2026-12-06 Gabriel (chat): «no había bufandas rojas o azules» → correcto: solo eran una línea del código, sin dibujo, y Feli nunca las vio. Se quita esa decisión: no hay nada que confirmar. Chistera = sombrero de copa (el gorro `tophat`).
 - 2026-12-07 designer: **gorra y casco de astronauta, descartados por Gabriel** (2026-12-06, «quitemos gorro y casco de astronauta»; pedidos `P-20261203-02` y `-04` en `descartado`). El punto 1 queda en **5 gorros de etapa** (fiesta → chef → pirata → vikingo → chistera); lo demás de la ficha no cambia: al acabarse los 5, finales con chistera de color y etapas con bolsa, que es justo para lo que está pensado. **Para desarrollo:** quitar `astro` y `cap` de `ORDER` en `js/hats.js` (hoy están al final como `later`) y que no salgan en el armario ni en «Próximamente»; comprobar que con los 5 gorros ganados las finales ya dan chistera de color. Las 3 decisiones de desarrollo de arriba (Repaso en catalán = terminar una Practica de Números en catalán; bolsa como línea en la pantalla de etapa; chisteras ocultas hasta ganarlas) son de premios: van a Gabriel en el tablero (pregunta 9).
 - 2026-12-07 dev: **retoque en `staging`** (commit e7cc6a7): fuera `astro` y `cap` de `js/hats.js` (ya no salen en el armario ni en «Próximamente»; el armario dice «de 5 gorros»). Comprobado con Playwright: con los 5 gorros ganados, la final da la chistera roja; un perfil que tenía casco y gorra aparcados entra sin errores y no pierde nada. Consecuencia en los conjuntos de ropa: Playa queda en 3 piezas (gafas de sol, flotador, sombrilla) y Espacio solo con la mochila cohete; ninguno se ve aún (faltan sus dibujos). Va a Gabriel como punto 4 de la pregunta 9.
+- 2026-12-08 Gabriel (chat): pregunta 9 OK (sí a las cuatro decisiones) y «pásalo a main». Publicada en `main` por Claude (cherry-pick de bf9d5db y e7cc6a7).
