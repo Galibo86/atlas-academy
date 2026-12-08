@@ -259,7 +259,8 @@
     [146, 258, 384, 415, 529, 671, 793, 940, 862, 1000]
   ];
   const nWord = (n) => (n === 1000 ? 'one thousand' : inWords(n));
-  // Atlas's tips for the typical mistakes (table of the note, word for word)
+  // Atlas's tips for the typical mistakes (table of the note). The examples use the number Feli is writing,
+  // not the table's (specialist, 2026-12-08): writing 40 as fourteen → «… forty = 40.»
   const NTIP = {
     four: 'Four has a u, but forty does not: f-o-r-t-y.',
     five: 'Five changes to fif-: fifty, fifteen.',
@@ -271,18 +272,41 @@
   };
   const TY_TEEN = [['twenty', 'twelve'], ['thirty', 'thirteen'], ['forty', 'fourteen'], ['fifty', 'fifteen'], ['sixty', 'sixteen'], ['seventy', 'seventeen'], ['eighty', 'eighteen'], ['ninety', 'nineteen']];
   const hasW = (s, w) => new RegExp(`(^|[ -])${w}($|[ -])`).test(s);
+  const N_OF = {};                             // words → number, for the examples in the tips
+  N1000.forEach((row) => row.forEach((n) => { N_OF[nWord(n)] = n; }));
+  function n1000TipText(key, answer) {         // the tip with the number on the screen as its example
+    const n = N_OF[answer];
+    if (n === undefined) return NTIP[key];
+    const r = n % 100, part = r ? inWords(r) : '';
+    if (key === 'teen') {
+      if (r >= 13 && r <= 19) return `-teen is 13 to 19: ${part} = ${r}. -ty is the tens.`;
+      if (r >= 20) return `-teen is 13 to 19. -ty is the tens: ${part} = ${r}.`;
+    }
+    if (key === 'hyphen' && /-/.test(part)) return `Tens and ones are joined with a hyphen: ${part}.`;
+    if (key === 'hundreds') {
+      if (n === 1000) return 'Thousand stays the same: one thousand.';
+      const h = answer.match(/^[a-z]+ hundred/);
+      if (h) return `Hundred stays the same: ${h[0]}.`;
+    }
+    if (key === 'and' && /hundred and/.test(answer)) return `In British English we say and after hundred: ${answer}.`;
+    return NTIP[key];
+  }
   function n1000Tip(typed, answer) {          // which typical mistake is in what Feli wrote (null = none of the table)
+    const k = n1000TipKey(typed, answer);
+    return k ? n1000TipText(k, answer) : null;
+  }
+  function n1000TipKey(typed, answer) {
     const s = String(typed).toLowerCase().replace(/\s+/g, ' ').trim();
-    if (/fourty/.test(s)) return NTIP.four;
-    if (/fivety|fivteen|fiveteen/.test(s)) return NTIP.five;
-    if (/eigth|eightt/.test(s)) return NTIP.eight;
-    if (TY_TEEN.some(([ty, teen]) => (hasW(answer, ty) && hasW(s, teen)) || (hasW(answer, teen) && hasW(s, ty)))) return NTIP.teen;
-    if (/hundreds|thousands/.test(s)) return NTIP.hundreds;
-    if (/hundred and/.test(answer) && /hundred(?! and)/.test(s) && /hundred ./.test(s)) return NTIP.and;
-    if (/[a-z]-[a-z]/.test(answer) && answer.replace(/-/g, ' ') === s.replace(/-/g, ' ') && s !== answer) return NTIP.hyphen;
-    if (TY_TEEN.some(([ty]) => answer.includes(ty + '-') && s.includes(ty + ' '))) return NTIP.hyphen;
+    if (/fourty/.test(s)) return 'four';
+    if (/fivety|fivteen|fiveteen/.test(s)) return 'five';
+    if (/eigth|eightt/.test(s)) return 'eight';
+    if (TY_TEEN.some(([ty, teen]) => (hasW(answer, ty) && hasW(s, teen)) || (hasW(answer, teen) && hasW(s, ty)))) return 'teen';
+    if (/hundreds|thousands/.test(s)) return 'hundreds';
+    if (/hundred and/.test(answer) && /hundred(?! and)/.test(s) && /hundred ./.test(s)) return 'and';
+    if (/[a-z]-[a-z]/.test(answer) && answer.replace(/-/g, ' ') === s.replace(/-/g, ' ') && s !== answer) return 'hyphen';
+    if (TY_TEEN.some(([ty]) => answer.includes(ty + '-') && s.includes(ty + ' '))) return 'hyphen';
     const hy = answer.indexOf('-');            // «Write with help»: something else in the hyphen box
-    if (hy > 0 && s.length === answer.length && s[hy] !== '-') return NTIP.hyphen;
+    if (hy > 0 && s.length === answer.length && s[hy] !== '-') return 'hyphen';
     return null;
   }
   // The wrong options of «Choose»: only the typical mistakes of the table, never made up
