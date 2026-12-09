@@ -588,7 +588,7 @@
     const extra = G.ex && G.ex.kind === 'free' ? ['-', '⌫'] : G.ex && G.ex.typeHyphen ? ['-'] : [];   // numbers to 1000: Feli types the hyphen (and the spaces)
     const rows = qw.map((r, i) => (i === qw.length - 1 ? r.concat(extra) : r));
     kb.innerHTML = (G.ex && G.ex.digits ? row('1234567890'.split('')) : '') + rows.map((r) => row(r)).join('') + (acc.length ? row(acc, true) : '')
-      + (G.ex && G.ex.kind === 'free' ? '<div class="krow"><button class="key space" data-ch=" " aria-label="Space">space</button></div>' : '');
+      + (G.ex && G.ex.kind === 'free' ? `<div class="krow"><button class="key space" data-ch=" " aria-label="Space">${({ ca: 'espai', es: 'espacio', fr: 'espace', it: 'spazio' })[G.lang] || 'space'}</button></div>` : '');
     kb.querySelectorAll('.key[data-ch="⌫"]').forEach((k) => { k.classList.add('del'); k.setAttribute('aria-label', 'Delete'); });
     kb.querySelectorAll('.key[data-ch="-"]').forEach((k) => { k.classList.add('hyph'); k.setAttribute('aria-label', 'Hyphen'); });
     kb.querySelectorAll('.key').forEach((k) => k.addEventListener('pointerdown', (e) => startDrag(e, { ch: k.dataset.ch, from: 'key' })));
@@ -1344,7 +1344,7 @@
   function tCheckFree() {                                         // the whole line: the right start stays, the rest goes red and is rubbed out
     const s = G.typed.join('').toLowerCase().replace(/\s+/g, ' ').trim(), want = G.ex.answer;
     G.typed = Array.from(s);
-    if (s === want) return tComplete();
+    if (s === want || (G.ex.alts && G.ex.alts.includes(s))) return tComplete();   // alts: other right forms (Catalan vint-i-un)
     let k = 0; while (k < s.length && s[k] === want[k]) k++;
     const tip = tipFor(G.ex, s) || G.ex.hint; G.hint = tip ? { say: tip, warn: true } : null;
     G.bad = Array.from({ length: s.length - k }, (_, i) => k + i); const out = tLoseBone(); render();
