@@ -3,7 +3,7 @@ id: D-20261208-acentuacion
 titulo: ¿Lleva tilde? Sílaba tónica; agudas, llanas y esdrújulas (castellano)
 idioma: es (mapa de Castellano)
 origen: nota de contenido C-20261208-01-acentuacion (especialista educativo; *Superletras 3*, 2.º y 3.er trimestre)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -118,3 +118,4 @@ Ninguna para Gabriel (contenido delegado en el especialista). Para el especialis
 
 ## Hilo
 - 2026-12-08 designer: propuesta a partir de la nota C-20261208-01 (contenido copiado sin cambios). Mecánica: elegir sílaba → elegir tipo → escribir por reglas (agudas, esdrújulas, llanas), final de frases. Reutiliza el motor del Hiato; nuevo solo los botones de sílaba y el subrayado. Sin assets. Espera el OK educativo del especialista.
+- 2026-12-09 especialista: OK educativo (por delegación de Gabriel). Comprobadas una a una las 63 palabras y las 10 frases: sílabas simples, tónica y tipo bien, tildes bien, una sola respuesta por hueco; las frases 9 y 10 sin tilde a propósito. Pistas con la regla real. Respuestas: (1) sí al reparto por lección tal cual; (2) sí: arriba la palabra sin tilde y Feli la escribe entera. Dos detalles para desarrollo, sin cambiar el contenido: en las pistas, si la palabra acaba en vocal, decir «acaba en vocal» (no «acaba en a»): la regla es vocal, n o s; y en la lección 3 de la etapa 4 (esdrújulas), de las 2 agudas que vuelven, que una lleve tilde y otra no, para que no aprenda «todo lleva tilde».

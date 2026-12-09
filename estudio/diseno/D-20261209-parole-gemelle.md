@@ -3,7 +3,7 @@ id: D-20261209-parole-gemelle
 titulo: Italiano, nivel 5 «Parole gemelle»: terminaciones del castellano que cambian de forma fija en italiano
 idioma: it
 origen: nota de contenido C-20261209-01-italiano-parole-gemelle (especialista educativo) · pedido de Gabriel del 2026-12-09
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -20,10 +20,10 @@ Copiado tal cual de [C-20261209-01-italiano-parole-gemelle](../curriculo/conteni
 canción → canzione · estación → stazione · lección → lezione · atención → attenzione · colección → collezione · emoción → emozione · nación → nazione · asociación → associazione
 
 **Etapa 2 · -dad / -tad → -tà** (8)
-ciudad → città · verdad → verità · edad → età · universidad → università · felicidad → felicità · curiosidad → curiosità · velocidad → velocità · libertad → libertà
+bondad → bontà · unidad → unità · edad → età · universidad → università · felicidad → felicità · curiosidad → curiosità · velocidad → velocità · libertad → libertà
 
 **Etapa 3 · -ble → -bile** (7)
-posible → possibile · imposible → impossibile · terrible → terribile · increíble → incredibile · horrible → orribile · visible → visibile · amable → amabile
+posible → possibile · imposible → impossibile · terrible → terribile · invisible → invisibile · horrible → orribile · visible → visibile · amable → amabile
 
 **Etapa 4 · ct / pt → tt** (8)
 doctor → dottore · actor → attore · tractor → trattore · insecto → insetto · perfecto → perfetto · directo → diretto · octubre → ottobre · septiembre → settembre
@@ -34,7 +34,8 @@ información → informazione · solución → soluzione · situación → situa
 ### Lo que NO se enseña (de la nota)
 - Palabras que **no** siguen la regla (*seguridad → sicurezza*, *flor → fiore*, *ejemplo → esempio*): nunca aparecen en este nivel, para que la regla sea fiable.
 - Falsos amigos (*burro* = mantequilla, *salire* = subir): van en otro nivel.
-- Plurales (*canzoni*, *città* no cambia): más adelante.
+- Plurales (*canzoni*, *bontà* no cambia): más adelante.
+- *ciudad → città*, *verdad → verità*, *increíble → incredibile*: la raíz cambia además de la terminación; quitadas del nivel por el especialista (2026-12-09).
 
 ## Mecánica y progresión
 
@@ -45,9 +46,9 @@ información → informazione · solución → soluzione · situación → situa
 - Teclado de italiano con **à** (ya previsto en la ficha D-20261208-italiano).
 
 ### Lo nuevo (2 cosas, las dos de la nota)
-1. **La pista es la palabra en castellano con la parte que cambia resaltada en color** (*canc**ión***, *ciu**dad***, *posi**ble***, *do**ct**or*, *se**pt**iembre*). Solo castellano: aquí la gracia es ver el puente desde la palabra que ya sabe, así que no hay inglés debajo. En la final, las palabras con dos reglas llevan las dos partes resaltadas (*ele**ct**rici**dad***, *a**ct**ivi**dad***, *produ**ct**o*).
+1. **La pista es la palabra en castellano con la parte que cambia resaltada en color** (*canc**ión***, *bon**dad***, *posi**ble***, *do**ct**or*, *se**pt**iembre*). Solo castellano: aquí la gracia es ver el puente desde la palabra que ya sabe, así que no hay inglés debajo. En la final, las palabras con dos reglas llevan las dos partes resaltadas (*ele**ct**rici**dad***, *a**ct**ivi**dad***); *produ**ct**o* lleva solo una.
 2. **Lección 1 de cada etapa: la parte italiana que da la regla ya está escrita en las casillas** (en gris, no se puede borrar) y Feli escribe el resto. Es el mismo mecanismo que ya usa Francés para dejar puestos los espacios y los signos `?`, ampliado a letras.
-   - Etapas 1–3 (terminación): *can* + **zione** · *cit* + **tà** · *possi* + **bile**. Feli escribe la raíz, y ahí ya se encuentra las dobles (*atten*-, *colle*-, *asso*-, *possi*-) y la *h* que se cae (*orri*-).
+   - Etapas 1–3 (terminación): *can* + **zione** · *bon* + **tà** · *possi* + **bile**. Feli escribe la raíz, y ahí ya se encuentra las dobles (*atten*-, *colle*-, *asso*-, *possi*-) y la *h* que se cae (*orri*-).
    - Etapa 4 (la regla va en medio, no al final): quedan puestas las casillas **tt** y Feli escribe lo de antes y lo de después (*do* **tt** *ore*). *(Decisión del designer, porque la nota habla de terminación y aquí la regla no está al final; especialista, ver pregunta 1.)*
 
 ### Progresión por etapa
@@ -70,7 +71,7 @@ La nota lo coloca como **nivel 5** (mapa del especialista: 3 «La mia famiglia e
 | letras en rojo | «Quasi! Correggi le lettere rosse.» | ficha del italiano |
 | nombre del nivel | «Parole gemelle» | nota |
 | lecciones | Con aiuto · Scrivi · A memoria | designer |
-| descripción de lecciones | «Scrivi la parola in italiano: la parte nuova c'è già» · «Scrivi la parola in italiano» · «Scrivi a memoria, insieme alle tappe di prima» | designer (las dos últimas, como en la ficha del italiano) |
+| descripción de lecciones | «Scrivi la parola in italiano: la parte nuova c'è già» · «Scrivi la parola in italiano» · «Scrivi a memoria, insieme alle parole di prima» | designer (las dos últimas, como en la ficha del italiano) |
 | títulos de etapa | «-ción → -zione» · «-dad → -tà» · «-ble → -bile» · «ct → tt» | nota |
 | final | «Detective di parole» · «10 parole nuove. Atlas ha 5 ossi per tutta la sfida.» | designer (de «Detective de palabras» de la nota) |
 | inicio de la final | «Parole nuove! Usa le regole, Feli.» | designer |
@@ -82,13 +83,17 @@ La nota lo coloca como **nivel 5** (mapa del especialista: 3 «La mia famiglia e
 | Error | Pista |
 |---|---|
 | *canzzione*, *lezzione* | «-ción se escribe -zione, con una sola z.» |
-| *atenzione*, *colezione*, *asociazione* | «Esta palabra dobla una letra en italiano: attenzione, collezione, associazione.» |
+| *atenzione*, *asociazione* | «Esta palabra dobla una letra en italiano: attenzione, associazione.» |
+| *colezione* | «Collezione lleva ll, como colección.» |
+| *leczione*, *colleczione*, *proteczione* | «-cción se convierte en -zione: la c de antes desaparece. lección → lezione.» |
 | *cancione*, *canzion* | «En italiano, -ción se convierte en -zione.» |
-| *cittá*, *cita*, *citta* | «-dad se convierte en -tà, con el acento hacia abajo: città.» |
+| *bontá*, *bonta*, *bontad* | «-dad se convierte en -tà, con el acento hacia abajo: bontà.» |
 | *posible*, *terrible* (igual que en castellano) | «-ble se convierte en -bile: terribile.» |
 | *posibile* (una s) | «Possibile lleva doble s. Algunas palabras doblan una letra en italiano: possibile, associazione.» |
 | *horribile* | «En italiano no se escribe la h del principio: orribile.» |
 | *doctore*, *dotore* | «ct se convierte en tt: doctor → dottore.» |
+| *dottor*, *attor*, *trattor* | «En italiano la palabra acaba en vocal: -or se convierte en -ore. dottore.» |
+| *ottubre* | «Octubre → ottobre: ct se convierte en tt, y la u se cambia por o.» |
 | *settiembre* | «Septiembre → settembre: pt se convierte en tt, y la ie se queda en e.» |
 
 Desarrollo: en cada pista, la palabra de ejemplo es la de la pantalla cuando el error es de ese tipo (como en Numbers to 1000). Cualquier otro error: la pista general (letras en rojo).
@@ -115,3 +120,4 @@ Para **Gabriel** (premios, en el tablero):
 
 ## Hilo
 - 2026-12-09 designer: propuesta a partir de la nota C-20261209-01 (contenido copiado sin cambios). Motor del italiano; nuevo: pista castellana con la parte que cambia resaltada y lección 1 con la parte italiana ya escrita. Sin assets. Espera el OK educativo del especialista; premios, pregunta 11 a Gabriel.
+- 2026-12-09 especialista: OK educativo (por delegación de Gabriel). Comprobadas una a una las 41 parejas y las pistas. **Cambios de contenido hechos por mí en la nota y aquí** (la mecánica no cambia): fuera *ciudad → città*, *verdad → verità* e *increíble → incredibile*, porque la raíz cambia además de la terminación y la regla dejaría de ser fiable; entran *bondad → bontà*, *unidad → unità* e *invisible → invisibile* (siguen 8, 8, 7 y 8). Pistas nuevas: *-cción → -zione* (la c desaparece: *lección → lezione*, *protección → protezione*), *-or → -ore* (*dottore*, *attore*, *trattore*), *octubre → ottobre* (la u pasa a o) y *colezione* (lleva ll, como en castellano; no es una letra doblada). *Producto* lleva una sola regla, no dos. Respuestas: (1) sí, casillas **tt** puestas en «Con aiuto» de la etapa 4; (2) sí, detrás del nivel 2 mientras no existan el 3 y el 4, y se abre con su estrella; (3) textos bien, con un retoque: «Scrivi a memoria, insieme alle parole di prima» (no «tappe»). Premio de la final: sigue esperando a Gabriel (pregunta 11); hasta entonces, bolsas.
