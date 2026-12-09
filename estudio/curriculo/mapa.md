@@ -20,6 +20,7 @@
 | 8 | fr | «J'aime, je n'aime pas»: comida, juguetes, transporte, siempre con artículo | Unidades 2 y 3 de *CLIC CLAC 1* | (siguiente) | — |
 | 9 | en | Gramática Year 3: *a/an*, conjunciones (when, because, so), present perfect | Apéndice 2 de gramática | (siguiente) | — |
 | 10 | it | Italiano niveles 1 «Ciao!» y 2 «Numeri 0–20 e colori» | Gabriel 2026-12-08: se programa ya, **con candado** hasta terminar Francés nivel 4 | C-20261208-03-italiano | para-designer |
+| 11 | it | «Parole gemelle»: terminaciones castellano → italiano (*-ción → -zione*…) | Pedido de Gabriel (2026-12-09); nivel 5 del italiano, con candado | C-20261209-01-italiano-parole-gemelle | para-designer |
 
 ## Inglés · Maths (Year 3, currículo de Inglaterra)
 
@@ -88,11 +89,12 @@ Se programa ya y se abre al terminar el nivel 4 de Francés (Gabriel, 2026-12-08
 | 2 | Numeri 0–20 e colori | dobles consonantes, *ch/ci* |
 | 3 | La mia famiglia e gli animali | *il/la*; *mio/mia* |
 | 4 | A scuola | *un/una/uno*; *questo/questa* |
-| 5 | Cibo e gusti | *mi piace / non mi piace* |
-| 6 | Giorni, mesi e stagioni | acento final (*lunedì*) |
-| 7 | Numeri fino a 100 | *ventuno*, *ventitré* |
-| 8 | Colori e vestiti | concordancia *rosso/rossa/rossi/rosse* |
-| Lectura | Roma: la Fontana di Trevi | texto propio adaptado, modelo A2 de *italianolinguadue.it*; después del nivel 8 |
+| 5 | Parole gemelle | *-ción → -zione*, *-dad → -tà*, *-ble → -bile*, *ct → tt* (pedido de Gabriel, nota C-20261209-01) |
+| 6 | Cibo e gusti | *mi piace / non mi piace* |
+| 7 | Giorni, mesi e stagioni | acento final (*lunedì*) |
+| 8 | Numeri fino a 100 | *ventuno*, *ventitré* |
+| 9 | Colori e vestiti | concordancia *rosso/rossa/rossi/rosse* |
+| Lectura | Roma: la Fontana di Trevi | texto propio adaptado, modelo A2 de *italianolinguadue.it*; después del nivel 9 |
 
 Trampas: *ch/ci*, dobles consonantes, *gli/gn*, acento final, *h* muda de *ho/hai/ha*.
 

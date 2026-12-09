@@ -65,12 +65,13 @@ Temario y cola: [curriculo/mapa.md](curriculo/mapa.md). Desde el 2026-12-05 el c
 
 - 2026-12-09: OK educativo a [D-20261208-italiano](diseno/D-20261208-italiano.md) (niveles 1–2). Fuentes de italiano de Gabriel (cuaderno *Un tuffo nell'azzurro 1* y lectura de la Fontana di Trevi) incorporadas a la nota y al mapa: orden de los niveles 3–8 y un nivel de lectura «Roma» para más adelante.
 
+- 2026-12-09: nota nueva [C-20261209-01-italiano-parole-gemelle](curriculo/contenido/C-20261209-01-italiano-parole-gemelle.md) · «Parole gemelle»: terminaciones del castellano que cambian de forma fija en italiano (*-ción → -zione*, *-dad → -tà*, *-ble → -bile*, *ct → tt*). Pedido de Gabriel. Para el designer.
+
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5, 6, 7, 8 y 9 están cerradas: ver «Preguntas cerradas».)
 
 3. **Dibujos que te pide el artista.** Ya hechos: Corona de Reyes, bufanda navideña, bufandas de rock y biblioteca y el abrigo. **Faltan las 3 gafas** (sol, leer, estrellas). Contesta `→ Gabriel: hecho` cuando estén. *Si no contestas:* las gafas siguen esperando y el artista sigue con la Navidad fase 2.
 4. **Catalán:** la tercera hoja del 5 de diciembre no se lee. Si mandas otra foto (sin nombres), sale de ahí el primer nivel de Catalán por temas (backlog B22). *Si no contestas:* Catalán sigue con Números y, en cuanto el especialista dé su OK, «Nombres fins a 100» (ficha [D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md)).
-10. **Premios del Italiano** ([D-20261208-premios-italiano](diseno/D-20261208-premios-italiano.md)). (A) ¿Te vale el reparto: sombrero en la 1.ª etapa del nivel 1, bufanda de Italia en la final del nivel 1, banderita en la 3.ª etapa del nivel 2 y camiseta de gondolero en la final del nivel 2 (conjunto Gondolero = sombrero + camiseta), y bolsas de galletas en los demás? (B) Las ideas del especialista: ¿**antifaz de Venecia** (nivel 1, etapa 3) y **cucurucho de gelato** en la pata (nivel 2, etapa 2)? La escarapela tricolor quedaría para los niveles 3–6. (C) La «bandera italiana» como **banderita que Atlas sujeta en la pata** (ranura de la guitarra y el libro). (D) En Italiano, ¿Atlas solo con el sombrero de gondolero, como en Francés con los bicornios? Recomiendo **sí a A, C y D**; B a tu gusto (con sí hay menos bolsas). *Si no contestas:* queda como A, C y D, con bolsas donde irían el antifaz y el gelato; los pedidos siguen en `borrador` hasta tu sí y tus dibujos, y el Italiano puede programarse igual, dando bolsas hasta que lleguen.
 
 ## Fichas de diseño
 | ficha | idioma | estado | prioridad | nota |
@@ -141,6 +142,7 @@ Ver `devolver/LEEME.md`. A 8 de diciembre: nada (`devolver/` está vacío; ning�
 - 2026-12-03 [dev]: **en `staging` para probar**: en Francés Atlas lleva solo bicornios (el que tenga puesto si es bicornio; si no, el último ganado) y sin bicornio ganado va sin gorro. El armario sigue mostrando el gorro elegido de verdad. Junto con los bicornios de color, pasa a `main` cuando Gabriel dé el OK.
 
 ## Preguntas cerradas
+- 2026-12-09 **Premios del Italiano (pregunta 10)** → Gabriel (chat): «Si el designer lo recomienda así, sí». Es decir: **sí a A, C y D** (reparto propuesto; banderita en la pata; en Italiano Atlas solo con el sombrero de gondolero); **B no** (sin antifaz ni gelato: bolsas de galletas en su lugar). *Para el designer:* ficha D-20261208-premios-italiano aprobada; los pedidos P-20261208-01 y -02 pasan a `pendiente` cuando lleguen los dibujos de Gabriel.
 - 2026-12-08 **Premios por etapa, 4 decisiones de desarrollo (pregunta 9)** → Gabriel (chat): «Pregunta 9, ok», sí a las cuatro, y «pásalo a main». Ficha publicada.
 - 2026-12-08 **OK al arte** (Corona de Reyes, abrigo, 6 bufandas, galleta) → Gabriel (chat): OK; «dije okay con la de Argentina sin sol, y lo mismo con la catalana». Pedidos `aprobado`.
 - 2026-12-06 **Gorra y casco de astronauta** → Gabriel (al artista): «quitemos gorro y casco de astronauta». Pedidos `P-20261203-02` y `P-20261203-04` en `descartado`; quedan 5 gorros de etapa.
