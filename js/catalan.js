@@ -61,7 +61,7 @@
   // 20, 30, 70 and 100 have none in the table: they get their Castilian form (decisión de desarrollo, Hilo de la ficha)
   const SPELL = [['quaranta', ['cuaranta']], ['cinquanta', ['cincuanta']], ['seixanta', ['sesanta', 'xixanta', 'seixenta']],
     ['vuitanta', ['vuitenta', 'ochanta']], ['noranta', ['noventa', 'nouanta']]];
-  const CAST = { 20: ['veint'], 30: ['treinta'], 70: ['setenta'], 100: ['cien'] };
+  const CAST = { 20: ['veinte'], 30: ['treinta'], 70: ['setenta'], 100: ['cien'] };
   function wrongOf(n) {
     const w = word(n), out = new Set(), add = (x) => { if (x && x !== w) out.add(x); };
     if (TENS[n]) {
