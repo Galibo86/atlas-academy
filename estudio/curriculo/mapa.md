@@ -4,23 +4,23 @@
 > Feli: **Year 3 en EIS Barcelona** (Gabriel, 2026-12-05); 3.º de primaria en el sistema español (Cataluña, ciclo medio).
 > Versión para leer con calma: el doc «Atlas Academy · Plan de contenidos educativos de Feli (3.º)» (https://claude.ai/artifact/WKF7D4MMNAdZbYueuwy9UW).
 
-Última revisión: 2026-12-05.
+Última revisión: 2026-12-09.
 
 ## Cola de prioridades (lo siguiente que entra)
 
 | # | Idioma | Contenido | Por qué | Nota de contenido | Estado |
 |---|---|---|---|---|---|
-| 1 | en | Corregir pistas de Maths en columna (D-20261205-columnas) | «‘more’ means add» enseña un atajo falso | en el Hilo de la ficha | cambios |
-| 2 | en | Números en palabras hasta 1000 | Objetivo oficial de Year 3; la app solo llega a 20 | C-20261205-01-numbers-1000 | para-designer |
-| 3 | en | Tablas del 3, 4 y 8 (escribir resultados y problemas) | Siguiente bloque de Year 3 tras sumas y restas | C-20261205-02-times-tables | para-designer |
-| 4 | en | Spelling: prefijos (dis-, mis-, un-, re-, pre-) | Apéndice 1 de spelling, Year 3/4 | C-20261205-03-prefixes | lista-para-main (2026-12-08) |
-| 5 | es | Acentuación: sílaba tónica, agudas, llanas, esdrújulas | 2.º y 3.er trimestre de *Superletras 3*; sigue al hiato | C-20261208-01-acentuacion | para-designer |
-| 6 | es | *c/qu/z* y *g/gu/gü* | 2.º trimestre de *Superletras 3* | (siguiente) | — |
-| 7 | ca | Números hasta 100 en palabras (*vint-i-u*, *trenta-cinc*) | Continuación de Números 1–20; guiones del IEC | C-20261208-02-nombres-100-ca | para-designer |
+| 1 | en | Corregir pistas de Maths en columna (D-20261205-columnas) | «‘more’ means add» enseña un atajo falso | en el Hilo de la ficha | publicada (2026-12-06) |
+| 2 | en | Números en palabras hasta 1000 | Objetivo oficial de Year 3; la app solo llega a 20 | C-20261205-01-numbers-1000 | publicada; cambio de pistas `lista-para-main` (2026-12-09) |
+| 3 | en | Tablas del 3, 4 y 8 (escribir resultados y problemas) | Siguiente bloque de Year 3 tras sumas y restas | C-20261205-02-times-tables | publicada (2026-12-06) |
+| 4 | en | Spelling: prefijos (dis-, mis-, un-, re-, pre-) | Apéndice 1 de spelling, Year 3/4 | C-20261205-03-prefixes | publicada (2026-12-08) |
+| 5 | es | Acentuación: sílaba tónica, agudas, llanas, esdrújulas | 2.º y 3.er trimestre de *Superletras 3*; sigue al hiato | C-20261208-01-acentuacion | ficha aprobada (2026-12-09) |
+| 6 | es | *c/qu/z* y *g/gu/gü* | 2.º trimestre de *Superletras 3* | C-20261209-02-c-qu-z-g-gu | para-designer |
+| 7 | ca | Números hasta 100 en palabras (*vint-i-u*, *trenta-cinc*) | Continuación de Números 1–20; guiones del IEC | C-20261208-02-nombres-100-ca | ficha aprobada (2026-12-09) |
 | 8 | fr | «J'aime, je n'aime pas»: comida, juguetes, transporte, siempre con artículo | Unidades 2 y 3 de *CLIC CLAC 1* | (siguiente) | — |
 | 9 | en | Gramática Year 3: *a/an*, conjunciones (when, because, so), present perfect | Apéndice 2 de gramática | (siguiente) | — |
-| 10 | it | Italiano niveles 1 «Ciao!» y 2 «Numeri 0–20 e colori» | Gabriel 2026-12-08: se programa ya, **con candado** hasta terminar Francés nivel 4 | C-20261208-03-italiano | para-designer |
-| 11 | it | «Parole gemelle»: terminaciones castellano → italiano (*-ción → -zione*…) | Pedido de Gabriel (2026-12-09); nivel 5 del italiano, con candado | C-20261209-01-italiano-parole-gemelle | para-designer |
+| 10 | it | Italiano niveles 1 «Ciao!» y 2 «Numeri 0–20 e colori» | Gabriel 2026-12-08: se programa ya, **con candado** hasta terminar Francés nivel 4 | C-20261208-03-italiano | ficha aprobada (2026-12-09) |
+| 11 | it | «Parole gemelle»: terminaciones castellano → italiano (*-ción → -zione*…) | Pedido de Gabriel (2026-12-09); nivel 5 del italiano, con candado | C-20261209-01-italiano-parole-gemelle | ficha aprobada (2026-12-09), con 3 parejas cambiadas |
 
 ## Inglés · Maths (Year 3, currículo de Inglaterra)
 
@@ -28,9 +28,9 @@ Fuente: https://www.gov.uk/government/publications/national-curriculum-in-englan
 
 | Bloque | Qué debe saber en julio | Trimestre habitual | En la app |
 |---|---|---|---|
-| Valor posicional | Leer y escribir hasta 1000 en cifras y palabras; comparar, ordenar; 10/100 más o menos | 1.º | Números 1–20 (`main`) |
-| Sumas y restas | Mental con centenas/decenas/unidades; columna hasta 3 cifras; estimar y comprobar | 1.º | Columnas (`staging`) |
-| Multiplicar y dividir | Tablas del 3, 4 y 8; 2 cifras × 1 cifra; problemas | 1.º–2.º | — |
+| Valor posicional | Leer y escribir hasta 1000 en cifras y palabras; comparar, ordenar; 10/100 más o menos | 1.º | Números 1–20 y Numbers to 1000 (`main`) |
+| Sumas y restas | Mental con centenas/decenas/unidades; columna hasta 3 cifras; estimar y comprobar | 1.º | Add & subtract in columns (`main`) |
+| Multiplicar y dividir | Tablas del 3, 4 y 8; 2 cifras × 1 cifra; problemas | 1.º–2.º | Times tables: 3, 4 and 8 (`main`); falta 2 cifras × 1 cifra |
 | Fracciones | Décimos; fracción de un grupo; equivalentes; sumar/restar mismo denominador | 2.º–3.º | — |
 | Longitud y perímetro | m, cm, mm; perímetro | 2.º | — |
 | Masa y capacidad | kg/g, l/ml | 2.º | — |
@@ -44,12 +44,12 @@ Fuentes: programa de English (gov.uk) y apéndices 1 (spelling) y 2 (gramática)
 
 | Área | Qué entra | En la app |
 |---|---|---|
-| Spelling: reglas | Prefijos (dis-, mis-, in-/il-/im-/ir-, re-, sub-, inter-, super-, anti-, auto-); sufijos -ly, -ous, -ation, -tion/-sion/-ssion/-cian; /ʌ/ escrito *ou*; *y* interior (gym, myth); *ch* = /k/ (chorus) y /ʃ/ (chef); *-gue*, *-que*; *sc* (science) | — |
+| Spelling: reglas | Prefijos (dis-, mis-, in-/il-/im-/ir-, re-, sub-, inter-, super-, anti-, auto-); sufijos -ly, -ous, -ation, -tion/-sion/-ssion/-cian; /ʌ/ escrito *ou*; *y* interior (gym, myth); *ch* = /k/ (chorus) y /ʃ/ (chef); *-gue*, *-que*; *sc* (science) | Prefixes un-, dis-, mis-, re- (`main`) |
 | Spelling: lista oficial | 100 palabras de Year 3/4 (accident, address, believe, calendar, different, February, favourite, library…) | — |
 | Homófonos | accept/except, peace/piece, weather/whether, meet/meat… | — |
 | Gramática Year 3 | *a/an*; familias de palabras; prefijos para formar sustantivos; conjunciones/adverbios/preposiciones de tiempo, lugar y causa; párrafos y títulos; present perfect; comillas del estilo directo | — |
-| Lectura | Deducir sentimientos y motivos; buscar información; resumir | Carta (aprobada) |
-| Escritura | Párrafos, partes de una carta, mayúsculas y puntos | Carta (aprobada); B18, B19 |
+| Lectura | Deducir sentimientos y motivos; buscar información; resumir | A letter to the zoo (`main`) |
+| Escritura | Párrafos, partes de una carta, mayúsculas y puntos | A letter to the zoo (`main`); B18, B19 |
 | Comparativos | Del libro de ESL (*Global English 4*), no del currículo inglés | `main`; no ampliar |
 
 ## Castellano (3.º, *Superletras 3*)
@@ -58,15 +58,15 @@ Fuente: muestra de Tekman con la tabla de contenidos; Decret 175/2022 (annex 2),
 
 | Trimestre | Gramática | Ortografía | En la app |
 |---|---|---|---|
-| 1.º | Orden alfabético; sílaba y sílaba tónica; sustantivo | *bl/br*, *mp/mb*; coma y punto; *-d/-z/-y*; *r/rr*; ¿? ¡! | Hiato o diptongo (`main`) |
-| 2.º | Adjetivo; verbo (infinitivo, presente/pasado/futuro); artículo | *c/qu/z*; *ha/a*; *-aba*; *g/gu/gü*; agudas; *-ger/-gir* | — |
-| 3.º | Pronombres; concordancia; sujeto y predicado; irregulares | Llanas y esdrújulas; *ge/gi/je/ji*; *hie/hue* | — |
+| 1.º | Orden alfabético; sílaba y sílaba tónica; sustantivo | *bl/br*, *mp/mb*; coma y punto; *-d/-z/-y*; *r/rr*; ¿? ¡! | Hiato o diptongo (`main`); sílaba tónica en «¿Lleva tilde?» (ficha aprobada) |
+| 2.º | Adjetivo; verbo (infinitivo, presente/pasado/futuro); artículo | *c/qu/z*; *ha/a*; *-aba*; *g/gu/gü*; agudas; *-ger/-gir* | agudas: «¿Lleva tilde?» (ficha aprobada); *c/qu/z*, *g/gu/gü*: nota C-20261209-02 |
+| 3.º | Pronombres; concordancia; sujeto y predicado; irregulares | Llanas y esdrújulas; *ge/gi/je/ji*; *hie/hue* | llanas y esdrújulas: «¿Lleva tilde?» (ficha aprobada) |
 
 Pendiente de confirmar con el índice real: el hiato no sale en la muestra pública.
 
 ## Catalán (3.º, *Superlletres 3*)
 
-Sin índice público ni deberes legibles todavía. Mientras: números hasta 100 con guiones; *s/ss*, *c/ç*, *z*, *g/j*; apóstrofo (*l'*, *d'*). Decret 175/2022: ortografía básica, puntuación, concordancia. En la app: Números 1–20.
+Sin índice público ni deberes legibles todavía. Mientras: números hasta 100 con guiones; *s/ss*, *c/ç*, *z*, *g/j*; apóstrofo (*l'*, *d'*). Decret 175/2022: ortografía básica, puntuación, concordancia. En la app: Números 1–20; «Nombres fins a 100» (ficha D-20261208-nombres-100-ca, aprobada el 2026-12-09).
 
 ## Francés (A1, *CLIC CLAC 1*)
 
@@ -81,7 +81,7 @@ Regla para todos los niveles de francés: la palabra se escribe **con su artícu
 
 ## Italiano (opcional, A1, con candado)
 
-Se programa ya y se abre al terminar el nivel 4 de Francés (Gabriel, 2026-12-08). Niveles 1–2 en la nota C-20261208-03 (ficha D-20261208-italiano, aprobada). Orden de los siguientes, revisado con el índice del cuaderno que pasó Gabriel (*Un tuffo nell'azzurro 1*, Panozzo; curso de adultos, solo como mapa de orden):
+Se programa ya y se abre al terminar el nivel 4 de Francés (Gabriel, 2026-12-08). Niveles 1–2 en la nota C-20261208-03 (ficha D-20261208-italiano, aprobada). Nivel 5 «Parole gemelle»: ficha D-20261209-parole-gemelle, aprobada el 2026-12-09; mientras no existan el 3 y el 4, sale detrás del 2. Orden de los siguientes, revisado con el índice del cuaderno que pasó Gabriel (*Un tuffo nell'azzurro 1*, Panozzo; curso de adultos, solo como mapa de orden):
 
 | Nivel | Tema | Gramática |
 |---|---|---|
@@ -89,7 +89,7 @@ Se programa ya y se abre al terminar el nivel 4 de Francés (Gabriel, 2026-12-08
 | 2 | Numeri 0–20 e colori | dobles consonantes, *ch/ci* |
 | 3 | La mia famiglia e gli animali | *il/la*; *mio/mia* |
 | 4 | A scuola | *un/una/uno*; *questo/questa* |
-| 5 | Parole gemelle | *-ción → -zione*, *-dad → -tà*, *-ble → -bile*, *ct → tt* (pedido de Gabriel, nota C-20261209-01) |
+| 5 | Parole gemelle | *-ción → -zione*, *-dad → -tà*, *-ble → -bile*, *ct → tt* (pedido de Gabriel, nota C-20261209-01). Solo cognados en los que la raíz no cambia: fuera *città*, *verità*, *incredibile* |
 | 6 | Cibo e gusti | *mi piace / non mi piace* |
 | 7 | Giorni, mesi e stagioni | acento final (*lunedì*) |
 | 8 | Numeri fino a 100 | *ventuno*, *ventitré* |
@@ -102,3 +102,6 @@ Trampas: *ch/ci*, dobles consonantes, *gli/gn*, acento final, *h* muda de *ho/ha
 
 - Parte española: de 3.º a 4.º se pasa automáticamente (LOMLOE); solo se repite al final de ciclo. En 4.º hay evaluación de diagnóstico.
 - Parte británica: sin examen oficial en Year 3; cuenta llegar a julio con los objetivos del año.
+
+## Revisiones
+- 2026-12-09: cola y columna «En la app» al día (estaban del 2026-12-05). Producción revisada en la ronda: sin cambios nuevos; el único pendiente era el de las pistas de Numbers to 1000, ya en `lista-para-main`.

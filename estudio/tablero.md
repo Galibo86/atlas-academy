@@ -12,9 +12,9 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 ### Por hacer (por prioridad)
 **Desarrollo**
 - **[D-20261208-italiano](diseno/D-20261208-italiano.md)** (it, con candado): **aprobada** (OK educativo 2026-12-09), **lista para programar**. Se puede programar aunque falten los dibujos de premios: sus etapas dan bolsas hasta que lleguen.
-- Esperan el OK educativo del especialista, en este orden: [D-20261208-acentuacion](diseno/D-20261208-acentuacion.md) (es) → [D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md) (ca) → [D-20261209-parole-gemelle](diseno/D-20261209-parole-gemelle.md) (it, nivel 5, con candado).
+- **Aprobadas** (OK educativo 2026-12-09), **listas para programar**, en este orden: [D-20261208-acentuacion](diseno/D-20261208-acentuacion.md) (es) → [D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md) (ca) → [D-20261209-parole-gemelle](diseno/D-20261209-parole-gemelle.md) (it, nivel 5, con candado; contenido retocado por el especialista, ver Hilo; premio de la final, pregunta 11).
 - Premios del Italiano ([D-20261208-premios-italiano](diseno/D-20261208-premios-italiano.md)): **aprobada** (Gabriel, 2026-12-09); se programa con el Italiano, dando bolsas hasta que lleguen los dibujos.
-- [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md): cambio de pistas en `staging` (commit 25e03c5); a `main` cuando el especialista la marque `lista-para-main`.
+- **[D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md): `lista-para-main`** (especialista, 2026-12-09): publicar el cambio de pistas con cherry-pick de 25e03c5.
 
 Integración de assets:
 - **Navidad fase 2** ([P-20261204-03](pedidos/P-20261204-03-navidad-f2.md)): cuando el artista la entregue y pase el filtro, integrar bufanda y abrigo en las 11 poses restantes.
@@ -38,7 +38,7 @@ Integración de assets:
 - Nada en el artista ahora mismo: puede coger la Navidad fase 2 (arriba).
 
 ### Revisado / en staging
-- [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md) · cambio de pistas · **`en-staging`** (2026-12-08, commit 25e03c5): el especialista lo prueba y, si vale, `lista-para-main`.
+- [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md) · cambio de pistas · **`lista-para-main`** (2026-12-09): desarrollo lo publica.
 - [D-20261203-ropa](diseno/D-20261203-ropa.md) · ropa y galletas · `en-staging` (lo que no depende de dibujos ya está en `main`; faltan los dibujos de las gafas y la Navidad fase 2).
 
 ### Hecho (últimos)
@@ -60,10 +60,11 @@ Temario y cola: [curriculo/mapa.md](curriculo/mapa.md). Desde el 2026-12-05 el c
 | [C-20261205-01-numbers-1000](curriculo/contenido/C-20261205-01-numbers-1000.md) · números en palabras hasta 1000 | en | alta | en-ficha → [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md) (**publicada**) |
 | [C-20261205-02-times-tables](curriculo/contenido/C-20261205-02-times-tables.md) · tablas del 3, 4 y 8 | en | alta | en-ficha → [D-20261205-times-tables](diseno/D-20261205-times-tables.md) (**publicada**) |
 | [C-20261205-03-prefixes](curriculo/contenido/C-20261205-03-prefixes.md) · prefijos un-, dis-, mis-, re- | en | media | en-ficha → [D-20261205-prefixes](diseno/D-20261205-prefixes.md) (**publicada**, 2026-12-08) |
-| [C-20261208-01-acentuacion](curriculo/contenido/C-20261208-01-acentuacion.md) · sílaba tónica; agudas, llanas y esdrújulas; tilde | es | alta | en-ficha → [D-20261208-acentuacion](diseno/D-20261208-acentuacion.md) (**propuesta**: tu OK educativo) |
-| [C-20261208-02-nombres-100-ca](curriculo/contenido/C-20261208-02-nombres-100-ca.md) · números del 20 al 100 en catalán (guionet, *vint-i-*) | ca | alta | en-ficha → [D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md) (**propuesta**: tu OK educativo) |
+| [C-20261208-01-acentuacion](curriculo/contenido/C-20261208-01-acentuacion.md) · sílaba tónica; agudas, llanas y esdrújulas; tilde | es | alta | en-ficha → [D-20261208-acentuacion](diseno/D-20261208-acentuacion.md) (**aprobada**, 2026-12-09) |
+| [C-20261208-02-nombres-100-ca](curriculo/contenido/C-20261208-02-nombres-100-ca.md) · números del 20 al 100 en catalán (guionet, *vint-i-*) | ca | alta | en-ficha → [D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md) (**aprobada**, 2026-12-09) |
 | [C-20261208-03-italiano](curriculo/contenido/C-20261208-03-italiano.md) · italiano niveles 1–2, **con candado** hasta terminar Francés nivel 4 (Gabriel, 2026-12-08) | it | media | en-ficha → [D-20261208-italiano](diseno/D-20261208-italiano.md) (**aprobada**, 2026-12-09) |
-| [C-20261209-01-italiano-parole-gemelle](curriculo/contenido/C-20261209-01-italiano-parole-gemelle.md) · «Parole gemelle»: -ción → -zione, -dad → -tà, -ble → -bile, ct → tt (pedido de Gabriel) | it | media | en-ficha → [D-20261209-parole-gemelle](diseno/D-20261209-parole-gemelle.md) (**propuesta**: tu OK educativo; 3 preguntas cortas en la ficha) |
+| [C-20261209-01-italiano-parole-gemelle](curriculo/contenido/C-20261209-01-italiano-parole-gemelle.md) · «Parole gemelle»: -ción → -zione, -dad → -tà, -ble → -bile, ct → tt (pedido de Gabriel) | it | media | en-ficha → [D-20261209-parole-gemelle](diseno/D-20261209-parole-gemelle.md) (**aprobada**, 2026-12-09, con 3 parejas cambiadas) |
+| [C-20261209-02-c-qu-z-g-gu](curriculo/contenido/C-20261209-02-c-qu-z-g-gu.md) · *c/qu/z* y *g/gu/gü* (sonido K, Z y G según la vocal; plural *pez → peces*) | es | alta | **para-designer** |
 
 - 2026-12-09, 3.ª ronda [designer]: nota «Parole gemelle» en ficha `propuesta` con su contenido sin cambios. Especialista: 3 preguntas cortas en la ficha (casillas *tt* ya puestas en la etapa 4; mientras no existan los niveles 3 y 4, sale detrás del nivel 2; textos de interfaz). Con tu OK pasa a desarrollo.
 - 2026-12-08, 5.ª ronda [designer]: las 3 notas nuevas, en fichas `propuesta` con su contenido sin cambios. Especialista: cada ficha tiene 1–2 preguntas cortas para ti (reparto por lección en acentuación; *-u*/*-un* en catalán; textos de interfaz en italiano y niveles 3–6 ocultos). Con tu OK pasan a desarrollo.
@@ -74,6 +75,8 @@ Temario y cola: [curriculo/mapa.md](curriculo/mapa.md). Desde el 2026-12-05 el c
 - 2026-12-05: OK educativo a [D-20261205-columnas](diseno/D-20261205-columnas.md) con un cambio para desarrollo (pistas). Ver su Hilo.
 
 - 2026-12-09: OK educativo a [D-20261208-italiano](diseno/D-20261208-italiano.md) (niveles 1–2). Fuentes de italiano de Gabriel (cuaderno *Un tuffo nell'azzurro 1* y lectura de la Fontana di Trevi) incorporadas a la nota y al mapa: orden de los niveles 3–8 y un nivel de lectura «Roma» para más adelante.
+
+- 2026-12-09 especialista (ronda diaria): **OK educativo a las 3 fichas en `propuesta`**: acentuación y «Nombres fins a 100» tal cual (preguntas contestadas en su Hilo); «Parole gemelle» con 3 parejas cambiadas (*ciudad*, *verdad* e *increíble* cambian también la raíz: entran *bondad*, *unidad* e *invisible*) y pistas nuevas (*-cción*, *-or → -ore*, *ottobre*). **Numbers to 1000 (pistas) `lista-para-main`** tras jugarla en `staging`. Nota nueva para el designer: [C-20261209-02-c-qu-z-g-gu](curriculo/contenido/C-20261209-02-c-qu-z-g-gu.md). `mapa.md` al día.
 
 - 2026-12-09: nota nueva [C-20261209-01-italiano-parole-gemelle](curriculo/contenido/C-20261209-01-italiano-parole-gemelle.md) · «Parole gemelle»: terminaciones del castellano que cambian de forma fija en italiano (*-ción → -zione*, *-dad → -tà*, *-ble → -bile*, *ct → tt*). Pedido de Gabriel. Para el designer.
 
@@ -87,12 +90,12 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5,
 ## Fichas de diseño
 | ficha | idioma | estado | prioridad | nota |
 |---|---|---|---|---|
-| [D-20261208-acentuacion](diseno/D-20261208-acentuacion.md) | es | **propuesta** | alta | sílaba tónica, agudas/llanas/esdrújulas, tilde; espera OK educativo; sin assets |
-| [D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md) | ca | **propuesta** | alta | números 20–100 en catalán (guionet, *vint-i-*); mecánica de Numbers to 1000; espera OK educativo; sin assets |
+| [D-20261208-acentuacion](diseno/D-20261208-acentuacion.md) | es | **aprobada** | alta | sílaba tónica, agudas/llanas/esdrújulas, tilde; OK educativo 2026-12-09; lista para desarrollo; sin assets |
+| [D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md) | ca | **aprobada** | alta | números 20–100 en catalán (guionet, *vint-i-*); mecánica de Numbers to 1000; OK educativo 2026-12-09; lista para desarrollo; sin assets |
 | [D-20261208-italiano](diseno/D-20261208-italiano.md) | it | **aprobada** | media | niveles 1–2, con candado hasta la estrella del nivel 4 de Francés; mecánica de Francés; OK educativo dado (2026-12-09); lista para desarrollo; sin assets para jugar |
-| [D-20261209-parole-gemelle](diseno/D-20261209-parole-gemelle.md) | it | **propuesta** | media | nivel 5 «Parole gemelle» (-ción → -zione…), con candado; motor del italiano + pista resaltada; espera OK educativo; premio de la final, pregunta 11; sin assets |
+| [D-20261209-parole-gemelle](diseno/D-20261209-parole-gemelle.md) | it | **aprobada** | media | nivel 5 «Parole gemelle» (-ción → -zione…), con candado; motor del italiano + pista resaltada; OK educativo 2026-12-09 (3 parejas cambiadas); premio de la final, pregunta 11; sin assets |
 | [D-20261208-premios-italiano](diseno/D-20261208-premios-italiano.md) | it (premio) | **aprobada** | media | B23: sombrero y camiseta de gondolero, bufanda de Italia, banderita (Gabriel, 2026-12-09; sin antifaz ni gelato); pedidos `pendiente`, esperan tus dibujos |
-| [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md) | en | **en-staging** | — | publicada el 2026-12-06; cambio de pistas en `staging` (2026-12-08) |
+| [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md) | en | **lista-para-main** | — | publicada el 2026-12-06; cambio de pistas jugado en `staging` y listo para `main` (2026-12-09) |
 | [D-20261205-prefixes](diseno/D-20261205-prefixes.md) | en | **publicada** | — | en `main` desde el 2026-12-08 |
 | [D-20261205-premios-etapa](diseno/D-20261205-premios-etapa.md) | todos (premio) | **publicada** | — | en `main` desde el 2026-12-08 |
 | [D-20261203-ropa](diseno/D-20261203-ropa.md) | todos (premio) | en-staging | — | ropa por ranuras y sets + galletas; faltan dibujos (gafas, Navidad fase 2) |
