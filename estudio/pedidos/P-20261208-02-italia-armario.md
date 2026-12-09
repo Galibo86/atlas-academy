@@ -3,7 +3,7 @@ id: P-20261208-02-italia-armario
 titulo: Italiano, fase 1 (armario): bufanda de Italia, camiseta de gondolero y banderita, dibujo suelto + capa de Atlas sentado
 para: D-20261208-premios-italiano
 prioridad: media
-estado: borrador
+estado: pendiente
 ---
 
 ## Qué necesito
@@ -13,7 +13,7 @@ Tres premios del Italiano en **fase 1** (como la Navidad y las bufandas): el dib
 - `shirt-gondolier` · **camiseta de gondolero**: rayas horizontales **blancas y azul marino**, cuello redondo, ranura cuerpo (mismo sitio que el abrigo `santacoat`). Tiene que verse bien **con la bufanda encima** y con el sombrero de gondolero.
 - `flag-italy` · **banderita de Italia** que Atlas sujeta con una pata delantera (ranura pata, como la guitarra y el libro): palito y bandera verde-blanca-roja, pequeña, sin tapar la cara.
 
-**Bloqueado hasta** que Gabriel apruebe la ficha (pregunta 10) y deje sus dibujos en `AI-Studio/referencias/ejemplos/`.
+**Bloqueado hasta** que Gabriel deje sus dibujos (la ficha ya está aprobada, 2026-12-09) en `AI-Studio/referencias/ejemplos/`.
 
 ## Archivos
 | ruta exacta | tipo | tamaño | fondo | notas |
@@ -44,3 +44,4 @@ Se puede entregar por partes (por ejemplo, la bufanda primero, que usa un molde 
 
 ## Hilo
 - 2026-12-08 designer: pedido creado en `borrador` para la ficha D-20261208-premios-italiano (B23, Gabriel 2026-12-08). Pasa a `pendiente` cuando Gabriel apruebe la ficha y haya dibujos suyos. El antifaz de Venecia y el gelato se piden aparte si dice sí.
+- 2026-12-09 designer: Gabriel aprobó la ficha (pregunta 10). Pasa a `pendiente`, pero **no se puede empezar sin los dibujos de Gabriel** (bufanda de Italia, camiseta de gondolero, banderita). Antifaz y gelato: **no** (Gabriel), no se piden.

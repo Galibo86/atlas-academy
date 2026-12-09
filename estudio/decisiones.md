@@ -5,7 +5,7 @@
 > Cuando Gabriel decida algo nuevo, el designer lo añade aquí con fecha (sección «Registro», al final) y lo coloca en su apartado.
 > Si el código y este archivo no coinciden, manda el código de `main` para saber **qué hay**, y este archivo para saber **qué quiere Gabriel**; la diferencia se pregunta en el tablero.
 
-Última revisión: 2026-12-08 (OK al arte de Reyes, abrigo, 6 bufandas y galleta; premios por etapa en `main`; ropa en color; Italiano con candado y su familia de premios).
+Última revisión: 2026-12-09 (premios del Italiano: sí a A, C y D, no al antifaz ni al gelato; nivel «Parole gemelle» pedido por Gabriel).
 
 ---
 
@@ -87,7 +87,7 @@
 | Times tables: 3, 4 and 8 | en (Maths, mapa de Inglés) | en `main` (2026-12-06) | Ficha D-20261205-times-tables (nota C-20261205-02). Tablas del 3, 4 y 8, divisiones y problemas; teclado de cifras |
 | Prefixes | en | en `main` (2026-12-08) | Ficha D-20261205-prefixes (nota C-20261205-03). un-, dis-, mis-, re-; publicada por desarrollo con el `lista-para-main` del especialista |
 | Catalán (temas) | ca | ninguno todavía | Solo existen los números. En ficha: «Nombres fins a 100» (D-20261208-nombres-100-ca, propuesta) |
-| Italiano | it | en ficha (D-20261208-italiano, propuesta) | Gabriel (2026-12-08): se programa ya y sale **con candado**; se abre al terminar el nivel 4 de Francés. Niveles 1 «Ciao!» y 2 «Numeri 0–20 e colori» |
+| Italiano | it | ficha D-20261208-italiano **aprobada** (OK educativo 2026-12-09), por programar | Gabriel (2026-12-08): se programa ya y sale **con candado**; se abre al terminar el nivel 4 de Francés. Niveles 1 «Ciao!» y 2 «Numeri 0–20 e colori». Gabriel (2026-12-09) pide además un nivel para «entender que palabras terminadas de una manera en español se escriben de una manera específica en italiano, así: association» (nota C-20261209-01 «Parole gemelle», ficha D-20261209-parole-gemelle, propuesta) |
 
 ## 8. Atlas, la mascota
 
@@ -110,7 +110,7 @@
 - **Premios por etapa en `main`** (2026-12-08, «pregunta 9, ok» y «pásalo a main»): sí a las cuatro decisiones de desarrollo: la bufanda de Cataluña la da también terminar una Practica de Números en catalán; la bolsa de galletas es una línea en la pantalla de fin de etapa; las chisteras de color no salen en el armario hasta ganarlas; Playa queda en 3 piezas y Espacio solo con la mochila cohete.
 - **El armario en color** (2026-12-08, opción A, «pasa a prod»): la ropa que Feli no tiene y los premios por ganar se ven **en color** (con candado los premios), no en silueta gris; «Próximamente» sigue en silueta.
 - **OK al arte** (2026-12-08): Corona de Reyes, abrigo de Papá Noel, las 6 bufandas (la de Argentina sin sol vale, y la catalana también) y la galleta.
-- **Familia de premios del Italiano** (2026-12-08, `para-ficha`): bufanda de Italia (premio del idioma, no se vende), sombrero de gondolero (gorro del italiano, como el bicornio en Francés), camiseta de gondolero a rayas blancas y azul marino (con el sombrero, conjunto «Gondolero») y bandera italiana. Reparto y detalles: ficha `D-20261208-premios-italiano`, pendiente de Gabriel.
+- **Familia de premios del Italiano** (2026-12-08, `para-ficha`): bufanda de Italia (premio del idioma, no se vende), sombrero de gondolero (gorro del italiano, como el bicornio en Francés), camiseta de gondolero a rayas blancas y azul marino (con el sombrero, conjunto «Gondolero») y bandera italiana. Reparto y detalles: ficha `D-20261208-premios-italiano`, **aprobada el 2026-12-09** («Si el designer lo recomienda así, sí»): sombrero de gondolero en la 1.ª etapa del nivel 1, bufanda de Italia en la final del nivel 1, banderita de Italia en la pata en la 3.ª etapa del nivel 2, camiseta de gondolero en la final del nivel 2 (conjunto Gondolero) y bolsas en los demás momentos; en Italiano Atlas solo lleva el sombrero de gondolero, como en Francés con los bicornios; **no** al antifaz de Venecia ni al gelato.
 - **Escarapelas de países** como premio (2026-12-03); a Gabriel le gustan las **familias de premios por idioma** (sin diseñar: backlog B5/B6).
 - **Ropa de Atlas** (ficha `D-20261203-ropa`, **aprobada el 2026-12-04**; siguiente paso: desarrollo en `staging`): la ropa se suelta **por fases: primero solo en el armario, después con fotos** (2026-12-03). El 2026-12-04 Gabriel decide: **ranuras** (gorro + gafas + bufanda + cuerpo a la vez); **videos sin ropa por ahora** (videos con ropa más adelante, backlog B14); aprobados los **6 sets** (Navidad, Playa, Estrella del rock, Biblioteca, Invierno, Espacio) y las **4 prendas nuevas** (guitarra, libro, orejeras, mochila de cohete); **el set de Navidad va primero**, para estas fiestas (antes que las gafas); el «patito de playa» es un **flotador de patito en la cintura**. La ropa se diseña junto con todos los premios existentes y **«no mata la economía del juego»**. **Bufanda navideña aprobada** por Gabriel el 2026-12-05 («queda linda»; las puntas por los hombros le valen).
 
@@ -169,3 +169,5 @@ Una línea por decisión nueva: `- AAAA-MM-DD: decisión (dónde se aplica)`.
 - 2026-12-08: «dale mi okay al especialista»: Prefixes pasa a `main` con el `lista-para-main` del especialista (§7).
 - 2026-12-08: Italiano: «si es que Felipe llegue a nivel X de francés, ponelo igual y lo dejamos con candado»: se programa ya y se abre al terminar el nivel 4 de Francés (§7; nota C-20261208-03, ficha D-20261208-italiano).
 - 2026-12-08: familia de premios del Italiano a ficha: bufanda de Italia, sombrero de gondolero, camiseta de gondolero y bandera italiana (§9; ficha D-20261208-premios-italiano, pregunta 10).
+- 2026-12-09: pregunta 10, premios del Italiano: «Si el designer lo recomienda así, sí» → sí a A (reparto), C (banderita en la pata) y D (en Italiano solo el sombrero de gondolero); no a B (antifaz y gelato). Ficha D-20261208-premios-italiano aprobada (§9).
+- 2026-12-09: Gabriel pide un nivel de italiano sobre terminaciones castellano → italiano («así: association»): nota C-20261209-01 del especialista, ficha D-20261209-parole-gemelle (§7).

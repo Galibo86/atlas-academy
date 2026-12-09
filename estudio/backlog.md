@@ -30,7 +30,7 @@ Estados: `idea` (sin pensar) · `para-ficha` (Gabriel quiere que el designer lo 
 | B9 | Uso de los gorros sueltos de color de fiesta, pirata y Papá Noel (ya existen en `assets/hats/`) | dibujos ya hechos, sin uso decidido | Atlas con cada color en todas las poses y videos | idea |
 | B10 | Premios de color para el nivel 4 de Francés (Le temps et ma journée) | hoy no da nada | según lo que se elija | idea |
 
-> B23 (familia de premios del Italiano) salió del backlog el 2026-12-08: Gabriel la pidió (`para-ficha`) y el designer escribió la ficha `D-20261208-premios-italiano` (en `propuesta`, pregunta 10).
+> B23 (familia de premios del Italiano) salió del backlog el 2026-12-08: Gabriel la pidió (`para-ficha`) y el designer escribió la ficha `D-20261208-premios-italiano` (aprobada el 2026-12-09, pregunta 10; antifaz y gelato descartados).
 > B8 (chistera de colores) salió del backlog el 2026-12-06: Gabriel aprobó la ficha `D-20261205-premios-etapa` y con ella las chisteras de color (premio de las finales cuando no quedan gorros).
 > B20 (números en palabras hasta 1000) salió del backlog el 2026-12-05: el especialista escribió la nota C-20261205-01 y el designer la ficha `D-20261205-numbers-1000`.
 > B4 (Corona de Reyes) y B7 (gorra, corona, casco) salieron del backlog el 2026-12-03: Gabriel los aprobó y están en el tablero como pedidos.
