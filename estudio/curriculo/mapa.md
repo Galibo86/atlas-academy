@@ -78,9 +78,23 @@ Sin índice público ni deberes legibles todavía. Mientras: números hasta 100 
 
 Regla para todos los niveles de francés: la palabra se escribe **con su artículo**.
 
-## Italiano (opcional, A1)
+## Italiano (opcional, A1, con candado)
 
-6 niveles: 1 Ciao! · 2 Numeri 0–20 e colori · 3 Famiglia e animali · 4 A scuola · 5 Cibo e gusti · 6 Giorni, mesi e tempo. Trampas: *ch/ci*, dobles consonantes, *gli/gn*, acento final. Gabriel (2026-12-08): se programa ya y sale **con candado**; se abre al terminar el nivel 4 de Francés. Lectura extra con Gabriel: Fabulang A1 (no es para niños).
+Se programa ya y se abre al terminar el nivel 4 de Francés (Gabriel, 2026-12-08). Niveles 1–2 en la nota C-20261208-03 (ficha D-20261208-italiano, aprobada). Orden de los siguientes, revisado con el índice del cuaderno que pasó Gabriel (*Un tuffo nell'azzurro 1*, Panozzo; curso de adultos, solo como mapa de orden):
+
+| Nivel | Tema | Gramática |
+|---|---|---|
+| 1 | Ciao! | saludos, *mi chiamo*, *ho otto anni* |
+| 2 | Numeri 0–20 e colori | dobles consonantes, *ch/ci* |
+| 3 | La mia famiglia e gli animali | *il/la*; *mio/mia* |
+| 4 | A scuola | *un/una/uno*; *questo/questa* |
+| 5 | Cibo e gusti | *mi piace / non mi piace* |
+| 6 | Giorni, mesi e stagioni | acento final (*lunedì*) |
+| 7 | Numeri fino a 100 | *ventuno*, *ventitré* |
+| 8 | Colori e vestiti | concordancia *rosso/rossa/rossi/rosse* |
+| Lectura | Roma: la Fontana di Trevi | texto propio adaptado, modelo A2 de *italianolinguadue.it*; después del nivel 8 |
+
+Trampas: *ch/ci*, dobles consonantes, *gli/gn*, acento final, *h* muda de *ho/hai/ha*.
 
 ## Pasar de curso
 

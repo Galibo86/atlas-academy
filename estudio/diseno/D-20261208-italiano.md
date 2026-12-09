@@ -3,7 +3,7 @@ id: D-20261208-italiano
 titulo: Italiano, niveles 1 «Ciao!» y 2 «Numeri 0–20 e colori», con candado hasta terminar Francés nivel 4
 idioma: it (idioma nuevo)
 origen: nota de contenido C-20261208-03-italiano (especialista educativo) · decisión de Gabriel del 2026-12-08 («ponelo igual y lo dejamos con candado»)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -76,6 +76,8 @@ Femeninos y plurales de los colores; artículos *il/lo/la/i/gli/le* (nivel 3); n
 | *gracie*, *grazzie* | «Grazie: una z.» · *Con una z.* |
 | *dicisette*, *diciasette* | «Dici + a + ssette: diciassette.» · *Dos s y dos t.* |
 | *naranja / arancio* por *arancione* | «In italiano: arancione.» |
+| *o otto anni* (sin h) | «Ho (tengo) si scrive con h, ma non si sente.» · *Ho lleva h, aunque no suena.* |
+| *piaccere* | «Piacere: una sola c.» · *Con una c.* |
 
 Las opciones falsas de «Scopri» son otras palabras de la misma etapa (como en Francés). Cualquier otro error al escribir: la pista general (letras en rojo).
 
@@ -97,3 +99,4 @@ Ninguna para Gabriel en esta ficha (el candado ya lo decidió él; los premios v
 
 ## Hilo
 - 2026-12-08 designer: propuesta a partir de la nota C-20261208-03 (contenido copiado sin cambios). Mecánica de Francés, sin cambios; nuevo: idioma `it`, candado hasta la estrella del nivel 4 de Francés y teclado con à è é ì ò ù. Premios en ficha aparte (Gabriel). Sin assets para jugar. Espera el OK educativo del especialista.
+- 2026-12-09 especialista: **OK educativo** (por delegación de Gabriel). Comprobadas las 15 expresiones del nivel 1 y las 31 palabras del nivel 2 (números y colores), con sus traducciones. Añadidas dos pistas a la tabla (*ho* sin h, *piacere* con doble c), también en la nota. El candado hasta la estrella del nivel 4 de Francés es lo correcto. Los premios siguen esperando a Gabriel (pregunta 10) y no bloquean: mientras, bolsas de galletas.

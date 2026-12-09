@@ -63,6 +63,8 @@ Temario y cola: [curriculo/mapa.md](curriculo/mapa.md). Desde el 2026-12-05 el c
 - 2026-12-06: OK educativo a numbers-1000, times-tables y prefixes. Maths en columna en `lista-para-main` (commit f7fde95).
 - 2026-12-05: OK educativo a [D-20261205-columnas](diseno/D-20261205-columnas.md) con un cambio para desarrollo (pistas). Ver su Hilo.
 
+- 2026-12-09: OK educativo a [D-20261208-italiano](diseno/D-20261208-italiano.md) (niveles 1–2). Fuentes de italiano de Gabriel (cuaderno *Un tuffo nell'azzurro 1* y lectura de la Fontana di Trevi) incorporadas a la nota y al mapa: orden de los niveles 3–8 y un nivel de lectura «Roma» para más adelante.
+
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5, 6, 7, 8 y 9 están cerradas: ver «Preguntas cerradas».)
 
@@ -75,7 +77,7 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5,
 |---|---|---|---|---|
 | [D-20261208-acentuacion](diseno/D-20261208-acentuacion.md) | es | **propuesta** | alta | sílaba tónica, agudas/llanas/esdrújulas, tilde; espera OK educativo; sin assets |
 | [D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md) | ca | **propuesta** | alta | números 20–100 en catalán (guionet, *vint-i-*); mecánica de Numbers to 1000; espera OK educativo; sin assets |
-| [D-20261208-italiano](diseno/D-20261208-italiano.md) | it | **propuesta** | media | niveles 1–2, con candado hasta la estrella del nivel 4 de Francés; mecánica de Francés; espera OK educativo; sin assets para jugar |
+| [D-20261208-italiano](diseno/D-20261208-italiano.md) | it | **aprobada** | media | niveles 1–2, con candado hasta la estrella del nivel 4 de Francés; mecánica de Francés; espera OK educativo; sin assets para jugar |
 | [D-20261208-premios-italiano](diseno/D-20261208-premios-italiano.md) | it (premio) | **propuesta** | media | B23: sombrero y camiseta de gondolero, bufanda de Italia, banderita; espera a Gabriel (pregunta 10); pedidos en `borrador` |
 | [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md) | en | **en-staging** | — | publicada el 2026-12-06; cambio de pistas en `staging` (2026-12-08) |
 | [D-20261205-prefixes](diseno/D-20261205-prefixes.md) | en | **publicada** | — | en `main` desde el 2026-12-08 |
