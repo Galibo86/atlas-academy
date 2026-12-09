@@ -23,7 +23,8 @@ window.CONTENT = {
     en: { accents: [] },
     es: { accents: ['á','é','í','ó','ú','ü','ñ'] },
     ca: { accents: ['à','è','é','í','ï','ò','ó','ú','ü','ç','·'] },
-    fr: { accents: ['é','è','ê','ë','à','â','ç','î','ï','ô','ù','û','œ'] }
+    fr: { accents: ['é','è','ê','ë','à','â','ç','î','ï','ô','ù','û','œ'] },
+    it: { accents: ['à','è','é','ì','ò','ù'] }
   },
 
   // Clue questions. x/a/b are already formatted (digit or word).
@@ -65,6 +66,25 @@ window.CONTENT = {
       stageDone: (s) => `Étape ${s} terminée !`, stageSub: 'Mots maîtrisés', unlocked: 'Débloqué', unlockedFinal: 'Étape finale',
       levelDone: 'Niveau terminé !', youWon: 'Tu as gagné l’étoile', canSpell: 'Mots que tu sais écrire', practise: 'S’entraîner', star: 'Tu es une star, Feli !',
       finalResult: (left) => `10 / 10 mots · ${left} os sur 5`, rotate: 'Tourne la tablette', bonesLeft: (l, m) => `${l} os sur ${m}`
+    },
+    it: {
+      langName: 'Italiano', write: 'Scrivi la parola', clue: 'Rispondi', newNum: 'Parola nuova', check: 'Controlla',
+      stage: 'Tappa', paw: 'Zampa', level: 'Livello', numbers: 'Italiano', change: 'Cambia', start: 'Inizia',
+      starTodo: 'Finisci il livello per vincere la stella', starDone: 'Stella vinta!',
+      bonus: 'Bonus', bonusChip: 'Bonus · ripasso', bonusWon: 'Bonus riuscito!', bonusWonSub: 'Bravo!', bonusLost: 'Non questa volta!', bonusLostSub: 'La lezione conta lo stesso.',
+      lessons: ['Scopri', 'Scrivi', 'A memoria'], review: 'Ripasso', finalStage: 'Tappa finale', finalSub: '10 parole · 5 ossi',
+      lessonDesc: ['Scegli la parola giusta in italiano', 'Scrivi la parola in italiano', 'Scrivi a memoria, insieme alle tappe di prima'],
+      reviewDesc: 'Ripassa le parole difficili', finalDesc: '10 parole di tutte le tappe. Atlas ha 5 ossi per tutta la sfida.',
+      idle: 'Ce la puoi fare, Feli!', drag: 'Mmm… dove va questa lettera?', ready: 'Finito? Premi Controlla!', lost1: 'Quasi! Correggi le lettere rosse.',
+      last: 'Attenzione, Feli… resta un osso.', intro: 'Una parola nuova! Copiala con me.',
+      resetTitle: 'Niente più ossi: ricominciamo', resetSub: 'Atlas riprende tutti i suoi ossi. Stessa domanda, si riparte.', tryAgain: 'Riprova',
+      finalOutTitle: 'Niente più ossi!', finalOutSub: 'Non importa: riprova con 10 parole nuove.', finalRetry: 'Riprova',
+      wellDone: 'Bravo, Feli!', perfect: 'Perfetto al primo colpo!', done: 'Fatto!', next: 'Continua',
+      leaveTitle: 'Vuoi uscire dalla lezione?', leaveSub: (p) => `I tuoi progressi sono salvati. La prossima volta riprendi dalla zampa ${p}.`, keep: 'Continua a giocare', toMap: 'Vai alla mappa',
+      lessonDone: 'Lezione finita!', exercises: 'Esercizi', perfectN: 'Perfetti', boss: 'Parola capo', mastery: 'Padronanza della tappa', backMap: 'Torna alla mappa',
+      stageDone: (s) => `Tappa ${s} finita!`, stageSub: 'Parole imparate', unlocked: 'Sbloccata', unlockedFinal: 'Tappa finale',
+      levelDone: 'Livello finito!', youWon: 'Hai vinto la stella', canSpell: 'Parole che sai scrivere', practise: 'Allenati', star: 'Sei una stella, Feli!',
+      finalResult: (left) => `10 / 10 parole · ${left} ossi su 5`, rotate: 'Gira il tablet', bonesLeft: (l, m) => `${l} ossi su ${m}`
     },
     en: {
       langName: 'English', write: 'Write the number', clue: 'Answer the clue', newNum: 'New number', check: 'Check',
