@@ -101,6 +101,7 @@ h1{margin:0}
 .lives svg{width:66px;height:46px;transition:transform .5s,opacity .5s}.lives svg.lost{transform:translateY(26px) rotate(30deg);opacity:.25}
 .bubble{position:absolute;z-index:2;right:10px;max-width:320px;background:#fff;border-radius:22px;padding:14px 18px;font:800 22px/1.2 'Baloo 2',sans-serif;box-shadow:var(--card)}
 .bubble.warn{color:#B4232A}
+.bubble{white-space:pre-line}
 .hint{position:absolute;left:48px;width:852px;top:262px;height:110px;display:flex;align-items:center;justify-content:center;background:rgba(242,246,253,.95);font:800 80px/1 'Baloo 2',sans-serif;color:var(--blue);letter-spacing:.06em;z-index:60}
 .hint[hidden]{display:none}
 
@@ -455,3 +456,10 @@ h1{margin:0}
 .tool.ttab .ttl{background:#fff;border-radius:20px;box-shadow:var(--card);padding:12px 18px;font:800 23px/1.32 'Baloo 2',sans-serif;color:#0E9384;text-align:left;white-space:nowrap}
 .question.prob .tadj.tsum{font:800 36px/1.2 'Baloo 2',sans-serif;color:var(--ink);margin-top:10px}.question.prob .tadj.tsum .cop{font-size:36px;color:var(--blue-d)}
 .langchip{display:inline-flex;align-items:center;gap:6px;margin:2px 0 0 70px;padding:8px 16px;border:0;border-radius:999px;background:#fff;color:#4A5B7A;font:700 18px/1 'Nunito',sans-serif;box-shadow:0 3px 0 #D3DEF2;cursor:pointer}.langchip u{text-decoration:none;color:#2F6FE0}
+/* Italian (D-20261208-italiano): five language cards, the locked card and Atlas's bubble on the language screen */
+.cards.five{gap:20px}.cards.five .lcard{padding:26px 22px;flex:1 1 0;min-width:0}.cards.five .lname{font-size:32px}
+.lcard.locked{background:#F1F4FA;box-shadow:0 8px 0 #D5DEEE}.lcard.locked .code{opacity:.55}.lcard.locked .lname{color:#7D8BA6}
+.llock{position:absolute;top:18px;right:18px;font-size:28px;line-height:1}
+.itbubble{position:absolute;right:250px;bottom:150px;max-width:340px;background:#fff;border-radius:22px;padding:14px 20px;font:800 22px/1.2 'Baloo 2',sans-serif;box-shadow:var(--card);z-index:3}
+.itbubble[hidden]{display:none}.itbubble.pop{animation:lbpop .35s ease-out}
+@keyframes lbpop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}

@@ -56,6 +56,11 @@ window.ROPA = (function () {
     { id: 'scarf-argentina', slot: 'neck', prize: 'es', name: n4('Argentina scarf', 'Bufanda de Argentina', 'Bufanda de l’Argentina', 'Écharpe d’Argentine'), the: n4('the Argentina scarf', 'la bufanda de Argentina', 'la bufanda de l’Argentina', 'l’écharpe d’Argentine') },
     { id: 'scarf-catalonia', slot: 'neck', prize: 'ca', name: n4('Catalonia scarf', 'Bufanda de Cataluña', 'Bufanda de Catalunya', 'Écharpe de Catalogne'), the: n4('the Catalonia scarf', 'la bufanda de Cataluña', 'la bufanda de Catalunya', 'l’écharpe de Catalogne') },
     { id: 'scarf-france', slot: 'neck', prize: 'fr', name: n4('France scarf', 'Bufanda de Francia', 'Bufanda de França', 'Écharpe de France'), the: n4('the France scarf', 'la bufanda de Francia', 'la bufanda de França', 'l’écharpe de France') },
+    // Italian prizes (D-20261208-premios-italiano, approved by Gabriel 2026-12-09): never sold, won in Italian.
+    // No drawing yet (P-20261208-02): hidden in the shop; meanwhile their moments give a bag of biscuits.
+    { id: 'scarf-italy', slot: 'neck', prize: 'it', name: n4('Italy scarf', 'Bufanda de Italia', 'Bufanda d’Itàlia', 'Écharpe d’Italie'), the: n4('the Italy scarf', 'la bufanda de Italia', 'la bufanda d’Itàlia', 'l’écharpe d’Italie') },
+    { id: 'shirt-gondolier', slot: 'body', prize: 'it', name: n4('Gondolier shirt', 'Camiseta de gondolero', 'Samarreta de gondoler', 'Marinière de gondolier'), the: n4('the gondolier shirt', 'la camiseta de gondolero', 'la samarreta de gondoler', 'la marinière de gondolier') },
+    { id: 'flag-italy', slot: 'paw', prize: 'it', name: n4('Italian flag', 'Banderita de Italia', 'Banderola d’Itàlia', 'Drapeau italien'), the: n4('the Italian flag', 'la banderita de Italia', 'la banderola d’Itàlia', 'le drapeau italien') },
     // approved 2026-12-04 but not in this delivery (slots paw / ears / back): shown as "Coming soon"
     { id: 'guitar', slot: 'paw', price: 50, soon: true, name: n4('Toy guitar', 'Guitarra', 'Guitarra', 'Guitare'), the: n4('the toy guitar', 'la guitarra', 'la guitarra', 'la guitare') },
     { id: 'book', slot: 'paw', price: 40, soon: true, name: n4('Book', 'Libro', 'Llibre', 'Livre'), the: n4('the book', 'el libro', 'el llibre', 'le livre') },
@@ -70,12 +75,31 @@ window.ROPA = (function () {
     { id: 'library', name: n4('Library', 'Biblioteca', 'Biblioteca', 'Bibliothèque'), pieces: ['readglasses', 'scarf-library', 'book'] },
     { id: 'winter', name: n4('Winter', 'Invierno', 'Hivern', 'Hiver'), pieces: ['scarf-stripes', 'earmuffs'] },
     { id: 'space', name: n4('Space', 'Espacio', 'Espai', 'Espace'), pieces: ['rocketpack'] },   // the astronaut helmet was dropped (Gabriel, 2026-12-06)
-    { id: 'scarves', row: true, name: n4('Scarves', 'Bufandas', 'Bufandes', 'Écharpes'), pieces: ['scarf-spain', 'scarf-argentina', 'scarf-catalonia', 'scarf-france'] }   // not a set: where the country scarves live
+    { id: 'gondolier', name: n4('Gondolier', 'Gondolero', 'Gondoler', 'Gondolier'), pieces: ['hat:gondolier', 'shirt-gondolier'] },   // Italian prizes (shown once drawn)
+    { id: 'scarves', row: true, name: n4('Scarves', 'Bufandas', 'Bufandes', 'Écharpes'), pieces: ['scarf-spain', 'scarf-argentina', 'scarf-catalonia', 'scarf-france', 'scarf-italy'] }   // not a set: where the country scarves live
   ];
+  // names in Italian (the wardrobe can be opened from the Italian map): [name, the]
+  const IT = { 'scarf-xmas': ['Sciarpa di Natale', 'la sciarpa di Natale'], santacoat: ['Cappotto di Babbo Natale', 'il cappotto di Babbo Natale'],
+    sunglasses: ['Occhiali da sole', 'gli occhiali da sole'], duckring: ['Ciambella a paperella', 'la ciambella a paperella'], parasol: ['Ombrellone', 'l’ombrellone'],
+    starglasses: ['Occhiali da rockstar', 'gli occhiali da rockstar'], readglasses: ['Occhiali da lettura', 'gli occhiali da lettura'],
+    'scarf-rock': ['Sciarpa da rockstar', 'la sciarpa da rockstar'], 'scarf-library': ['Sciarpa da biblioteca', 'la sciarpa da biblioteca'], 'scarf-stripes': ['Sciarpa a righe', 'la sciarpa a righe'],
+    'scarf-spain': ['Sciarpa della Spagna', 'la sciarpa della Spagna'], 'scarf-argentina': ['Sciarpa dell’Argentina', 'la sciarpa dell’Argentina'],
+    'scarf-catalonia': ['Sciarpa della Catalogna', 'la sciarpa della Catalogna'], 'scarf-france': ['Sciarpa della Francia', 'la sciarpa della Francia'],
+    'scarf-italy': ['Sciarpa dell’Italia', 'la sciarpa dell’Italia'], 'shirt-gondolier': ['Maglia da gondoliere', 'la maglia da gondoliere'], 'flag-italy': ['Bandierina italiana', 'la bandierina italiana'],
+    guitar: ['Chitarra', 'la chitarra'], book: ['Libro', 'il libro'], earmuffs: ['Paraorecchie', 'i paraorecchie'], rocketpack: ['Zaino razzo', 'lo zaino razzo'] };
+  ITEMS.forEach((it) => { if (IT[it.id]) { it.name.it = IT[it.id][0]; it.the.it = IT[it.id][1]; } });
+  const IT_SETS = { xmas: 'Natale', beach: 'Spiaggia', rock: 'Rockstar', library: 'Biblioteca', winter: 'Inverno', space: 'Spazio', gondolier: 'Gondoliere', scarves: 'Sciarpe' };
+  SETS.forEach((st) => { if (IT_SETS[st.id]) st.name.it = IT_SETS[st.id]; });
   // hats that cover other slots (none now: the astronaut helmet, which covered glasses and earmuffs, was dropped)
   const HIDDEN_BY = {};
   // country scarves: which ones each language gives, in order (one per stage / final; Spain first, then Argentina)
   const COUNTRY = { es: ['scarf-spain', 'scarf-argentina'], ca: ['scarf-catalonia'], fr: ['scarf-france'] };
+  // what Atlas may wear in Italian: only the Italian pieces (premios del Italiano, D), with the gondolier hat
+  const ITALIAN_OK = ['scarf-italy', 'shirt-gondolier', 'flag-italy'];
+  // Italian prize moments (D-20261208-premios-italiano): level 1 = moments 0-3 (3 stages + final), level 2 = 4-7.
+  // A piece without its drawing yet is not given: that moment gives a bag, and the piece comes at the next Italian
+  // moment Feli closes once it exists (like the coloured top hats).
+  const IT_PRIZES = [{ at: 0, hat: 'gondolier' }, { at: 3, item: 'scarf-italy' }, { at: 6, item: 'flag-italy' }, { at: 7, item: 'shirt-gondolier' }];
   // what Atlas may wear in French (there he wears no clothes, design D-20261203-ropa): the France scarf, with his bicorne
   const FRENCH_OK = ['scarf-france'];
   // items taken out of the shop: whoever had one gets its biscuits back (red and blue scarves, 2026-12-05)
@@ -163,6 +187,18 @@ window.ROPA = (function () {
     state(db).won.push(id); return id;
   }
 
+  // An Italian stage or final closed (at = its prize moment): the first prize due by now that exists and he doesn't have.
+  // Returns the hat or item given, or null (→ the session gives a bag of biscuits). Item cards wait for the map.
+  function italianPrize(db, at) {
+    for (const p of IT_PRIZES) {
+      if (p.at > at) continue;
+      if (p.hat) { const h = HT.get(p.hat); if (h && HT.available(h) && HT.give(db, p.hat, false)) return p.hat; continue; }
+      const it = get(p.item);
+      if (it && !owns(db, p.item) && drawn(it) && give(db, p.item)) { state(db).won.push(p.item); return p.item; }
+    }
+    return null;
+  }
+
   // ---------- sets ----------
   function pieceOwned(db, p) {
     if (p.startsWith('hat:')) return hatOwned(db, p.slice(4));
@@ -238,6 +274,6 @@ window.ROPA = (function () {
     return `<span class="rpic ph ${cls || ''}"><em>${nm}</em></span>`;
   }
 
-  return { REWARD, ART, COUNTRY, FRENCH_OK, countryPrize, CHUCHE_ART, PREVIEW_OK, get PREVIEW() { return seeAll; }, get seeAll() { return seeAll; }, setSeeAll, NEW, SEASONAL, visible, isNew, seasonal, pieceVisible, setProgress, SLOTS, ITEMS, SETS, HIDDEN_BY, get, getSet, drawn, buyable, src, isScarf, sweets, state, add, hadProgress, welcome, reward,
+  return { REWARD, ART, COUNTRY, FRENCH_OK, ITALIAN_OK, IT_PRIZES, italianPrize, countryPrize, CHUCHE_ART, PREVIEW_OK, get PREVIEW() { return seeAll; }, get seeAll() { return seeAll; }, setSeeAll, NEW, SEASONAL, visible, isNew, seasonal, pieceVisible, setProgress, SLOTS, ITEMS, SETS, HIDDEN_BY, get, getSet, drawn, buyable, src, isScarf, sweets, state, add, hadProgress, welcome, reward,
     owns, give, take, canBuy, buy, wear, takeOff, wearing, pieceOwned, setComplete, wearSet, setsOf, newSets, goal, setGoal, takeCards, layers, dog, pic };
 })();
