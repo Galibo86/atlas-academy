@@ -3,8 +3,8 @@ id: C-20261209-01-italiano-parole-gemelle
 idioma: it
 curriculo: Italiano A1 · transferencia desde el castellano (cognados con terminación regular); pedido de Gabriel, 2026-12-09
 prioridad: media
-estado: para-designer
-ficha:
+estado: en-ficha
+ficha: D-20261209-parole-gemelle
 ---
 
 ## Pedido de Gabriel (2026-12-09)
@@ -58,3 +58,4 @@ información → informazione · solución → soluzione · situación → situa
 
 ## Hilo
 - 2026-12-09 especialista: nota escrita por pedido de Gabriel. Las 41 parejas comprobadas: solo cognados con terminación regular.
+- 2026-12-09 designer: ficha [D-20261209-parole-gemelle](../../diseno/D-20261209-parole-gemelle.md) en `propuesta`, con el contenido sin cambios. Tres preguntas cortas para ti en la ficha (casillas *tt* puestas en la etapa 4; dónde sale en el mapa mientras no existan los niveles 3 y 4; textos de interfaz).

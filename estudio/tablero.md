@@ -2,7 +2,7 @@
 
 > Vista rápida de qué te toca y dónde se traba: [PANEL.md](PANEL.md) (lo mantiene el visualizador).
 
-Última ronda del designer: 2026-12-09, 2.ª (sin novedades: ninguna respuesta de Gabriel, ningún pedido `entregado`, ninguna nota `para-designer`, ninguna ficha aprobada). Anterior: 2026-12-09, 1.ª (sin novedades). Anterior: 2026-12-08, 5.ª (aplicadas las respuestas de Gabriel del 2026-12-08: OK al arte de Reyes, abrigo, bufandas y galleta; pregunta 9 cerrada; 3 notas del especialista convertidas en fichas `propuesta`; ficha de premios del Italiano (B23) en `propuesta` con 2 pedidos en `borrador`; ningún pedido `entregado`). Anterior: 2026-12-08, 4.ª, 3.ª, 2.ª y 1.ª (sin novedades). Anterior: 2026-12-07, 5.ª, 4.ª, 3.ª y 2.ª (sin novedades). Anterior: 2026-12-07 (aplicadas las respuestas de Gabriel del 2026-12-06: ficha de premios aprobada, Navidad fase 2 sí, gorra y casco de astronauta descartados; carta, números a 1000 y tablas ya en `main`; ningún pedido `entregado`, ninguna nota `para-designer`). Anterior: 2026-12-06, 5.ª ronda
+Última ronda del designer: 2026-12-09, 3.ª (aplicada la respuesta de Gabriel a la pregunta 10: ficha de premios del Italiano `aprobada`, sin antifaz ni gelato, y sus 2 pedidos en `pendiente` esperando tus dibujos; nota «Parole gemelle» convertida en ficha `propuesta`; pregunta 11 nueva; ningún pedido `entregado`). Anterior: 2026-12-09, 2.ª (sin novedades). Anterior: 2026-12-09, 1.ª (sin novedades). Anterior: 2026-12-08, 5.ª (aplicadas las respuestas de Gabriel del 2026-12-08: OK al arte de Reyes, abrigo, bufandas y galleta; pregunta 9 cerrada; 3 notas del especialista convertidas en fichas `propuesta`; ficha de premios del Italiano (B23) en `propuesta` con 2 pedidos en `borrador`; ningún pedido `entregado`). Anterior: 2026-12-08, 4.ª, 3.ª, 2.ª y 1.ª (sin novedades). Anterior: 2026-12-07, 5.ª, 4.ª, 3.ª y 2.ª (sin novedades). Anterior: 2026-12-07 (aplicadas las respuestas de Gabriel del 2026-12-06: ficha de premios aprobada, Navidad fase 2 sí, gorra y casco de astronauta descartados; carta, números a 1000 y tablas ya en `main`; ningún pedido `entregado`, ninguna nota `para-designer`). Anterior: 2026-12-06, 5.ª ronda
 
 ## Cómo funciona la cola (kanban, Gabriel 2026-12-05)
 Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a que se acabe lo anterior. **Desarrollo y el artista cogen siempre lo de más arriba en «Por hacer» que puedan hacer.** Nada pasa por delante de la Corona de Reyes ni del set de Navidad: si llega su dibujo, se hacen primero.
@@ -12,7 +12,8 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 ### Por hacer (por prioridad)
 **Desarrollo**
 - **[D-20261208-italiano](diseno/D-20261208-italiano.md)** (it, con candado): **aprobada** (OK educativo 2026-12-09), **lista para programar**. Se puede programar aunque falten los dibujos de premios: sus etapas dan bolsas hasta que lleguen.
-- Esperan el OK educativo del especialista, en este orden: [D-20261208-acentuacion](diseno/D-20261208-acentuacion.md) (es) → [D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md) (ca).
+- Esperan el OK educativo del especialista, en este orden: [D-20261208-acentuacion](diseno/D-20261208-acentuacion.md) (es) → [D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md) (ca) → [D-20261209-parole-gemelle](diseno/D-20261209-parole-gemelle.md) (it, nivel 5, con candado).
+- Premios del Italiano ([D-20261208-premios-italiano](diseno/D-20261208-premios-italiano.md)): **aprobada** (Gabriel, 2026-12-09); se programa con el Italiano, dando bolsas hasta que lleguen los dibujos.
 - [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md): cambio de pistas en `staging` (commit 25e03c5); a `main` cuando el especialista la marque `lista-para-main`.
 
 Integración de assets:
@@ -27,11 +28,11 @@ Integración de assets:
 ### Esperando a Gabriel
 **Un dibujo tuyo** (Gemini/ChatGPT → `AI-Studio/referencias/ejemplos/`; ver `estudio/prompts-ropa.md`). En cuanto llegue, el artista lo hace con esta prioridad:
 1. [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) · gafas de sol, de leer y de estrellas, fase 1 · media · `pendiente` (pregunta 3).
+2. [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) · sombrero de gondolero · media · `pendiente` (ficha aprobada el 2026-12-09).
+3. [P-20261208-02-italia-armario](pedidos/P-20261208-02-italia-armario.md) · bufanda de Italia, camiseta de gondolero y banderita · media · `pendiente` (ficha aprobada el 2026-12-09).
 
 **Una respuesta tuya**
-- Nada. (Pregunta 10, premios del Italiano: contestada el 2026-12-09, ver «Preguntas cerradas». Designer: pasa la ficha a `aprobada`.)
-
-**Más dibujos tuyos**: sombrero y camiseta de gondolero, bufanda de Italia y banderita (pedidos `P-20261208-01` y `-02`).
+- **Pregunta 11** (abajo): ¿escarapela tricolor como premio de la final de «Parole gemelle»?
 
 ### En curso
 - Nada en el artista ahora mismo: puede coger la Navidad fase 2 (arriba).
@@ -41,6 +42,8 @@ Integración de assets:
 - [D-20261203-ropa](diseno/D-20261203-ropa.md) · ropa y galletas · `en-staging` (lo que no depende de dibujos ya está en `main`; faltan los dibujos de las gafas y la Navidad fase 2).
 
 ### Hecho (últimos)
+- 2026-12-09: [D-20261208-premios-italiano](diseno/D-20261208-premios-italiano.md) **aprobada** (Gabriel, pregunta 10: sí a A, C y D; no al antifaz ni al gelato).
+- 2026-12-09: [D-20261208-italiano](diseno/D-20261208-italiano.md) **aprobada** (OK educativo del especialista).
 - 2026-12-08: **OK de Gabriel al arte**: [Corona de Reyes](pedidos/P-20261203-01-reyes.md), [bufanda navideña y abrigo](pedidos/P-20261204-01-navidad-f1.md), [6 bufandas](pedidos/P-20261205-01-bufandas.md) y [galleta](pedidos/P-20261204-02-chuche.md) (`aprobado`).
 - 2026-12-08: [D-20261205-premios-etapa](diseno/D-20261205-premios-etapa.md) **publicada** en `main` (Gabriel: «pregunta 9, ok», «pásalo a main»). Armario con la ropa por ganar **en color** (en `main`).
 - 2026-12-08: [D-20261205-prefixes](diseno/D-20261205-prefixes.md) **publicada** en `main` (desarrollo, cherry-pick de 0479729).
@@ -59,8 +62,10 @@ Temario y cola: [curriculo/mapa.md](curriculo/mapa.md). Desde el 2026-12-05 el c
 | [C-20261205-03-prefixes](curriculo/contenido/C-20261205-03-prefixes.md) · prefijos un-, dis-, mis-, re- | en | media | en-ficha → [D-20261205-prefixes](diseno/D-20261205-prefixes.md) (**publicada**, 2026-12-08) |
 | [C-20261208-01-acentuacion](curriculo/contenido/C-20261208-01-acentuacion.md) · sílaba tónica; agudas, llanas y esdrújulas; tilde | es | alta | en-ficha → [D-20261208-acentuacion](diseno/D-20261208-acentuacion.md) (**propuesta**: tu OK educativo) |
 | [C-20261208-02-nombres-100-ca](curriculo/contenido/C-20261208-02-nombres-100-ca.md) · números del 20 al 100 en catalán (guionet, *vint-i-*) | ca | alta | en-ficha → [D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md) (**propuesta**: tu OK educativo) |
-| [C-20261208-03-italiano](curriculo/contenido/C-20261208-03-italiano.md) · italiano niveles 1–2, **con candado** hasta terminar Francés nivel 4 (Gabriel, 2026-12-08) | it | media | en-ficha → [D-20261208-italiano](diseno/D-20261208-italiano.md) (**propuesta**: tu OK educativo; premios aparte, Gabriel) |
+| [C-20261208-03-italiano](curriculo/contenido/C-20261208-03-italiano.md) · italiano niveles 1–2, **con candado** hasta terminar Francés nivel 4 (Gabriel, 2026-12-08) | it | media | en-ficha → [D-20261208-italiano](diseno/D-20261208-italiano.md) (**aprobada**, 2026-12-09) |
+| [C-20261209-01-italiano-parole-gemelle](curriculo/contenido/C-20261209-01-italiano-parole-gemelle.md) · «Parole gemelle»: -ción → -zione, -dad → -tà, -ble → -bile, ct → tt (pedido de Gabriel) | it | media | en-ficha → [D-20261209-parole-gemelle](diseno/D-20261209-parole-gemelle.md) (**propuesta**: tu OK educativo; 3 preguntas cortas en la ficha) |
 
+- 2026-12-09, 3.ª ronda [designer]: nota «Parole gemelle» en ficha `propuesta` con su contenido sin cambios. Especialista: 3 preguntas cortas en la ficha (casillas *tt* ya puestas en la etapa 4; mientras no existan los niveles 3 y 4, sale detrás del nivel 2; textos de interfaz). Con tu OK pasa a desarrollo.
 - 2026-12-08, 5.ª ronda [designer]: las 3 notas nuevas, en fichas `propuesta` con su contenido sin cambios. Especialista: cada ficha tiene 1–2 preguntas cortas para ti (reparto por lección en acentuación; *-u*/*-un* en catalán; textos de interfaz en italiano y niveles 3–6 ocultos). Con tu OK pasan a desarrollo.
 - 2026-12-08 especialista (Gabriel: «dale mi okay al especialista»): **Prefixes `lista-para-main`**. Revisadas las ya publicadas: carta y tablas sin cambios; **Numbers to 1000: un cambio para desarrollo** (pistas con el número que se escribe, ver Hilo). Notas nuevas de la cola: ver tabla.
 - 2026-12-07 [designer]: ninguna nota nueva en `para-designer`. Especialista: carta, números a 1000 y tablas pasaron a `main` con el «todo a prod» de Gabriel sin que las marcaras `lista-para-main`; las 7 decisiones de desarrollo de cada una siguen en su Hilo para que las mires cuando las juegues.
@@ -73,10 +78,11 @@ Temario y cola: [curriculo/mapa.md](curriculo/mapa.md). Desde el 2026-12-05 el c
 - 2026-12-09: nota nueva [C-20261209-01-italiano-parole-gemelle](curriculo/contenido/C-20261209-01-italiano-parole-gemelle.md) · «Parole gemelle»: terminaciones del castellano que cambian de forma fija en italiano (*-ción → -zione*, *-dad → -tà*, *-ble → -bile*, *ct → tt*). Pedido de Gabriel. Para el designer.
 
 ## Preguntas para Gabriel
-Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5, 6, 7, 8 y 9 están cerradas: ver «Preguntas cerradas».)
+Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5, 6, 7, 8, 9 y 10 están cerradas: ver «Preguntas cerradas».)
 
 3. **Dibujos que te pide el artista.** Ya hechos: Corona de Reyes, bufanda navideña, bufandas de rock y biblioteca y el abrigo. **Faltan las 3 gafas** (sol, leer, estrellas). Contesta `→ Gabriel: hecho` cuando estén. *Si no contestas:* las gafas siguen esperando y el artista sigue con la Navidad fase 2.
 4. **Catalán:** la tercera hoja del 5 de diciembre no se lee. Si mandas otra foto (sin nombres), sale de ahí el primer nivel de Catalán por temas (backlog B22). *Si no contestas:* Catalán sigue con Números y, en cuanto el especialista dé su OK, «Nombres fins a 100» (ficha [D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md)).
+11. **Premio de la final de «Parole gemelle»** (italiano, nivel 5, ficha [D-20261209-parole-gemelle](diseno/D-20261209-parole-gemelle.md)). La ficha de premios del Italiano deja la **escarapela tricolor** reservada para los niveles siguientes. ¿La damos en la final de «Parole gemelle», puesta en el sombrero de gondolero como la del bicornio? Necesitaría un dibujo tuyo. *Si no contestas:* la final da bolsa de galletas (+10 y estrella), las 4 etapas también bolsas, y la escarapela sigue reservada.
 
 ## Fichas de diseño
 | ficha | idioma | estado | prioridad | nota |
@@ -84,7 +90,8 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5,
 | [D-20261208-acentuacion](diseno/D-20261208-acentuacion.md) | es | **propuesta** | alta | sílaba tónica, agudas/llanas/esdrújulas, tilde; espera OK educativo; sin assets |
 | [D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md) | ca | **propuesta** | alta | números 20–100 en catalán (guionet, *vint-i-*); mecánica de Numbers to 1000; espera OK educativo; sin assets |
 | [D-20261208-italiano](diseno/D-20261208-italiano.md) | it | **aprobada** | media | niveles 1–2, con candado hasta la estrella del nivel 4 de Francés; mecánica de Francés; OK educativo dado (2026-12-09); lista para desarrollo; sin assets para jugar |
-| [D-20261208-premios-italiano](diseno/D-20261208-premios-italiano.md) | it (premio) | **propuesta** | media | B23: sombrero y camiseta de gondolero, bufanda de Italia, banderita; **Gabriel dijo sí el 2026-12-09** (pregunta 10): falta pasarla a `aprobada`; pedidos esperan sus dibujos |
+| [D-20261209-parole-gemelle](diseno/D-20261209-parole-gemelle.md) | it | **propuesta** | media | nivel 5 «Parole gemelle» (-ción → -zione…), con candado; motor del italiano + pista resaltada; espera OK educativo; premio de la final, pregunta 11; sin assets |
+| [D-20261208-premios-italiano](diseno/D-20261208-premios-italiano.md) | it (premio) | **aprobada** | media | B23: sombrero y camiseta de gondolero, bufanda de Italia, banderita (Gabriel, 2026-12-09; sin antifaz ni gelato); pedidos `pendiente`, esperan tus dibujos |
 | [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md) | en | **en-staging** | — | publicada el 2026-12-06; cambio de pistas en `staging` (2026-12-08) |
 | [D-20261205-prefixes](diseno/D-20261205-prefixes.md) | en | **publicada** | — | en `main` desde el 2026-12-08 |
 | [D-20261205-premios-etapa](diseno/D-20261205-premios-etapa.md) | todos (premio) | **publicada** | — | en `main` desde el 2026-12-08 |
@@ -99,8 +106,8 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5,
 | 1 | [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md) | D-20261203-ropa: Navidad, fase 2 (11 poses) | alta | **pendiente** | por hacer (el artista puede empezar ya) |
 | 2 | [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) | D-20261203-ropa: gafas, fase 1 | media | **pendiente** | esperando tu dibujo (pregunta 3) |
 | 3 | [P-20261204-04-gafas-f2](pedidos/P-20261204-04-gafas-f2.md) | D-20261203-ropa: gafas, fase 2 (11 poses) | media | borrador | bloqueado por la fase 1 |
-| 4 | [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) | D-20261208-premios-italiano: sombrero de gondolero (16 archivos) | media | borrador | esperando tu dibujo (sí a los premios: 2026-12-09) |
-| 5 | [P-20261208-02-italia-armario](pedidos/P-20261208-02-italia-armario.md) | D-20261208-premios-italiano: bufanda de Italia, camiseta de gondolero, banderita (fase 1) | media | borrador | esperando tus dibujos (sí a los premios: 2026-12-09) |
+| 4 | [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) | D-20261208-premios-italiano: sombrero de gondolero (16 archivos) | media | **pendiente** | esperando tu dibujo |
+| 5 | [P-20261208-02-italia-armario](pedidos/P-20261208-02-italia-armario.md) | D-20261208-premios-italiano: bufanda de Italia, camiseta de gondolero, banderita (fase 1) | media | **pendiente** | esperando tus dibujos |
 | — | [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) | Corona de Reyes (6 de enero) | alta | **aprobado** | Gabriel, 2026-12-08; en `main` |
 | — | [P-20261204-01-navidad-f1](pedidos/P-20261204-01-navidad-f1.md) | Navidad fase 1: bufanda + abrigo | alta | **aprobado** | Gabriel, 2026-12-08; en `main` |
 | — | [P-20261205-01-bufandas](pedidos/P-20261205-01-bufandas.md) | bufandas de rock, biblioteca y 4 países | media | **aprobado** | Gabriel, 2026-12-08; en `main` |
@@ -114,7 +121,7 @@ Para aprobar: cambia `revisado` → `aprobado` en el pedido, o escribe `→ Gabr
 - Nada ahora mismo. (2026-12-08: OK a Corona de Reyes, abrigo, 6 bufandas y galleta; ver «Hecho».)
 
 ## Devuelto al artista
-Ver `devolver/LEEME.md`. A 8 de diciembre: nada (`devolver/` está vacío; ningún pedido `entregado` desde la última revisión).
+Ver `devolver/LEEME.md`. A 9 de diciembre: nada (`devolver/` está vacío; ningún pedido `entregado` desde la última revisión).
 
 ## Desarrollo
 - 2026-12-08 [dev] (ronda automática): **en `main`: [D-20261205-prefixes](diseno/D-20261205-prefixes.md)** (`lista-para-main`), cherry-pick solo de 0479729 (98f48c2 en `main`), sin conflictos; ficha en `publicada`. Probado en `main` (Prefixes con fallos y pistas, portada, jugador nuevo, Números, Numbers to 1000, armario, Francés, recarga), cero errores de consola. **En `staging` para probar: cambio del especialista en [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md)** (commit 25e03c5): las pistas ponen de ejemplo el número que Feli está escribiendo (40 escrito *fourteen* → «-teen is 13 to 19. -ty is the tens: forty = 40.»). Para probar: PRUEBA → Inglés → «Numbers to 1000» → etapa 1, «Write it» → escribir *fourteen* para 40 (o *fifty* para 15). Ficha en `en-staging`: a `main` en cuanto el especialista la marque `lista-para-main` (el especialista dijo «puede ir a `main` directamente», pero sin el estado no la publico). **3 decisiones de desarrollo para el especialista** en el Hilo (teens, ejemplo con solo decenas y unidades en números de tres cifras, «Thousand stays the same» para 1000). Assets: nada nuevo que integrar (los 4 pedidos `aprobado` ya están en `staging` y `main`). Siguiente ronda: la Navidad fase 2 si llega, o la próxima ficha aprobada.
