@@ -463,3 +463,7 @@ h1{margin:0}
 .itbubble{position:absolute;right:250px;bottom:150px;max-width:340px;background:#fff;border-radius:22px;padding:14px 20px;font:800 22px/1.2 'Baloo 2',sans-serif;box-shadow:var(--card);z-index:3}
 .itbubble[hidden]{display:none}.itbubble.pop{animation:lbpop .35s ease-out}
 @keyframes lbpop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+/* levels screen: with more than 4 levels the cards no longer fitted (English: «Prefixes» half out and «A letter to the zoo»
+   out of the screen). Fixed width and a sideways swipe; the next card peeks in at the edge so it is clear there is more. */
+.cards.lvls{overflow-x:auto;overflow-y:hidden;margin-top:26px;padding:18px 4px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cards.lvls::-webkit-scrollbar{display:none}.cards.lvls .lcard{flex:0 0 236px}

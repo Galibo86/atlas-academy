@@ -951,7 +951,7 @@
     view.innerHTML = `<section class="screen lang">
       <div class="head"><button class="back" id="back" aria-label="Back">${BACK}</button><h1>${esc(x.choose)}</h1></div>
       <button class="langchip" id="chlang">${esc(t.langName)} · <u>${esc(CHLANG[lang] || CHLANG.en)}</u></button>
-      <div class="cards">${cards.join('')}</div>
+      <div class="cards lvls">${cards.join('')}</div>
       <p class="sub soon">${esc(x.soon)}</p>
       ${LE.player() ? `<button class="pill wardbtn" id="ward">${HANGER}${esc(HX[lang].open)}${newBadge()}</button>${sweetsPill(RO.sweets(LE.db).shown).replace('pill sweets', 'pill sweets lsweets')}` : ''}
       ${atlasHTML('curious', 'corner', 'Atlas lying down, curious')}</section>`;
