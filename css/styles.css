@@ -467,3 +467,4 @@ h1{margin:0}
    out of the screen). Fixed width and a sideways swipe; the next card peeks in at the edge so it is clear there is more. */
 .cards.lvls{overflow-x:auto;overflow-y:hidden;margin-top:26px;padding:18px 4px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .cards.lvls::-webkit-scrollbar{display:none}.cards.lvls .lcard{flex:0 0 236px}
+.tword .ton{text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:10px;color:var(--ink)}
