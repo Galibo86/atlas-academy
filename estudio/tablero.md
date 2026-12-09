@@ -1,5 +1,7 @@
 # Tablero del estudio
 
+> Vista rápida de qué te toca y dónde se traba: [PANEL.md](PANEL.md) (lo mantiene el visualizador).
+
 Última ronda del designer: 2026-12-09, 2.ª (sin novedades: ninguna respuesta de Gabriel, ningún pedido `entregado`, ninguna nota `para-designer`, ninguna ficha aprobada). Anterior: 2026-12-09, 1.ª (sin novedades). Anterior: 2026-12-08, 5.ª (aplicadas las respuestas de Gabriel del 2026-12-08: OK al arte de Reyes, abrigo, bufandas y galleta; pregunta 9 cerrada; 3 notas del especialista convertidas en fichas `propuesta`; ficha de premios del Italiano (B23) en `propuesta` con 2 pedidos en `borrador`; ningún pedido `entregado`). Anterior: 2026-12-08, 4.ª, 3.ª, 2.ª y 1.ª (sin novedades). Anterior: 2026-12-07, 5.ª, 4.ª, 3.ª y 2.ª (sin novedades). Anterior: 2026-12-07 (aplicadas las respuestas de Gabriel del 2026-12-06: ficha de premios aprobada, Navidad fase 2 sí, gorra y casco de astronauta descartados; carta, números a 1000 y tablas ya en `main`; ningún pedido `entregado`, ninguna nota `para-designer`). Anterior: 2026-12-06, 5.ª ronda
 
 ## Cómo funciona la cola (kanban, Gabriel 2026-12-05)
@@ -9,7 +11,8 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 
 ### Por hacer (por prioridad)
 **Desarrollo**
-- Nada aprobado sin programar. Esperan el OK educativo del especialista, en este orden (el de su cola): [D-20261208-acentuacion](diseno/D-20261208-acentuacion.md) (es) → [D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md) (ca) → [D-20261208-italiano](diseno/D-20261208-italiano.md) (it, con candado). El Italiano se puede programar aunque falte la ficha de premios: sus etapas dan bolsas hasta que lleguen los dibujos.
+- **[D-20261208-italiano](diseno/D-20261208-italiano.md)** (it, con candado): **aprobada** (OK educativo 2026-12-09), **lista para programar**. Se puede programar aunque falten los dibujos de premios: sus etapas dan bolsas hasta que lleguen.
+- Esperan el OK educativo del especialista, en este orden: [D-20261208-acentuacion](diseno/D-20261208-acentuacion.md) (es) → [D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md) (ca).
 - [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md): cambio de pistas en `staging` (commit 25e03c5); a `main` cuando el especialista la marque `lista-para-main`.
 
 Integración de assets:
@@ -26,7 +29,9 @@ Integración de assets:
 1. [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) · gafas de sol, de leer y de estrellas, fase 1 · media · `pendiente` (pregunta 3).
 
 **Una respuesta tuya**
-- [D-20261208-premios-italiano](diseno/D-20261208-premios-italiano.md): familia de premios del Italiano (pregunta 10). Después, tus dibujos de sombrero, camiseta, bufanda y banderita (pedidos `P-20261208-01` y `-02`, en `borrador`).
+- Nada. (Pregunta 10, premios del Italiano: contestada el 2026-12-09, ver «Preguntas cerradas». Designer: pasa la ficha a `aprobada`.)
+
+**Más dibujos tuyos**: sombrero y camiseta de gondolero, bufanda de Italia y banderita (pedidos `P-20261208-01` y `-02`).
 
 ### En curso
 - Nada en el artista ahora mismo: puede coger la Navidad fase 2 (arriba).
@@ -78,8 +83,8 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5,
 |---|---|---|---|---|
 | [D-20261208-acentuacion](diseno/D-20261208-acentuacion.md) | es | **propuesta** | alta | sílaba tónica, agudas/llanas/esdrújulas, tilde; espera OK educativo; sin assets |
 | [D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md) | ca | **propuesta** | alta | números 20–100 en catalán (guionet, *vint-i-*); mecánica de Numbers to 1000; espera OK educativo; sin assets |
-| [D-20261208-italiano](diseno/D-20261208-italiano.md) | it | **aprobada** | media | niveles 1–2, con candado hasta la estrella del nivel 4 de Francés; mecánica de Francés; espera OK educativo; sin assets para jugar |
-| [D-20261208-premios-italiano](diseno/D-20261208-premios-italiano.md) | it (premio) | **propuesta** | media | B23: sombrero y camiseta de gondolero, bufanda de Italia, banderita; espera a Gabriel (pregunta 10); pedidos en `borrador` |
+| [D-20261208-italiano](diseno/D-20261208-italiano.md) | it | **aprobada** | media | niveles 1–2, con candado hasta la estrella del nivel 4 de Francés; mecánica de Francés; OK educativo dado (2026-12-09); lista para desarrollo; sin assets para jugar |
+| [D-20261208-premios-italiano](diseno/D-20261208-premios-italiano.md) | it (premio) | **propuesta** | media | B23: sombrero y camiseta de gondolero, bufanda de Italia, banderita; **Gabriel dijo sí el 2026-12-09** (pregunta 10): falta pasarla a `aprobada`; pedidos esperan sus dibujos |
 | [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md) | en | **en-staging** | — | publicada el 2026-12-06; cambio de pistas en `staging` (2026-12-08) |
 | [D-20261205-prefixes](diseno/D-20261205-prefixes.md) | en | **publicada** | — | en `main` desde el 2026-12-08 |
 | [D-20261205-premios-etapa](diseno/D-20261205-premios-etapa.md) | todos (premio) | **publicada** | — | en `main` desde el 2026-12-08 |
@@ -94,8 +99,8 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5,
 | 1 | [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md) | D-20261203-ropa: Navidad, fase 2 (11 poses) | alta | **pendiente** | por hacer (el artista puede empezar ya) |
 | 2 | [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) | D-20261203-ropa: gafas, fase 1 | media | **pendiente** | esperando tu dibujo (pregunta 3) |
 | 3 | [P-20261204-04-gafas-f2](pedidos/P-20261204-04-gafas-f2.md) | D-20261203-ropa: gafas, fase 2 (11 poses) | media | borrador | bloqueado por la fase 1 |
-| 4 | [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) | D-20261208-premios-italiano: sombrero de gondolero (16 archivos) | media | borrador | esperando tu sí (pregunta 10) y tu dibujo |
-| 5 | [P-20261208-02-italia-armario](pedidos/P-20261208-02-italia-armario.md) | D-20261208-premios-italiano: bufanda de Italia, camiseta de gondolero, banderita (fase 1) | media | borrador | esperando tu sí (pregunta 10) y tus dibujos |
+| 4 | [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) | D-20261208-premios-italiano: sombrero de gondolero (16 archivos) | media | borrador | esperando tu dibujo (sí a los premios: 2026-12-09) |
+| 5 | [P-20261208-02-italia-armario](pedidos/P-20261208-02-italia-armario.md) | D-20261208-premios-italiano: bufanda de Italia, camiseta de gondolero, banderita (fase 1) | media | borrador | esperando tus dibujos (sí a los premios: 2026-12-09) |
 | — | [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) | Corona de Reyes (6 de enero) | alta | **aprobado** | Gabriel, 2026-12-08; en `main` |
 | — | [P-20261204-01-navidad-f1](pedidos/P-20261204-01-navidad-f1.md) | Navidad fase 1: bufanda + abrigo | alta | **aprobado** | Gabriel, 2026-12-08; en `main` |
 | — | [P-20261205-01-bufandas](pedidos/P-20261205-01-bufandas.md) | bufandas de rock, biblioteca y 4 países | media | **aprobado** | Gabriel, 2026-12-08; en `main` |

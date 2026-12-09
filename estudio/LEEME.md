@@ -69,3 +69,7 @@ devolver/             assets que no pasan la revisión (convención que ya exist
 - Siempre `git pull --rebase` antes de empezar y antes de hacer push. Commits pequeños.
 - Los assets aprobados no se sobrescriben sin un pedido nuevo.
 - El código de la app (`js/`, `css/`, `index.html`) y las ramas `main`/`staging` son solo de desarrollo. A `main` desarrollo solo sube lo que Gabriel pide o las fichas en `lista-para-main`.
+
+
+## Visualizador (desde 2026-12-09)
+Un agente programado (`.claude/agents/visualizador.md`) lee el estado de todo después de las rondas y reescribe `estudio/PANEL.md`: qué le toca a Gabriel, el flujo por etapas y las trabas. Por delegación de Gabriel puede lanzar una ronda extra de un agente que tiene algo parado, ajustar los horarios de las tareas del estudio dentro de unos márgenes y corregir líneas del tablero que contradicen los estados. No cambia estados de fichas, pedidos ni notas, ni toca código. Commits `[visualizador]`.
