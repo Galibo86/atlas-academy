@@ -17,9 +17,9 @@
 | 5 | es | Acentuación: sílaba tónica, agudas, llanas, esdrújulas | 2.º y 3.er trimestre de *Superletras 3*; sigue al hiato | C-20261208-01-acentuacion | ficha aprobada (2026-12-09) |
 | 6 | es | *c/qu/z* y *g/gu/gü* | 2.º trimestre de *Superletras 3* | C-20261209-02-c-qu-z-g-gu | para-designer |
 | 7 | ca | Números hasta 100 en palabras (*vint-i-u*, *trenta-cinc*) | Continuación de Números 1–20; guiones del IEC | C-20261208-02-nombres-100-ca | ficha aprobada (2026-12-09) |
-| 8 | fr | «J'aime, je n'aime pas»: comida, juguetes, transporte, siempre con artículo | Unidades 2 y 3 de *CLIC CLAC 1* | (siguiente) | — |
+| 8 | fr | «J'aime, je n'aime pas»: comida, juguetes, transporte, siempre con artículo | Unidades 2 y 3 de *CLIC CLAC 1* | C-20261209-03-fr-j-aime | para-designer |
 | 9 | en | Gramática Year 3: *a/an*, conjunciones (when, because, so), present perfect | Apéndice 2 de gramática | (siguiente) | — |
-| 10 | it | Italiano niveles 1 «Ciao!» y 2 «Numeri 0–20 e colori» | Gabriel 2026-12-08: se programa ya, **con candado** hasta terminar Francés nivel 4 | C-20261208-03-italiano | ficha aprobada (2026-12-09) |
+| 10 | it | Italiano niveles 1 «Ciao!» y 2 «Numeri 0–20 e colori» | Gabriel 2026-12-08: se programa ya, **con candado** hasta terminar Francés nivel 4 | C-20261208-03-italiano | `lista-para-main` (2026-12-09, jugada en `staging`) |
 | 11 | it | «Parole gemelle»: terminaciones castellano → italiano (*-ción → -zione*…) | Pedido de Gabriel (2026-12-09); nivel 5 del italiano, con candado | C-20261209-01-italiano-parole-gemelle | ficha aprobada (2026-12-09), con 3 parejas cambiadas |
 
 ## Inglés · Maths (Year 3, currículo de Inglaterra)
@@ -75,13 +75,13 @@ Sin índice público ni deberes legibles todavía. Mientras: números hasta 100 
 | 0 | Alfabeto, deletrear, órdenes de clase | Parte de «Salutations» |
 | 1 | Saludos, edad, 1–10, colores, familia; *s'appeler*, *avoir*; *mon/ma*; *le/la/l'* | Cubierto (falta el género) |
 | 2 | Juguetes, material, asignaturas, días; *un/une*; *être* + adjetivo; *aimer* | Escuela y días |
-| 3 | Transporte, comida; *aller à*, *prendre*; *j'adore/je déteste*; *ne… pas*; *il y a* | — |
+| 3 | Transporte, comida; *aller à*, *prendre*; *j'adore/je déteste*; *ne… pas*; *il y a* | Nivel 5 «J’aime, je n’aime pas» (nota C-20261209-03, con juguetes de la unidad 2); falta *il y a* |
 
 Regla para todos los niveles de francés: la palabra se escribe **con su artículo**.
 
 ## Italiano (opcional, A1, con candado)
 
-Se programa ya y se abre al terminar el nivel 4 de Francés (Gabriel, 2026-12-08). Niveles 1–2 en la nota C-20261208-03 (ficha D-20261208-italiano, aprobada). Nivel 5 «Parole gemelle»: ficha D-20261209-parole-gemelle, aprobada el 2026-12-09; mientras no existan el 3 y el 4, sale detrás del 2. Orden de los siguientes, revisado con el índice del cuaderno que pasó Gabriel (*Un tuffo nell'azzurro 1*, Panozzo; curso de adultos, solo como mapa de orden):
+Se programa ya y se abre al terminar el nivel 4 de Francés (Gabriel, 2026-12-08). Niveles 1–2 en la nota C-20261208-03 (ficha D-20261208-italiano, `lista-para-main` el 2026-12-09). Nivel 5 «Parole gemelle»: ficha D-20261209-parole-gemelle, aprobada el 2026-12-09; mientras no existan el 3 y el 4, sale detrás del 2. Orden de los siguientes, revisado con el índice del cuaderno que pasó Gabriel (*Un tuffo nell'azzurro 1*, Panozzo; curso de adultos, solo como mapa de orden):
 
 | Nivel | Tema | Gramática |
 |---|---|---|
@@ -105,3 +105,4 @@ Trampas: *ch/ci*, dobles consonantes, *gli/gn*, acento final, *h* muda de *ho/ha
 
 ## Revisiones
 - 2026-12-09: cola y columna «En la app» al día (estaban del 2026-12-05). Producción revisada en la ronda: sin cambios nuevos; el único pendiente era el de las pistas de Numbers to 1000, ya en `lista-para-main`.
+- 2026-12-09, ronda diaria: Italiano 1–2 jugado en `staging` → `lista-para-main`. Nota nueva n.º 8 (francés, «J’aime, je n’aime pas»). Producción sin avisos de Gabriel ni cambios nuevos.

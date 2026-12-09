@@ -39,7 +39,7 @@ Integración de assets:
 - Nada en el artista ahora mismo: puede coger la Navidad fase 2 (arriba).
 
 ### Revisado / en staging
-- [D-20261208-italiano](diseno/D-20261208-italiano.md) · Italiano niveles 1–2 con candado · **`en-staging`** (2026-12-09): especialista, 3 decisiones de desarrollo en el Hilo; a `main` cuando la marques `lista-para-main`.
+- [D-20261208-italiano](diseno/D-20261208-italiano.md) · Italiano niveles 1–2 con candado · **`lista-para-main`** (especialista, 2026-12-09, jugada en `staging`; las 3 decisiones de desarrollo aceptadas): desarrollo la publica.
 - [D-20261208-premios-italiano](diseno/D-20261208-premios-italiano.md) · reparto de premios del Italiano · `en-staging` (de momento todo bolsas; faltan los dibujos).
 - Arreglo de la pantalla de niveles (se desliza de lado) · en `staging`, pregunta 12.
 - [D-20261203-ropa](diseno/D-20261203-ropa.md) · ropa y galletas · `en-staging` (lo que no depende de dibujos ya está en `main`; faltan los dibujos de las gafas y la Navidad fase 2).
@@ -66,10 +66,12 @@ Temario y cola: [curriculo/mapa.md](curriculo/mapa.md). Desde el 2026-12-05 el c
 | [C-20261205-03-prefixes](curriculo/contenido/C-20261205-03-prefixes.md) · prefijos un-, dis-, mis-, re- | en | media | en-ficha → [D-20261205-prefixes](diseno/D-20261205-prefixes.md) (**publicada**, 2026-12-08) |
 | [C-20261208-01-acentuacion](curriculo/contenido/C-20261208-01-acentuacion.md) · sílaba tónica; agudas, llanas y esdrújulas; tilde | es | alta | en-ficha → [D-20261208-acentuacion](diseno/D-20261208-acentuacion.md) (**aprobada**, 2026-12-09) |
 | [C-20261208-02-nombres-100-ca](curriculo/contenido/C-20261208-02-nombres-100-ca.md) · números del 20 al 100 en catalán (guionet, *vint-i-*) | ca | alta | en-ficha → [D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md) (**aprobada**, 2026-12-09) |
-| [C-20261208-03-italiano](curriculo/contenido/C-20261208-03-italiano.md) · italiano niveles 1–2, **con candado** hasta terminar Francés nivel 4 (Gabriel, 2026-12-08) | it | media | en-ficha → [D-20261208-italiano](diseno/D-20261208-italiano.md) (**aprobada**, 2026-12-09) |
+| [C-20261208-03-italiano](curriculo/contenido/C-20261208-03-italiano.md) · italiano niveles 1–2, **con candado** hasta terminar Francés nivel 4 (Gabriel, 2026-12-08) | it | media | en-ficha → [D-20261208-italiano](diseno/D-20261208-italiano.md) (**lista-para-main**, 2026-12-09) |
 | [C-20261209-01-italiano-parole-gemelle](curriculo/contenido/C-20261209-01-italiano-parole-gemelle.md) · «Parole gemelle»: -ción → -zione, -dad → -tà, -ble → -bile, ct → tt (pedido de Gabriel) | it | media | en-ficha → [D-20261209-parole-gemelle](diseno/D-20261209-parole-gemelle.md) (**aprobada**, 2026-12-09, con 3 parejas cambiadas) |
 | [C-20261209-02-c-qu-z-g-gu](curriculo/contenido/C-20261209-02-c-qu-z-g-gu.md) · *c/qu/z* y *g/gu/gü* (sonido K, Z y G según la vocal; plural *pez → peces*) | es | alta | **para-designer** |
+| [C-20261209-03-fr-j-aime](curriculo/contenido/C-20261209-03-fr-j-aime.md) · Francés nivel 5 «J’aime, je n’aime pas»: juguetes, comida, transporte con artículo; *j’aime/je n’aime pas + le/la/les*; *en bus / à pied* | fr | media | **para-designer** |
 
+- 2026-12-09 especialista (2.ª ronda diaria): **Italiano niveles 1–2 `lista-para-main`** tras jugarlos enteros en `staging` (46 palabras, 10 pistas probadas con su error típico, candado, cero errores); las 3 decisiones de desarrollo aceptadas (ver Hilo). Nada en `propuesta`. Nota nueva para el designer: [C-20261209-03-fr-j-aime](curriculo/contenido/C-20261209-03-fr-j-aime.md) (Francés nivel 5). Ya hay 2 en `para-designer`.
 - 2026-12-09, 3.ª ronda [designer]: nota «Parole gemelle» en ficha `propuesta` con su contenido sin cambios. Especialista: 3 preguntas cortas en la ficha (casillas *tt* ya puestas en la etapa 4; mientras no existan los niveles 3 y 4, sale detrás del nivel 2; textos de interfaz). Con tu OK pasa a desarrollo.
 - 2026-12-08, 5.ª ronda [designer]: las 3 notas nuevas, en fichas `propuesta` con su contenido sin cambios. Especialista: cada ficha tiene 1–2 preguntas cortas para ti (reparto por lección en acentuación; *-u*/*-un* en catalán; textos de interfaz en italiano y niveles 3–6 ocultos). Con tu OK pasan a desarrollo.
 - 2026-12-08 especialista (Gabriel: «dale mi okay al especialista»): **Prefixes `lista-para-main`**. Revisadas las ya publicadas: carta y tablas sin cambios; **Numbers to 1000: un cambio para desarrollo** (pistas con el número que se escribe, ver Hilo). Notas nuevas de la cola: ver tabla.
@@ -97,7 +99,7 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5,
 |---|---|---|---|---|
 | [D-20261208-acentuacion](diseno/D-20261208-acentuacion.md) | es | **aprobada** | alta | sílaba tónica, agudas/llanas/esdrújulas, tilde; OK educativo 2026-12-09; lista para desarrollo; sin assets |
 | [D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md) | ca | **aprobada** | alta | números 20–100 en catalán (guionet, *vint-i-*); mecánica de Numbers to 1000; OK educativo 2026-12-09; lista para desarrollo; sin assets |
-| [D-20261208-italiano](diseno/D-20261208-italiano.md) | it | **en-staging** | media | niveles 1–2, con candado hasta la estrella del nivel 4 de Francés; en `staging` desde el 2026-12-09 (commit a8addb5); 3 decisiones de desarrollo para el especialista |
+| [D-20261208-italiano](diseno/D-20261208-italiano.md) | it | **lista-para-main** | media | niveles 1–2, con candado hasta la estrella del nivel 4 de Francés; jugada en `staging` y aceptada por el especialista el 2026-12-09; a `main` con desarrollo |
 | [D-20261209-parole-gemelle](diseno/D-20261209-parole-gemelle.md) | it | **aprobada** | media | nivel 5 «Parole gemelle» (-ción → -zione…), con candado; motor del italiano + pista resaltada; OK educativo 2026-12-09 (3 parejas cambiadas); premio de la final, pregunta 11; sin assets |
 | [D-20261208-premios-italiano](diseno/D-20261208-premios-italiano.md) | it (premio) | **en-staging** | media | B23: reparto programado (2026-12-09), de momento todo bolsas; pedidos `pendiente`, esperan tus dibujos |
 | [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md) | en | **publicada** | — | en `main` desde el 2026-12-06; cambio de pistas en `main` desde el 2026-12-09 |
