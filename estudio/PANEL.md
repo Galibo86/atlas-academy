@@ -1,12 +1,15 @@
 # Panel del estudio
 
-Actualizado: 2026-12-09 10:10 (Madrid) · 🟡 algo espera
+Actualizado: 2026-12-09 14:25 (Madrid) · 🟡 algo espera
 
 ## Te toca a ti
-1. **Abre AI-Studio para la Navidad fase 2** (bufanda + abrigo en 11 poses). Es lo más urgente por fechas: está `pendiente` desde el 6 dic y el artista solo corre en tu ordenador. → [pedido](pedidos/P-20261204-03-navidad-f2.md)
-2. **Dibuja las 3 gafas** (sol, leer, estrella del rock) y déjalas en `AI-Studio/referencias/ejemplos/`. Bloquean gafas fase 1 y fase 2. Desde el 3 dic. → contesta `→ Gabriel: hecho` en la [pregunta 3](tablero.md#preguntas-para-gabriel)
-3. **Dibujos de Italia**: sombrero y camiseta de gondolero, bufanda de Italia, banderita. Ya dijiste sí a los premios (9 dic). → [prompts](prompts-ropa.md) · pedidos [gondolero](pedidos/P-20261208-01-gondolero.md) y [armario](pedidos/P-20261208-02-italia-armario.md)
-4. *(Opcional)* **Otra foto de la hoja de catalán**, sin nombres. Sin ella, catalán sigue con números. → [pregunta 4](tablero.md#preguntas-para-gabriel)
+1. **Contesta la pregunta 12** (sí/no): en `main` la carta «A letter to the zoo» queda fuera de la pantalla y Feli no puede abrirla; en `staging` ya está arreglado (las tarjetas se deslizan). Desde hoy 14:01. → [pregunta 12](tablero.md#preguntas-para-gabriel) · probar en [staging](https://staging--playful-licorice-fec622.netlify.app) → Inglés
+2. **Abre AI-Studio para la Navidad fase 2** (bufanda + abrigo en 11 poses). Urgente por fechas; `pendiente` desde el 6 dic (más de 48 h) y el artista solo corre en tu ordenador. → [pedido](pedidos/P-20261204-03-navidad-f2.md)
+3. **Dibuja las 3 gafas** (sol, leer, estrellas) → `AI-Studio/referencias/ejemplos/`. Bloquean gafas fase 1 y 2. Desde el 3 dic. → `→ Gabriel: hecho` en la [pregunta 3](tablero.md#preguntas-para-gabriel)
+4. **Contesta la pregunta 11**: ¿escarapela tricolor como premio de la final de «Parole gemelle»? Si no, bolsa de galletas. Desde hoy 11:11. → [pregunta 11](tablero.md#preguntas-para-gabriel)
+5. **Dibujos de Italia**: sombrero y camiseta de gondolero, bufanda de Italia, banderita. Mientras, el Italiano da bolsas. Desde hoy. → [prompts](prompts-ropa.md) · pedidos [gondolero](pedidos/P-20261208-01-gondolero.md) y [armario](pedidos/P-20261208-02-italia-armario.md)
+6. **OK o cambiar** a una decisión de desarrollo: Atlas no cambia de postura al decir «Italian is open!». → [Hilo de premios Italia](diseno/D-20261208-premios-italiano.md#hilo)
+7. *(Opcional)* **Otra foto de la hoja de catalán**, sin nombres. → [pregunta 4](tablero.md#preguntas-para-gabriel)
 
 ## Flujo
 
@@ -14,25 +17,27 @@ Actualizado: 2026-12-09 10:10 (Madrid) · 🟡 algo espera
 flowchart LR
   subgraph C["Contenido"]
     direction LR
-    c1["Idea / nota"] --> c2["Ficha + OK educativo"] --> c3["Staging"] --> c4["Main"]
-    pg["Parole gemelle it"]:::avanza -.- c1
-    ac["Acentuación es"]:::traba -.- c2
-    ca["Nombres 100 ca"]:::traba -.- c2
-    it["Italiano 1-2"]:::avanza -.- c2
-    n1["Numbers to 1000 pistas"]:::traba -.- c3
+    c1["Nota"] --> c2["Ficha"] --> c3["OK educativo"] --> c4["Staging"] --> c5["Main"]
+    cq["c/qu/z g/gu es"]:::avanza -.- c1
+    ac["Acentuación es"]:::avanza -.- c3
+    ca["Nombres 100 ca"]:::avanza -.- c3
+    pg["Parole gemelle it"]:::avanza -.- c3
+    it["Italiano 1-2"]:::avanza -.- c4
+    nv12["Arreglo niveles"]:::tu -.- c4
   end
   subgraph P["Premios"]
     direction LR
     p1["Ficha"] --> p2["Tu sí"] --> p3["Staging"] --> p4["Main"]
-    pi["Premios Italia"]:::avanza -.- p2
+    pe["Premio final Parole"]:::tu -.- p2
+    pi["Premios Italia"]:::avanza -.- p3
     ro["Ropa y galletas"]:::tu -.- p3
   end
   subgraph A["Arte"]
     direction LR
-    a1["Tu dibujo"] --> a2["Artista"] --> a3["Filtro designer"] --> a4["Tu OK"] --> a5["Integrado"]
-    ga["Gafas fase 1"]:::tu -.- a1
-    iw["Italia x2"]:::tu -.- a1
-    nv["Navidad fase 2"]:::traba -.- a2
+    a1["Pedido"] --> a2["Tu dibujo"] --> a3["Artista"] --> a4["Filtro designer"] --> a5["Tu OK"] --> a6["Integrado"]
+    ga["Gafas fase 1"]:::traba -.- a2
+    iw["Italia x2"]:::tu -.- a2
+    nf["Navidad fase 2"]:::traba -.- a3
   end
   classDef traba fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
   classDef tu fill:#FAEEDA,stroke:#854F0B,color:#633806
@@ -43,18 +48,20 @@ flowchart LR
 ## Agentes
 | agente | última ronda | próxima | en cola |
 |---|---|---|---|
-| Designer | 9 dic 06:08 · sin novedades | 11:08 | apuntar tu sí a Premios Italia; convertir Parole gemelle en ficha |
-| Desarrollo | 9 dic 08:40 · nada que hacer | 13:40 | Italiano 1-2 (aprobada) |
-| Especialista | 9 dic (chat) · OK a Italiano | 12:17 (ahora diario) | OK a Acentuación y Nombres 100; Numbers to 1000 a `lista-para-main` |
+| Designer | 9 dic 11:08 · premios Italia aprobados, Parole a ficha | 16:08 | nota c/qu/z → ficha; aplicar tus respuestas 11 y 12 |
+| Desarrollo | 9 dic 13:40 · Italiano a staging, pistas a main | 18:40 | Acentuación → Nombres 100 → Parole gemelle; Italiano a `main` si llega `lista-para-main` |
+| Especialista | 9 dic 12:17 · 3 OK, Numbers 1000 a main · **ronda extra ahora (14:25)** | mañana 12:17 | jugar Italiano en staging y contestar sus 3 decisiones |
 | Artista | — (solo en tu ordenador) | cuando abras AI-Studio | Navidad fase 2 |
 
 ## Trabas y lo que hice
-- **El especialista solo corría los jueves** y tenía parados Acentuación, Nombres 100 y Numbers to 1000 desde el 8 dic. → Ahora corre **a diario a las 12:17** (los jueves, además, planifica la semana). Primera ronda: hoy.
-- **El designer hace rondas vacías** (2 hoy «sin novedades»). → Lo vigilo; si sigue, bajo su ritmo.
-- **El tablero se contradecía** (pregunta 10 ya contestada pero como abierta; Italiano «aprobada» y a la vez «espera OK»). → Corregido.
-- **Navidad fase 2 sin coger**: no puedo lanzar al artista. → Punto 1 de «Te toca a ti».
+- **Italiano en `staging` esperaría al especialista hasta mañana 12:17** (22 h). → **Lancé una ronda extra del especialista** para que la juegue, conteste las 3 decisiones de desarrollo y, si vale, la marque `lista-para-main`; así desarrollo puede publicarla a las 18:40.
+- **3 fichas aprobadas sin programar** (Acentuación, Nombres 100, Parole gemelle; OK desde hoy 12:19). No es traba aún: desarrollo hace una por ronda y corrió hace menos de 2 h. Previsto: Acentuación 18:40, Nombres 100 23:40, Parole gemelle 03:40.
+- **Navidad fase 2 y gafas esperan a ti más de 48 h.** No puedo lanzar al artista ni dibujar. → Puntos 2 y 3.
+- **Tablero**: faltaban la pregunta 12 y la decisión de desarrollo de premios Italia en «Una respuesta tuya», y la pregunta 4 decía que Nombres 100 esperaba OK. → Corregido.
+- Horarios: sin cambios (el del especialista ya se cambió esta semana).
 
 ## Hecho en las últimas 24 h
-- `main`: Prefixes; premios por etapa; armario con la ropa en color; arreglo de huesos tapados por los vídeos.
-- `staging`: pistas nuevas de Numbers to 1000.
-- OK educativo a Italiano 1-2; tu sí a Premios Italia; nota nueva «Parole gemelle».
+- `main`: pistas nuevas de Numbers to 1000 (hoy); Prefixes (ayer).
+- `staging`: Italiano niveles 1-2 con candado y sus premios (con bolsas); arreglo de la pantalla de niveles.
+- OK educativo: Acentuación, Nombres fins a 100, Parole gemelle (3 parejas cambiadas), Italiano 1-2.
+- Tu sí a premios Italia (sin antifaz ni gelato). Nota nueva del especialista: c/qu/z y g/gu/gü.

@@ -32,6 +32,8 @@ Integración de assets:
 
 **Una respuesta tuya**
 - **Pregunta 11** (abajo): ¿escarapela tricolor como premio de la final de «Parole gemelle»?
+- **Pregunta 12** (abajo): ¿pasa a `main` el arreglo de la pantalla de niveles? En `main` «A letter to the zoo» no se puede abrir.
+- **Decisión de desarrollo** en el Hilo de [D-20261208-premios-italiano](diseno/D-20261208-premios-italiano.md): en la pantalla de idiomas Atlas no cambia de postura al decir «Italian is open!». Contesta `OK` o `cambiar` en el Hilo.
 
 ### En curso
 - Nada en el artista ahora mismo: puede coger la Navidad fase 2 (arriba).
@@ -86,7 +88,7 @@ Temario y cola: [curriculo/mapa.md](curriculo/mapa.md). Desde el 2026-12-05 el c
 Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5, 6, 7, 8, 9 y 10 están cerradas: ver «Preguntas cerradas».)
 
 3. **Dibujos que te pide el artista.** Ya hechos: Corona de Reyes, bufanda navideña, bufandas de rock y biblioteca y el abrigo. **Faltan las 3 gafas** (sol, leer, estrellas). Contesta `→ Gabriel: hecho` cuando estén. *Si no contestas:* las gafas siguen esperando y el artista sigue con la Navidad fase 2.
-4. **Catalán:** la tercera hoja del 5 de diciembre no se lee. Si mandas otra foto (sin nombres), sale de ahí el primer nivel de Catalán por temas (backlog B22). *Si no contestas:* Catalán sigue con Números y, en cuanto el especialista dé su OK, «Nombres fins a 100» (ficha [D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md)).
+4. **Catalán:** la tercera hoja del 5 de diciembre no se lee. Si mandas otra foto (sin nombres), sale de ahí el primer nivel de Catalán por temas (backlog B22). *Si no contestas:* Catalán sigue con Números y «Nombres fins a 100» (ya con OK educativo, en cola de desarrollo) (ficha [D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md)).
 11. **Premio de la final de «Parole gemelle»** (italiano, nivel 5, ficha [D-20261209-parole-gemelle](diseno/D-20261209-parole-gemelle.md)). La ficha de premios del Italiano deja la **escarapela tricolor** reservada para los niveles siguientes. ¿La damos en la final de «Parole gemelle», puesta en el sombrero de gondolero como la del bicornio? Necesitaría un dibujo tuyo. *Si no contestas:* la final da bolsa de galletas (+10 y estrella), las 4 etapas también bolsas, y la escarapela sigue reservada.
 12. **Arreglo de la pantalla de niveles** (desarrollo, 2026-12-09). En `main`, en Inglés hay 7 niveles y no caben: «Prefixes» sale cortado y **«A letter to the zoo» queda fuera de la pantalla** (Feli no puede tocarla). En `staging` las tarjetas tienen ancho fijo y se deslizan de lado, con la siguiente asomando por el borde. Para verlo: https://staging--playful-licorice-fec622.netlify.app → Inglés → deslizar las tarjetas de niveles hacia la izquierda. ¿Lo paso a `main`? Contesta `→ Gabriel: sí` o `→ Gabriel: no`. *Si no contestas:* se queda en `staging` y en `main` la carta sigue sin poder abrirse desde la pantalla de niveles.
 
