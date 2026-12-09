@@ -11,10 +11,10 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 
 ### Por hacer (por prioridad)
 **Desarrollo**
-- ~~D-20261208-italiano~~: **en `staging`** (2026-12-09, con los premios del Italiano dando bolsas).
+- ~~D-20261208-italiano~~: **publicada en `main`** (2026-12-09, ronda de las 18:40, con los premios del Italiano dando bolsas).
 - ~~D-20261208-acentuacion~~: **en `staging`** (2026-12-09).
 - **Aprobadas** (OK educativo 2026-12-09), **listas para programar**, en este orden: [D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md) (ca) → [D-20261209-parole-gemelle](diseno/D-20261209-parole-gemelle.md) (it, nivel 5, con candado; contenido retocado por el especialista, ver Hilo; premio de la final, pregunta 11).
-- Premios del Italiano ([D-20261208-premios-italiano](diseno/D-20261208-premios-italiano.md)): reparto **en `staging`** (2026-12-09); falta integrar los dibujos cuando lleguen (gondolero, bufanda, camiseta, banderita).
+- Premios del Italiano ([D-20261208-premios-italiano](diseno/D-20261208-premios-italiano.md)): reparto **en `staging` y en `main`** (2026-12-09, todo bolsas); falta integrar los dibujos cuando lleguen (gondolero, bufanda, camiseta, banderita).
 
 Integración de assets:
 - **Navidad fase 2** ([P-20261204-03](pedidos/P-20261204-03-navidad-f2.md)): cuando el artista la entregue y pase el filtro, integrar bufanda y abrigo en las 11 poses restantes.
