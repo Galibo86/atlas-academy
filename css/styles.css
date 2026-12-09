@@ -476,3 +476,7 @@ table.chul{background:#fff;border-radius:18px;box-shadow:var(--card);border-coll
 .chul th{white-space:nowrap;font:800 12px/1.2 Nunito,sans-serif;text-transform:uppercase;letter-spacing:.3px;padding:2px 6px 6px;text-align:left}
 .chul td{padding:5px 6px;white-space:nowrap}.chul td:first-child{font:800 18px/1 'Baloo 2',sans-serif}
 .chul tr.on td{background:#FFF0E0;color:var(--ink)}.chul tr.on td:first-child{border-radius:10px 0 0 10px;color:#E8590C}.chul tr.on td:last-child{border-radius:0 10px 10px 0}
+/* levels screen: with more than 4 levels the cards no longer fitted (English: «Prefixes» half out and «A letter to the zoo»
+   out of the screen). Fixed width and a sideways swipe; the next card peeks in at the edge so it is clear there is more. */
+.cards.lvls{overflow-x:auto;overflow-y:hidden;margin-top:26px;padding:18px 4px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cards.lvls::-webkit-scrollbar{display:none}.cards.lvls .lcard{flex:0 0 236px}
