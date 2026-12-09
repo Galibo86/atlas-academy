@@ -3,7 +3,7 @@ id: D-20261208-premios-italiano
 titulo: Familia de premios del Italiano (sombrero y camiseta de gondolero, bufanda de Italia, banderita)
 idioma: it (premio)
 origen: backlog B23 (Gabriel, chat 2026-12-08, `para-ficha`)
-estado: aprobada
+estado: en-staging
 ---
 
 ## Objetivo
@@ -72,3 +72,4 @@ Las otras 11 poses de la ropa (fase 2), como con la Navidad, más adelante.
 - 2026-12-08 designer: propuesta a partir de B23 (`para-ficha`, Gabriel 2026-12-08). Reparto en los 8 momentos de los niveles 1–2, Italiano como Francés, bandera como banderita en la pata. Pedidos `P-20261208-01` y `-02` en `borrador`. Espera a Gabriel (pregunta 10).
 - 2026-12-09 Gabriel (chat, pregunta 10): «Si el designer lo recomienda así, sí»: sí a A, C y D; no al antifaz ni al gelato.
 - 2026-12-09 designer: ficha **aprobada**. Antifaz y gelato fuera del reparto (bolsas +10 en su lugar). Pedidos `P-20261208-01` y `-02` pasan a `pendiente`, pero el artista no puede empezar sin los dibujos de Gabriel. Desarrollo puede programar el reparto ya: mientras no haya dibujo, bolsas.
+- 2026-12-09 [dev]: **reparto programado en `staging`** junto con el Italiano (commit a8addb5). Los 8 momentos (3 etapas + final por nivel) siguen la tabla de la ficha; como aún no hay ningún dibujo, **todos dan bolsa**: etapa +5 y bolsa grande +10; final +10 y bolsa +10, y la estrella. Cuando llegue un dibujo, esa pieza se da en su momento o, si ese momento ya pasó, en el siguiente momento de Italiano que cierre Feli. El Italiano no da gorros de etapa generales ni chisteras de color. En Italiano Atlas solo lleva el sombrero de gondolero (de momento, sin gorro) y de la ropa solo las piezas italianas. Ya están dadas de alta, sin dibujo y ocultas en la tienda: bufanda de Italia (fila «Bufandas»), camiseta y banderita, y el conjunto «Gondolero» (sombrero + camiseta). Al integrar los dibujos: el sombrero se añade a `LIST`/`POSED`/`VIDEOS` de `js/hats.js` con `prize: 'it'` e id `gondolier`; las prendas, a `ART` de `js/ropa.js`. **Decisión de desarrollo, a confirmar por Gabriel:** en la pantalla de idiomas Atlas sigue en su postura de siempre (tumbado, curioso) también cuando dice «Italian is open!»; la ficha pedía Atlas contento, pero cambiar de pose ahí movería el dibujo de sitio.
