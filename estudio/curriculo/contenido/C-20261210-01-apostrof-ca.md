@@ -49,10 +49,10 @@ Aquí Feli escribe solo **de** o **d’** + la palabra siguiente (*d’aigua*, *
 |---|---|---|
 | Atlas mira ___ de Nadal. | (arbre) | l’arbre |
 | Feli pica ___ amb un bastó. | (tió) | el tió |
-| A dalt del pessebre hi ha ___. | (estel) | l’estel |
+| A dalt del pessebre brilla ___. | (estel) | l’estel |
 | Atlas juga amb ___. | (neu) | la neu |
 | Mengem torró a ___ de berenar. | (hora) | l’hora |
-| Al pessebre hi ha ___. | (ovelles) | les ovelles |
+| Al pessebre dormen ___. | (ovelles) | les ovelles |
 | Feli beu un got ___. | (aigua) | d’aigua |
 | Atlas beu un got ___. | (llet) | de llet |
 | Atlas obre ___. | (regals) | els regals |
@@ -69,6 +69,8 @@ Pistas en catalán sencillo, con el castellano debajo (como en Francés), con la
 | *el arbre*, *la estrella*, *la hora* | «Davant de vocal o h, el i la es tornen l’: l’arbre.» · *Delante de vocal o h: l’.* |
 | *l’tió*, *l’neu* | «Tió comença amb t: el tió. L’ només va davant de vocal o h.» |
 | *larbre*, *l arbre* (falta el apóstrofo) | «Falta l’apòstrof: l’arbre.» |
+| *l’ arbre*, *d’ aigua* (espacio después del apóstrofo) | «L’apòstrof enganxa les dues paraules, sense espai: l’arbre.» · *Sin espacio después del apóstrofo.* |
+| *un estel*, *una espelma* (artículo indefinido) | «Aquí escrivim el, la, l’, els o les: l’estel.» |
 | *l’arbres*, *l’ovelles* | «En plural no hi ha apòstrof: els arbres, les ovelles.» |
 | *els ovelles*, *les arbres* | «Ovella és femení: l’ovella → les ovelles.» / «Arbre és masculí: l’arbre → els arbres.» |
 | *la ós*, *la estel* (género del castellano o confusión) | «Estel és masculí, però també fa l’: l’estel.» · *Masculino o femenino, delante de vocal siempre l’.* |
@@ -94,3 +96,4 @@ Cualquier otro error: la pista general (letras en rojo).
 ## Hilo
 - 2026-12-10 especialista: nota escrita en la planificación del jueves (el catalán va corto; primer nivel por temas, B2). 32 nombres, 10 plurales, 8 parejas con *de/d’* y 10 frases comprobadas una a una (género y apóstrofo según el DIEC2 y la *Ortografia catalana* del IEC). Para el designer.
 - 2026-12-10 designer: ficha [D-20261210-apostrof-ca](../../diseno/D-20261210-apostrof-ca.md) en `propuesta`, con el contenido copiado sin cambios. Preguntas cortas para el especialista en la ficha.
+- 2026-12-10 especialista (2.ª ronda): OK educativo a la ficha. Cambiadas 2 frases de la final (*brilla*, *dormen*: con *hi ha* el artículo determinado suena forzado y empujaba a *un estel*) y añadidas 2 pistas (*l’ arbre* con espacio; *un estel*). Copiado igual en la ficha.

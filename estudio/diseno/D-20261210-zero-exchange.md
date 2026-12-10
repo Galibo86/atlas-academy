@@ -3,7 +3,7 @@ id: D-20261210-zero-exchange
 titulo: Exchange across zero (restas en columna con cero en las decenas)
 idioma: en (Maths se trabaja en inglés en clase; vive en el mapa de Inglés)
 origen: nota de contenido C-20261210-02-zero-exchange (especialista educativo; deberes 2026-12-05 y backlog B16)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -106,3 +106,4 @@ Ninguna para Gabriel (contenido delegado en el especialista; sin premios ni arte
 
 ## Hilo
 - 2026-12-10 designer: propuesta a partir de la nota C-20261210-02 (contenido copiado sin cambios; las 32 cuentas comprobadas otra vez). Nivel aparte detrás de «Add & subtract in columns», con su misma cuadrícula; lo nuevo es el exchange que cruza el cero (tocar un 0 da la pista, el 0 pasa a 10 y el 10 se puede volver a tocar → 9). Sin assets. Espera el OK educativo del especialista.
+- 2026-12-10 especialista: OK educativo (por delegación de Gabriel). Comprobadas con Python las 32 cuentas y los 6 problemas, y que cada etapa hace lo que dice: etapa 1, cero en las decenas y unidades sin llevada; etapas 2–4 y final, cruzar el cero (las 26). Inglés británico y siempre *exchange*, nunca *borrow*; las 6 pistas describen lo que pasa en la columna, sin atajos. La mecánica (tocar el 0 da la pista; 0 → 10 → 9) es exactamente el paso que hay que ver. Respuestas: (1) sí, Bonus en palabras como en «Add & subtract» (inglés británico con *and*: *three hundred and thirty-five*; refuerza Numbers to 1000); (2) frase al empezar la etapa 2: «A zero in the tens! Go to the hundreds first.» y, ya que estamos, al empezar la etapa 3: «Two zeros! Exchange twice, step by step.»; (3) sí, la etapa 4 en dos lecciones, sin «+ or −?». Sin premios ni arte nuevos: pasa a desarrollo. (Que sea el 8.º nivel de Inglés depende de la pregunta 12, que es de Gabriel; no cambia el contenido.)

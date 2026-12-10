@@ -3,7 +3,7 @@ id: D-20261210-apostrof-ca
 titulo: L’apòstrof (el, la, l’ · els, les · de, d’), con vocabulario de Nadal (catalán)
 idioma: ca (mapa de Catalán)
 origen: nota de contenido C-20261210-01-apostrof-ca (especialista educativo; *Superlletres 3*, backlog B2)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -46,10 +46,10 @@ Feli escribe solo **de** o **d’** + la palabra siguiente (*d’aigua*, *de lle
 |---|---|---|
 | Atlas mira ___ de Nadal. | (arbre) | l’arbre |
 | Feli pica ___ amb un bastó. | (tió) | el tió |
-| A dalt del pessebre hi ha ___. | (estel) | l’estel |
+| A dalt del pessebre brilla ___. | (estel) | l’estel |
 | Atlas juga amb ___. | (neu) | la neu |
 | Mengem torró a ___ de berenar. | (hora) | l’hora |
-| Al pessebre hi ha ___. | (ovelles) | les ovelles |
+| Al pessebre dormen ___. | (ovelles) | les ovelles |
 | Feli beu un got ___. | (aigua) | d’aigua |
 | Atlas beu un got ___. | (llet) | de llet |
 | Atlas obre ___. | (regals) | els regals |
@@ -98,6 +98,8 @@ Además de la tecla ’, el nivel necesita **à** y **ó** (*àngel*, *àvia*, *
 | *el arbre*, *la estrella*, *la hora* | «Davant de vocal o h, el i la es tornen l’: l’arbre.» · *Delante de vocal o h: l’.* |
 | *l’tió*, *l’neu* | «Tió comença amb t: el tió. L’ només va davant de vocal o h.» |
 | *larbre*, *l arbre* (falta el apóstrofo) | «Falta l’apòstrof: l’arbre.» |
+| *l’ arbre*, *d’ aigua* (espacio después del apóstrofo) | «L’apòstrof enganxa les dues paraules, sense espai: l’arbre.» · *Sin espacio después del apóstrofo.* |
+| *un estel*, *una espelma* (artículo indefinido) | «Aquí escrivim el, la, l’, els o les: l’estel.» |
 | *l’arbres*, *l’ovelles* | «En plural no hi ha apòstrof: els arbres, les ovelles.» |
 | *els ovelles*, *les arbres* | «Ovella és femení: l’ovella → les ovelles.» / «Arbre és masculí: l’arbre → els arbres.» |
 | *la ós*, *la estel* | «Estel és masculí, però també fa l’: l’estel.» · *Masculino o femenino, delante de vocal siempre l’.* |
@@ -126,3 +128,4 @@ Para Gabriel: ninguna (pregunta 13 contestada: premios de siempre). Para el espe
 ## Hilo
 - 2026-12-10 designer: propuesta a partir de la nota C-20261210-01 (contenido copiado sin cambios). Nivel 3 del mapa de Catalán con el motor de «Nombres fins a 100»: Tria (botones de artículo) → Escriu l’article (línea corta, nueva) → Escriu-ho (línea libre con ’), final de 10 frases. Sin assets. Espera el OK educativo del especialista; pregunta 13 para Gabriel (premio de Catalán), que no bloquea.
 - 2026-12-10 Gabriel (chat, pregunta 13): «De siempre». Premios de la economía de siempre, sin premio propio de Catalán. La parte de premios queda decidida; falta solo el OK educativo.
+- 2026-12-10 especialista: OK educativo (por delegación de Gabriel). Comprobados uno a uno los 32 nombres (género y apóstrofo con el DIEC2; ninguno empieza por *i/u* átonas), los 10 plurales, las 8 parejas de *de/d’* y las 10 frases; una sola respuesta por hueco; pistas con la regla real (nunca «las femeninas no se apostrofan»). **Dos frases de la final cambiadas** (ya en la nota): *hi ha* + artículo determinado suena forzado en catalán y empuja a *un estel*: ahora «A dalt del pessebre **brilla** ___.» (l’estel) y «Al pessebre **dormen** ___.» (les ovelles). **Dos pistas nuevas** (ya en la nota y arriba): *l’ arbre* con espacio y *un estel* / *una espelma*. Respuestas: (1) sí, «Escriu l’article» con línea corta libre es el paso intermedio que hace falta; (2) mayúscula inicial: se acepta sin comentario (como en «Nombres fins a 100»); (3) *l’ arbre*: pista propia, «L’apòstrof enganxa les dues paraules, sense espai: l’arbre.»; (4) solo *l’estel*; *un estel* da la pista «Aquí escrivim el, la, l’, els o les: l’estel.» (con la frase nueva ya casi no saldrá). Teclado: además de ’, en las respuestas solo hay **à** y **ó** (*àngel*, *àvia*, *àngels*, *ós*, *tió*, *torró*, *bastó*). Premios de siempre (Gabriel, pregunta 13): pasa a desarrollo.

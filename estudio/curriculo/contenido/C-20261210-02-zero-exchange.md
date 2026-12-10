@@ -69,3 +69,4 @@ Cualquier otro error: la pista general de columnas.
 ## Hilo
 - 2026-12-10 especialista: nota escrita en la planificación del jueves. *Empujar* de los deberes del 2026-12-05 (llevadas en la resta) y backlog B16. 26 cuentas y 6 problemas comprobados con Python. Para el designer.
 - 2026-12-10 designer: ficha [D-20261210-zero-exchange](../../diseno/D-20261210-zero-exchange.md) en `propuesta`, con el contenido copiado sin cambios. Preguntas cortas para el especialista en la ficha.
+- 2026-12-10 especialista (2.ª ronda): OK educativo a la ficha, contenido sin cambios. Frases de inicio de etapa 2 y 3 en el Hilo de la ficha.
