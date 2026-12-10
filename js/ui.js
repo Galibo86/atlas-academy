@@ -583,14 +583,16 @@
       <aside class="atlas"><div id="bubble" class="bubble"></div><div id="lives" class="lives" role="img"></div><img id="atlasImg" alt="Atlas" draggable="false"><video id="atlasVid" muted playsinline preload="auto" aria-hidden="true" hidden></video></aside>
       <div id="hint" class="hint" hidden></div></section>`; }
   function buildKeyboard() {
-    const kb = $('keyboard'); const qw = QWERTY(G.lang); const acc = C.keyboard[G.lang].accents.filter((c) => !qw.flat().includes(c));
+    const kb = $('keyboard'); const qw = QWERTY(G.lang); const acc = C.keyboard[G.lang].accents.filter((c) => !qw.flat().includes(c))
+      .concat(G.ex && G.ex.typeApos && G.ex.kind !== 'free' ? ['’'] : []);   // «J’aime» stage 4: Feli types the apostrophe
     const row = (chars, accent) => `<div class="krow${accent ? ' accents' : ''}${accent && chars.length > 11 ? ' many' : ''}">${chars.map((ch) => `<button class="key${accent ? ' accent' : ''}" data-ch="${esc(ch)}" aria-label="Letter ${esc(ch)}">${esc(ch)}</button>`).join('')}</div>`;
-    const extra = G.ex && G.ex.kind === 'free' ? ['-', '⌫'] : G.ex && G.ex.typeHyphen ? ['-'] : [];   // numbers to 1000: Feli types the hyphen (and the spaces)
+    const extra = G.ex && G.ex.kind === 'free' ? [G.ex.typeApos ? '’' : '-', '⌫'] : G.ex && G.ex.typeHyphen ? ['-'] : [];   // numbers to 1000: Feli types the hyphen (and the spaces)
     const rows = qw.map((r, i) => (i === qw.length - 1 ? r.concat(extra) : r));
     kb.innerHTML = (G.ex && G.ex.digits ? row('1234567890'.split('')) : '') + rows.map((r) => row(r)).join('') + (acc.length ? row(acc, true) : '')
       + (G.ex && G.ex.kind === 'free' ? `<div class="krow"><button class="key space" data-ch=" " aria-label="Space">${({ ca: 'espai', es: 'espacio', fr: 'espace', it: 'spazio' })[G.lang] || 'space'}</button></div>` : '');
     kb.querySelectorAll('.key[data-ch="⌫"]').forEach((k) => { k.classList.add('del'); k.setAttribute('aria-label', 'Delete'); });
     kb.querySelectorAll('.key[data-ch="-"]').forEach((k) => { k.classList.add('hyph'); k.setAttribute('aria-label', 'Hyphen'); });
+    kb.querySelectorAll('.key[data-ch="’"]').forEach((k) => { k.classList.add('hyph'); k.setAttribute('aria-label', 'Apostrophe'); });
     kb.querySelectorAll('.key').forEach((k) => k.addEventListener('pointerdown', (e) => startDrag(e, { ch: k.dataset.ch, from: 'key' })));
   }
   function loadExercise() {
@@ -785,7 +787,7 @@
     }
     if (e.key.length !== 1) return;
     const keys = [...kb.querySelectorAll('.key')].map((k) => k.dataset.ch);
-    const ch = keys.includes(e.key) ? e.key : keys.includes(e.key.toLowerCase()) ? e.key.toLowerCase() : null;
+    const ch = keys.includes(e.key) ? e.key : keys.includes(e.key.toLowerCase()) ? e.key.toLowerCase() : (e.key === "'" || e.key === '’') && keys.includes('’') ? '’' : null;
     if (!ch) return;
     e.preventDefault();
     if (G.isBonus && G.cursor == null) G.cursor = G.typed.findIndex((x, k) => x == null && !G.locked[k]);
@@ -912,7 +914,7 @@
   // Topic levels (comparatives, hiato/diptongo…): levels menu, map, game
   // =====================================================================
   const FIXED = /^[ |\-’'?!]$/;
-  const isFixed = (ex, c) => FIXED.test(c) && !(ex && ex.typeHyphen && c === '-');   // numbers to 1000: the hyphen is a box Feli fills
+  const isFixed = (ex, c) => FIXED.test(c) && !(ex && ex.typeHyphen && c === '-') && !(ex && ex.typeApos && c === '’');   // «J’aime» stage 4: the ’ too   // numbers to 1000: the hyphen is a box Feli fills
   // letters already written in the boxes: the fixed ones, and the ones a level gives (ex.given, «Parole gemelle» Con aiuto)
   const preset = (ex, c, i) => isFixed(ex, c) || !!(ex && ex.given && ex.given[i]);
   const tipFor = (ex, typed) => (ex && ex.tips && window.LEVEL_TIPS && window.LEVEL_TIPS[ex.tips] ? window.LEVEL_TIPS[ex.tips](typed, ex.answerText || ex.answer) : null);
@@ -1349,7 +1351,7 @@
     setTimeout(() => { bad.forEach((i) => { G.typed[i] = null; }); G.bad = []; if (out) { G.phase = 'reset'; render(); tOut(); } else render(); }, 750);
   }
   function tCheckFree() {                                         // the whole line: the right start stays, the rest goes red and is rubbed out
-    const s = G.typed.join('').toLowerCase().replace(/\s+/g, ' ').trim(), want = G.ex.answer;
+    const s = G.typed.join('').toLowerCase().replace(/'/g, '’').replace(/\s+/g, ' ').trim(), want = G.ex.answer;   // ' and ’ both count; capital letters too
     G.typed = Array.from(s);
     if (s === want || (G.ex.alts && G.ex.alts.includes(s))) return tComplete();   // alts: other right forms (Catalan vint-i-un)
     let k = 0; while (k < s.length && s[k] === want[k]) k++;
