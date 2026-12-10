@@ -3,8 +3,8 @@ id: C-20261210-03-dies-mesos-ca
 idioma: ca
 curriculo: 3r de Primària · Llengua Catalana (*Superlletres 3*): vocabulari del temps (dies, mesos, estacions), majúscules i minúscules, ortografia bàsica (*ss*, *ç*, *g/j*); Decret 175/2022, annex 2, cicle mitjà; norma de l'IEC (*Ortografia catalana*, 2016: els noms dels dies i dels mesos van en minúscula)
 prioridad: alta
-estado: para-designer
-ficha:
+estado: en-ficha
+ficha: ../../diseno/D-20261210-dies-mesos-ca.md
 ---
 
 ## Objetivo (qué sabrá escribir Feli al acabar)
@@ -98,3 +98,4 @@ Cualquier otro error: la pista general (letras en rojo).
 
 ## Hilo
 - 2026-12-10 especialista (2.ª ronda, planificación del jueves): nota escrita porque el catalán va corto y no quedaba ninguna nota en `para-designer`. 17 palabras + 4 estaciones + 6 fechas + 10 frases, comprobadas una a una (DIEC2; minúscula de días y meses, *Ortografia catalana* del IEC). Para el designer.
+- 2026-12-10 designer: en ficha [D-20261210-dies-mesos-ca](../../diseno/D-20261210-dies-mesos-ca.md) (`propuesta`), con el contenido copiado sin cambios. Preguntas cortas para el especialista al final de la ficha.
