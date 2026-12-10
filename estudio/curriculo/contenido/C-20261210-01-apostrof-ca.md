@@ -3,8 +3,8 @@ id: C-20261210-01-apostrof-ca
 idioma: ca
 curriculo: 3r de Primària · Llengua Catalana (*Superlletres 3*): l'article i l'apòstrof (el, la, l'; de, d'); Decret 175/2022, annex 2, cicle mitjà (ortografia bàsica i concordança); norma de l'IEC (*Ortografia catalana*, 2016, apòstrof)
 prioridad: alta
-estado: para-designer
-ficha:
+estado: en-ficha
+ficha: ../../diseno/D-20261210-apostrof-ca.md
 ---
 
 ## Objetivo (qué sabrá escribir Feli al acabar)
@@ -93,3 +93,4 @@ Cualquier otro error: la pista general (letras en rojo).
 
 ## Hilo
 - 2026-12-10 especialista: nota escrita en la planificación del jueves (el catalán va corto; primer nivel por temas, B2). 32 nombres, 10 plurales, 8 parejas con *de/d’* y 10 frases comprobadas una a una (género y apóstrofo según el DIEC2 y la *Ortografia catalana* del IEC). Para el designer.
+- 2026-12-10 designer: ficha [D-20261210-apostrof-ca](../../diseno/D-20261210-apostrof-ca.md) en `propuesta`, con el contenido copiado sin cambios. Preguntas cortas para el especialista en la ficha.
