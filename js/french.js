@@ -109,7 +109,8 @@
     // 1 · elision and negation (stage 4)
     if (/aime|adore/.test(a) && has(/\bne ?aime/)) return 'Ne + aime → n’aime : je n’aime pas.\nDelante de vocal, ne también pierde la e.';
     if (/n’aime pas/.test(a) && has(/aime/) && (!has(/n’aime/) || !has(/\bpas\b/))) return 'Ne… pas : deux morceaux. Je n’aime pas.\nLa negación va en dos trozos.';
-    if (/^j’(aime|adore)/.test(a) && has(/^je ?(aime|adore)/)) return 'Je + aime → j’aime.\nDelante de vocal, je pierde la e y pone apóstrofo.';
+    const jv = a.match(/^j’(aime|adore)/);   // the verb on the screen: «Je + adore → j’adore.» (specialist, 2026-12-10)
+    if (jv && has(/^je ?(aime|adore)/)) return `Je + ${jv[1]} → j’${jv[1]}.\nDelante de vocal, je pierde la e y pone apóstrofo.`;
     if (/déteste/.test(a) && has(/detest/)) return 'Déteste : é, avec l’accent.';
     // 2 · the article after aimer: «j’aime pizza»
     const m = a.match(/^(j’aime|je n’aime pas|j’adore|je déteste) (les|le|la) (.+)$/);
