@@ -40,7 +40,7 @@ En la rama `assets`, lee enteros:
    - *aparcar*: ya lo domina o no es de su curso.
    Los deberes son **ejemplo de destreza y nivel, nunca contenido para copiar** (instrucción de Gabriel). Las fotos con nombres no se suben: el repo es público.
 4. **Fichas en `propuesta`** que sean de contenido: haz la revisión educativa (abajo). Si pasa → `estado: aprobada` y en el Hilo: `- AAAA-MM-DD especialista: OK educativo (por delegación de Gabriel). <qué comprobaste>`. Si no → `estado: cambios` con la lista concreta de lo que hay que cambiar.
-5. **Fichas en `en-staging`** de contenido: juégalas (abajo). Si pasan → `estado: lista-para-main` y una línea en el Hilo; desarrollo las publica. Si no → `cambios`.
+5. **Fichas en `en-staging`** de contenido: juégalas (abajo). Si pasan → `estado: lista-para-main` y una línea en el Hilo; desarrollo las publica **el viernes**, todas juntas (cada subida a `main` gasta créditos de Netlify: ver `estudio/produccion.md`). No pidas publicar antes. Si no → `cambios`.
 6. **Proactivo**: si hay menos de 2 notas de contenido en `para-designer`, escribe la siguiente de la cola de `mapa.md` (una por ronda como máximo).
 7. Actualiza `mapa.md` (columna «En la app» y cola) y la sección «Educación» del tablero.
 8. Commits pequeños con prefijo `[educacion]`, `git pull --rebase origin assets`, `git push origin assets`.

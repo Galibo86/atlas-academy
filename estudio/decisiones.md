@@ -51,6 +51,7 @@
 - Web app en tableta, **en horizontal**, a pantalla completa (se instala como acceso directo desde Chrome).
 - **Sin audio** por ahora.
 - El progreso se guarda en la tableta (localStorage). No hay cuentas ni email.
+- **Netlify plan Free (300 créditos/mes, ciclo del 4 al 3)**: cada subida a `main` cuesta 15 créditos. Producción solo los viernes, en una subida; tope y registro en `estudio/produccion.md` (Gabriel, 2026-12-10).
 
 ## 5. Jugadores y perfiles
 
@@ -171,3 +172,4 @@ Una línea por decisión nueva: `- AAAA-MM-DD: decisión (dónde se aplica)`.
 - 2026-12-08: familia de premios del Italiano a ficha: bufanda de Italia, sombrero de gondolero, camiseta de gondolero y bandera italiana (§9; ficha D-20261208-premios-italiano, pregunta 10).
 - 2026-12-09: pregunta 10, premios del Italiano: «Si el designer lo recomienda así, sí» → sí a A (reparto), C (banderita en la pata) y D (en Italiano solo el sombrero de gondolero); no a B (antifaz y gelato). Ficha D-20261208-premios-italiano aprobada (§9).
 - 2026-12-09: Gabriel pide un nivel de italiano sobre terminaciones castellano → italiano («así: association»): nota C-20261209-01 del especialista, ficha D-20261209-parole-gemelle (§7).
+- 2026-12-10: producción (`main`) solo los viernes, todo junto en un push, más lo que Gabriel pida en el chat; tope de 5 subidas hasta 2027-01-03; registro en `estudio/produccion.md` (Netlify Free, 75 % gastado el 2026-12-09).

@@ -2,6 +2,8 @@
 
 Actualizado: 2026-12-09 19:25 (Madrid) · 🟡 algo espera
 
+Netlify: 0 de 5 subidas usadas hasta el 2027-01-03 · último aviso: 75 % (9 dic) · próxima salida a producción: viernes 11 dic
+
 ## Te toca a ti
 1. **Abre AI-Studio para la Navidad fase 2** (bufanda + abrigo en 11 poses). Urgente por fechas; `pendiente` desde el 6 dic (más de 3 días) y el artista solo corre en tu ordenador. → [pedido](pedidos/P-20261204-03-navidad-f2.md)
 2. **Contesta la pregunta 12** (sí/no): en `main` «A letter to the zoo» queda fuera de la pantalla de niveles y Feli no puede abrirla; en `staging` ya está arreglado. Desde hoy 14:01. → [pregunta 12](tablero.md#preguntas-para-gabriel) · probar en [staging](https://staging--playful-licorice-fec622.netlify.app) → Inglés
