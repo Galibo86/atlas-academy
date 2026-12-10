@@ -3,8 +3,8 @@ id: C-20261210-02-zero-exchange
 idioma: en
 curriculo: Year 3 Maths, «add and subtract numbers with up to three digits, using formal written methods of columnar addition and subtraction» (National Curriculum in England, gov.uk); Cambridge Primary Mathematics 3 (0096), Number: subtract whole numbers up to 3 digits with regrouping
 prioridad: alta
-estado: para-designer
-ficha:
+estado: en-ficha
+ficha: ../../diseno/D-20261210-zero-exchange.md
 ---
 
 ## Objetivo (qué sabrá escribir Feli al acabar)
@@ -68,3 +68,4 @@ Cualquier otro error: la pista general de columnas.
 
 ## Hilo
 - 2026-12-10 especialista: nota escrita en la planificación del jueves. *Empujar* de los deberes del 2026-12-05 (llevadas en la resta) y backlog B16. 26 cuentas y 6 problemas comprobados con Python. Para el designer.
+- 2026-12-10 designer: ficha [D-20261210-zero-exchange](../../diseno/D-20261210-zero-exchange.md) en `propuesta`, con el contenido copiado sin cambios. Preguntas cortas para el especialista en la ficha.
