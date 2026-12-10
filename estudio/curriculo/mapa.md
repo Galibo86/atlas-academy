@@ -4,7 +4,7 @@
 > Feli: **Year 3 en EIS Barcelona** (Gabriel, 2026-12-05); 3.º de primaria en el sistema español (Cataluña, ciclo medio).
 > Versión para leer con calma: el doc «Atlas Academy · Plan de contenidos educativos de Feli (3.º)» (https://claude.ai/artifact/WKF7D4MMNAdZbYueuwy9UW).
 
-Última revisión: 2026-12-09.
+Última revisión: 2026-12-10 (planificación del jueves).
 
 ## Cola de prioridades (lo siguiente que entra)
 
@@ -14,13 +14,15 @@
 | 2 | en | Números en palabras hasta 1000 | Objetivo oficial de Year 3; la app solo llega a 20 | C-20261205-01-numbers-1000 | publicada; cambio de pistas `lista-para-main` (2026-12-09) |
 | 3 | en | Tablas del 3, 4 y 8 (escribir resultados y problemas) | Siguiente bloque de Year 3 tras sumas y restas | C-20261205-02-times-tables | publicada (2026-12-06) |
 | 4 | en | Spelling: prefijos (dis-, mis-, un-, re-, pre-) | Apéndice 1 de spelling, Year 3/4 | C-20261205-03-prefixes | publicada (2026-12-08) |
-| 5 | es | Acentuación: sílaba tónica, agudas, llanas, esdrújulas | 2.º y 3.er trimestre de *Superletras 3*; sigue al hiato | C-20261208-01-acentuacion | ficha aprobada (2026-12-09) |
-| 6 | es | *c/qu/z* y *g/gu/gü* | 2.º trimestre de *Superletras 3* | C-20261209-02-c-qu-z-g-gu | para-designer |
-| 7 | ca | Números hasta 100 en palabras (*vint-i-u*, *trenta-cinc*) | Continuación de Números 1–20; guiones del IEC | C-20261208-02-nombres-100-ca | ficha aprobada (2026-12-09) |
-| 8 | fr | «J'aime, je n'aime pas»: comida, juguetes, transporte, siempre con artículo | Unidades 2 y 3 de *CLIC CLAC 1* | C-20261209-03-fr-j-aime | para-designer |
+| 5 | es | Acentuación: sílaba tónica, agudas, llanas, esdrújulas | 2.º y 3.er trimestre de *Superletras 3*; sigue al hiato | C-20261208-01-acentuacion | `lista-para-main` (2026-12-10, jugada en `staging`) |
+| 6 | es | *c/qu/z* y *g/gu/gü* | 2.º trimestre de *Superletras 3* | C-20261209-02-c-qu-z-g-gu | ficha aprobada (2026-12-10; hueco único de ancho fijo) |
+| 7 | ca | Números hasta 100 en palabras (*vint-i-u*, *trenta-cinc*) | Continuación de Números 1–20; guiones del IEC | C-20261208-02-nombres-100-ca | `lista-para-main` (2026-12-10, jugada en `staging`) |
+| 8 | fr | «J'aime, je n'aime pas»: comida, juguetes, transporte, siempre con artículo | Unidades 2 y 3 de *CLIC CLAC 1* | C-20261209-03-fr-j-aime | ficha aprobada (2026-12-10) |
 | 9 | en | Gramática Year 3: *a/an*, conjunciones (when, because, so), present perfect | Apéndice 2 de gramática | (siguiente) | — |
 | 10 | it | Italiano niveles 1 «Ciao!» y 2 «Numeri 0–20 e colori» | Gabriel 2026-12-08: se programa ya, **con candado** hasta terminar Francés nivel 4 | C-20261208-03-italiano | `lista-para-main` (2026-12-09, jugada en `staging`) |
-| 11 | it | «Parole gemelle»: terminaciones castellano → italiano (*-ción → -zione*…) | Pedido de Gabriel (2026-12-09); nivel 5 del italiano, con candado | C-20261209-01-italiano-parole-gemelle | ficha aprobada (2026-12-09), con 3 parejas cambiadas |
+| 11 | it | «Parole gemelle»: terminaciones castellano → italiano (*-ción → -zione*…) | Pedido de Gabriel (2026-12-09); nivel 5 del italiano, con candado | C-20261209-01-italiano-parole-gemelle | `lista-para-main` (2026-12-10, jugada en `staging`); 2 retoques de pista para desarrollo |
+| 12 | ca | L’apòstrof: *el/la → l’*, plural sin apóstrofo, *de → d’* (vocabulario de Nadal) | El catalán va corto; primer nivel por temas (B2); última semana antes de Navidad | C-20261210-01-apostrof-ca | para-designer |
+| 13 | en | Restas en columna con **cero en las decenas** (*503 − 168*, *400 − 156*) | *Empujar*: deberes del 2026-12-05 (llevadas en la resta) y B16 | C-20261210-02-zero-exchange | para-designer |
 
 ## Inglés · Maths (Year 3, currículo de Inglaterra)
 
@@ -29,7 +31,7 @@ Fuente: https://www.gov.uk/government/publications/national-curriculum-in-englan
 | Bloque | Qué debe saber en julio | Trimestre habitual | En la app |
 |---|---|---|---|
 | Valor posicional | Leer y escribir hasta 1000 en cifras y palabras; comparar, ordenar; 10/100 más o menos | 1.º | Números 1–20 y Numbers to 1000 (`main`) |
-| Sumas y restas | Mental con centenas/decenas/unidades; columna hasta 3 cifras; estimar y comprobar | 1.º | Add & subtract in columns (`main`) |
+| Sumas y restas | Mental con centenas/decenas/unidades; columna hasta 3 cifras; estimar y comprobar | 1.º | Add & subtract in columns (`main`); cero en las decenas: nota C-20261210-02 |
 | Multiplicar y dividir | Tablas del 3, 4 y 8; 2 cifras × 1 cifra; problemas | 1.º–2.º | Times tables: 3, 4 and 8 (`main`); falta 2 cifras × 1 cifra |
 | Fracciones | Décimos; fracción de un grupo; equivalentes; sumar/restar mismo denominador | 2.º–3.º | — |
 | Longitud y perímetro | m, cm, mm; perímetro | 2.º | — |
@@ -58,15 +60,15 @@ Fuente: muestra de Tekman con la tabla de contenidos; Decret 175/2022 (annex 2),
 
 | Trimestre | Gramática | Ortografía | En la app |
 |---|---|---|---|
-| 1.º | Orden alfabético; sílaba y sílaba tónica; sustantivo | *bl/br*, *mp/mb*; coma y punto; *-d/-z/-y*; *r/rr*; ¿? ¡! | Hiato o diptongo (`main`); sílaba tónica en «¿Lleva tilde?» (ficha aprobada) |
-| 2.º | Adjetivo; verbo (infinitivo, presente/pasado/futuro); artículo | *c/qu/z*; *ha/a*; *-aba*; *g/gu/gü*; agudas; *-ger/-gir* | agudas: «¿Lleva tilde?» (ficha aprobada); *c/qu/z*, *g/gu/gü*: nota C-20261209-02 |
-| 3.º | Pronombres; concordancia; sujeto y predicado; irregulares | Llanas y esdrújulas; *ge/gi/je/ji*; *hie/hue* | llanas y esdrújulas: «¿Lleva tilde?» (ficha aprobada) |
+| 1.º | Orden alfabético; sílaba y sílaba tónica; sustantivo | *bl/br*, *mp/mb*; coma y punto; *-d/-z/-y*; *r/rr*; ¿? ¡! | Hiato o diptongo (`main`); sílaba tónica en «¿Lleva tilde?» (`lista-para-main`) |
+| 2.º | Adjetivo; verbo (infinitivo, presente/pasado/futuro); artículo | *c/qu/z*; *ha/a*; *-aba*; *g/gu/gü*; agudas; *-ger/-gir* | agudas: «¿Lleva tilde?» (`lista-para-main`); *c/qu/z*, *g/gu/gü*: ficha aprobada |
+| 3.º | Pronombres; concordancia; sujeto y predicado; irregulares | Llanas y esdrújulas; *ge/gi/je/ji*; *hie/hue* | llanas y esdrújulas: «¿Lleva tilde?» (`lista-para-main`) |
 
 Pendiente de confirmar con el índice real: el hiato no sale en la muestra pública.
 
 ## Catalán (3.º, *Superlletres 3*)
 
-Sin índice público ni deberes legibles todavía. Mientras: números hasta 100 con guiones; *s/ss*, *c/ç*, *z*, *g/j*; apóstrofo (*l'*, *d'*). Decret 175/2022: ortografía básica, puntuación, concordancia. En la app: Números 1–20; «Nombres fins a 100» (ficha D-20261208-nombres-100-ca, aprobada el 2026-12-09).
+Sin índice público ni deberes legibles todavía. Mientras: números hasta 100 con guiones; *s/ss*, *c/ç*, *z*, *g/j*; apóstrofo (*l'*, *d'*). Decret 175/2022: ortografía básica, puntuación, concordancia. En la app: Números 1–20; «Nombres fins a 100» (ficha D-20261208-nombres-100-ca, `lista-para-main` el 2026-12-10). Siguiente: el apóstrofo (*l’*, *d’*) con vocabulario de Nadal, nota C-20261210-01.
 
 ## Francés (A1, *CLIC CLAC 1*)
 
@@ -75,13 +77,13 @@ Sin índice público ni deberes legibles todavía. Mientras: números hasta 100 
 | 0 | Alfabeto, deletrear, órdenes de clase | Parte de «Salutations» |
 | 1 | Saludos, edad, 1–10, colores, familia; *s'appeler*, *avoir*; *mon/ma*; *le/la/l'* | Cubierto (falta el género) |
 | 2 | Juguetes, material, asignaturas, días; *un/une*; *être* + adjetivo; *aimer* | Escuela y días |
-| 3 | Transporte, comida; *aller à*, *prendre*; *j'adore/je déteste*; *ne… pas*; *il y a* | Nivel 5 «J’aime, je n’aime pas» (nota C-20261209-03, con juguetes de la unidad 2); falta *il y a* |
+| 3 | Transporte, comida; *aller à*, *prendre*; *j'adore/je déteste*; *ne… pas*; *il y a* | Nivel 5 «J’aime, je n’aime pas» (ficha aprobada el 2026-12-10, con juguetes de la unidad 2); falta *il y a* |
 
 Regla para todos los niveles de francés: la palabra se escribe **con su artículo**.
 
 ## Italiano (opcional, A1, con candado)
 
-Se programa ya y se abre al terminar el nivel 4 de Francés (Gabriel, 2026-12-08). Niveles 1–2 en la nota C-20261208-03 (ficha D-20261208-italiano, `lista-para-main` el 2026-12-09). Nivel 5 «Parole gemelle»: ficha D-20261209-parole-gemelle, aprobada el 2026-12-09; mientras no existan el 3 y el 4, sale detrás del 2. Orden de los siguientes, revisado con el índice del cuaderno que pasó Gabriel (*Un tuffo nell'azzurro 1*, Panozzo; curso de adultos, solo como mapa de orden):
+Se programa ya y se abre al terminar el nivel 4 de Francés (Gabriel, 2026-12-08). Niveles 1–2 en la nota C-20261208-03 (ficha D-20261208-italiano, `lista-para-main` el 2026-12-09). Nivel 5 «Parole gemelle»: ficha D-20261209-parole-gemelle, `lista-para-main` el 2026-12-10; mientras no existan el 3 y el 4, sale detrás del 2. Orden de los siguientes, revisado con el índice del cuaderno que pasó Gabriel (*Un tuffo nell'azzurro 1*, Panozzo; curso de adultos, solo como mapa de orden):
 
 | Nivel | Tema | Gramática |
 |---|---|---|
@@ -106,3 +108,7 @@ Trampas: *ch/ci*, dobles consonantes, *gli/gn*, acento final, *h* muda de *ho/ha
 ## Revisiones
 - 2026-12-09: cola y columna «En la app» al día (estaban del 2026-12-05). Producción revisada en la ronda: sin cambios nuevos; el único pendiente era el de las pistas de Numbers to 1000, ya en `lista-para-main`.
 - 2026-12-09, ronda diaria: Italiano 1–2 jugado en `staging` → `lista-para-main`. Nota nueva n.º 8 (francés, «J’aime, je n’aime pas»). Producción sin avisos de Gabriel ni cambios nuevos.
+- 2026-12-10, ronda del jueves: OK educativo a «c, qu, z · g, gu, gü» (con un cambio: hueco único de ancho fijo, para que el número de rayas no delate *qu* ni *gu*) y a «J’aime, je n’aime pas» (pista nueva *je ne aime pas*). Jugadas en `staging` y `lista-para-main`: «¿Lleva tilde?», «Nombres fins a 100» y «Parole gemelle» (salen el sábado por la mañana).
+  **Semana que viene (14–18 de diciembre)**: última semana de clase antes de Navidad (en Cataluña, vacaciones del 22 de diciembre al 7 de enero; los colegios británicos de Barcelona cierran el 21–22). Suele ser semana de repaso y actividades de Navidad: **Maths 3**, repaso del trimestre (valor posicional, sumas y restas en columna, tablas); **Global English 4**, repaso y lectura/escritura de Navidad; **Superletras 3**, cierre del 1.er trimestre (ortografía *r/rr*, ¿? ¡!, sílaba tónica) y entrada del 2.º (*c/qu/z*, *g/gu/gü*, ya en ficha); **Superlletres 3**, vocabulario de Nadal y ortografía básica (apóstrofo); **CLIC CLAC 1**, *Noël* y repaso de la unidad 2. No hay índice público de la secuencia exacta del EIS ni deberes nuevos desde el 2026-12-05: la planificación sigue la cola y lo que a Feli le cuesta. No se pudo leer el índice del *Cambridge Primary Mathematics Workbook 3* (el visor de Issuu no da el texto).
+  Notas nuevas para el designer: C-20261210-01 (catalán, apóstrofo) y C-20261210-02 (restas con cero en las decenas). Producción: `main` no ha cambiado desde la revisión del 2026-12-09 (lo último publicado, Italiano 1–2, ya lo jugué entero); sin errores de idioma ni de dificultad que apuntar.
+  Fuentes: calendario escolar 2026-2027 de Cataluña (https://en.ara.cat/society/school-calendar-all-the-holidays-that-the-2026-2027-academic-year-will-have-in-catalonia_1_5823363.html); fechas de los colegios internacionales de Barcelona (https://www.ischooladvisor.com/articles/schooling-and-school-choice/guide-to-choosing-a-school/barcelona-school-holidays-term-dates-and-calendar-for-families); currículo de Maths de Year 3 (https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study).
