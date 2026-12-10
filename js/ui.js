@@ -94,6 +94,7 @@
     const finish = () => { const a = hatQueue.after; hatQueue = null; a.forEach((f) => f()); };
     const next = () => { const id = hatQueue.list.shift(); if (!id) return finish();
       const el = document.createElement('div'); el.className = 'overlay hatnew';
+      hatQueue.redraw = null;
       if (typeof id === 'object') {                // a sweets / clothes card
         sweetCard(id, el, () => { hatQueue.el = null; el.remove(); refreshDogs(); next(); },
           () => { hatQueue.el = null; el.remove(); const l = LE.db.lastLang; wardrobe(backHome || (() => (l ? levels(l) : language())), 'ropa'); next(); });
@@ -101,14 +102,16 @@
         const w = setInterval(() => { if (!el.isConnected) { clearInterval(w); if (hatQueue && hatQueue.el === el) hatQueue = null; } }, 1000);
         return;
       }
-      const h = HT.get(id), x = HL(), lang = document.documentElement.lang, nm = esc(h.name[lang] || h.name.en);
+      const h = HT.get(id);
+      // texts in the language on screen now (if the screen changes language with the card open, it is redrawn: see the MutationObserver below)
+      const txt = () => { const lang = document.documentElement.lang; return { x: HL(), nm: esc(h.name[lang] || h.name.en) }; };
       // first: the hat on its own. After "Put it on Atlas" (or for a gift he already wears): Atlas wearing it.
-      const showHat = () => { const on = HT.state(LE.db).worn === id;
+      const showHat = () => { const on = HT.state(LE.db).worn === id, { x, nm } = txt(); hatQueue.redraw = showHat;
         el.innerHTML = `<div class="card" role="dialog" aria-modal="true"><div class="ovtitle">${esc(x.newHat)}</div>
         <div class="ovsub">${esc(h.season === 'christmas' ? x.christmas : h.season === 'reyes' ? x.reyes : h.gift === 'birthday' ? x.bday(NAME()) : h.prize === 'final' ? x.finalHat : h.prize === 'it' ? x.italian : h.color ? x.frStage : h.prize === 'fr' ? x.french : x.earned)}</div>
         <div class="hatshow"><img class="spin" src="${HT.src(h)}" alt="${nm}"><b>${nm}</b></div>
         <button class="btn primary green" data-a="p">${esc(on ? x.great : x.wearIt)}</button>${on ? '' : `<button class="btn secondary" data-a="s">${esc(x.later)}</button>`}</div>`; };
-      const showWorn = () => { el.innerHTML = `<div class="card" role="dialog" aria-modal="true"><div class="ovtitle">${esc(x.looks)}</div>
+      const showWorn = () => { const { x, nm } = txt(); hatQueue.redraw = showWorn; el.innerHTML = `<div class="card" role="dialog" aria-modal="true"><div class="ovtitle">${esc(x.looks)}</div>
         <div class="hatshow worn">${RO.dog(id, clothes(), 'cdog', 'Atlas')}<b>${nm}</b></div>
         <button class="btn primary green" data-a="ok">${esc(x.great)}</button><button class="btn secondary" data-a="w">${esc(x.seeWard)}</button></div>`; };
       const close = () => { hatQueue.el = null; el.remove(); refreshDogs(); next(); };
@@ -121,6 +124,11 @@
       hatQueue.el = el; };
     next();
   }
+  // a "New hat!" card open while the screen changes language (e.g. opened on the language screen, in English, and then
+  // the Italian map): its texts follow the new language («Buon Natale!», not «Merry Christmas!»)
+  new MutationObserver((ms) => { if (!ms.some((m) => m.oldValue !== document.documentElement.lang)) return;
+    if (hatQueue && hatQueue.redraw && hatQueue.el && hatQueue.el.isConnected) hatQueue.redraw(); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'], attributeOldValue: true });
   function refreshDogs() { document.querySelectorAll('[data-dog]').forEach((d) => { d.outerHTML = dogHTML(d.dataset.dog, d.dataset.real === '1', d.dataset.scene === '1'); }); }
   // clothes Atlas has on: none in French (only bicornes there, design D-20261203-ropa), except in the wardrobe (real)
   // (D-20261205-premios-etapa: the France scarf is the exception, Atlas wears it in French with his bicorne)
