@@ -5,7 +5,7 @@
 > Cuando Gabriel decida algo nuevo, el designer lo añade aquí con fecha (sección «Registro», al final) y lo coloca en su apartado.
 > Si el código y este archivo no coinciden, manda el código de `main` para saber **qué hay**, y este archivo para saber **qué quiere Gabriel**; la diferencia se pregunta en el tablero.
 
-Última revisión: 2026-12-09 (premios del Italiano: sí a A, C y D, no al antifaz ni al gelato; nivel «Parole gemelle» pedido por Gabriel).
+Última revisión: 2026-12-10 (premio de «L’apòstrof», el primer nivel de Catalán por temas: «De siempre»).
 
 ---
 
@@ -112,6 +112,7 @@
 - **El armario en color** (2026-12-08, opción A, «pasa a prod»): la ropa que Feli no tiene y los premios por ganar se ven **en color** (con candado los premios), no en silueta gris; «Próximamente» sigue en silueta.
 - **OK al arte** (2026-12-08): Corona de Reyes, abrigo de Papá Noel, las 6 bufandas (la de Argentina sin sol vale, y la catalana también) y la galleta.
 - **Familia de premios del Italiano** (2026-12-08, `para-ficha`): bufanda de Italia (premio del idioma, no se vende), sombrero de gondolero (gorro del italiano, como el bicornio en Francés), camiseta de gondolero a rayas blancas y azul marino (con el sombrero, conjunto «Gondolero») y bandera italiana. Reparto y detalles: ficha `D-20261208-premios-italiano`, **aprobada el 2026-12-09** («Si el designer lo recomienda así, sí»): sombrero de gondolero en la 1.ª etapa del nivel 1, bufanda de Italia en la final del nivel 1, banderita de Italia en la pata en la 3.ª etapa del nivel 2, camiseta de gondolero en la final del nivel 2 (conjunto Gondolero) y bolsas en los demás momentos; en Italiano Atlas solo lleva el sombrero de gondolero, como en Francés con los bicornios; **no** al antifaz de Venecia ni al gelato.
+- **Catalán, «L’apòstrof»** (2026-12-10, pregunta 13: «De siempre»): el primer nivel de Catalán por temas va con la economía de siempre, sin premio propio.
 - **Escarapelas de países** como premio (2026-12-03); a Gabriel le gustan las **familias de premios por idioma** (sin diseñar: backlog B5/B6).
 - **Ropa de Atlas** (ficha `D-20261203-ropa`, **aprobada el 2026-12-04**; siguiente paso: desarrollo en `staging`): la ropa se suelta **por fases: primero solo en el armario, después con fotos** (2026-12-03). El 2026-12-04 Gabriel decide: **ranuras** (gorro + gafas + bufanda + cuerpo a la vez); **videos sin ropa por ahora** (videos con ropa más adelante, backlog B14); aprobados los **6 sets** (Navidad, Playa, Estrella del rock, Biblioteca, Invierno, Espacio) y las **4 prendas nuevas** (guitarra, libro, orejeras, mochila de cohete); **el set de Navidad va primero**, para estas fiestas (antes que las gafas); el «patito de playa» es un **flotador de patito en la cintura**. La ropa se diseña junto con todos los premios existentes y **«no mata la economía del juego»**. **Bufanda navideña aprobada** por Gabriel el 2026-12-05 («queda linda»; las puntas por los hombros le valen).
 
@@ -174,3 +175,4 @@ Una línea por decisión nueva: `- AAAA-MM-DD: decisión (dónde se aplica)`.
 - 2026-12-09: Gabriel pide un nivel de italiano sobre terminaciones castellano → italiano («así: association»): nota C-20261209-01 del especialista, ficha D-20261209-parole-gemelle (§7).
 - 2026-12-10: producción (`main`) solo los viernes (cambiado el mismo día a sábados por la mañana), todo junto en un push, más lo que Gabriel pida en el chat; tope de 5 subidas hasta 2027-01-03; registro en `estudio/produccion.md` (Netlify Free, 75 % gastado el 2026-12-09).
 - 2026-12-10: la salida semanal a producción pasa del viernes al **sábado por la mañana** (08:40), para que entren los deberes que Gabriel pega el viernes.
+- 2026-12-10: pregunta 13, premio propio de Catalán para «L’apòstrof»: «De siempre» → economía de siempre, sin premio nuevo (§9; ficha D-20261210-apostrof-ca).

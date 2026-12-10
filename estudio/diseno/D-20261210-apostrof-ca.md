@@ -111,13 +111,13 @@ Cualquier otro error: la pista general (letras en rojo). En «Tria» las mismas 
 Las de Catalán, sin assets nuevos: acierto `happy` con la frase de ánimo en catalán de «Nombres fins a 100»; perfecto a la primera `celebrate`; error `worried` con la pista; último hueso `sad`; etapa y nivel terminados `celebrate` y su video.
 
 ## Premios
-La economía actual (`decisiones.md` §9 y [D-20261205-premios-etapa](D-20261205-premios-etapa.md)), sin nada nuevo: galletas por lección, +5 y gorro de etapa del orden, +10 y estrella en la final. La bufanda de Catalunya, si aún no la tiene, como en cualquier nivel de catalán. Momentos de premio: 5 (4 etapas + final). Si Gabriel quiere algo propio de Catalán para el primer nivel por temas, pregunta 13 del tablero (no bloquea).
+La economía actual (`decisiones.md` §9 y [D-20261205-premios-etapa](D-20261205-premios-etapa.md)), sin nada nuevo: galletas por lección, +5 y gorro de etapa del orden, +10 y estrella en la final. La bufanda de Catalunya, si aún no la tiene, como en cualquier nivel de catalán. Momentos de premio: 5 (4 etapas + final). **Decidido por Gabriel (2026-12-10, pregunta 13): «De siempre»**, sin premio propio de Catalán.
 
 ## Assets que necesita
 Ninguno.
 
 ## Preguntas
-Para Gabriel (no bloquea el contenido): ver pregunta 13 del tablero (premio propio de Catalán). Para el especialista:
+Para Gabriel: ninguna (pregunta 13 contestada: premios de siempre). Para el especialista:
 1. «Escriu l’article» (lección 2) es una lección nueva en el motor: línea corta libre solo para el artículo, delante del nombre ya escrito. ¿Vale como paso intermedio entre elegir y escribirlo todo? *Si no contestas:* así.
 2. En línea libre, ¿se acepta mayúscula inicial (*L’arbre*) como en Francés, o se pide minúscula? *Si no contestas:* se acepta sin comentario (como en «Nombres fins a 100»).
 3. *l’ arbre* (con espacio después del apóstrofo): ¿error con la pista «Falta l’apòstrof» o pista propia? *Si no contestas:* error, con la pista general (letras en rojo).
@@ -125,3 +125,4 @@ Para Gabriel (no bloquea el contenido): ver pregunta 13 del tablero (premio prop
 
 ## Hilo
 - 2026-12-10 designer: propuesta a partir de la nota C-20261210-01 (contenido copiado sin cambios). Nivel 3 del mapa de Catalán con el motor de «Nombres fins a 100»: Tria (botones de artículo) → Escriu l’article (línea corta, nueva) → Escriu-ho (línea libre con ’), final de 10 frases. Sin assets. Espera el OK educativo del especialista; pregunta 13 para Gabriel (premio de Catalán), que no bloquea.
+- 2026-12-10 Gabriel (chat, pregunta 13): «De siempre». Premios de la economía de siempre, sin premio propio de Catalán. La parte de premios queda decidida; falta solo el OK educativo.
