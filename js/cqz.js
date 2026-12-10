@@ -71,6 +71,7 @@
     quAO: (x) => `Con a, o, u el sonido K se escribe c: ${x.w}.`,
     zEI: (x) => `Delante de e, i se escribe c: ${x.w}. La z va con a, o, u: zapato.`,
     cAOU: (x) => `Con a, o, u la c suena K. Para el sonido Z se escribe z: ${x.w}.`,
+    zEnd: (x) => `Al final de la palabra, el sonido Z se escribe z: ${x.w}.`,   // naric, felic (specialist, 2026-12-10)
     plural: (x) => `${SING[x.w]} → ${x.w}: la z cambia a c delante de e.`,
     gEI: (x) => `ge, gi suenan como J (gente, gigante). Para el sonido G delante de e, i se escribe gu: ${x.w}.`,
     guAO: (x) => `Con a, o, u basta la g: ${x.w}.`,
@@ -82,7 +83,7 @@
     switch (x.kind) {
       case 'Kqu': return g[0] === 'k' ? 'k' : g[0] === 'q' && g[1] !== 'u' ? 'qNoU' : g[0] === 'c' ? 'cEI' : null;
       case 'Kc': return g.slice(0, 2) === 'qu' ? 'quAO' : g === 'q' ? 'qNoU' : null;
-      case 'Zz': return g === 'c' && /[aou]/.test(x.next) ? 'cAOU' : null;
+      case 'Zz': return g !== 'c' ? null : /[aou]/.test(x.next) ? 'cAOU' : !x.next ? 'zEnd' : null;
       case 'Zc': return g === 'z' ? 'zEI' : null;
       case 'Zpl': return g === 'z' ? 'plural' : null;
       case 'Gg': return g === 'gu' || g === 'gü' ? 'guAO' : null;
