@@ -137,6 +137,7 @@
     if (/ct|pt/.test(es) && (/ct|pt/.test(t) || !/tt/.test(t))) return `${es.indexOf('pt') >= 0 ? 'pt' : 'ct'} se convierte en tt: ${es} → ${a}.`;
     if (/ore$/.test(a) && /or$/.test(t)) return `En italiano la palabra acaba en vocal: -or se convierte en -ore. ${a}.`;
     if (/zione$/.test(a)) {
+      if (a === 'stazione' && /^es/.test(t)) return 'En italiano, es- al principio pierde la e: estación → stazione (como escuela → scuola).';
       if (/czion/.test(t)) return `-cción se convierte en -zione: la c de antes desaparece. ${es} → ${a}.`;
       if (/zzion/.test(t)) return '-ción se escribe -zione, con una sola z.';
       if (a === 'collezione' && /^col[^l]/.test(t)) return 'Collezione lleva ll, como colección.';
@@ -144,7 +145,7 @@
       if (d && t.indexOf(d) < 0) return `Esta palabra dobla una letra en italiano: ${a}.`;
       if (!/zione$/.test(t)) return 'En italiano, -ción se convierte en -zione.';
     }
-    if (/tà$/.test(a) && /(tá|ta|tad|dad|da)$/.test(t)) return `-dad se convierte en -tà, con el acento hacia abajo: ${a}.`;
+    if (/tà$/.test(a) && /(tá|ta|tad|dad|da)$/.test(t)) return `-${/tad$/.test(es) ? 'tad' : 'dad'} se convierte en -tà, con el acento hacia abajo: ${a}.`;
     if (/bile$/.test(a)) {
       if (a === 'orribile' && t[0] === 'h') return 'En italiano no se escribe la h del principio: orribile.';
       if (/ble$/.test(t)) return `-ble se convierte en -bile: ${a}.`;
