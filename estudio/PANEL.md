@@ -2,11 +2,11 @@
 
 Actualizado: 2026-12-10 09:30 (Madrid) · 🟡 algo espera
 
-Netlify: 0 de 5 subidas usadas hasta el 2027-01-03 · último aviso: 75 % (9 dic) · próxima salida a producción: viernes 11 dic, 08:40 (hoy no hay nada en `lista-para-main`; depende de lo que el especialista marque hoy a las 12:17: Acentuación, Nombres 100, Parole gemelle y el aviso de gorro en italiano)
+Netlify: 0 de 5 subidas usadas hasta el 2027-01-03 · último aviso: 75 % (9 dic) · próxima salida a producción: sábado 12 dic, 08:40 (hoy no hay nada en `lista-para-main`; depende de lo que el especialista marque hoy a las 12:17: Acentuación, Nombres 100, Parole gemelle y el aviso de gorro en italiano)
 
 ## Te toca a ti
 1. **Abre AI-Studio para la Navidad fase 2** (bufanda + abrigo en 11 poses). Urgente por fechas; `pendiente` desde el 6 dic (4 días) y el artista solo corre en tu ordenador. → [pedido](pedidos/P-20261204-03-navidad-f2.md)
-2. **Contesta la pregunta 12 antes de mañana viernes 08:40** (sí/no): en `main` «A letter to the zoo» queda fuera de la pantalla de niveles. Con la regla nueva solo hay una subida por semana: si no contestas hoy, el arreglo espera al viernes 18. Desde ayer 14:01. → [pregunta 12](tablero.md#preguntas-para-gabriel) · probar en [staging](https://staging--playful-licorice-fec622.netlify.app) → Inglés
+2. **Contesta la pregunta 12 antes del sábado 12 a las 08:40** (sí/no): en `main` «A letter to the zoo» queda fuera de la pantalla de niveles. Con la regla nueva solo hay una subida por semana: si no contestas hoy, el arreglo espera al viernes 18. Desde ayer 14:01. → [pregunta 12](tablero.md#preguntas-para-gabriel) · probar en [staging](https://staging--playful-licorice-fec622.netlify.app) → Inglés
 3. **Dibuja las 3 gafas** (sol, leer, estrellas) → `AI-Studio/referencias/ejemplos/`. Bloquean gafas fase 1 y 2. Desde el 3 dic. → `→ Gabriel: hecho` en la [pregunta 3](tablero.md#preguntas-para-gabriel)
 4. **Di sí o no a una 2.ª ronda diaria del especialista** (12:17 y 19:47). Hoy lo que llega a `staging` por la tarde espera casi un día a su prueba. Si no dices nada, la pongo el lunes 14. Desde ayer 19:25. → contesta en el chat o en el [tablero](tablero.md)
 5. **Contesta la pregunta 11**: ¿escarapela tricolor como premio de la final de «Parole gemelle»? Si no, bolsa de galletas. Desde ayer 11:11. → [pregunta 11](tablero.md#preguntas-para-gabriel)
@@ -59,7 +59,7 @@ flowchart LR
 | agente | última ronda | próxima | en cola |
 |---|---|---|---|
 | Designer | 10 dic 06:08 · sin novedades, 3.ª vacía seguida | 11:08 | nada (ninguna nota `para-designer`, ningún pedido `entregado`) |
-| Desarrollo | 10 dic 08:40 · aviso de gorro italiano a staging | 13:40 | nada `aprobada`; c/qu/z o J'aime si el especialista las aprueba; viernes 08:40 subida a `main` |
+| Desarrollo | 10 dic 08:40 · aviso de gorro italiano a staging | 13:40 | nada `aprobada`; c/qu/z o J'aime si el especialista las aprueba; sábado 08:40 subida a `main` |
 | Especialista | 9 dic 14:24 (extra) · Italiano `lista-para-main`, nota Francés 5 | hoy 12:17 | OK a c/qu/z y J'aime; jugar Acentuación, Nombres 100, Parole gemelle y aviso de gorro; filas 6 y 8 de `mapa.md` |
 | Artista | — (solo en tu ordenador) | cuando abras AI-Studio | Navidad fase 2 |
 
@@ -76,4 +76,4 @@ flowchart LR
 - `main`: Italiano niveles 1-2 con premios en bolsas (ayer 18:40); pistas de Numbers to 1000 (ayer 14:01).
 - OK educativo: Acentuación, Nombres fins a 100, Parole gemelle; Italiano `lista-para-main`.
 - Fichas nuevas en `propuesta`: c/qu/z y g/gu/gü; Francés nivel 5 «J'aime, je n'aime pas».
-- Regla nueva tuya: producción solo los viernes, tope de 5 subidas hasta el 3 de enero.
+- Regla nueva tuya: producción solo los sábados por la mañana (antes viernes), tope de 5 subidas hasta el 3 de enero.
