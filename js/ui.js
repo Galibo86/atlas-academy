@@ -925,7 +925,7 @@
   const isFixed = (ex, c) => FIXED.test(c) && !(ex && ex.typeHyphen && c === '-') && !(ex && ex.typeApos && c === '’');   // «J’aime» stage 4: the ’ too   // numbers to 1000: the hyphen is a box Feli fills
   // letters already written in the boxes: the fixed ones, and the ones a level gives (ex.given, «Parole gemelle» Con aiuto)
   const preset = (ex, c, i) => isFixed(ex, c) || !!(ex && ex.given && ex.given[i]);
-  const tipFor = (ex, typed) => (ex && ex.tips && window.LEVEL_TIPS && window.LEVEL_TIPS[ex.tips] ? window.LEVEL_TIPS[ex.tips](typed, ex.answerText || ex.answer) : null);
+  const tipFor = (ex, typed) => (ex && ex.tips && window.LEVEL_TIPS && window.LEVEL_TIPS[ex.tips] ? window.LEVEL_TIPS[ex.tips](typed, ex.answerText || ex.answer, ex) : null);   // ex: «L’apòstrof» needs the word after the article
   const LX = {
     fr: { choose: 'Choisis un niveau', newTag: 'Nouveau', soon: 'D’autres niveaux arrivent bientôt', lvl: 'Niveau', stageDone: (n) => `Étape ${n} terminée !`, levelDone: 'Niveau terminé !', star: 'Tu as gagné l’étoile !', allStages: 'Toutes les étapes', finalTitle: 'Étape finale', rightAnswer: 'Bonne réponse', notThat: 'Pas celui-là — essaie un autre !', missCut: 'Il manque une coupure !', nowDecide: 'Maintenant, lequel ?' },
     en: { choose: 'Choose a level', newTag: 'New', soon: 'More levels coming soon', lvl: 'Level', stageDone: (n) => `Stage ${n} complete!`, levelDone: 'Level complete!', star: 'You won the star!', allStages: 'All stages', finalTitle: 'Final stage', rightAnswer: 'Right answer', notThat: 'Not that one — try another!', missCut: 'A cut is missing!', nowDecide: 'Now: which one is it?' },
@@ -1106,7 +1106,9 @@
     }
     if (free) {                                                   // numbers to 1000, «Write it»: one free line (letters, - and spaces)
       const slots = $('slots'); slots.style.gap = ''; slots.classList.remove('two', 'wide');
-      slots.innerHTML = `<div class="freeline${ex.numeric ? ' num' : ''}${G.done ? ' ok' : ''}">${G.typed.map((c, i) => `<span class="${G.bad.includes(i) ? 'fbad' : ''}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}${G.done ? '' : '<span class="caret"></span>'}</div>`;
+      // «L’apòstrof», «Escriu l’article»: the words before and after the article are already written in the line (ex.before / ex.after)
+      const glue = /’$/.test(G.typed.join('')) ? ' glue' : '', nm = (w) => esc(w).replace(/Feli/g, esc(NAME()));
+      slots.innerHTML = `<div class="freeline${ex.numeric ? ' num' : ''}${ex.after != null ? ' art' : ''}${G.done ? ' ok' : ''}">${ex.before ? `<span class="fgiven pre">${nm(ex.before)}</span>` : ''}${G.typed.map((c, i) => `<span class="${G.bad.includes(i) ? 'fbad' : ''}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}${G.done ? '' : '<span class="caret"></span>'}${ex.after != null ? `<span class="fgiven${glue}">${nm(ex.after)}</span>` : ''}</div>`;
       full = G.typed.join('').trim().length > 0;
       const btn = $('btnCheck'); btn.textContent = t.check; btn.disabled = !full || G.bad.length > 0 || G.done;
     }
