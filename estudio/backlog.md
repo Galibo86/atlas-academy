@@ -12,9 +12,9 @@ Estados: `idea` (sin pensar) · `para-ficha` (Gabriel quiere que el designer lo 
 | # | Elemento | Origen | Assets que necesitaría | Estado |
 |---|---|---|---|---|
 | B1 | Números hasta 100, por pasos claros (21–30, 31–50, decenas…) en en/ca/es | Gabriel, plan inicial | ninguno (reutiliza mapa y Atlas) | idea; inglés ya cubierto por «Numbers to 1000»; catalán en ficha `D-20261208-nombres-100-ca` (2026-12-08); falta castellano |
-| B2 | Primer nivel de Catalán por temas (hoy solo hay números) | Gabriel: premios propios para Catalán | según el tema; premio de Catalán (ver B6) | idea |
+| B2 | Primer nivel de Catalán por temas (hoy solo hay números) | Gabriel: premios propios para Catalán | según el tema; premio de Catalán (ver B6) | en ficha `D-20261210-apostrof-ca` (2026-12-10, «L’apòstrof», nota del especialista); premio propio: pregunta 13 del tablero |
 | B3 | Más niveles a partir de los deberes de los viernes | plan de crecer al ritmo del cole | según cada ficha | continuo |
-| B16 | Restas con 0 en las decenas (503 − 168: la llevada «cruza» el cero), siguiente paso de `D-20261205-columnas` | deberes 2026-12-05 (designer) | ninguno | idea |
+| B16 | Restas con 0 en las decenas (503 − 168: la llevada «cruza» el cero), siguiente paso de `D-20261205-columnas` | deberes 2026-12-05 (designer) | ninguno | en ficha `D-20261210-zero-exchange` (2026-12-10, nota del especialista) |
 | B17 | Preguntas abiertas de comprensión («How do you think … would feel?»): Feli escribe libremente, no se corrige solo y Gabriel lo lee después en un «cuaderno» | deberes 2026-12-05, Section B (designer) | ninguno | idea |
 | B18 | Teclado con mayúscula y punto/coma para escribir frases enteras con su puntuación (Year 3: capital letters and full stops) | deberes 2026-12-05 (designer; pregunta 2 de `D-20261205-carta`) | ninguno | idea |
 | B19 | Escribir su propia carta corta (a Atlas, a un amigo) con plantilla de partes: address, date, greeting, paragraph, ending | deberes 2026-12-05 (designer) | ninguno; necesita B18 | idea |
