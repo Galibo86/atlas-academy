@@ -1075,14 +1075,15 @@
       : cur.final ? `${esc(LX[G.lang].finalTitle)} · <b>${cur.idx + 1} / ${cur.plan.length}</b>` : ex.bonus ? `${esc(t.stage)} ${cur.stage + 1} · <b>★ ${esc(t.bonus)}</b>`
       : `${esc(t.stage)} ${cur.stage + 1} · <b>${esc(t.paw)} ${cur.idx + 1}</b>`;
     $('chip').textContent = ex.chip || lessonInfo(lv, cur.stage, cur.lesson).chip || ''; $('chip').classList.remove('new');
-    const q = $('question'); q.className = 'question topic'; q.innerHTML = ex.prompt.replace(/Feli/g, esc(NAME()));
-    const write = ex.kind === 'write', free = ex.kind === 'free', split = ex.kind === 'split', sort = ex.kind === 'sort', col = ex.kind === 'column', tab = !!(ex.table && ex.table.length);
+    const q = $('question'); q.className = 'question topic'; q.innerHTML = (G.done && ex.donePrompt ? ex.donePrompt : ex.prompt).replace(/Feli/g, esc(NAME()));   // donePrompt: the whole word once it's right (c/qu/z)
+    const write = ex.kind === 'write', free = ex.kind === 'free', split = ex.kind === 'split', sort = ex.kind === 'sort', col = ex.kind === 'column', tab = !!(ex.table && ex.table.length), side = !!ex.side;
     q.classList.toggle('prob', /tprob/.test(ex.prompt));
     view.querySelector('.screen.game').classList.toggle('lt', !!ex.tall);     // a piece of the letter in the question: more room above
     if ($('btnLetter')) $('btnLetter').classList.toggle('blink', ex.kind === 'choice' && G.wrongOpts.length > 0 && !G.done);
     const showChoices = ex.kind === 'choice' || (split && G.splitDone && ex.decide);
     document.querySelector('.game .row').hidden = !(write || free); $('keyboard').hidden = !(write || col || free); $('choices').hidden = !showChoices; $('bonus').hidden = true;
-    $('choices').classList.toggle('low', split); $('tool').hidden = !(split || sort || col || tab); $('tool').className = 'tool' + (split ? ' split' + (ex.decide ? ' decide' : '') : sort ? ' sort' + (ex.small ? ' small' : '') : col ? ' col' : tab ? ' ttab' : '');
+    $('choices').classList.toggle('low', split); $('tool').hidden = !(split || sort || col || tab || side); $('tool').className = 'tool' + (split ? ' split' + (ex.decide ? ' decide' : '') : sort ? ' sort' + (ex.small ? ' small' : '') : col ? ' col' : tab ? ' ttab' : side ? ' ttab cheat' : '');
+    if (side) $('tool').innerHTML = ex.side;                       // c/qu/z: the cheat sheet on the left (lesson Elige)
     if (tab) $('tool').innerHTML = `<div class="ttl">${ex.table.map((l) => `<div>${esc(l)}</div>`).join('')}</div>`;   // times tables: the ones already done / the table to help
     let full = false;
     if (split) full = renderSplit();

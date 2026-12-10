@@ -471,3 +471,11 @@ h1{margin:0}
 /* «Parole gemelle» (D-20261209-parole-gemelle): letters already written in «Con aiuto» (grey, can't be erased) */
 .slot.given{border:3px solid #C9D3E3;background:#EEF2F8;color:#7A8BA6}
 .tword.gem .vp{color:#E5484D;text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:9px}
+/* c, qu, z · g, gu, gü (D-20261209-c-qu-z-g-gu): one gap of the same width, whether it hides one letter or two; cheat sheet on the left */
+.gq{display:inline-block;width:.62em;height:.72em;border-bottom:.1em solid var(--blue);margin:0 .06em;vertical-align:baseline}
+.tsent .gq{width:.7em}
+.tool.ttab.cheat{left:200px;top:530px;width:550px;align-items:center}
+table.chul{background:#fff;border-radius:18px;box-shadow:var(--card);border-collapse:separate;border-spacing:0;padding:8px 6px;font:700 15px/1.25 Nunito,sans-serif;color:var(--muted)}
+.chul th{white-space:nowrap;font:800 12px/1.2 Nunito,sans-serif;text-transform:uppercase;letter-spacing:.3px;padding:2px 6px 6px;text-align:left}
+.chul td{padding:5px 6px;white-space:nowrap}.chul td:first-child{font:800 18px/1 'Baloo 2',sans-serif}
+.chul tr.on td{background:#FFF0E0;color:var(--ink)}.chul tr.on td:first-child{border-radius:10px 0 0 10px;color:#E8590C}.chul tr.on td:last-child{border-radius:0 10px 10px 0}
