@@ -468,3 +468,6 @@ h1{margin:0}
 .cards.lvls{overflow-x:auto;overflow-y:hidden;margin-top:26px;padding:18px 4px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .cards.lvls::-webkit-scrollbar{display:none}.cards.lvls .lcard{flex:0 0 236px}
 .tword .ton{text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:10px;color:var(--ink)}
+/* «Parole gemelle» (D-20261209-parole-gemelle): letters already written in «Con aiuto» (grey, can't be erased) */
+.slot.given{border:3px solid #C9D3E3;background:#EEF2F8;color:#7A8BA6}
+.tword.gem .vp{color:#E5484D;text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:9px}

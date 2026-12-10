@@ -87,8 +87,101 @@
     };
   }
 
+  // ---------------------------------------------------------------------------------------------------------------
+  // Level 5 «Parole gemelle» (ficha D-20261209-parole-gemelle, note C-20261209-01, specialist's OK 2026-12-09).
+  // Spanish endings that change in a fixed way in Italian. The clue is the Spanish word with the part that changes in
+  // colour; in «Con aiuto» the Italian part of the rule is already in the boxes (grey, can't be erased).
+  // Shown after level 2 while levels 3 and 4 don't exist, and opens with the star of level 2.
+  // [spanish, italian]
+  const GEMELLE = [
+    [['canción', 'canzione'], ['estación', 'stazione'], ['lección', 'lezione'], ['atención', 'attenzione'], ['colección', 'collezione'], ['emoción', 'emozione'], ['nación', 'nazione'], ['asociación', 'associazione']],
+    [['bondad', 'bontà'], ['unidad', 'unità'], ['edad', 'età'], ['universidad', 'università'], ['felicidad', 'felicità'], ['curiosidad', 'curiosità'], ['velocidad', 'velocità'], ['libertad', 'libertà']],
+    [['posible', 'possibile'], ['imposible', 'impossibile'], ['terrible', 'terribile'], ['invisible', 'invisibile'], ['horrible', 'orribile'], ['visible', 'visibile'], ['amable', 'amabile']],
+    [['doctor', 'dottore'], ['actor', 'attore'], ['tractor', 'trattore'], ['insecto', 'insetto'], ['perfecto', 'perfetto'], ['directo', 'diretto'], ['octubre', 'ottobre'], ['septiembre', 'settembre']]
+  ];
+  // final «Detective di parole»: 10 words he has never seen; some carry two rules
+  const GEM_FINAL = [['información', 'informazione'], ['solución', 'soluzione'], ['situación', 'situazione'], ['protección', 'protezione'], ['comunidad', 'comunità'],
+    ['actividad', 'attività'], ['electricidad', 'elettricità'], ['probable', 'probabile'], ['noble', 'nobile'], ['producto', 'prodotto']];
+  const ES_OF = {};
+  GEMELLE.flat().concat(GEM_FINAL).forEach((p) => { ES_OF[p[1]] = p[0]; });
+  // the part of the Spanish word that changes: -cción / -ción, -dad / -tad, -ble, ct / pt (all the ones that apply)
+  function marked(es) {
+    const parts = [];
+    const end = es.match(/c?ción$|[dt]ad$|ble$/);
+    const mid = es.match(/ct|pt/);
+    if (mid) parts.push([mid.index, mid.index + 2]);
+    if (end) parts.push([end.index, es.length]);
+    parts.sort((a, b) => a[0] - b[0]);
+    let out = '', k = 0;
+    parts.forEach(([a, b]) => { out += esc(es.slice(k, a)) + `<span class="vp">${esc(es.slice(a, b))}</span>`; k = b; });
+    return out + esc(es.slice(k));
+  }
+  const gemClue = (es) => `<div class="tword${es.length > 8 ? ' sm' : ''} gem">${marked(es)}</div>`;
+  // «Con aiuto»: which letters are already written. Stages 1–3: the new ending; stage 4: the «tt» in the middle.
+  function givenMask(it, stage) {
+    const g = Array.from(it).map(() => false);
+    if (stage === 3) { const i = it.indexOf('tt'); if (i >= 0) { g[i] = true; g[i + 1] = true; } return g; }
+    const tail = ['zione', 'tà', 'bile'][stage];
+    if (tail && it.slice(-tail.length) === tail) for (let i = it.length - tail.length; i < it.length; i++) g[i] = true;
+    return g;
+  }
+  const gWrite = (p, chip, given) => ({ kind: 'write', id: p[1], prompt: gemClue(p[0]), answer: p[1], answerText: p[1], explain: `${p[0]} → ${p[1]}`, chip, tips: 'itg', given });
+
+  // Atlas's hints (table of the note, unchanged), in Spanish, with the word on the screen. Any other mistake: «Quasi!…».
+  function gemTip(typed, answer) {
+    const t = String(typed).toLowerCase(), a = String(answer), es = ES_OF[a] || '';
+    if (t === a) return null;
+    const dbl = (w) => { const m = w.match(/([a-z])\1/); return m ? m[0] : ''; };
+    if (a === 'ottobre' && /u/.test(t)) return 'Octubre → ottobre: ct se convierte en tt, y la u se cambia por o.';
+    if (a === 'settembre' && /ie/.test(t)) return 'Septiembre → settembre: pt se convierte en tt, y la ie se queda en e.';
+    if (/ct|pt/.test(es) && (/ct|pt/.test(t) || !/tt/.test(t))) return `${es.indexOf('pt') >= 0 ? 'pt' : 'ct'} se convierte en tt: ${es} → ${a}.`;
+    if (/ore$/.test(a) && /or$/.test(t)) return `En italiano la palabra acaba en vocal: -or se convierte en -ore. ${a}.`;
+    if (/zione$/.test(a)) {
+      if (/czion/.test(t)) return `-cción se convierte en -zione: la c de antes desaparece. ${es} → ${a}.`;
+      if (/zzion/.test(t)) return '-ción se escribe -zione, con una sola z.';
+      if (a === 'collezione' && /^col[^l]/.test(t)) return 'Collezione lleva ll, como colección.';
+      const d = dbl(a.replace(/zione$/, ''));
+      if (d && t.indexOf(d) < 0) return `Esta palabra dobla una letra en italiano: ${a}.`;
+      if (!/zione$/.test(t)) return 'En italiano, -ción se convierte en -zione.';
+    }
+    if (/tà$/.test(a) && /(tá|ta|tad|dad|da)$/.test(t)) return `-dad se convierte en -tà, con el acento hacia abajo: ${a}.`;
+    if (/bile$/.test(a)) {
+      if (a === 'orribile' && t[0] === 'h') return 'En italiano no se escribe la h del principio: orribile.';
+      if (/ble$/.test(t)) return `-ble se convierte en -bile: ${a}.`;
+      if (/ss/.test(a) && !/ss/.test(t)) return `${a.charAt(0).toUpperCase() + a.slice(1)} lleva doble s. Algunas palabras doblan una letra en italiano: ${a}, associazione.`;
+    }
+    return null;
+  }
+  window.LEVEL_TIPS.itg = gemTip;
+
+  const GEM_PER = 8;
+  const gemelle = {
+    id: 'it-gemelle', lang: 'it', title: 'Parole gemelle', sub: 'canción → canzione', color: '#0B7A75', prizeBase: 8,
+    after: 'it-numcol', lockedMeta: 'Vinci la stella di «Numeri 0–20 e colori»',
+    stages: GEMELLE.map((items, i) => ({ label: ['-ción → -zione', '-dad → -tà', '-ble → -bile', 'ct → tt'][i], items })),
+    lessons: ['Con aiuto', 'Scrivi', 'A memoria'],
+    lessonDesc: ['Scrivi la parola in italiano: la parte nuova c’è già', 'Scrivi la parola in italiano', 'Scrivi a memoria, insieme alle parole di prima'],
+    chip: ['Con aiuto', 'Scrivi la parola', 'Scrivi a memoria'],
+    plan(stage, lesson) {
+      const items = shuffle(GEMELLE[stage]).slice(0, GEM_PER);
+      let ex = items.map((p) => gWrite(p, null, lesson === 0 ? givenMask(p[1], stage) : null));
+      if (lesson === 2 && stage > 0) ex = shuffle(ex.slice(0, GEM_PER - 2).concat(shuffle(GEMELLE.slice(0, stage).flat()).slice(0, 2).map((p) => gWrite(p))));
+      if (stage > 0) ex = ex.concat(shuffle(GEMELLE.slice(0, stage).flat()).slice(0, BONUS).map((p) => gWrite(p, 'Bonus · ripasso')));
+      return ex;
+    },
+    final() {
+      const ex = shuffle(GEM_FINAL).map((p) => gWrite(p, 'Detective di parole'));
+      ex[0].start = 'Parole nuove! Usa le regole, Feli.';
+      return ex;
+    },
+    finalName: 'Detective di parole',
+    finalDesc: '10 parole nuove. Atlas ha 5 ossi per tutta la sfida.',
+    doneSay: 'L’hai scoperto tu, Feli!'
+  };
+
   window.LEVELS.it = [
     make('it-ciao', 'Ciao!', 'ciao · grazie · mi chiamo', '#009246', ['ciao, grazie…', 'come stai?', 'mi chiamo…'], CIAO, 0),
-    make('it-numcol', 'Numeri 0–20 e colori', 'uno, due… rosso', '#CE2B37', ['0 – 10', '11 – 20', 'colori'], NUMCOL, 4)
+    make('it-numcol', 'Numeri 0–20 e colori', 'uno, due… rosso', '#CE2B37', ['0 – 10', '11 – 20', 'colori'], NUMCOL, 4),
+    gemelle
   ];
 })();

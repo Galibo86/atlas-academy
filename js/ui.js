@@ -913,6 +913,8 @@
   // =====================================================================
   const FIXED = /^[ |\-’'?!]$/;
   const isFixed = (ex, c) => FIXED.test(c) && !(ex && ex.typeHyphen && c === '-');   // numbers to 1000: the hyphen is a box Feli fills
+  // letters already written in the boxes: the fixed ones, and the ones a level gives (ex.given, «Parole gemelle» Con aiuto)
+  const preset = (ex, c, i) => isFixed(ex, c) || !!(ex && ex.given && ex.given[i]);
   const tipFor = (ex, typed) => (ex && ex.tips && window.LEVEL_TIPS && window.LEVEL_TIPS[ex.tips] ? window.LEVEL_TIPS[ex.tips](typed, ex.answerText || ex.answer) : null);
   const LX = {
     fr: { choose: 'Choisis un niveau', newTag: 'Nouveau', soon: 'D’autres niveaux arrivent bientôt', lvl: 'Niveau', stageDone: (n) => `Étape ${n} terminée !`, levelDone: 'Niveau terminé !', star: 'Tu as gagné l’étoile !', allStages: 'Toutes les étapes', finalTitle: 'Étape finale', rightAnswer: 'Bonne réponse', notThat: 'Pas celui-là — essaie un autre !', missCut: 'Il manque une coupure !', nowDecide: 'Maintenant, lequel ?' },
@@ -947,7 +949,9 @@
     const numP = num.finalDone ? 1 : (num.stagesDone * 4 + Math.min(num.lesson, 4)) / 17;
     const hasNum = lang !== 'fr' && lang !== 'it', first = hasNum ? 2 : 1;
     const cards = (hasNum ? [`<button class="lcard lv" data-id="numbers"><span class="code" style="background:#22A86B">1–20</span><span class="lname">${esc(t.level)}</span><span class="meta">${esc(t.numbers)}</span><span class="bar"><span style="width:${Math.round(numP * 100)}%;background:#22A86B"></span></span></button>`] : []).concat((window.LEVELS[lang] || []).map((lv, i) => { const st = tState(lang, lv.id), p = tProgress(lv, st);
-        return `<button class="lcard lv" data-id="${lv.id}">${p === 0 ? `<span class="ribbon">${esc(x.newTag)}</span>` : ''}<span class="code" style="background:${lv.color}">${i + first}</span><span class="lname sm">${esc(lv.title)}</span><span class="meta">${esc(lv.sub)}</span><span class="bar"><span style="width:${Math.round(p * 100)}%;background:${lv.color}"></span></span></button>`; }));
+        // a level can open with the star of another one (lv.after: «Parole gemelle» after «Numeri 0–20 e colori»); PRUEBA can play it
+        const shut = lv.after && !tState(lang, lv.after).finalDone;
+        return `<button class="lcard lv${shut ? ' locked' : ''}" data-id="${lv.id}"${shut ? ' data-locked="1"' : ''}>${shut ? '<span class="llock" aria-label="Locked">🔒</span>' : p === 0 ? `<span class="ribbon">${esc(x.newTag)}</span>` : ''}<span class="code" style="background:${lv.color}">${i + first}</span><span class="lname sm">${esc(lv.title)}</span><span class="meta">${esc(shut ? lv.lockedMeta || '' : lv.sub)}</span><span class="bar"><span style="width:${Math.round(p * 100)}%;background:${lv.color}"></span></span></button>`; }));
     view.innerHTML = `<section class="screen lang">
       <div class="head"><button class="back" id="back" aria-label="Back">${BACK}</button><h1>${esc(x.choose)}</h1></div>
       <button class="langchip" id="chlang">${esc(t.langName)} · <u>${esc(CHLANG[lang] || CHLANG.en)}</u></button>
@@ -956,7 +960,9 @@
       ${LE.player() ? `<button class="pill wardbtn" id="ward">${HANGER}${esc(HX[lang].open)}${newBadge()}</button>${sweetsPill(RO.sweets(LE.db).shown).replace('pill sweets', 'pill sweets lsweets')}` : ''}
       ${atlasHTML('curious', 'corner', 'Atlas lying down, curious')}</section>`;
     $('back').onclick = language; $('chlang').onclick = language; backHome = () => levels(lang); redraw = backHome; if ($('ward')) $('ward').onclick = () => wardrobe(backHome); flySweets();
-    view.querySelectorAll('.lv').forEach((b) => (b.onclick = () => (b.dataset.id === 'numbers' ? map(lang) : tmap(lang, b.dataset.id))));
+    view.querySelectorAll('.lv').forEach((b) => (b.onclick = () => {
+      if (b.dataset.locked && !DEV) { const lv = getLevel(lang, b.dataset.id); return overlay({ title: lv.title, sub: lv.lockedMeta || '', primary: 'OK', onPrimary: () => {} }); }
+      return b.dataset.id === 'numbers' ? map(lang) : tmap(lang, b.dataset.id); }));
   }
 
   // ---------- topic map ----------
@@ -983,7 +989,7 @@
       return `<span class="stg ${cls}" style="left:${Math.max(20, Math.min(980, p.x - 40))}px;top:${p.y < 400 ? 150 : 662}px">${esc(t.stage)} ${s + 1} · ${esc(sg.label)}</span>`; }).join('');
     let card = '';
     if (curIdx >= 0) { const p = pts[curIdx], fin = curIdx === n;
-      const li = lessonInfo(lv, st.stage, st.lesson), title = fin ? x.finalTitle : li.name, desc = fin ? lv.finalDesc : li.desc;
+      const li = lessonInfo(lv, st.stage, st.lesson), title = fin ? lv.finalName || x.finalTitle : li.name, desc = fin ? lv.finalDesc : li.desc;
       const eyebrow = fin ? x.allStages : `${t.stage} ${st.stage + 1} · ${st.lesson + 1}/${nLessons(lv, st.stage)}`;
       const resume = st.current && st.current.idx > 0 ? `<div class="rs">${esc(t.paw)} ${st.current.idx + 1} / ${st.current.plan.length}</div>` : '';
       card = `<div class="lcardmap" id="mcard" style="left:${Math.max(200, Math.min(1010, p.x - 115))}px;top:334px"><button class="mclose" aria-label="Close">×</button><div class="eb">${esc(eyebrow)}</div><div class="tt">${esc(title)}</div><div class="ds">${esc(tidy(desc))}</div>${resume}<button class="bigbtn blue sm" data-go="1">${esc(t.start)}</button></div>`; }
@@ -994,7 +1000,7 @@
         ${LE.player() ? `<button class="pill wardpill" id="ward">${HANGER}${esc(HX[lang].open)}${newBadge()}</button>` : ''}
         <button class="pill" id="change"><span class="lc">${lang.toUpperCase()}</span>${esc(t.change)}</button>
         <div class="pill star" role="img">${starSvg(st.finalDone ? 4 : 0)}<span>${esc(st.finalDone ? x.star : x.finalTitle)}</span></div></div>
-      ${paws}${stages}${nodes}<span class="stg final" style="left:46px;top:450px">${esc(x.finalTitle)}</span>${card}
+      ${paws}${stages}${nodes}<span class="stg final" style="left:46px;top:450px">${esc(lv.finalName || x.finalTitle)}</span>${card}
       ${atlasHTML('curious', 'corner left', 'Atlas lying down')}</section>`;
     $('back').onclick = () => levels(lang); $('change').onclick = language;
     backHome = () => tmap(lang, id); redraw = backHome; if ($('ward')) $('ward').onclick = () => wardrobe(backHome); flySweets();
@@ -1038,14 +1044,14 @@
   }
   function tLoad() {
     const item = G.cur.plan[G.cur.idx], fin = G.cur.final, prob = item.kind === 'problem' ? item : null, first = prob ? prob.steps[0] : item;
-    const max = fin ? CFG.finalBones : prob ? prob.bones : first.bones ? first.bones : first.kind === 'write' || first.kind === 'free' ? CFG.livesFor(Array.from(first.answer).filter((c) => !FIXED.test(c)).length) : 3;
+    const max = fin ? CFG.finalBones : prob ? prob.bones : first.bones ? first.bones : first.kind === 'write' || first.kind === 'free' ? CFG.livesFor(Array.from(first.answer).filter((c, i) => !FIXED.test(c) && !(first.given && first.given[i])).length) : 3;
     Object.assign(G, { prob, pstep: 0, max, lives: fin ? G.cur.bonesLeft : max, resets: 0, failed: false, hinted: false, ghost: false, isBonus: false });
     tSetup(first);
   }
   function tSetup(ex) {                                           // one exercise, or one step of a word problem (the bones carry on)
     const letters = ex.kind === 'write' ? Array.from(ex.answer) : [];
-    const fixed = (c) => isFixed(ex, c);                          // spaces, row breaks, hyphens, apostrophes and ? ! are shown, not typed
-    Object.assign(G, { ex, letters, free: ex.kind === 'free', typed: letters.map((c) => (fixed(c) ? c : null)), locked: letters.map(fixed),
+    const fixed = (c, i) => preset(ex, c, i);                     // spaces, row breaks, hyphens, apostrophes and ? ! are shown, not typed
+    Object.assign(G, { ex, letters, free: ex.kind === 'free', typed: letters.map((c, i) => (fixed(c, i) ? c : null)), locked: letters.map(fixed),
       bad: [], wrongOpts: [], cursor: null, done: false, phase: 'play',
       cuts: new Set(), cutsOk: new Set(), cutsBad: [], miss: false, splitDone: false, place: {}, sel: null, sortOk: new Set(), sortBad: [],
       col: ex.kind === 'column' ? colInit(ex) : null,
@@ -1081,7 +1087,7 @@
       slots.innerHTML = tag() + G.letters.map((c, i) => { if (c === '|') { row++; return `<div class="brk"></div>${tag()}`; } if (c === ' ') return `<div class="slot gap" style="width:${Math.round(size[0] / 2)}px"></div>`;
         if (isFixed(ex, c)) return `<div class="slot gap punct" style="font-size:${size[2]}px">${esc(c)}</div>`;
         const has = G.typed[i] != null;
-        const cls = 'slot' + (G.locked[i] ? ' ok' : G.bad.includes(i) ? ' bad' : has ? ' filled' : '') + (G.cursor === i && !has ? ' target' : '');
+        const cls = 'slot' + (ex.given && ex.given[i] ? ' given' : G.locked[i] ? ' ok' : G.bad.includes(i) ? ' bad' : has ? ' filled' : '') + (G.cursor === i && !has ? ' target' : '');
         return `<div class="${cls}" data-i="${i}" style="width:${size[0]}px;font-size:${size[2]}px">${esc(has ? G.typed[i] : '')}</div>`; }).join('');
       slots.querySelectorAll('.slot:not(.gap)').forEach((d) => d.addEventListener('pointerdown', (e) => onSlotDown(e, Number(d.dataset.i))));
       full = G.typed.every((x) => x != null);
@@ -1356,7 +1362,7 @@
     if (G.ex.bonus) return overlay({ side: true, title: t.bonusLost, sub: `${LX[G.lang].rightAnswer}: ${G.ex.answerText}`, primary: t.next,   // the Bonus is a challenge: no retry, the lesson still counts
       onPrimary: () => { G.cur.idx += 1; LE.save(); if (G.cur.idx >= G.cur.plan.length) tFinish(); else tLoad(); } });
     overlay({ side: true, title: t.resetTitle, sub: `${LX[G.lang].rightAnswer}: ${(G.ex.answerText || G.ex.answer).replace('|', ' … ')}`, primary: t.tryAgain, onPrimary: () => {
-      G.resets += 1; G.typed = G.free ? [] : G.letters.map((c) => (isFixed(G.ex, c) ? c : null)); G.locked = G.letters.map((c) => isFixed(G.ex, c));
+      G.resets += 1; G.typed = G.free ? [] : G.letters.map((c, i) => (preset(G.ex, c, i) ? c : null)); G.locked = G.letters.map((c, i) => preset(G.ex, c, i));
       Object.assign(G, { cuts: new Set(), cutsOk: new Set(), cutsBad: [], miss: false, splitDone: false, place: {}, sel: null, sortOk: new Set(), sortBad: [] });
       G.wrongOpts = []; G.lives = G.max; G.phase = 'play'; G.hint = null; if (G.col) G.col = colInit(G.ex); render(); } });
   }
@@ -1393,7 +1399,7 @@
   function tEnd(lang, id, res) {
     const t = T(lang), x = LX[lang], lv = getLevel(lang, id);
     const big = res.final || res.stageCompleted;
-    const title = res.final ? x.levelDone : res.stageCompleted ? x.stageDone(res.stage + 1) : t.lessonDone;
+    const title = res.final ? (lv.doneSay ? swapName(lv.doneSay) : x.levelDone) : res.stageCompleted ? x.stageDone(res.stage + 1) : t.lessonDone;
     const eyebrow = res.final ? lv.title : `${t.stage} ${res.stage + 1} · ${lessonInfo(lv, res.stage, res.lesson).name}`;
     const confetti = big ? Array.from({ length: 24 }, (_, i) => `<i style="left:${(i * 173) % 1240 + 10}px;top:${(i * 97) % 150 + (i % 3 ? 10 : 640)}px;width:${14 + (i % 3) * 6}px;background:${['#2F6FED', '#FF9F1C', '#22A86B', '#E5484D', '#FFC83D'][i % 5]};transform:rotate(${(i * 37) % 90 - 45}deg)"></i>`).join('') : '';
     view.innerHTML = `<section class="screen ${big ? 'sdone' : 'lend'}"><div class="confetti">${confetti}</div>${big ? '' : '<div class="disc"></div>'}
