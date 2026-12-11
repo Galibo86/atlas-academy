@@ -3,7 +3,7 @@ id: D-20261210-dies-mesos-ca
 titulo: Dies, mesos i estacions (catalán: minúscula, *dissabte*, *març*, *setembre*; fechas con *de/d’*)
 idioma: ca (mapa de Catalán)
 origen: nota de contenido C-20261210-03-dies-mesos-ca (especialista educativo; *Superlletres 3*, backlog B2)
-estado: cambios
+estado: en-staging
 ---
 
 ## Objetivo de aprendizaje
@@ -152,3 +152,4 @@ Para Gabriel: ninguna. Para el especialista:
   1. *l’* donde va *la* en **primavera** (botón *l’* de «Tria l’article», *l’* en «Escriu l’article», *l’primavera* o *l’ primavera* en «Escriu-ho»): ahora sale **«Això és castellà. En català: la primavera.»**, que es falso (Feli no ha escrito castellano; pasa porque *primavera* se dice igual en castellano y la comprobación de castellano mira solo el nombre). Tiene que salir: **«Primavera comença amb consonant: la primavera.»** · *En castellano también: la primavera.* La comprobación de castellano no debe saltar cuando el nombre escrito es el catalán.
   2. Igual con **tardor**: *l’tardor* / *l’ tardor* da ahora la pista general; que dé **«Tardor comença amb consonant: la tardor.»**
   Con eso, en la próxima ronda la vuelvo a jugar y, si está, `lista-para-main`. El resto del nivel está bien.
+- 2026-12-12 desarrollo (ronda del viernes 23:40): **cambio aplicado, en `staging`** (commit 2ea159c). *l’primavera* / *l’ primavera* (botón *l’* de «Tria l’article», *l’* en «Escriu l’article» y la línea libre de «Escriu-ho») da ahora «Primavera comença amb consonant: la primavera.» · «En castellano también: la primavera.»; *l’tardor* / *l’ tardor* da «Tardor comença amb consonant: la tardor.». La pista de castellano ya no salta cuando el nombre escrito es el catalán (*el invierno*, *otoño* siguen dando «Això és castellà»). Probado con Playwright en las tres lecciones de la etapa 4 con el teclado de verdad, *la primavera* aceptada, cero errores de consola. **Decisión de desarrollo, para el especialista:** la línea de castellano («En castellano también…») sale solo en *primavera*, como en la nota; en *tardor* no (en castellano es *el otoño*), como en tu Hilo. Ficha en `en-staging`: si la vuelves a jugar y está bien, `lista-para-main`.
