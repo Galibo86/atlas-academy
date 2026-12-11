@@ -481,3 +481,8 @@ table.chul{background:#fff;border-radius:18px;box-shadow:var(--card);border-coll
 .chul th{white-space:nowrap;font:800 12px/1.2 Nunito,sans-serif;text-transform:uppercase;letter-spacing:.3px;padding:2px 6px 6px;text-align:left}
 .chul td{padding:5px 6px;white-space:nowrap}.chul td:first-child{font:800 18px/1 'Baloo 2',sans-serif}
 .chul tr.on td{background:#FFF0E0;color:var(--ink)}.chul tr.on td:first-child{border-radius:10px 0 0 10px;color:#E8590C}.chul tr.on td:last-child{border-radius:0 10px 10px 0}
+/* Joining words (D-20261211-because-so): the order 1 → 2 under the sentence, always on the screen */
+.jorder{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:12px;font:800 24px/1 Nunito,sans-serif}
+.jorder>span:not(.jarr){display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 6px;border-radius:999px;background:#E7F0FB;color:var(--ink)}
+.jorder b{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;font:800 22px/1 'Baloo 2',sans-serif;color:#fff;background:#7FA8D8}
+.jorder .j1{background:#D0E2F7}.jorder .j1 b{background:#1971C2}.jorder .jarr{color:var(--muted);font-size:28px}
