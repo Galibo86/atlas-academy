@@ -61,7 +61,7 @@
     }
     if (art === 'l’') {
       if (noun === 'aigua' && t === 'el aigua') return 'Aigua és femení: l’aigua. En castellano decimos el agua, en català no.';
-      if (noun === 'hora' && /^l’? ?ora$/.test(t)) return 'Hora porta h, però no sona: l’hora.';
+      if (noun === 'hora' && /^(l’? ?|la |el )ora$/.test(t)) return 'Hora porta h, però no sona: l’hora.';   // also la ora / el ora (especialista, 2026-12-11)
       if (MASC[noun] && t === 'la ' + noun) return `${N} és masculí, però també fa l’: ${A}.\nMasculino o femenino, delante de vocal siempre l’.`;
       if (t === 'el ' + noun || t === 'la ' + noun) return `Davant de vocal o h, el i la es tornen l’: ${A}.\nDelante de vocal o h: l’.`;
       return null;
