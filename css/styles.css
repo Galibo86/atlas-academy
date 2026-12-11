@@ -388,6 +388,7 @@ h1{margin:0}
 .cgrid .cs.nt{font:800 32px/1 'Baloo 2',sans-serif;color:#D2442B}.cgrid .cs.nt sup,.cgrid .cd sup{font-size:.55em;color:#D2442B;margin-right:1px;vertical-align:.7em}
 .cgrid .cd{height:62px;min-width:60px;display:flex;align-items:center;justify-content:center;font:800 56px/1 'Baloo 2',sans-serif;color:var(--ink);background:none;border:0;padding:0}
 .cgrid .cd.top:not([disabled]){border-radius:16px;background:#F2F6FD;box-shadow:inset 0 -3px 0 #DCE4F2}
+.cgrid .cs.nt s{font-size:.8em;color:#8FA3C7;text-decoration-color:#D2442B;text-decoration-thickness:3px;margin-right:6px}
 .cgrid .cd.top.x span{text-decoration:line-through;text-decoration-color:#D2442B;text-decoration-thickness:5px;color:#8FA3C7}
 .cgrid .cd.blink{animation:cpulse 1s ease-in-out infinite;background:#FFF1D6}
 @keyframes cpulse{50%{box-shadow:0 0 0 7px rgba(255,159,28,.45)}}
