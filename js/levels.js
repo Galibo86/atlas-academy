@@ -454,5 +454,6 @@
   window.LEVELS = { en: [COMPARE, MATHS, NUMBERS1000, TIMESTABLES], es: [HIATO], ca: [] };
   window.TIMES_TEST = { TABLES, DIVS, TPROBS, ttTip, ttRes };
   window.MATHS_TEST = { inWords, SUMS, PROBS, calc, probResult };   // for automated tests
+  window.COLS_KIT = { colEx, bonusEx, calc, shown, MINUS };          // the columns engine, reused by «Exchange across zero» (zero.js)
   window.N1000_TEST = { N1000, nWord, n1000Tip, n1000Wrong, NTIP };
 })();

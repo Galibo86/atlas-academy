@@ -1203,6 +1203,7 @@
     return { P, phase: place ? 'place' : 'solve', pl: ex.nums.map(() => [null, null, null]), res: [null, null, null], carry: [null, null], xc: [false, false],
       act: ex.mode === 'step' ? 2 : null, ok: new Set(), bad: [], focus: place ? 'pl-0-0' : 'res-2' };
   }
+  const colZ = (S, k) => S.P.op === '-' && k === 1 && S.P.D[0][1] === 0 && S.xc[0];   // the 0 tens that got 10 from the hundreds
   const colTop = (S, k) => { const d = S.P.D[0][k]; return d == null ? null : d - (k < 2 && S.xc[k] ? 1 : 0) + (k > 0 && S.xc[k - 1] ? 10 : 0); };
   function colOrder(S) {                                          // the order the cursor goes through the boxes
     if (S.phase === 'place') return S.pl.flatMap((r, i) => [0, 1, 2].map((c) => `pl-${i}-${c}`));
@@ -1242,6 +1243,7 @@
     h += '<span></span>' + [0, 1, 2].map((k) => {
       if (!solve) return '<span class="cs"></span>';
       if (!sub) return k < 2 ? box(`car-${k}`, 'sm', k + 1) : '<span class="cs"></span>';
+      if (colZ(S, k)) return `<span class="cs nt${dim(k)}">${S.xc[k] ? '<s>10</s>9' : '10'}</span>`;   // a 0 that got 10: 0 → 10 → 9 (D-20261210-zero-exchange)
       return `<span class="cs nt${dim(k)}">${k < 2 && S.xc[k] ? `${k > 0 && S.xc[k - 1] ? '<sup>1</sup>' : ''}${P.D[0][k] - 1}` : ''}</span>`; }).join('');
     // the numbers
     S.pl.forEach((row, i) => {
@@ -1250,7 +1252,11 @@
         if (!solve) return box(`pl-${i}-${k}`, 'big', k);
         const d = P.D[i][k]; if (d == null) return `<span class="cd${dim(k)}"></span>`;
         if (!sub || i > 0) return `<span class="cd${dim(k)}">${d}</span>`;
-        const lost = k < 2 && S.xc[k], got = k > 0 && S.xc[k - 1], blink = (step && S.act === k + 1 && P.xc[k] && !S.xc[k]) || S.bad.includes(`need${k}`) || S.bad.includes(`x${k}`);
+        // crossing a 0 step by step: while the 0 has got nothing, the hundreds blink, not the 0
+        const zwait = (j) => j === 1 && P.D[0][1] === 0 && !S.xc[0];
+        const lost = k < 2 && S.xc[k] || colZ(S, k), got = k > 0 && S.xc[k - 1] && !colZ(S, k);
+        const blink = (step && S.act === k + 1 && P.xc[k] && !S.xc[k] && !zwait(k)) || (step && k === 0 && S.act === 2 && P.xc[1] && !S.xc[1] && zwait(1))
+          || S.bad.includes(`need${k}`) || S.bad.includes(`x${k}`);
         return `<button class="cd top${lost ? ' x' : ''}${blink ? ' blink' : ''}${dim(k)}" data-x="${k}" ${k < 2 ? '' : 'disabled'} aria-label="Exchange">${got && !lost ? '<sup>1</sup>' : ''}<span>${d}</span></button>`;
       }).join('');
     });
@@ -1269,15 +1275,35 @@
   function colExchange(k) {                                        // tap the top digit of column k: exchange one of it into the column on its right
     const S = G.col; if (G.done || S.bad.length || k > 1 || S.P.D[0][k] == null) return;
     if (S.act != null && S.act < k + 1) return;                    // that column is already done
-    if (!S.xc[k] && colTop(S, k) < 1) return;
+    if (S.xc[k] && k === 0 && colZ(S, 1) && S.xc[1]) return;       // undo in reverse order: first the 10 tens back to 10
+    if (!S.xc[k] && colTop(S, k) < 1) {                              // a 0 can't give: go to the hundreds first
+      if (S.P.op === '-' && k === 1 && S.P.D[0][1] === 0) { G.hint = { mood: 'worried', say: 'There are 0 tens. Go to the hundreds: exchange 1 hundred for 10 tens.' }; render(); }
+      return;
+    }
     S.xc[k] = !S.xc[k]; if (G.hint && !G.hint.warn) G.hint = null; render();
   }
   function colFail(bad, say) {
     const S = G.col; S.bad = bad; G.hint = { say: say || G.t.lost1, warn: true };
     const out = tLoseBone(); render();
-    setTimeout(() => { bad.forEach((key) => { if (key[0] === 'x') S.xc[Number(key.slice(1))] = false; else if (!key.startsWith('need')) colSet(S, key, null); });
+    setTimeout(() => { bad.forEach((key) => { if (key[0] === 'x') { S.xc[Number(key.slice(1))] = false; if (key === 'x0' && S.P.D[0][1] === 0) S.xc[1] = false; } else if (!key.startsWith('need')) colSet(S, key, null); });
       S.bad = []; S.focus = colOrder(S).find((key) => colGet(S, key) == null) || null;
       if (out) { G.phase = 'reset'; render(); tOut(); } else render(); }, 900);
+  }
+  function zeroTip(P, k, v) {                                       // the tips of D-20261210-zero-exchange, with the numbers on the screen
+    const top = P.D[0][k] || 0, bot = P.D[1][k] || 0;
+    if (k === 0 && v === '0' && P.res[0] == null) return `We don’t write a 0 at the start: ${P.nums[0] - P.nums[1]}.`;
+    if (k > 0 && P.xc[k - 1] && v === String(Math.abs(top - bot))) return top === 0 ? `0 take away ${bot}: you need to exchange. Start with the hundreds.` : `You can’t take ${bot} from ${top}. Exchange first.`;
+    if (k === 1 && top === 0 && P.xc[0] && P.xc[1] && v === String(10 - bot)) return 'The 10 tens gave 1 ten to the ones. Now there are 9 tens.';
+    if (k === 0 && P.xc[0] && P.res[0] != null && v === String(P.res[0] + 1)) return `You exchanged 1 hundred. ${top} hundreds are now ${top - 1}.`;
+    return null;
+  }
+  function zeroWhole(P, res) {
+    const top = (k) => P.D[0][k] || 0, bot = (k) => P.D[1][k] || 0, rev = [0, 1, 2].map((k) => Math.abs(top(k) - bot(k)));
+    const v = res.map((x) => (x == null ? 0 : Number(x))), right = [0, 1, 2].every((k) => v[k] === (P.res[k] || 0));
+    if (right || [0, 1, 2].some((k) => v[k] !== rev[k])) return null;
+    if (top(2) !== 0 && P.xc[1]) return `You can’t take ${bot(2)} from ${top(2)}. Exchange first.`;
+    const k = [2, 1].find((j) => top(j) === 0 && P.xc[j - 1]);
+    return k != null ? `0 take away ${bot(k)}: you need to exchange. Start with the hundreds.` : null;
   }
   function colCheck() {
     const S = G.col; if (!S || G.done || S.bad.length) return;
@@ -1287,6 +1313,7 @@
     const bad = []; let say = null;
     const hintFor = (k) => {                                       // Atlas's tip for the typical mistake in column k
       const v = S.res[k];
+      if (G.ex.zero) return zeroTip(P, k, v);
       if (k === 0 && v === '0' && P.res[0] == null) return 'We don’t write 0 at the front.';
       if (!sub && P.cin[k] > 0 && v === String((P.D.reduce((a, d) => a + (d[k] || 0), 0)) % 10)) return `10 ${PV[k + 1]}s make 1 ${PV[k]}. Don’t forget to exchange!`;
       if (sub && k < 2 && P.xc[k] && v === String(Number(want(k)) + 1)) return `You exchanged a ${PV[k]}. Is there one ${PV[k]} less now?`;
@@ -1294,10 +1321,15 @@
         if (v === String(Math.abs(top - bot))) return `${top} take away ${bot}? Not enough! Exchange a ${PV[k - 1]} first.`; }
       return null;
     };
+    if (G.ex.zero && S.act == null) say = zeroWhole(P, S.res);       // the whole sum taken away the wrong way round (465 for 503 − 168)
     cols.forEach((k) => {
       if (S.act != null && sub && k > 0 && S.xc[k - 1] !== P.xc[k - 1]) {   // step by step: the exchange is checked too
         const top = (P.D[0][k] || 0) - (k < 2 && S.xc[k] ? 1 : 0), bot = P.D[1][k] || 0;
-        if (P.xc[k - 1]) { say = say || `${top} take away ${bot}? Not enough! Exchange a ${PV[k - 1]} first.`; bad.push(`need${k - 1}`); }
+        if (P.xc[k - 1] && G.ex.zero) {                                // «Exchange across zero»: the hundreds blink while the 0 has nothing to give
+          const z = k === 2 && P.D[0][1] === 0 && !S.xc[0];
+          say = say || (top === 0 && !S.xc[0] ? `0 take away ${bot}: you need to exchange. Start with the hundreds.` : `You can’t take ${bot} from ${top}. Exchange first.`);
+          bad.push(z ? 'need0' : `need${k - 1}`);
+        } else if (P.xc[k - 1]) { say = say || `${top} take away ${bot}? Not enough! Exchange a ${PV[k - 1]} first.`; bad.push(`need${k - 1}`); }
         else { say = say || `${top} take away ${bot}? You don’t need to exchange.`; bad.push(`x${k - 1}`); }
         if (S.res[k] !== want(k)) bad.push(`res-${k}`);
         return;
