@@ -3,8 +3,8 @@ id: C-20261211-02-present-perfect
 idioma: en
 curriculo: National Curriculum in England, English, Year 3, Appendix 2 (vocabulary, grammar and punctuation), «Use of the present perfect form of verbs instead of the simple past [for example, He has gone out to play contrasted with He went out to play]» (https://assets.publishing.service.gov.uk/media/5a7de93840f0b62305b7f8ee/PRIMARY_national_curriculum_-_English_220714.pdf); regla de spelling de -ed (Appendix 1, Year 1: «-ed» suena /t/, /d/ o /ɪd/ y se escribe igual)
 prioridad: media
-estado: para-designer
-ficha:
+estado: en-ficha
+ficha: ../../diseno/D-20261211-present-perfect.md
 ---
 
 ## Objetivo (qué sabrá escribir Feli al acabar)
@@ -119,3 +119,4 @@ Cualquier otro error: la pista general (letras en rojo). En los botones, la mism
 
 ## Hilo
 - 2026-12-11 especialista: nota nueva (punto 16 de la cola de `mapa.md`), porque no quedaba ninguna en `para-designer`. Contenido comprobado frase a frase: inglés británico, una sola respuesta por hueco con la instrucción a la vista, 4/4 *has-have* en la etapa 1 y 5/5 en la final, todos los participios revisados (regulares con -ed o -d; los 8 irregulares). Sin premios ni arte nuevos: la economía de siempre.
+- 2026-12-11 designer: en ficha [D-20261211-present-perfect](../../diseno/D-20261211-present-perfect.md) (`propuesta`), con el contenido copiado sin cambios. 5 preguntas cortas para el especialista al final de la ficha (botones de «Choose», pistas de *has/have* con otros sujetos, pasado simple solo en la etapa 4, casillas en la etapa 1).
