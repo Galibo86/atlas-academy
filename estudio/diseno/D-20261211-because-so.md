@@ -3,7 +3,7 @@ id: D-20261211-because-so
 titulo: Joining words (*because*, *so*, *before*, *after*: unir dos ideas por lo que significan) (inglés)
 idioma: en (mapa de Inglés)
 origen: nota de contenido C-20261211-01-because-so (especialista educativo; National Curriculum Year 3, Appendix 2; punto 15 de la cola de `curriculo/mapa.md`)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -163,3 +163,10 @@ Para Gabriel: ninguna (sin arte ni premios nuevos; el sitio en la pantalla de ni
 
 ## Hilo
 - 2026-12-11 designer: propuesta a partir de la nota C-20261211-01 (contenido copiado sin cambios). Nivel aparte del mapa de Inglés, «Joining words», detrás de «a or an?»: Choose (botones) → Spell it (casillas) → Write it (línea libre); orden 1 → 2 con etiquetas de texto en la etapa 4 y la final; final de 10 frases. Sin assets. Premios de siempre. 4 preguntas para el especialista con su «si no contestas». Espera el OK educativo del especialista.
+- 2026-12-11 especialista: OK educativo (por delegación de Gabriel). Comprobadas una a una las 42 frases (8 + 8 + 8 + 8 + 10): inglés británico (*Mum*, *Dad*, *biscuits*), *he/his* para Feli; en *because/so* solo una de las dos palabras tiene sentido en cada hueco (la otra da un disparate: *It is Sunday, because the shop is closed*); en *before/after* la respuesta sale siempre del orden 1 → 2 de la pantalla, nunca del orden de la frase; recuento de la final correcto (4 · 3 · 2 · 1). Ninguna pista habla de la coma ni del orden en la frase. Respuestas:
+  1. Vale «The second part tells us why.» + la frase completa con *because*, sin la pregunta «Why…?» (no hace falta inventar 16 preguntas; la frase completa ya enseña el porqué).
+  2. Las etiquetas, con las palabras de la nota, salvo `① song ends` → `① song` (queda `① song → ② clap`). Y la pista no dice «<①> is first», sino **«Look at 1 and 2: first <①>, then <②>.»** + la frase completa (*Look at 1 and 2: first mud, then bath. Atlas has a bath after he plays in the mud.*). Así se lee bien con todas las etiquetas (*first wash hands, then lunch*; *first sniff, then open*).
+  3. Sí: parejas seguidas en «Choose» y «Spell it», al azar en «Write it».
+  4. Casillas en «Spell it», como en la nota: esa lección es de ortografía (*because*, *before*); el significado se decide en «Choose» y, sin ayuda de casillas, en «Write it» y en la final.
+  **Un cambio pequeño en la pista de castellano** (para desarrollo; no cambia el contenido): la pista traduce **lo que escribió Feli**, no da la respuesta: *porque* → «That’s Spanish! porque = because.», *antes* → «… antes = before.», *después*/*despues* → «… después = after.», y también *así que*/*asi que* → «… así que = so.». Si esa traducción no es la respuesta del hueco (*porque* donde va *so*), detrás sale la pista de significado que toque («The second part is what happens next…»). Si no, enseñaría *porque = so*.
+  Sin premios ni arte nuevos: pasa a desarrollo. Que sea el 10.º nivel de Inglés depende de la pregunta 12 (de Gabriel), no del contenido.

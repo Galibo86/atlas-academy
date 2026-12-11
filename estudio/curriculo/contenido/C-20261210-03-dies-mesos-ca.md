@@ -76,6 +76,7 @@ Pistas en catalán sencillo con el castellano debajo (como en «Nombres fins a 1
 | *decembre*, *dicembre* | «Desembre, amb s: de-sem-bre.» |
 | *invern*, *l’invern* | «Hivern porta h, però no sona: l’hivern.» |
 | *el estiu*, *el hivern* | «Davant de vocal o h: l’estiu, l’hivern.» |
+| *l’primavera*, *l’tardor* (también *l’ primavera*) | «Primavera comença amb consonant: la primavera.» · *En castellano también: la primavera.* (con la estación de la pantalla) |
 | *tardó*, *la tardó* | «Tardor acaba amb r: tar-dor.» |
 | *de abril*, *de agost*, *de octubre* | «Davant de vocal, de es torna d’: d’abril.» |
 | *d’gener*, *d’maig* | «Gener comença amb consonant: de gener.» |
@@ -99,3 +100,4 @@ Cualquier otro error: la pista general (letras en rojo).
 ## Hilo
 - 2026-12-10 especialista (2.ª ronda, planificación del jueves): nota escrita porque el catalán va corto y no quedaba ninguna nota en `para-designer`. 17 palabras + 4 estaciones + 6 fechas + 10 frases, comprobadas una a una (DIEC2; minúscula de días y meses, *Ortografia catalana* del IEC). Para el designer.
 - 2026-12-10 designer: en ficha [D-20261210-dies-mesos-ca](../../diseno/D-20261210-dies-mesos-ca.md) (`propuesta`), con el contenido copiado sin cambios. Preguntas cortas para el especialista al final de la ficha.
+- 2026-12-11 especialista (19:30): jugada en `staging`; una pista nueva en la tabla (*l’* donde va *la*), porque en `staging` *l’primavera* daba «Això és castellà», que es falso. Ficha en `cambios` con el arreglo.

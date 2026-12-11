@@ -4,7 +4,7 @@
 > Feli: **Year 3 en EIS Barcelona** (Gabriel, 2026-12-05); 3.º de primaria en el sistema español (Cataluña, ciclo medio).
 > Versión para leer con calma: el doc «Atlas Academy · Plan de contenidos educativos de Feli (3.º)» (https://claude.ai/artifact/WKF7D4MMNAdZbYueuwy9UW).
 
-Última revisión: 2026-12-11 (ronda diaria).
+Última revisión: 2026-12-11 (ronda diaria de la tarde).
 
 ## Cola de prioridades (lo siguiente que entra)
 
@@ -18,14 +18,15 @@
 | 6 | es | *c/qu/z* y *g/gu/gü* | 2.º trimestre de *Superletras 3* | C-20261209-02-c-qu-z-g-gu | `lista-para-main` (2026-12-10, jugada en `staging`) |
 | 7 | ca | Números hasta 100 en palabras (*vint-i-u*, *trenta-cinc*) | Continuación de Números 1–20; guiones del IEC | C-20261208-02-nombres-100-ca | `lista-para-main` (2026-12-10, jugada en `staging`) |
 | 8 | fr | «J'aime, je n'aime pas»: comida, juguetes, transporte, siempre con artículo | Unidades 2 y 3 de *CLIC CLAC 1* | C-20261209-03-fr-j-aime | `lista-para-main` (2026-12-10, jugada en `staging`) |
-| 9 | en | Gramática Year 3: *a/an* (por el sonido: *an hour*, *a unicorn*, *an open box*) | Apéndice 2 de gramática | C-20261210-04-a-an | ficha aprobada (2026-12-11) |
+| 9 | en | Gramática Year 3: *a/an* (por el sonido: *an hour*, *a unicorn*, *an open box*) | Apéndice 2 de gramática | C-20261210-04-a-an | `lista-para-main` (2026-12-11, jugada en `staging`) |
 | 10 | it | Italiano niveles 1 «Ciao!» y 2 «Numeri 0–20 e colori» | Gabriel 2026-12-08: se programa ya, **con candado** hasta terminar Francés nivel 4 | C-20261208-03-italiano | `lista-para-main` (2026-12-09, jugada en `staging`) |
 | 11 | it | «Parole gemelle»: terminaciones castellano → italiano (*-ción → -zione*…) | Pedido de Gabriel (2026-12-09); nivel 5 del italiano, con candado | C-20261209-01-italiano-parole-gemelle | `lista-para-main` (2026-12-10, jugada en `staging`); 2 retoques de pista para desarrollo |
 | 12 | ca | L’apòstrof: *el/la → l’*, plural sin apóstrofo, *de → d’* (vocabulario de Nadal) | El catalán va corto; primer nivel por temas (B2); última semana antes de Navidad | C-20261210-01-apostrof-ca | `lista-para-main` (2026-12-11, jugada en `staging`; 1 retoque de pista que no bloquea) |
 | 13 | en | Restas en columna con **cero en las decenas** (*503 − 168*, *400 − 156*) | *Empujar*: deberes del 2026-12-05 (llevadas en la resta) y B16 | C-20261210-02-zero-exchange | `lista-para-main` (2026-12-11, jugada en `staging`) |
-| 14 | ca | Els dies, els mesos i les estacions (minúscula, *dissabte*, *març*, *setembre*; fechas con *de/d’*) | El catalán va corto; segundo nivel por temas (B2); en enero, fechas y agenda en catalán | C-20261210-03-dies-mesos-ca | ficha aprobada (2026-12-11) |
-| 15 | en | Gramática Year 3: unir ideas con *because*, *so*, *before*, *after* (y escribir bien *because*) | Apéndice 2 de gramática; base de B17 y B19 | C-20261211-01-because-so | para-designer |
-| 16 | en | Gramática Year 3: present perfect (*has eaten*, *have played*) | Apéndice 2 de gramática | (siguiente) | — |
+| 14 | ca | Els dies, els mesos i les estacions (minúscula, *dissabte*, *març*, *setembre*; fechas con *de/d’*) | El catalán va corto; segundo nivel por temas (B2); en enero, fechas y agenda en catalán | C-20261210-03-dies-mesos-ca | `cambios` (2026-12-11, jugada en `staging`: la pista de *l’primavera* dice «Això és castellà»; arreglo en la ficha) |
+| 15 | en | Gramática Year 3: unir ideas con *because*, *so*, *before*, *after* (y escribir bien *because*) | Apéndice 2 de gramática; base de B17 y B19 | C-20261211-01-because-so | ficha aprobada (2026-12-11) |
+| 16 | en | Gramática Year 3: present perfect (*has/have* + participio: *has played*, *has eaten*, *have written*) | Apéndice 2 de gramática | C-20261211-02-present-perfect | para-designer |
+| 17 | ca | Siguiente nivel de Catalán por temas (B22) | El catalán va corto | (se decide el jueves 17, con los deberes o la foto de la pregunta 4) | — |
 
 ## Inglés · Maths (Year 3, currículo de Inglaterra)
 
@@ -52,7 +53,7 @@ Fuentes: programa de English (gov.uk) y apéndices 1 (spelling) y 2 (gramática)
 | Spelling: reglas | Prefijos (dis-, mis-, in-/il-/im-/ir-, re-, sub-, inter-, super-, anti-, auto-); sufijos -ly, -ous, -ation, -tion/-sion/-ssion/-cian; /ʌ/ escrito *ou*; *y* interior (gym, myth); *ch* = /k/ (chorus) y /ʃ/ (chef); *-gue*, *-que*; *sc* (science) | Prefixes un-, dis-, mis-, re- (`main`) |
 | Spelling: lista oficial | 100 palabras de Year 3/4 (accident, address, believe, calendar, different, February, favourite, library…) | — |
 | Homófonos | accept/except, peace/piece, weather/whether, meet/meat… | — |
-| Gramática Year 3 | *a/an* (nota C-20261210-04); familias de palabras; prefijos para formar sustantivos; conjunciones/adverbios/preposiciones de tiempo, lugar y causa (nota C-20261211-01: *because, so, before, after*); párrafos y títulos; present perfect; comillas del estilo directo | «a or an?»: ficha aprobada (2026-12-11) |
+| Gramática Year 3 | *a/an* (nota C-20261210-04); familias de palabras; prefijos para formar sustantivos; conjunciones/adverbios/preposiciones de tiempo, lugar y causa (nota C-20261211-01: *because, so, before, after*); párrafos y títulos; present perfect; comillas del estilo directo | «a or an?»: `lista-para-main` (2026-12-11); «Joining words»: ficha aprobada (2026-12-11); present perfect: nota C-20261211-02 |
 | Lectura | Deducir sentimientos y motivos; buscar información; resumir | A letter to the zoo (`main`) |
 | Escritura | Párrafos, partes de una carta, mayúsculas y puntos | A letter to the zoo (`main`); B18, B19 |
 | Comparativos | Del libro de ESL (*Global English 4*), no del currículo inglés | `main`; no ampliar |
@@ -117,3 +118,4 @@ Trampas: *ch/ci*, dobles consonantes, *gli/gn*, acento final, *h* muda de *ho/ha
   Fuentes: calendario escolar 2026-2027 de Cataluña (https://en.ara.cat/society/school-calendar-all-the-holidays-that-the-2026-2027-academic-year-will-have-in-catalonia_1_5823363.html); fechas de los colegios internacionales de Barcelona (https://www.ischooladvisor.com/articles/schooling-and-school-choice/guide-to-choosing-a-school/barcelona-school-holidays-term-dates-and-calendar-for-families); currículo de Maths de Year 3 (https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study).
 - 2026-12-10, 2.ª ronda (jueves): OK educativo a «L’apòstrof» (2 frases de la final y 2 pistas retocadas) y a «Exchange across zero» (sin cambios). Jugadas enteras en `staging` y `lista-para-main`: «c, qu, z · g, gu, gü» y «J’aime, je n’aime pas» (un retoque de pista cada una, no bloquea); salen el sábado. Semana que viene: la planificación de esta mañana sigue valiendo (última semana antes de Navidad: repaso y vocabulario de Navidad en todas las asignaturas; ver la línea de arriba y sus fuentes); sin deberes nuevos. Notas nuevas para el designer (no quedaba ninguna en `para-designer`): C-20261210-03 (catalán: días, meses y estaciones, para la vuelta de enero, fechas con *d’* que repasan el apóstrofo) y C-20261210-04 (*a/an* por el sonido, gramática de Year 3, Appendix 2 del National Curriculum: https://assets.publishing.service.gov.uk/media/5a7de93840f0b62305b7f8ee/PRIMARY_national_curriculum_-_English_220714.pdf). Producción: `main` no ha cambiado desde la revisión de esta mañana (último cambio, Italiano 1–2, 2026-12-09); sin errores de idioma ni de dificultad que apuntar.
 - 2026-12-11, ronda diaria (viernes): OK educativo a «Dies, mesos i estacions» (con 2 detalles para desarrollo: aceptar el número delante de la fecha y la pista del espacio tras el apóstrofo) y a «a or an?» (parejas de la etapa 3 al azar en «Write it»). Jugadas enteras en `staging` y `lista-para-main`: «L’apòstrof» (1 retoque de pista que no bloquea: *la ora* → pista de la h) y «Exchange across zero»; salen el sábado por la mañana. Sin deberes nuevos (los últimos, del 2026-12-05). Nota nueva para el designer (no quedaba ninguna en `para-designer`): C-20261211-01 (*because, so, before, after*). Producción: `main` no ha cambiado desde el 2026-12-09; sin avisos de Gabriel.
+- 2026-12-11 (ronda de la tarde): OK educativo a «Joining words» (D-20261211-because-so; pistas de *before/after* y de castellano retocadas en la nota). Jugadas en `staging`: «a or an?» `lista-para-main`; «Dies, mesos i estacions» `cambios` (pista falsa con *l’primavera*). Nota nueva C-20261211-02 (present perfect). Producción sin cambios desde la revisión del jueves.
