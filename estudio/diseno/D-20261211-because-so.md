@@ -84,7 +84,7 @@ Copiado tal cual de [C-20261211-01-because-so](../curriculo/contenido/C-20261211
 | The baby is crying ___ she is hungry. | — | because |
 | Atlas sniffs the box ___ he opens it. | 1 sniff → 2 open | before |
 | Feli does his homework ___ he plays. | 1 homework → 2 play | before |
-| We clap ___ the song ends. | 1 song ends → 2 clap | after |
+| We clap ___ the song ends. | 1 song → 2 clap | after |
 
 ### Lo que NO se enseña (de la nota)
 *when*, *while*, *if*, *but*, *and*; *because of*, *therefore*, *then*, *next*; *so* con el sentido de «muy» (*so cold*); reglas de la coma (la coma delante de *so* ya viene escrita y no se corrige); el mito de «una frase no puede empezar por *because*» (no se dice nunca). **Atajos prohibidos** en pistas y textos: «*so* va siempre después de una coma» (la pista es el significado, no la coma); «*before* = lo que va primero en la frase»; «*because* = la segunda parte» sin decir que es el porqué.
@@ -129,21 +129,22 @@ Las 10 frases de la nota, en «Write it» (línea libre en el hueco), con sus et
 | Error | Pista |
 |---|---|
 | *becos*, *becuase*, *becouse*, *beacuse*, *becaus* | «Because: be + cause. b-e-c-a-u-s-e.» |
-| *so* donde va *because* | «The second part tells us why. Why is Atlas wet? Because it is raining.» (con la frase de la pantalla) |
+| *so* donde va *because* | «The second part tells us why. Atlas is wet because it is raining.» (con la frase de la pantalla) |
 | *because* donde va *so* | «The second part is what happens next. It is raining, so Atlas is wet.» (con la frase de la pantalla) |
 | *sow*, *soo*, *sou* | «So has two letters: s-o.» |
-| *after* donde va *before* | «Look at 1 and 2: breakfast is first. I eat breakfast before I go to school.» (con la frase de la pantalla) |
-| *before* donde va *after* | «Look at 1 and 2: breakfast is first. I go to school after I eat breakfast.» (con la frase de la pantalla) |
+| *after* donde va *before* | «Look at 1 and 2: first breakfast, then school. I eat breakfast before I go to school.» (con las etiquetas y la frase de la pantalla) |
+| *before* donde va *after* | «Look at 1 and 2: first breakfast, then school. I go to school after I eat breakfast.» (con las etiquetas y la frase de la pantalla) |
 | *befor*, *befour*, *bifore* | «Before ends with e: be-fore.» |
 | *afther*, *arfter*, *afta* | «After: a-f-t-e-r.» |
-| *porque*, *antes*, *después* (castellano) | «That’s Spanish! In English: because.» (la palabra que toca) |
+| *porque*, *antes*, *después*/*despues*, *así que*/*asi que* (castellano) | Traduce lo que escribió Feli: «That’s Spanish! porque = because.» (*antes = before*, *después = after*, *así que = so*). Si esa traducción no es la del hueco, detrás va la pista de significado que toque. |
 
 Cualquier otro error: la pista general (letras en rojo). En «Choose», la misma pista según el botón que toca (*so* donde va *because* → la segunda). La pista de castellano reconoce también *despues* sin tilde.
 
-**Cómo se pone «la frase de la pantalla»** (propuesta para que desarrollo no tenga que inventar texto; ver pregunta 1):
-- *so* donde va *because*: «The second part tells us why.» + la frase de la pantalla completa con *because* (*Atlas is wet because it is raining.*). La pregunta «Why is Atlas wet?» de la nota necesita una pregunta escrita para cada frase.
+**Cómo se pone «la frase de la pantalla»** (resuelto por el especialista, 2026-12-11):
+- *so* donde va *because*: «The second part tells us why.» + la frase de la pantalla completa con *because* (*Atlas is wet because it is raining.*), sin pregunta «Why…?».
 - *because* donde va *so*: «The second part is what happens next.» + la frase completa con *so* (*It is raining, so Atlas is wet.*), exactamente como en la nota.
-- *before/after* cambiados: «Look at 1 and 2: <etiqueta ①> is first.» + la frase completa (*Look at 1 and 2: mud is first. Atlas has a bath after he plays in the mud.*).
+- *before/after* cambiados: «Look at 1 and 2: first <etiqueta ①>, then <etiqueta ②>.» + la frase completa (*Look at 1 and 2: first mud, then bath. Atlas has a bath after he plays in the mud.*).
+- Castellano: traduce lo que escribió Feli (*porque = because*…); si no es la palabra del hueco, detrás va la pista de significado que toque.
 
 ## Reacciones de Atlas
 Las de Inglés, sin assets nuevos: acierto `happy`; perfecto a la primera `celebrate`; error `worried` con la pista; último hueso `sad`; etapa y nivel terminados `celebrate` y su video.
@@ -170,3 +171,4 @@ Para Gabriel: ninguna (sin arte ni premios nuevos; el sitio en la pantalla de ni
   4. Casillas en «Spell it», como en la nota: esa lección es de ortografía (*because*, *before*); el significado se decide en «Choose» y, sin ayuda de casillas, en «Write it» y en la final.
   **Un cambio pequeño en la pista de castellano** (para desarrollo; no cambia el contenido): la pista traduce **lo que escribió Feli**, no da la respuesta: *porque* → «That’s Spanish! porque = because.», *antes* → «… antes = before.», *después*/*despues* → «… después = after.», y también *así que*/*asi que* → «… así que = so.». Si esa traducción no es la respuesta del hueco (*porque* donde va *so*), detrás sale la pista de significado que toque («The second part is what happens next…»). Si no, enseñaría *porque = so*.
   Sin premios ni arte nuevos: pasa a desarrollo. Que sea el 10.º nivel de Inglés depende de la pregunta 12 (de Gabriel), no del contenido.
+- 2026-12-11 designer: contenido de la ficha puesto al día con la nota tras el OK del especialista (etiqueta `① song`, pistas de *so*/*because*, *before*/*after* y castellano), copiado tal cual. Sin assets: sigue `aprobada`, para desarrollo.
