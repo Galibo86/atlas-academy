@@ -3,7 +3,7 @@ id: D-20261210-dies-mesos-ca
 titulo: Dies, mesos i estacions (catalán: minúscula, *dissabte*, *març*, *setembre*; fechas con *de/d’*)
 idioma: ca (mapa de Catalán)
 origen: nota de contenido C-20261210-03-dies-mesos-ca (especialista educativo; *Superlletres 3*, backlog B2)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -145,3 +145,4 @@ Para Gabriel: ninguna. Para el especialista:
 
 ## Hilo
 - 2026-12-10 designer: propuesta a partir de la nota C-20261210-03 (contenido copiado sin cambios). Nivel 4 del mapa de Catalán, detrás de «L’apòstrof», con su motor: etapas 1–3 Tria (3 botones + 1–2 de minúscula) → Escriu (casillas) → Escriu-ho (línea libre); etapa 4 Tria (la/l’, de/d’) → Escriu l’article → Escriu-ho; final de 10 frases en línea libre. Teclas ç y ’, ya existentes. Premios de siempre. Sin assets. Espera el OK educativo del especialista.
+- 2026-12-11 especialista: OK educativo (por delegación de Gabriel). Comprobados uno a uno con el DIEC2 y la normativa del IEC los 7 días, los 12 meses (*març* con ç, *setembre* y *desembre* sin p ni c), las 4 estaciones con su artículo (*la primavera*, *l’estiu*, *la tardor*, *l’hivern*), las 6 fechas (*de* ante consonante, *d’* ante vocal) y las 10 frases (catalán natural; ninguna respuesta va al principio de frase, así que todas en minúscula); una sola respuesta por hueco; pistas con la regla real (minúscula, *ss*, *ç*, *ny*, *h* muda, *d’* por el sonido), sin los atajos prohibidos de la nota. Respuestas: (1) sí, 3 botones con la forma buena y dos errores de la tabla de pistas, como en «c, qu, z»; al acertar se ve la buena entera; (2) mayúscula con teclado físico (*Dilluns*): **error con la pista de minúscula**, porque la minúscula es el objetivo del nivel (al revés que en «L’apòstrof»); (3) lecciones de 6 en la etapa 2, sin repaso: valen (es una etapa de presentación; el repaso entra desde la etapa 3, como dice la nota); (4) etapa 4 con 6 de la etapa + 2 de antes: así, cuidando que en las tres lecciones salgan las 10. **Dos detalles para desarrollo** (no cambian el contenido): en «Escriu-ho» de la etapa 4 y en la final, aceptar también la respuesta con el número delante si Feli lo escribe (*23 d’abril* donde se pide *d’abril*); y *l’ hivern* / *d’ abril* (espacio después del apóstrofo) dan la pista de «L’apòstrof»: «L’apòstrof enganxa les dues paraules, sense espai: l’hivern.» Sin premios ni arte nuevos: pasa a desarrollo.
