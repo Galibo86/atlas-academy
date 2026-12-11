@@ -62,9 +62,15 @@
     const [art, noun] = splitArt(A), [tArt, tNoun] = splitArt(t);
     // l’ hivern, d’ abril: a space after the apostrophe (the tip of «L’apòstrof»)
     if (/’$/.test(art) && t === art + ' ' + noun) return `L’apòstrof enganxa les dues paraules, sense espai: ${A}.`;
-    // Castilian instead of Catalan (also a Castilian button in «Tria»)
+    // l’primavera, l’tardor (also with a space): l’ where «la» goes, before a consonant (especialista, 2026-12-11)
+    if (art === 'la' && tArt === 'l’' && tNoun === noun) {
+      const x0 = WORD[noun], same = x0 && plain(x0[1]) === plain(A);
+      return `${cap(noun)} comença amb consonant: ${A}.` + (same ? `\nEn castellano también: ${x0[1]}.` : '');
+    }
+    // Castilian instead of Catalan (also a Castilian button in «Tria»); not when the noun written is the Catalan one
+    // (primavera is the same word in both: «l’primavera» is not Castilian)
     const x = WORD[noun];
-    if (x && plain(x[1]) !== plain(x[0]) && (plain(t) === plain(x[1]) || plain(tNoun) === plain(x[1]).replace(/^(el|la) /, ''))) return `Això és castellà. En català: ${A}.`;
+    if (x && plain(x[1]) !== plain(x[0]) && (plain(t) === plain(x[1]) || (tNoun !== noun && plain(tNoun) === plain(x[1]).replace(/^(el|la) /, '')))) return `Això és castellà. En català: ${A}.`;
     // spelling of the word (hivern: also l’invern)
     for (const [w, bad, say] of SPELL) if (w === noun && (bad.test(tNoun) || bad.test(t))) return say;
     // the article of the season, de / d’ of the date
