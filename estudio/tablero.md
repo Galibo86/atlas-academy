@@ -2,7 +2,7 @@
 
 > Vista rápida de qué te toca y dónde se traba: [PANEL.md](PANEL.md) (lo mantiene el visualizador).
 
-Última ronda del designer: 2026-12-13, filtro urgente (encargo por el gondolero en la pestaña Gorros): **listos para integrar** sombrero de gondolero suelto + Atlas sentado con él, la escarapela (suelto + 7 poses), la bufanda de Italia y la banderita (`revisado`) y las 8 bufandas sueltas rehechas; **devueltas** 7 poses del gondolero (mancha donde se borró la escarapela) y Atlas sentado con escarapela (parche rectangular). Fotos y videos de los dos sombreros, pendientes (no bloquean).
+Última ronda del designer: 2026-12-13, filtro urgente (encargo por el gondolero en la pestaña Gorros): **listos para integrar** sombrero de gondolero suelto + Atlas sentado con él, la escarapela (suelto + 7 poses), la bufanda de Italia y la banderita (`revisado`) y las 8 bufandas sueltas rehechas; **devueltas** 7 poses y 4 fotos del gondolero (mancha donde se borró la escarapela) y Atlas sentado con escarapela (parche rectangular); las 4 fotos con escarapela pasan. Videos de los dos sombreros, pendientes (no bloquean).
 
 ## Cómo funciona la cola (kanban, Gabriel 2026-12-05)
 Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a que se acabe lo anterior. **Desarrollo y el artista cogen siempre lo de más arriba en «Por hacer» que puedan hacer.** Nada pasa por delante de la Corona de Reyes ni del set de Navidad: si llega su dibujo, se hacen primero.
@@ -30,22 +30,22 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 - Premios del Italiano ([D-20261208-premios-italiano](diseno/D-20261208-premios-italiano.md)): reparto **en `staging` y en `main`** (2026-12-09, todo bolsas); falta integrar los dibujos (abajo, «Integración de assets»).
 
 Integración de assets:
-- **Gondolero y armario del Italiano (2026-12-13, filtro del designer pasado; con el OK de Gabriel al arte):** `assets/hats/gondolier.png` + `assets/atlas-sitting-gondolier.png` → el gondolero entra en la **lista de gorros del armario** (Gabriel, 2026-12-13: tiene que salir en la sección de gorros como los demás; hoy no sale porque `gondolier` no está en la lista de `js/hats.js`, solo como gorro del Italiano). `gondolier-cockade` (suelto + 7 poses; falta `sitting`, devuelta). `scarf-italy` + capa, `flag-italy` (sin capa: Atlas no la lleva, Gabriel), `shirt-gondolier` + capa. Las 7 poses del gondolero sin escarapela vuelven al artista: mientras, las poses de reacción pueden usar Atlas sin gorro. Fotos y videos de los dos sombreros siguen pendientes y **no bloquean**.
+- **Gondolero y armario del Italiano (2026-12-13, filtro del designer pasado; con el OK de Gabriel al arte):** `assets/hats/gondolier.png` + `assets/atlas-sitting-gondolier.png` → el gondolero entra en la **lista de gorros del armario** (Gabriel, 2026-12-13: tiene que salir en la sección de gorros como los demás; hoy no sale porque `gondolier` no está en la lista de `js/hats.js`, solo como gorro del Italiano). `gondolier-cockade` (suelto + 7 poses; falta `sitting`, devuelta). `scarf-italy` + capa, `flag-italy` (sin capa: Atlas no la lleva, Gabriel), `shirt-gondolier` + capa. Las 7 poses y las 4 fotos del gondolero sin escarapela vuelven al artista: mientras, las poses de reacción pueden usar Atlas sin gorro. Los videos de los dos sombreros siguen pendientes y **no bloquean**.
 - **Bufandas sueltas rehechas** (8, fcb0c1c, pedido de Gabriel): pasan el filtro; mismos nombres, solo copiarlas.
 - **Navidad fase 2** ([P-20261204-03](pedidos/P-20261204-03-navidad-f2.md)): cuando el artista la entregue y pase el filtro, integrar bufanda y abrigo en las 11 poses restantes.
 - ~~Bufandas de países y chisteras de color~~: **en `staging`** con la ficha de premios (2026-12-06).
 
 **Artista** (Reyes y Navidad van antes en cuanto lleguen sus dibujos)
 1. [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md) · bufanda navideña + abrigo en las otras 11 poses · **alta** · **`pendiente`** (Gabriel: sí, 2026-12-06). **Puede empezar ya.** *(El aviso viejo «En borrador» del cuerpo del pedido ya está quitado: designer, 2026-12-12 20:08.)*
-2. [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) · **`devuelto`** (2026-12-13): rehacer 7 poses (`bone`, `celebrate`, `curious`, `happy`, `sad`, `verysad`, `worried`): donde se borró la escarapela queda una mancha en estrella que corta la cinta (ver `devolver/LEEME.md`). Suelto y sentado, listos. Fotos y videos: pendientes de dibujos con la postura original.
-3. [P-20261212-01-escarapela-italia](pedidos/P-20261212-01-escarapela-italia.md) · **`devuelto`** (2026-12-13): rehacer `atlas-sitting-gondolier-cockade.png` (parche rectangular bajo la escarapela). Suelto y 7 poses, listos. Fotos y videos: pendientes.
+2. [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) · **`devuelto`** (2026-12-13): rehacer 7 poses (`bone`, `celebrate`, `curious`, `happy`, `sad`, `verysad`, `worried`) y las 4 fotos: donde se borró la escarapela queda una mancha en estrella que corta la cinta (ver `devolver/LEEME.md`; partir de las versiones con escarapela, que pasan). Suelto y sentado, listos. Videos: por hacer.
+3. [P-20261212-01-escarapela-italia](pedidos/P-20261212-01-escarapela-italia.md) · **`devuelto`** (2026-12-13): rehacer `atlas-sitting-gondolier-cockade.png` (parche rectangular bajo la escarapela). Suelto, 7 poses y 4 fotos, listos. Videos: por hacer.
 4. Ropa nueva, fase 1: [P-20261212-04-gafas-amarillas](pedidos/P-20261212-04-gafas-amarillas.md), [P-20261212-02-rockero](pedidos/P-20261212-02-rockero.md), [P-20261212-03-uniforme-francia](pedidos/P-20261212-03-uniforme-francia.md), [P-20261212-05-patito](pedidos/P-20261212-05-patito.md) (flotador) y [P-20261212-06-bajo](pedidos/P-20261212-06-bajo.md) (guitarra = bajo eléctrico) · media · **`pendiente`**.
 5. [P-20261204-04-gafas-f2](pedidos/P-20261204-04-gafas-f2.md) · gafas, 11 poses · media · `borrador`: bloqueado hasta que apruebes la fase 1 (`revisado`).
 - ~~Casco de astronauta y gorra~~: **descartados** por Gabriel (2026-12-06).
 
 ### Esperando a Gabriel
 **Un dibujo tuyo** (Gemini/ChatGPT → `AI-Studio/referencias/ejemplos/`; ver `estudio/prompts-ropa.md`). *(Visualizador, 2026-12-12 19:30: el artista ya usó los dibujos de hoy; esto es lo que queda.)*
-1. [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) y [P-20261212-01-escarapela](pedidos/P-20261212-01-escarapela-italia.md) · **las 4 fotos de video** (`rest-start`, `rest-end`, `celebrate-start`, `sad-start`) con el sombrero, **con la postura original de cada foto** (el de `sad-start` que llegó cambiaba la postura). Valen con escarapela: sirven para los dos pedidos. No bloquean lo demás.
+1. Nada de los sombreros: las 4 fotos ya llegaron (2026-12-13).
 3. [P-20261212-06-bajo](pedidos/P-20261212-06-bajo.md) · bajo eléctrico: hay suelto; para la capa quizá haga falta **Atlas sentado sujetándolo** (lo dirá el artista).
 - Ya no esperan dibujo: [gafas fase 1](pedidos/P-20261203-05-gafas.md) (`revisado`, espera tu OK: abajo).
 
@@ -196,9 +196,9 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 3,
 | 1 | [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md) | D-20261203-ropa: Navidad, fase 2 (11 poses) | alta | **pendiente** | por hacer (el artista puede empezar ya) |
 | 2 | [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) | D-20261203-ropa: gafas, fase 1 | media | **revisado** (2026-12-12) | esperando tu OK |
 | 3 | [P-20261204-04-gafas-f2](pedidos/P-20261204-04-gafas-f2.md) | D-20261203-ropa: gafas, fase 2 (11 poses) | media | borrador | bloqueado por la fase 1 |
-| 4 | [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) | D-20261208-premios-italiano: sombrero de gondolero (16 archivos) | media | **devuelto** (2026-12-13, parcial) | **listos para integrar: suelto + sentado**; 7 poses al artista (mancha de la escarapela borrada); 4 fotos y 3 videos pendientes (no bloquean) |
+| 4 | [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) | D-20261208-premios-italiano: sombrero de gondolero (16 archivos) | media | **devuelto** (2026-12-13, parcial) | **listos para integrar: suelto + sentado**; 7 poses y 4 fotos al artista (mancha de la escarapela borrada); 3 videos pendientes (no bloquean) |
 | 5 | [P-20261208-02-italia-armario](pedidos/P-20261208-02-italia-armario.md) | D-20261208-premios-italiano: bufanda de Italia, camiseta de gondolero, banderita (fase 1) | media | **revisado** (2026-12-13) | completo (banderita sin capa, decisión tuya); esperando tu OK, listo para integrar |
-| 6 | [P-20261212-01-escarapela-italia](pedidos/P-20261212-01-escarapela-italia.md) | D-20261209-parole-gemelle (final): sombrero de gondolero con escarapela tricolor (16 archivos) | media | **devuelto** (2026-12-13, parcial) | **listos para integrar: suelto + 7 poses**; sentado al artista (parche rectangular); 4 fotos y 3 videos pendientes (no bloquean) |
+| 6 | [P-20261212-01-escarapela-italia](pedidos/P-20261212-01-escarapela-italia.md) | D-20261209-parole-gemelle (final): sombrero de gondolero con escarapela tricolor (16 archivos) | media | **devuelto** (2026-12-13, parcial) | **listos para integrar: suelto + 7 poses** (y 4 fotos, para cuando haya videos); sentado al artista (parche rectangular); 3 videos pendientes (no bloquean) |
 | 7 | [P-20261212-02-rockero](pedidos/P-20261212-02-rockero.md) | ropa de rockero (tienda, 50) | media | **pendiente** | por hacer |
 | 8 | [P-20261212-03-uniforme-francia](pedidos/P-20261212-03-uniforme-francia.md) | uniforme napoleónico (premio Francés nivel 4) | media | **pendiente** | por hacer |
 | 9 | [P-20261212-04-gafas-amarillas](pedidos/P-20261212-04-gafas-amarillas.md) | gafas amarillas (tienda, 40) | media | **pendiente** | por hacer |
@@ -222,7 +222,7 @@ Para aprobar: cambia `revisado` → `aprobado` en el pedido, o escribe `→ Gabr
 
 ## Devuelto al artista
 Ver `devolver/LEEME.md`.
-- 2026-12-13: 7 poses `atlas-<pose>-gondolier.png` ([P-20261208-01](pedidos/P-20261208-01-gondolero.md)): mancha en estrella de paja difuminada donde se borró la escarapela; corta la cinta roja y su contorno. Partir de la pose `-gondolier-cockade` y poner cinta roja continua.
+- 2026-12-13: 7 poses `atlas-<pose>-gondolier.png` y las 4 fotos `atlas-<foto>-gondolier.jpg` ([P-20261208-01](pedidos/P-20261208-01-gondolero.md)): mancha en estrella de paja difuminada donde se borró la escarapela; corta la cinta roja y su contorno. Partir de la pose `-gondolier-cockade` y poner cinta roja continua.
 - 2026-12-13: `atlas-sitting-gondolier-cockade.png` ([P-20261212-01](pedidos/P-20261212-01-escarapela-italia.md)): parche rectangular blanco y gris bajo la escarapela (x≈125–150, y≈310–335), ala rota y tira cortada en recto. Pegar solo la escarapela recortada sobre `atlas-sitting-gondolier.png`.
 - ~~2026-12-12: `atlas-sitting-gondolier.png`~~: corregida por el artista y pasa (2026-12-13).
 
