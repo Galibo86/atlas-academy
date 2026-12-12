@@ -34,19 +34,18 @@ Integración de assets:
 - ~~Bufandas de países y chisteras de color~~: **en `staging`** con la ficha de premios (2026-12-06).
 
 **Artista** (Reyes y Navidad van antes en cuanto lleguen sus dibujos)
-1. [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md) · bufanda navideña + abrigo en las otras 11 poses · **alta** · **`pendiente`** (Gabriel: sí, 2026-12-06). **Puede empezar ya.**
+1. [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md) · bufanda navideña + abrigo en las otras 11 poses · **alta** · **`pendiente`** (Gabriel: sí, 2026-12-06). **Puede empezar ya.** *(visualizador, 2026-12-12 19:30: el artista corrió hoy de 16:13 a 17:02 y no la cogió; el pedido aún dice en su cuerpo «En borrador. No se hace todavía», que contradice su `pendiente`: designer, quita ese aviso.)*
 2. [P-20261204-04-gafas-f2](pedidos/P-20261204-04-gafas-f2.md) · gafas, 11 poses · media · `borrador`: bloqueado hasta que se apruebe la fase 1.
 - ~~Casco de astronauta y gorra~~: **descartados** por Gabriel (2026-12-06).
 
 ### Esperando a Gabriel
-**Un dibujo tuyo** (Gemini/ChatGPT → `AI-Studio/referencias/ejemplos/`; ver `estudio/prompts-ropa.md`). En cuanto llegue, el artista lo hace con esta prioridad:
-1. [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) · gafas de sol, de leer y de estrellas, fase 1 · media · `pendiente` (pregunta 3).
-2. [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) · sombrero de gondolero · media · `pendiente` (ficha aprobada el 2026-12-09). Gabriel (2026-12-12 12:15): ya hay dibujos de la ropa de gondolero en AI-Studio; falta el inventario del artista (`pedidos/INVENTARIO-referencias.md`) para saber qué está.
-3. [P-20261208-02-italia-armario](pedidos/P-20261208-02-italia-armario.md) · bufanda de Italia, camiseta de gondolero y banderita · media · `pendiente` (ficha aprobada el 2026-12-09).
-4. [P-20261212-01-escarapela-italia](pedidos/P-20261212-01-escarapela-italia.md) · escarapela tricolor en el sombrero de gondolero (premio de la final de «Parole gemelle») · media · `pendiente` (pregunta 11, 2026-12-12); prompt `cockade-italy` en `prompts-ropa.md`; además necesita el sombrero de gondolero aprobado.
+**Un dibujo tuyo** (Gemini/ChatGPT → `AI-Studio/referencias/ejemplos/`; ver `estudio/prompts-ropa.md`). *(Visualizador, 2026-12-12 19:30: el artista ya usó los dibujos de hoy; esto es lo que queda.)*
+1. [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) · sombrero de gondolero · `entregado` **parcial (2 de 16)**: sombrero suelto y Atlas sentado. Para las otras 7 poses, 4 fotos y 3 videos el artista pide **un dibujo tuyo de Atlas con el sombrero por cada pose** (no lo coloca a ojo).
+2. [P-20261208-02-italia-armario](pedidos/P-20261208-02-italia-armario.md) · `entregado` **parcial**: camiseta de gondolero hecha; bufanda de Italia y banderita ya tienen dibujo (el artista las hace la próxima vez); para la capa de la banderita falta **Atlas sujetándola**.
+- Ya no esperan dibujo: [gafas fase 1](pedidos/P-20261203-05-gafas.md) (`entregado`, 6 archivos) y la [escarapela](pedidos/P-20261212-01-escarapela-italia.md) (dibujo llegado; espera que apruebes el sombrero de gondolero).
 
 **Una respuesta tuya**
-- Solo las preguntas 3 (dibujos de las gafas) y 4 (foto de la hoja de catalán), abajo. Las preguntas 11 y 12 y las 2 decisiones de desarrollo del Italiano quedaron contestadas el 2026-12-12.
+- Solo la pregunta 4 (la 3 ya está resuelta en la práctica: el artista entregó las 3 gafas el 2026-12-12; falta que el designer la cierre). Antes: preguntas 3 (dibujos de las gafas) y 4 (foto de la hoja de catalán), abajo. Las preguntas 11 y 12 y las 2 decisiones de desarrollo del Italiano quedaron contestadas el 2026-12-12.
 
 ### En curso
 - Nada en el artista ahora mismo: puede coger la Navidad fase 2 (arriba).
@@ -172,7 +171,7 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5,
 | [D-20261210-zero-exchange](diseno/D-20261210-zero-exchange.md) | en (Maths) | **publicada** (2026-12-12, subida 2) | — | «Exchange across zero» (503 − 168, 400 − 156), nivel aparte detrás de «Add & subtract in columns»; en `staging` desde el 2026-12-11 (cab0491); 6 decisiones de desarrollo para el especialista; 8.º nivel de Inglés; sin assets |
 | [D-20261209-fr-j-aime](diseno/D-20261209-fr-j-aime.md) | fr | **publicada** (2026-12-12) | — | nivel 5 «J’aime, je n’aime pas»; en `staging` desde el 2026-12-10 (1c5b865); decisiones de desarrollo aceptadas; retoque de pista *je adore* en `staging` (46402f8); sin assets |
 | [D-20261209-parole-gemelle](diseno/D-20261209-parole-gemelle.md) | it | **publicada** (2026-12-12) | — | nivel 5 «Parole gemelle» (-ción → -zione…), con candado; en `staging` desde el 2026-12-10 (f4a7440; retoques de pista bb6d921); decisiones de desarrollo aceptadas (la de Gabriel, OK el 2026-12-12); la final da la escarapela tricolor cuando haya dibujo (pregunta 11), hasta entonces bolsa; pedido [P-20261212-01](pedidos/P-20261212-01-escarapela-italia.md) |
-| [D-20261208-premios-italiano](diseno/D-20261208-premios-italiano.md) | it (premio) | **en-staging** | media | B23: reparto programado (2026-12-09), de momento todo bolsas; + escarapela tricolor en la final de «Parole gemelle» (2026-12-12); pedidos `pendiente`, esperan tus dibujos |
+| [D-20261208-premios-italiano](diseno/D-20261208-premios-italiano.md) | it (premio) | **en-staging** | media | B23: reparto programado (2026-12-09), de momento todo bolsas; + escarapela tricolor en la final de «Parole gemelle» (2026-12-12); gondolero y camiseta `entregado` (parcial, 2026-12-12), escarapela `pendiente` |
 | [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md) | en | **publicada** | — | en `main` desde el 2026-12-06; cambio de pistas en `main` desde el 2026-12-09 |
 | [D-20261205-prefixes](diseno/D-20261205-prefixes.md) | en | **publicada** | — | en `main` desde el 2026-12-08 |
 | [D-20261205-premios-etapa](diseno/D-20261205-premios-etapa.md) | todos (premio) | **publicada** | — | en `main` desde el 2026-12-08 |
@@ -185,11 +184,14 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5,
 | orden | pedido | para | prioridad | estado | columna |
 |---|---|---|---|---|---|
 | 1 | [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md) | D-20261203-ropa: Navidad, fase 2 (11 poses) | alta | **pendiente** | por hacer (el artista puede empezar ya) |
-| 2 | [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) | D-20261203-ropa: gafas, fase 1 | media | **pendiente** | esperando tu dibujo (pregunta 3) |
+| 2 | [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) | D-20261203-ropa: gafas, fase 1 | media | **entregado** (2026-12-12) | filtro del designer |
 | 3 | [P-20261204-04-gafas-f2](pedidos/P-20261204-04-gafas-f2.md) | D-20261203-ropa: gafas, fase 2 (11 poses) | media | borrador | bloqueado por la fase 1 |
-| 4 | [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) | D-20261208-premios-italiano: sombrero de gondolero (16 archivos) | media | **pendiente** | esperando tu dibujo |
-| 5 | [P-20261208-02-italia-armario](pedidos/P-20261208-02-italia-armario.md) | D-20261208-premios-italiano: bufanda de Italia, camiseta de gondolero, banderita (fase 1) | media | **pendiente** | esperando tus dibujos |
-| 6 | [P-20261212-01-escarapela-italia](pedidos/P-20261212-01-escarapela-italia.md) | D-20261209-parole-gemelle (final): sombrero de gondolero con escarapela tricolor (16 archivos) | media | **pendiente** | esperando tu dibujo y el sombrero de gondolero aprobado |
+| 4 | [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) | D-20261208-premios-italiano: sombrero de gondolero (16 archivos) | media | **entregado** (parcial 2/16) | filtro del designer; el resto espera tus dibujos de Atlas por pose |
+| 5 | [P-20261208-02-italia-armario](pedidos/P-20261208-02-italia-armario.md) | D-20261208-premios-italiano: bufanda de Italia, camiseta de gondolero, banderita (fase 1) | media | **entregado** (parcial: camiseta) | filtro del designer; bufanda y banderita, próxima vez del artista |
+| 6 | [P-20261212-01-escarapela-italia](pedidos/P-20261212-01-escarapela-italia.md) | D-20261209-parole-gemelle (final): sombrero de gondolero con escarapela tricolor (16 archivos) | media | **pendiente** | dibujo llegado; espera el sombrero de gondolero aprobado |
+| 7 | [P-20261212-02-rockero](pedidos/P-20261212-02-rockero.md) | ropa de rockero (tienda, 50) | media | **pendiente** | por hacer |
+| 8 | [P-20261212-03-uniforme-francia](pedidos/P-20261212-03-uniforme-francia.md) | uniforme napoleónico (premio Francés nivel 4) | media | **pendiente** | por hacer |
+| 9 | [P-20261212-04-gafas-amarillas](pedidos/P-20261212-04-gafas-amarillas.md) | gafas amarillas (tienda, 40) | media | **pendiente** | por hacer |
 | — | [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) | Corona de Reyes (6 de enero) | alta | **aprobado** | Gabriel, 2026-12-08; en `main` |
 | — | [P-20261204-01-navidad-f1](pedidos/P-20261204-01-navidad-f1.md) | Navidad fase 1: bufanda + abrigo | alta | **aprobado** | Gabriel, 2026-12-08; en `main` |
 | — | [P-20261205-01-bufandas](pedidos/P-20261205-01-bufandas.md) | bufandas de rock, biblioteca y 4 países | media | **aprobado** | Gabriel, 2026-12-08; en `main` |
