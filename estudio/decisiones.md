@@ -176,3 +176,4 @@ Una línea por decisión nueva: `- AAAA-MM-DD: decisión (dónde se aplica)`.
 - 2026-12-10: producción (`main`) solo los viernes (cambiado el mismo día a sábados por la mañana), todo junto en un push, más lo que Gabriel pida en el chat; tope de 5 subidas hasta 2027-01-03; registro en `estudio/produccion.md` (Netlify Free, 75 % gastado el 2026-12-09).
 - 2026-12-10: la salida semanal a producción pasa del viernes al **sábado por la mañana** (08:40), para que entren los deberes que Gabriel pega el viernes.
 - 2026-12-10: pregunta 13, premio propio de Catalán para «L’apòstrof»: «De siempre» → economía de siempre, sin premio nuevo (§9; ficha D-20261210-apostrof-ca).
+- 2026-12-12: la final de «Parole gemelle» (Italiano) da la **escarapela tricolor**, en el sombrero de gondolero como la del bicornio (Gabriel, pregunta 11).

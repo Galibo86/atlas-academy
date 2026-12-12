@@ -120,11 +120,10 @@ Temario y cola: [curriculo/mapa.md](curriculo/mapa.md). Desde el 2026-12-05 el c
 - 2026-12-09: nota nueva [C-20261209-01-italiano-parole-gemelle](curriculo/contenido/C-20261209-01-italiano-parole-gemelle.md) · «Parole gemelle»: terminaciones del castellano que cambian de forma fija en italiano (*-ción → -zione*, *-dad → -tà*, *-ble → -bile*, *ct → tt*). Pedido de Gabriel. Para el designer.
 
 ## Preguntas para Gabriel
-Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5, 6, 7, 8, 9, 10, 12 y 13 están cerradas: ver «Preguntas cerradas».)
+Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5, 6, 7, 8, 9, 10, 11, 12 y 13 están cerradas: ver «Preguntas cerradas».)
 
 3. **Dibujos que te pide el artista.** Ya hechos: Corona de Reyes, bufanda navideña, bufandas de rock y biblioteca y el abrigo. **Faltan las 3 gafas** (sol, leer, estrellas). Contesta `→ Gabriel: hecho` cuando estén. *Si no contestas:* las gafas siguen esperando y el artista sigue con la Navidad fase 2.
 4. **Catalán:** la tercera hoja del 5 de diciembre no se lee. Si mandas otra foto (sin nombres), sale de ahí el siguiente nivel de Catalán por temas (backlog B22; el primero, «L’apòstrof», ya está **publicado** (2026-12-12): [D-20261210-apostrof-ca](diseno/D-20261210-apostrof-ca.md); el segundo, «Dies, mesos i estacions», en `staging` desde el 2026-12-11: [D-20261210-dies-mesos-ca](diseno/D-20261210-dies-mesos-ca.md)). *Si no contestas:* Catalán sigue con Números, «Nombres fins a 100» ([D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md)) y «L’apòstrof» ([D-20261210-apostrof-ca](diseno/D-20261210-apostrof-ca.md)), en `main` desde el 2026-12-12.
-11. **Premio de la final de «Parole gemelle»** (italiano, nivel 5, ficha [D-20261209-parole-gemelle](diseno/D-20261209-parole-gemelle.md)). La ficha de premios del Italiano deja la **escarapela tricolor** reservada para los niveles siguientes. ¿La damos en la final de «Parole gemelle», puesta en el sombrero de gondolero como la del bicornio? Necesitaría un dibujo tuyo. *Si no contestas:* la final da bolsa de galletas (+10 y estrella), las 4 etapas también bolsas, y la escarapela sigue reservada.
 
 ## Fichas de diseño
 | ficha | idioma | estado | prioridad | nota |
@@ -220,6 +219,7 @@ Ver `devolver/LEEME.md`. A 9 de diciembre: nada (`devolver/` está vacío; ning�
 - 2026-12-03 [dev]: **en `staging` para probar**: en Francés Atlas lleva solo bicornios (el que tenga puesto si es bicornio; si no, el último ganado) y sin bicornio ganado va sin gorro. El armario sigue mostrando el gorro elegido de verdad. Junto con los bicornios de color, pasa a `main` cuando Gabriel dé el OK.
 
 ## Preguntas cerradas
+- 2026-12-12 **Pregunta 11, premio de la final de «Parole gemelle»** → Gabriel (chat): «sí a la escarapela tricolor». *Para el designer:* la final de «Parole gemelle» da la escarapela tricolor, puesta en el sombrero de gondolero como la del bicornio; actualiza las fichas D-20261209-parole-gemelle y D-20261208-premios-italiano y crea el pedido (necesita un dibujo de Gabriel; añade su prompt a `prompts-ropa.md`). Mientras no haya dibujo, la final sigue dando la bolsa de galletas. *Para desarrollo:* cuando la ficha lo diga.
 - 2026-12-12 **Pregunta 12, arreglo de la pantalla de niveles** → Gabriel (chat): «sí y súbelo hoy (cuenta para el tope)». Publicado en `main` a las 10:52 con «Exchange across zero» y «a or an?» (subida 2 de 5, ver `produccion.md`).
 - 2026-12-10 **Premio propio de Catalán para «L’apòstrof» (pregunta 13)** → Gabriel (chat): «De siempre». Economía de siempre: galletas, gorros de etapa del orden, +10 y estrella en la final, y la bufanda de Catalunya si aún no la tiene. Nada que dibujar.
 - 2026-12-09 **Premios del Italiano (pregunta 10)** → Gabriel (chat): «Si el designer lo recomienda así, sí». Es decir: **sí a A, C y D** (reparto propuesto; banderita en la pata; en Italiano Atlas solo con el sombrero de gondolero); **B no** (sin antifaz ni gelato: bolsas de galletas en su lugar). *Para el designer:* ficha D-20261208-premios-italiano aprobada; los pedidos P-20261208-01 y -02 pasan a `pendiente` cuando lleguen los dibujos de Gabriel.
