@@ -3,7 +3,7 @@ id: P-20261212-01-escarapela-italia
 titulo: Sombrero de gondolero con escarapela tricolor: dibujo + 8 poses + 4 fotos de video + 3 videos
 para: D-20261209-parole-gemelle (premio de la final) · D-20261208-premios-italiano
 prioridad: media
-estado: pendiente
+estado: en-curso
 ---
 
 ## Qué necesito
@@ -54,3 +54,4 @@ La **escarapela tricolor italiana** puesta en el **sombrero de gondolero**, como
 - 2026-12-12 artista: no hay dibujo de la escarapela en `referencias/ejemplos/` y el sombrero tampoco existe aún. Sigue bloqueado.
 - 2026-12-12 artista: sigue sin dibujo de la escarapela (prompt en `estudio/prompts-ropa.md`, fila `cockade-italy`).
 - 2026-12-12 16:51 Gabriel (chat): **nuevos dibujos en `AI-Studio/referencias/ejemplos/`**: la escarapela italiana suelta, el sombrero de gondolero con la escarapela y un Atlas sentado nuevo con el sombrero y la escarapela. Artista: comprueba si en este Atlas nuevo el ala queda entera por encima de las dos orejas (lo que bloqueaba el gondolero) y sigue.
+- 2026-12-13 artista: empiezo con el OK de Gabriel (chat: «sí, empieza con la escarapela»; aprobó el gondolero). Primero el sombrero suelto y las 8 poses (de sus dibujos con escarapela, mismo recorte que `gondolier`); las 4 fotos y 3 videos esperan sus dibujos.
