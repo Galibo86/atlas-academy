@@ -22,3 +22,4 @@ Para la capa, usa como molde la capa de `sunglasses` (mismas gafas, otro color):
 
 ## Hilo
 - 2026-12-12 Gabriel (chat): «2 gafas, una blanca otra amarilla… avísale al artista». Pedido abierto por dev.
+- 2026-12-12 17:41 Gabriel (chat): sí a dónde se ofrece: se vende en la tienda (40 galletas).

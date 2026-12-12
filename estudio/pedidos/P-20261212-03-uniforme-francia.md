@@ -26,3 +26,4 @@ No hay dibujo de Atlas con ella. Como el dibujo usa el molde de `santacoat`, pru
 
 ## Hilo
 - 2026-12-12 Gabriel (chat): «ropa de soldado francés de la época de Napoleón… avísale al artista». Pedido abierto por dev.
+- 2026-12-12 17:41 Gabriel (chat): sí a dónde se ofrece: premio de la final del nivel 4 de Francés (no se vende), conjunto «Soldado de Napoleón».

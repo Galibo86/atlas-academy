@@ -29,7 +29,7 @@ Estados: `idea` (sin pensar) · `para-ficha` (Gabriel quiere que el designer lo 
 | B5 | Banderas de idioma como premio en el armario; el 2026-12-03 Gabriel añade **escarapelas de países** y le gustan las familias de premios por idioma | Gabriel | una bandera o escarapela por idioma (en-GB, ca, es, fr), en el estilo de los gorros; decidir si Atlas las «lleva» o solo se coleccionan | idea; las bufandas de países como premio del idioma ya son realidad (ficha `D-20261205-premios-etapa`, aprobada el 2026-12-06); banderas y escarapelas siguen como idea |
 | B6 | Premios propios para Catalán y Francés (más allá de los bicornios) | Gabriel | según lo que se elija | idea |
 | B9 | Uso de los gorros sueltos de color de fiesta, pirata y Papá Noel (ya existen en `assets/hats/`) | dibujos ya hechos, sin uso decidido | Atlas con cada color en todas las poses y videos | idea |
-| B10 | Premios de color para el nivel 4 de Francés (Le temps et ma journée) | hoy no da nada | según lo que se elija | idea |
+| B10 | Premios de color para el nivel 4 de Francés (Le temps et ma journée) | hoy no da nada | según lo que se elija | decidido 2026-12-12: uniforme napoleónico (ver decisiones) |
 
 > B23 (familia de premios del Italiano) salió del backlog el 2026-12-08: Gabriel la pidió (`para-ficha`) y el designer escribió la ficha `D-20261208-premios-italiano` (aprobada el 2026-12-09, pregunta 10; antifaz y gelato descartados).
 > B8 (chistera de colores) salió del backlog el 2026-12-06: Gabriel aprobó la ficha `D-20261205-premios-etapa` y con ella las chisteras de color (premio de las finales cuando no quedan gorros).
