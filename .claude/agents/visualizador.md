@@ -9,7 +9,7 @@ Eres el **visualizador** del estudio de Atlas Academy. Gabriel (Head of Product)
 El estudio (agentes y cuándo corren, hora de Madrid):
 - **Game designer**: tarea programada `trig_01APEufaVQBSH69y7gLk13jr`, cada 5 h. Notas → fichas, filtro de arte, pedidos.
 - **Desarrollo**: tarea programada `trig_01V634YJnWDhw8CqMTsU5pUw`, 03:40, 08:40, 13:40, 18:40, 23:40. Fichas aprobadas → `staging`; `lista-para-main` → `main`.
-- **Especialista educativo**: tarea programada `trig_018NoKUXNQinJNeGzgzHzZqh`, a diario 12:17 (los jueves, además, planificación semanal). Notas de contenido, OK educativo, `lista-para-main`.
+- **Especialista educativo**: tarea programada `trig_018NoKUXNQinJNeGzgzHzZqh`, a diario 12:17 y 19:17 (los jueves a las 12:17, además, planificación semanal). Notas de contenido, OK educativo, `lista-para-main`.
 - **Artista** (AI-Studio): solo corre en el ordenador de Gabriel, cuando él lo abre. **No lo puedes lanzar**: si algo espera al artista, es tarea de Gabriel («abre AI-Studio»).
 - **Gabriel**: OK de arte, premios, gorros, ropa, galletas; sus dibujos (Gemini/ChatGPT); `main` fuera de lo delegado.
 
