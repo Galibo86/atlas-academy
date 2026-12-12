@@ -177,3 +177,4 @@ Una línea por decisión nueva: `- AAAA-MM-DD: decisión (dónde se aplica)`.
 - 2026-12-10: la salida semanal a producción pasa del viernes al **sábado por la mañana** (08:40), para que entren los deberes que Gabriel pega el viernes.
 - 2026-12-10: pregunta 13, premio propio de Catalán para «L’apòstrof»: «De siempre» → economía de siempre, sin premio nuevo (§9; ficha D-20261210-apostrof-ca).
 - 2026-12-12: la final de «Parole gemelle» (Italiano) da la **escarapela tricolor**, en el sombrero de gondolero como la del bicornio (Gabriel, pregunta 11).
+- 2026-12-12: OK de Gabriel a 2 decisiones de desarrollo del Italiano: el premio que llega tarde se da en el siguiente momento de premio (también en «Parole gemelle»), y Atlas no cambia de postura al decir «Italian is open!».
