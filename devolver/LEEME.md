@@ -25,6 +25,16 @@ como party / pirate / santa / viking. Las versiones base (`bicorne.png` con la e
   Cómo corregirlo: reduce el sombrero un 4-5 % (o súbelo/gíralo un poco con la cabeza) para que toda el ala, con su contorno, quede al menos a 4 px del borde. Sin cambiar a Atlas ni el dibujo de Gabriel.
 - `hats/gondolier.png` (suelto) pasa el filtro y se queda en `assets/`.
 
+## 2026-12-13 (designer, primer filtro del gondolero y de la escarapela)
+- `atlas-{bone,celebrate,curious,happy,sad,verysad,worried}-gondolier.png` (pedido `P-20261208-01-gondolero`): **devueltas** (7).
+  Motivo: donde estaba la escarapela borrada queda una **mancha en estrella**: rayos de paja clara y naranja difuminados, en abanico, que cortan la cinta roja por la mitad y rompen su borde de abajo y su contorno oscuro (en `bone` el borde inferior de la cinta queda además dentado). Se ve sin ampliar, justo en el centro de la frente. `revisar_assets.py` OK y Atlas en su sitio: el fallo es solo ese parche.
+  Cómo corregirlo: no reconstruir la zona a mano. Partir de la pose `-gondolier-cockade` ya buena y sustituir solo la zona de la escarapela por la **cinta roja continua** (mismo rojo, mismos brillos y borde oscuro de arriba y abajo) y la paja de la copa que hubiera detrás, como en `hats/gondolier.png`. Si no sale limpio, pedir a Gabriel el dibujo de la pose sin escarapela.
+  Lo que sí pasa y se queda en `assets/`: `hats/gondolier.png` y `atlas-sitting-gondolier.png`.
+- `atlas-sitting-gondolier-cockade.png` (pedido `P-20261212-01-escarapela-italia`): **devuelta**.
+  Motivo: debajo de la escarapela queda pegado un **parche rectangular** del dibujo de origen: un recuadro blanco y gris, de borde derecho recto vertical, encima del pelo negro de la frente, junto a la oreja izquierda (más o menos x=125–150, y=310–335 del lienzo). En ese recuadro el borde del ala se ve roto y desplazado (línea oscura a trozos) y la tira derecha de la escarapela queda cortada en recto.
+  Cómo corregirlo: pegar solo la escarapela y sus dos tiras, recortadas con su contorno, sobre `atlas-sitting-gondolier.png`; el ala, la oreja y el pelo de debajo, intactos.
+  Lo que sí pasa y se queda en `assets/`: `hats/gondolier-cockade.png` y las otras 7 poses `-gondolier-cockade`.
+
 Cuando una imagen corregida esté lista, súbela a su ruta normal en `assets/` y bórrala de aquí.
 
 ## Formato que deben tener todas las `assets/atlas-sitting-<id>[-<color>].png`

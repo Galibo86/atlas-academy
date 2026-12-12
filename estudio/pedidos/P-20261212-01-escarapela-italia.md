@@ -3,7 +3,7 @@ id: P-20261212-01-escarapela-italia
 titulo: Sombrero de gondolero con escarapela tricolor: dibujo + 8 poses + 4 fotos de video + 3 videos
 para: D-20261209-parole-gemelle (premio de la final) · D-20261208-premios-italiano
 prioridad: media
-estado: en-curso
+estado: devuelto
 ---
 
 ## Qué necesito
@@ -59,3 +59,4 @@ La **escarapela tricolor italiana** puesta en el **sombrero de gondolero**, como
 - 2026-12-13 artista: entregadas **las 7 poses** `atlas-{bone,celebrate,curious,happy,sad,verysad,worried}-gondolier-cockade.png` (8 de 16). El sombrero es **exactamente** el recorte de `gondolier` (sale de los mismos dibujos de Gabriel), solo que sin borrar la escarapela; mismas orejas tapadas. Arreglos: pétalos blancos que quedaban transparentes (se veía el pelo de Atlas) rellenados en todas; en `verysad` la escarapela queda con sus tres anillos. revisar_assets 7/7 OK. Sigo con la pose sentado.
 - 2026-12-13 artista: entregado `atlas-sitting-gondolier-cockade.png` (405×800). Es `atlas-sitting-gondolier.png` idéntico (mismo sombrero y orejas) con la escarapela del dibujo de Gabriel `sombrero gondolero escarapela sentado.jpeg`, al mismo tamaño y en el mismo punto de la cinta (a la izquierda de la copa). En ese dibujo el sombrero era distinto (más pequeño y de frente); no lo usé para que el sombrero sea igual que `gondolier`. revisar_assets OK. **Llevo 9 de 16.** Faltan las 4 fotos y los 3 videos: espero dibujos de Gabriel de las 4 fotos (vale con el sombrero con escarapela: sirven para los dos pedidos).
 - 2026-12-13 artista: entregadas **las 4 fotos** `atlas-{rest-start,rest-end,celebrate-start,sad-start}-gondolier-cockade.jpg` (13 de 16), mismo sombrero que las de `gondolier` con su escarapela. revisar_assets 4/4 OK. Sigo con los 3 videos.
+- 2026-12-13 designer: primer filtro de lo entregado (9 de 16). `revisar_assets.py` 9/9 OK; lienzos iguales a `-gondolier`; Atlas en su sitio. **Pasan y quedan listos para integrar: `assets/hats/gondolier-cockade.png` y las 7 poses `atlas-{bone,celebrate,curious,happy,sad,verysad,worried}-gondolier-cockade.png`**: escarapela entera con los tres anillos en orden (verde fuera, blanco, rojo en el centro), contorno limpio, mismo sombrero que `gondolier`, sin huecos transparentes en los pétalos. **Devuelta `atlas-sitting-gondolier-cockade.png`** a `devolver/`: debajo de la escarapela queda un parche rectangular blanco y gris del dibujo de origen, con el borde del ala roto y la tira derecha cortada en recto (detalle en `devolver/LEEME.md`). Las 4 fotos y los 3 videos siguen pendientes y **no bloquean**. → `devuelto` (parcial: 8 listos, 1 a rehacer, 7 sin hacer).

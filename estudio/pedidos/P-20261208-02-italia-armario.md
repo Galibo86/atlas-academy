@@ -3,7 +3,7 @@ id: P-20261208-02-italia-armario
 titulo: Italiano, fase 1 (armario): bufanda de Italia, camiseta de gondolero y banderita, dibujo suelto + capa de Atlas sentado
 para: D-20261208-premios-italiano
 prioridad: media
-estado: pendiente
+estado: revisado
 ---
 
 ## Qué necesito
@@ -52,3 +52,4 @@ Se puede entregar por partes (por ejemplo, la bufanda primero, que usa un molde 
 - 2026-12-12 artista: retomo con la bufanda de Italia (hay dibujo de Atlas sentado con ella) y la banderita (Gabriel: solo dibujo suelto, Atlas no la lleva).
 - 2026-12-12 artista: **completo (6 de 6).** Añado `scarf-italy.png` (180×193, de `bufandaitaliana.png`), `atlas-sitting-scarf-italy.png` (de `atlas sentado bufanda italia.png`) y `flag-italy.png` (180×173, verde-blanco-rojo desde el palo). **No hay `atlas-sitting-flag-italy.png`**: Gabriel decidió que la banderita es un objeto aparte y Atlas no la lleva. revisar_assets OK.
 - 2026-12-13 artista: **corrección pedida por Gabriel (chat):** los dibujos sueltos de las bufandas (los que se ven en el armario) salían de la versión **cortada** (`… para poner a atlas.png`, sin la parte de atrás). Los rehago desde la versión **completa** que Gabriel deja para eso (con la vuelta del cuello). Sustituyo `assets/ropa/scarf-italy (de `bufanda italiana sola.jpeg`).png`; las capas `atlas-sitting-scarf-*` no cambian (ahí sí va la cortada). revisar_assets OK.
+- 2026-12-13 designer: lo pongo en `entregado` (completo según el artista) y paso el primer filtro de los 5 archivos. `revisar_assets.py` 5/5 OK. `scarf-italy.png` (180×215, rehecho desde la versión completa con la vuelta del cuello, fcb0c1c): verde-blanco-rojo en bloques, contorno continuo, mismo molde que `scarf-france`. Capa `atlas-sitting-scarf-italy.png` montada sobre `atlas-sitting.png` en x=20, y=160: en el mismo sitio que la de Francia, sin pisar la cara; con la camiseta de gondolero debajo encaja. `flag-italy.png` (180×173): verde-blanco-rojo en ese orden desde el palo, colores vivos. **Sin capa de la banderita, por decisión de Gabriel** (objeto aparte, Atlas no la lleva): no es falta. Camiseta: ya pasó el 2026-12-12. → **`revisado`, listo para integrar** en cuanto Gabriel dé el OK al arte.
