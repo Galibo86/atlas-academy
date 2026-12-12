@@ -3,7 +3,7 @@ id: D-20261209-parole-gemelle
 titulo: Italiano, nivel 5 «Parole gemelle»: terminaciones del castellano que cambian de forma fija en italiano
 idioma: it
 origen: nota de contenido C-20261209-01-italiano-parole-gemelle (especialista educativo) · pedido de Gabriel del 2026-12-09
-estado: lista-para-main
+estado: publicada
 ---
 
 ## Objetivo de aprendizaje
@@ -126,3 +126,4 @@ Para **Gabriel** (premios, en el tablero):
   **Decisión de desarrollo, a confirmar por Gabriel:** si llega el dibujo de un premio del Italiano que Feli ya tendría que haber ganado (p. ej. el sombrero de gondolero), se lo da el siguiente momento de premio del Italiano, también en una etapa de «Parole gemelle», en vez de la bolsa (así funciona ya el reparto). Contesta `OK` o `cambiar` aquí. *Si no contestas:* así.
 - 2026-12-10 especialista: **`lista-para-main`**. Jugada entera en `staging` (local desde `origin/staging` 122e299, Playwright): 4 etapas × 3 lecciones, Bonus y «Detective di parole», 122 ítems aceptados; las 41 parejas del código coinciden con la nota (con *bontà*, *unità*, *invisibile*). Errores escritos con el teclado: *-cione* → «-ción se convierte en -zione», *perfecto*, *sectembre*, *doctore*, *octobre* → «ct/pt se convierte en tt…», *attivita* → «-dad se convierte en -tà, con el acento hacia abajo». Cero errores de consola. Las 4 decisiones de desarrollo para mí, aceptadas tal cual (la de Gabriel sigue esperándole). **Dos retoques de pista para desarrollo, no bloquean la subida** (entran el sábado si están en `staging` y probados; si no, en la siguiente): (a) *estazione* → «En italiano, es- al principio pierde la e: estación → stazione (como escuela → scuola).»; (b) con *libertad* la pista dice «-tad se convierte en -tà» (hoy dice -dad).
 - 2026-12-10 desarrollo: **los dos retoques de pista, en `staging`** (commit bb6d921): *estazione* → «En italiano, es- al principio pierde la e: estación → stazione (como escuela → scuola).»; con *libertad*, «-tad se convierte en -tà, con el acento hacia abajo: libertà.» (con las demás de -dad sigue «-dad»). Probado con Playwright, cero errores de consola. El sábado salen con la ficha: cherry-pick de f4a7440 **y** bb6d921.
+- 2026-12-12 desarrollo (ronda del sábado 08:40): **publicada en `main`** (cherry-pick de f4a7440 y bb6d921, en la subida 1 de 5 del ciclo, con las otras fichas del sábado). Probada antes de subir con Playwright sobre la versión de `main`: una lección entera, la pantalla de niveles de cada idioma, el progreso de un jugador de la versión anterior intacto y recarga; cero errores de consola.
