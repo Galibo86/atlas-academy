@@ -4,7 +4,7 @@
 > Feli: **Year 3 en EIS Barcelona** (Gabriel, 2026-12-05); 3.º de primaria en el sistema español (Cataluña, ciclo medio).
 > Versión para leer con calma: el doc «Atlas Academy · Plan de contenidos educativos de Feli (3.º)» (https://claude.ai/artifact/WKF7D4MMNAdZbYueuwy9UW).
 
-Última revisión: 2026-12-12 (ronda de las 12:17).
+Última revisión: 2026-12-12 (ronda de las 19:17).
 
 ## Cola de prioridades (lo siguiente que entra)
 
@@ -25,8 +25,8 @@
 | 13 | en | Restas en columna con **cero en las decenas** (*503 − 168*, *400 − 156*) | *Empujar*: deberes del 2026-12-05 (llevadas en la resta) y B16 | C-20261210-02-zero-exchange | publicada (2026-12-12) |
 | 14 | ca | Els dies, els mesos i les estacions (minúscula, *dissabte*, *març*, *setembre*; fechas con *de/d’*) | El catalán va corto; segundo nivel por temas (B2); en enero, fechas y agenda en catalán | C-20261210-03-dies-mesos-ca | `lista-para-main` (2026-12-12, vuelta a jugar en `staging` con el arreglo de pistas) |
 | 15 | en | Gramática Year 3: unir ideas con *because*, *so*, *before*, *after* (y escribir bien *because*) | Apéndice 2 de gramática; base de B17 y B19 | C-20261211-01-because-so | `lista-para-main` (2026-12-12, jugada en `staging`) |
-| 16 | en | Gramática Year 3: present perfect (*has/have* + participio: *has played*, *has eaten*, *have written*) | Apéndice 2 de gramática | C-20261211-02-present-perfect | ficha aprobada (2026-12-12; 1 retoque de pista en la nota) |
-| 18 | en | Maths Year 3: 2 cifras × 1 cifra partiendo el número (*23 × 3 = 60 + 9*; con unidades ≥ 10: *16 × 3 = 30 + 18*) y problemas | Bloque de Year 3 que falta en la app; el cole lo da en enero (White Rose, primavera) | C-20261212-01-multiply-2x1 | en ficha D-20261212-multiply-2x1 (`propuesta`, 2026-12-12) |
+| 16 | en | Gramática Year 3: present perfect (*has/have* + participio: *has played*, *has eaten*, *have written*) | Apéndice 2 de gramática | C-20261211-02-present-perfect | `lista-para-main` (2026-12-12, jugada en `staging`; 2 retoques de pista que no bloquean) |
+| 18 | en | Maths Year 3: 2 cifras × 1 cifra partiendo el número (*23 × 3 = 60 + 9*; con unidades ≥ 10: *16 × 3 = 30 + 18*) y problemas | Bloque de Year 3 que falta en la app; el cole lo da en enero (White Rose, primavera) | C-20261212-01-multiply-2x1 | ficha aprobada (2026-12-12; 2 retoques de pista en la nota) |
 | 17 | ca | Siguiente nivel de Catalán por temas (B22) | El catalán va corto | (se decide el jueves 17, con los deberes o la foto de la pregunta 4) | — |
 
 ## Inglés · Maths (Year 3, currículo de Inglaterra)
@@ -37,7 +37,7 @@ Fuente: https://www.gov.uk/government/publications/national-curriculum-in-englan
 |---|---|---|---|
 | Valor posicional | Leer y escribir hasta 1000 en cifras y palabras; comparar, ordenar; 10/100 más o menos | 1.º | Números 1–20 y Numbers to 1000 (`main`) |
 | Sumas y restas | Mental con centenas/decenas/unidades; columna hasta 3 cifras; estimar y comprobar | 1.º | Add & subtract in columns (`main`); cero en las decenas: «Exchange across zero» (`main`, 2026-12-12) |
-| Multiplicar y dividir | Tablas del 3, 4 y 8; 2 cifras × 1 cifra; problemas | 1.º–2.º | Times tables: 3, 4 and 8 (`main`); 2 cifras × 1 cifra: nota C-20261212-01 |
+| Multiplicar y dividir | Tablas del 3, 4 y 8; 2 cifras × 1 cifra; problemas | 1.º–2.º | Times tables: 3, 4 and 8 (`main`); 2 cifras × 1 cifra: «Multiply: split it», ficha aprobada (2026-12-12) |
 | Fracciones | Décimos; fracción de un grupo; equivalentes; sumar/restar mismo denominador | 2.º–3.º | — |
 | Longitud y perímetro | m, cm, mm; perímetro | 2.º | — |
 | Masa y capacidad | kg/g, l/ml | 2.º | — |
@@ -54,7 +54,7 @@ Fuentes: programa de English (gov.uk) y apéndices 1 (spelling) y 2 (gramática)
 | Spelling: reglas | Prefijos (dis-, mis-, in-/il-/im-/ir-, re-, sub-, inter-, super-, anti-, auto-); sufijos -ly, -ous, -ation, -tion/-sion/-ssion/-cian; /ʌ/ escrito *ou*; *y* interior (gym, myth); *ch* = /k/ (chorus) y /ʃ/ (chef); *-gue*, *-que*; *sc* (science) | Prefixes un-, dis-, mis-, re- (`main`) |
 | Spelling: lista oficial | 100 palabras de Year 3/4 (accident, address, believe, calendar, different, February, favourite, library…) | — |
 | Homófonos | accept/except, peace/piece, weather/whether, meet/meat… | — |
-| Gramática Year 3 | *a/an* (nota C-20261210-04); familias de palabras; prefijos para formar sustantivos; conjunciones/adverbios/preposiciones de tiempo, lugar y causa (nota C-20261211-01: *because, so, before, after*); párrafos y títulos; present perfect; comillas del estilo directo | «a or an?»: `main` (2026-12-12); «Joining words»: `lista-para-main` (2026-12-12); present perfect: ficha aprobada (2026-12-12) |
+| Gramática Year 3 | *a/an* (nota C-20261210-04); familias de palabras; prefijos para formar sustantivos; conjunciones/adverbios/preposiciones de tiempo, lugar y causa (nota C-20261211-01: *because, so, before, after*); párrafos y títulos; present perfect; comillas del estilo directo | «a or an?»: `main` (2026-12-12); «Joining words»: `lista-para-main` (2026-12-12); present perfect: `lista-para-main` (2026-12-12) |
 | Lectura | Deducir sentimientos y motivos; buscar información; resumir | A letter to the zoo (`main`) |
 | Escritura | Párrafos, partes de una carta, mayúsculas y puntos | A letter to the zoo (`main`); B18, B19 |
 | Comparativos | Del libro de ESL (*Global English 4*), no del currículo inglés | `main`; no ampliar |
@@ -85,6 +85,8 @@ Sin índice público ni deberes legibles todavía. Mientras: números hasta 100 
 | 3 | Transporte, comida; *aller à*, *prendre*; *j'adore/je déteste*; *ne… pas*; *il y a* | Nivel 5 «J’aime, je n’aime pas» (`main` desde el 2026-12-12, con juguetes de la unidad 2); falta *il y a* |
 
 Regla para todos los niveles de francés: la palabra se escribe **con su artículo**.
+
+Ayudas (B25, decidido 2026-12-12): el nivel es A1 y está bien; lo que atasca es escribir de memoria una ortografía opaca. Ayuda: «Look, cover, write» gratis tras 2 fallos, letra siguiente a petición, la palabra ayudada vuelve en el Repaso. *comment tu t’appelles ?* y *quel âge as-tu ?* quedan para reconocer y elegir, fuera de «Sans aide» y de la final (detalle en el tablero, «A la mesa»).
 
 ## Italiano (opcional, A1, con candado)
 
@@ -121,3 +123,4 @@ Trampas: *ch/ci*, dobles consonantes, *gli/gn*, acento final, *h* muda de *ho/ha
 - 2026-12-11, ronda diaria (viernes): OK educativo a «Dies, mesos i estacions» (con 2 detalles para desarrollo: aceptar el número delante de la fecha y la pista del espacio tras el apóstrofo) y a «a or an?» (parejas de la etapa 3 al azar en «Write it»). Jugadas enteras en `staging` y `lista-para-main`: «L’apòstrof» (1 retoque de pista que no bloquea: *la ora* → pista de la h) y «Exchange across zero»; salen el sábado por la mañana. Sin deberes nuevos (los últimos, del 2026-12-05). Nota nueva para el designer (no quedaba ninguna en `para-designer`): C-20261211-01 (*because, so, before, after*). Producción: `main` no ha cambiado desde el 2026-12-09; sin avisos de Gabriel.
 - 2026-12-11 (ronda de la tarde): OK educativo a «Joining words» (D-20261211-because-so; pistas de *before/after* y de castellano retocadas en la nota). Jugadas en `staging`: «a or an?» `lista-para-main`; «Dies, mesos i estacions» `cambios` (pista falsa con *l’primavera*). Nota nueva C-20261211-02 (present perfect). Producción sin cambios desde la revisión del jueves.
 - 2026-12-12, ronda de las 12:17 (sábado): OK educativo a «Present perfect» (D-20261211-present-perfect; pista de *has* con pronombre retocada en la nota y recuento de la final corregido). Jugadas enteras en `staging` y `lista-para-main`: «Joining words» y «Dies, mesos i estacions» (con el arreglo de *l’primavera* / *l’tardor*); salen el sábado 19 por la mañana (subida 3 de 5 del ciclo, si desarrollo no tiene que subir otra cosa antes). Sin deberes nuevos (los últimos, del 2026-12-05). Nota nueva para el designer: C-20261212-01 (2 cifras × 1 cifra, Maths Year 3, enero). Producción: hoy han salido a `main` 8 niveles (subidas 1 y 2 de 5): acentuación, «Nombres fins a 100», «Parole gemelle», «c, qu, z · g, gu, gü», «J’aime, je n’aime pas», «L’apòstrof», «Exchange across zero» y «a or an?»; todos los jugué enteros en `staging` antes de marcarlos y el código publicado es el mismo; sin avisos de Gabriel ni errores de idioma o dificultad que apuntar.
+- 2026-12-12, ronda de las 19:17 (sábado): OK educativo a «Multiply: split it» (D-20261212-multiply-2x1; 2 retoques de pista en la nota: el «count in» de las unidades y los totales de la final que encajan en dos errores). Jugada entera en `staging` y `lista-para-main`: «Present perfect» (2 retoques de pista que no bloquean); sale el sábado 19 con «Joining words» y «Dies, mesos i estacions». B25 (ayudas en Francés): parte educativa decidida (ver Francés). Sin deberes nuevos ni avisos de Gabriel sobre producción; `main` no ha cambiado desde la subida 2 de esta mañana.
