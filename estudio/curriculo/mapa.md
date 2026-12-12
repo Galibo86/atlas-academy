@@ -4,28 +4,29 @@
 > Feli: **Year 3 en EIS Barcelona** (Gabriel, 2026-12-05); 3.º de primaria en el sistema español (Cataluña, ciclo medio).
 > Versión para leer con calma: el doc «Atlas Academy · Plan de contenidos educativos de Feli (3.º)» (https://claude.ai/artifact/WKF7D4MMNAdZbYueuwy9UW).
 
-Última revisión: 2026-12-11 (ronda diaria de la tarde).
+Última revisión: 2026-12-12 (ronda de las 12:17).
 
 ## Cola de prioridades (lo siguiente que entra)
 
 | # | Idioma | Contenido | Por qué | Nota de contenido | Estado |
 |---|---|---|---|---|---|
 | 1 | en | Corregir pistas de Maths en columna (D-20261205-columnas) | «‘more’ means add» enseña un atajo falso | en el Hilo de la ficha | publicada (2026-12-06) |
-| 2 | en | Números en palabras hasta 1000 | Objetivo oficial de Year 3; la app solo llega a 20 | C-20261205-01-numbers-1000 | publicada; cambio de pistas `lista-para-main` (2026-12-09) |
+| 2 | en | Números en palabras hasta 1000 | Objetivo oficial de Year 3; la app solo llega a 20 | C-20261205-01-numbers-1000 | publicada; cambio de pistas publicado (2026-12-12) |
 | 3 | en | Tablas del 3, 4 y 8 (escribir resultados y problemas) | Siguiente bloque de Year 3 tras sumas y restas | C-20261205-02-times-tables | publicada (2026-12-06) |
 | 4 | en | Spelling: prefijos (dis-, mis-, un-, re-, pre-) | Apéndice 1 de spelling, Year 3/4 | C-20261205-03-prefixes | publicada (2026-12-08) |
-| 5 | es | Acentuación: sílaba tónica, agudas, llanas, esdrújulas | 2.º y 3.er trimestre de *Superletras 3*; sigue al hiato | C-20261208-01-acentuacion | `lista-para-main` (2026-12-10, jugada en `staging`) |
-| 6 | es | *c/qu/z* y *g/gu/gü* | 2.º trimestre de *Superletras 3* | C-20261209-02-c-qu-z-g-gu | `lista-para-main` (2026-12-10, jugada en `staging`) |
-| 7 | ca | Números hasta 100 en palabras (*vint-i-u*, *trenta-cinc*) | Continuación de Números 1–20; guiones del IEC | C-20261208-02-nombres-100-ca | `lista-para-main` (2026-12-10, jugada en `staging`) |
-| 8 | fr | «J'aime, je n'aime pas»: comida, juguetes, transporte, siempre con artículo | Unidades 2 y 3 de *CLIC CLAC 1* | C-20261209-03-fr-j-aime | `lista-para-main` (2026-12-10, jugada en `staging`) |
-| 9 | en | Gramática Year 3: *a/an* (por el sonido: *an hour*, *a unicorn*, *an open box*) | Apéndice 2 de gramática | C-20261210-04-a-an | `lista-para-main` (2026-12-11, jugada en `staging`) |
-| 10 | it | Italiano niveles 1 «Ciao!» y 2 «Numeri 0–20 e colori» | Gabriel 2026-12-08: se programa ya, **con candado** hasta terminar Francés nivel 4 | C-20261208-03-italiano | `lista-para-main` (2026-12-09, jugada en `staging`) |
-| 11 | it | «Parole gemelle»: terminaciones castellano → italiano (*-ción → -zione*…) | Pedido de Gabriel (2026-12-09); nivel 5 del italiano, con candado | C-20261209-01-italiano-parole-gemelle | `lista-para-main` (2026-12-10, jugada en `staging`); 2 retoques de pista para desarrollo |
-| 12 | ca | L’apòstrof: *el/la → l’*, plural sin apóstrofo, *de → d’* (vocabulario de Nadal) | El catalán va corto; primer nivel por temas (B2); última semana antes de Navidad | C-20261210-01-apostrof-ca | `lista-para-main` (2026-12-11, jugada en `staging`; 1 retoque de pista que no bloquea) |
-| 13 | en | Restas en columna con **cero en las decenas** (*503 − 168*, *400 − 156*) | *Empujar*: deberes del 2026-12-05 (llevadas en la resta) y B16 | C-20261210-02-zero-exchange | `lista-para-main` (2026-12-11, jugada en `staging`) |
-| 14 | ca | Els dies, els mesos i les estacions (minúscula, *dissabte*, *març*, *setembre*; fechas con *de/d’*) | El catalán va corto; segundo nivel por temas (B2); en enero, fechas y agenda en catalán | C-20261210-03-dies-mesos-ca | `cambios` (2026-12-11, jugada en `staging`: la pista de *l’primavera* dice «Això és castellà»; arreglo en la ficha) |
-| 15 | en | Gramática Year 3: unir ideas con *because*, *so*, *before*, *after* (y escribir bien *because*) | Apéndice 2 de gramática; base de B17 y B19 | C-20261211-01-because-so | ficha aprobada (2026-12-11) |
-| 16 | en | Gramática Year 3: present perfect (*has/have* + participio: *has played*, *has eaten*, *have written*) | Apéndice 2 de gramática | C-20261211-02-present-perfect | para-designer |
+| 5 | es | Acentuación: sílaba tónica, agudas, llanas, esdrújulas | 2.º y 3.er trimestre de *Superletras 3*; sigue al hiato | C-20261208-01-acentuacion | publicada (2026-12-12) |
+| 6 | es | *c/qu/z* y *g/gu/gü* | 2.º trimestre de *Superletras 3* | C-20261209-02-c-qu-z-g-gu | publicada (2026-12-12) |
+| 7 | ca | Números hasta 100 en palabras (*vint-i-u*, *trenta-cinc*) | Continuación de Números 1–20; guiones del IEC | C-20261208-02-nombres-100-ca | publicada (2026-12-12) |
+| 8 | fr | «J'aime, je n'aime pas»: comida, juguetes, transporte, siempre con artículo | Unidades 2 y 3 de *CLIC CLAC 1* | C-20261209-03-fr-j-aime | publicada (2026-12-12) |
+| 9 | en | Gramática Year 3: *a/an* (por el sonido: *an hour*, *a unicorn*, *an open box*) | Apéndice 2 de gramática | C-20261210-04-a-an | publicada (2026-12-12) |
+| 10 | it | Italiano niveles 1 «Ciao!» y 2 «Numeri 0–20 e colori» | Gabriel 2026-12-08: se programa ya, **con candado** hasta terminar Francés nivel 4 | C-20261208-03-italiano | publicada (2026-12-09) |
+| 11 | it | «Parole gemelle»: terminaciones castellano → italiano (*-ción → -zione*…) | Pedido de Gabriel (2026-12-09); nivel 5 del italiano, con candado | C-20261209-01-italiano-parole-gemelle | publicada (2026-12-12), con sus 2 retoques de pista |
+| 12 | ca | L’apòstrof: *el/la → l’*, plural sin apóstrofo, *de → d’* (vocabulario de Nadal) | El catalán va corto; primer nivel por temas (B2); última semana antes de Navidad | C-20261210-01-apostrof-ca | publicada (2026-12-12), con su retoque de pista |
+| 13 | en | Restas en columna con **cero en las decenas** (*503 − 168*, *400 − 156*) | *Empujar*: deberes del 2026-12-05 (llevadas en la resta) y B16 | C-20261210-02-zero-exchange | publicada (2026-12-12) |
+| 14 | ca | Els dies, els mesos i les estacions (minúscula, *dissabte*, *març*, *setembre*; fechas con *de/d’*) | El catalán va corto; segundo nivel por temas (B2); en enero, fechas y agenda en catalán | C-20261210-03-dies-mesos-ca | `lista-para-main` (2026-12-12, vuelta a jugar en `staging` con el arreglo de pistas) |
+| 15 | en | Gramática Year 3: unir ideas con *because*, *so*, *before*, *after* (y escribir bien *because*) | Apéndice 2 de gramática; base de B17 y B19 | C-20261211-01-because-so | `lista-para-main` (2026-12-12, jugada en `staging`) |
+| 16 | en | Gramática Year 3: present perfect (*has/have* + participio: *has played*, *has eaten*, *have written*) | Apéndice 2 de gramática | C-20261211-02-present-perfect | ficha aprobada (2026-12-12; 1 retoque de pista en la nota) |
+| 18 | en | Maths Year 3: 2 cifras × 1 cifra partiendo el número (*23 × 3 = 60 + 9*; con unidades ≥ 10: *16 × 3 = 30 + 18*) y problemas | Bloque de Year 3 que falta en la app; el cole lo da en enero (White Rose, primavera) | C-20261212-01-multiply-2x1 | para-designer |
 | 17 | ca | Siguiente nivel de Catalán por temas (B22) | El catalán va corto | (se decide el jueves 17, con los deberes o la foto de la pregunta 4) | — |
 
 ## Inglés · Maths (Year 3, currículo de Inglaterra)
@@ -35,8 +36,8 @@ Fuente: https://www.gov.uk/government/publications/national-curriculum-in-englan
 | Bloque | Qué debe saber en julio | Trimestre habitual | En la app |
 |---|---|---|---|
 | Valor posicional | Leer y escribir hasta 1000 en cifras y palabras; comparar, ordenar; 10/100 más o menos | 1.º | Números 1–20 y Numbers to 1000 (`main`) |
-| Sumas y restas | Mental con centenas/decenas/unidades; columna hasta 3 cifras; estimar y comprobar | 1.º | Add & subtract in columns (`main`); cero en las decenas: «Exchange across zero» (`lista-para-main`) |
-| Multiplicar y dividir | Tablas del 3, 4 y 8; 2 cifras × 1 cifra; problemas | 1.º–2.º | Times tables: 3, 4 and 8 (`main`); falta 2 cifras × 1 cifra |
+| Sumas y restas | Mental con centenas/decenas/unidades; columna hasta 3 cifras; estimar y comprobar | 1.º | Add & subtract in columns (`main`); cero en las decenas: «Exchange across zero» (`main`, 2026-12-12) |
+| Multiplicar y dividir | Tablas del 3, 4 y 8; 2 cifras × 1 cifra; problemas | 1.º–2.º | Times tables: 3, 4 and 8 (`main`); 2 cifras × 1 cifra: nota C-20261212-01 |
 | Fracciones | Décimos; fracción de un grupo; equivalentes; sumar/restar mismo denominador | 2.º–3.º | — |
 | Longitud y perímetro | m, cm, mm; perímetro | 2.º | — |
 | Masa y capacidad | kg/g, l/ml | 2.º | — |
@@ -53,7 +54,7 @@ Fuentes: programa de English (gov.uk) y apéndices 1 (spelling) y 2 (gramática)
 | Spelling: reglas | Prefijos (dis-, mis-, in-/il-/im-/ir-, re-, sub-, inter-, super-, anti-, auto-); sufijos -ly, -ous, -ation, -tion/-sion/-ssion/-cian; /ʌ/ escrito *ou*; *y* interior (gym, myth); *ch* = /k/ (chorus) y /ʃ/ (chef); *-gue*, *-que*; *sc* (science) | Prefixes un-, dis-, mis-, re- (`main`) |
 | Spelling: lista oficial | 100 palabras de Year 3/4 (accident, address, believe, calendar, different, February, favourite, library…) | — |
 | Homófonos | accept/except, peace/piece, weather/whether, meet/meat… | — |
-| Gramática Year 3 | *a/an* (nota C-20261210-04); familias de palabras; prefijos para formar sustantivos; conjunciones/adverbios/preposiciones de tiempo, lugar y causa (nota C-20261211-01: *because, so, before, after*); párrafos y títulos; present perfect; comillas del estilo directo | «a or an?»: `lista-para-main` (2026-12-11); «Joining words»: ficha aprobada (2026-12-11); present perfect: nota C-20261211-02 |
+| Gramática Year 3 | *a/an* (nota C-20261210-04); familias de palabras; prefijos para formar sustantivos; conjunciones/adverbios/preposiciones de tiempo, lugar y causa (nota C-20261211-01: *because, so, before, after*); párrafos y títulos; present perfect; comillas del estilo directo | «a or an?»: `main` (2026-12-12); «Joining words»: `lista-para-main` (2026-12-12); present perfect: ficha aprobada (2026-12-12) |
 | Lectura | Deducir sentimientos y motivos; buscar información; resumir | A letter to the zoo (`main`) |
 | Escritura | Párrafos, partes de una carta, mayúsculas y puntos | A letter to the zoo (`main`); B18, B19 |
 | Comparativos | Del libro de ESL (*Global English 4*), no del currículo inglés | `main`; no ampliar |
@@ -64,15 +65,15 @@ Fuente: muestra de Tekman con la tabla de contenidos; Decret 175/2022 (annex 2),
 
 | Trimestre | Gramática | Ortografía | En la app |
 |---|---|---|---|
-| 1.º | Orden alfabético; sílaba y sílaba tónica; sustantivo | *bl/br*, *mp/mb*; coma y punto; *-d/-z/-y*; *r/rr*; ¿? ¡! | Hiato o diptongo (`main`); sílaba tónica en «¿Lleva tilde?» (`lista-para-main`) |
-| 2.º | Adjetivo; verbo (infinitivo, presente/pasado/futuro); artículo | *c/qu/z*; *ha/a*; *-aba*; *g/gu/gü*; agudas; *-ger/-gir* | agudas: «¿Lleva tilde?» (`lista-para-main`); *c/qu/z*, *g/gu/gü* (`lista-para-main`) |
-| 3.º | Pronombres; concordancia; sujeto y predicado; irregulares | Llanas y esdrújulas; *ge/gi/je/ji*; *hie/hue* | llanas y esdrújulas: «¿Lleva tilde?» (`lista-para-main`) |
+| 1.º | Orden alfabético; sílaba y sílaba tónica; sustantivo | *bl/br*, *mp/mb*; coma y punto; *-d/-z/-y*; *r/rr*; ¿? ¡! | Hiato o diptongo (`main`); sílaba tónica en «¿Lleva tilde?» (`main`) |
+| 2.º | Adjetivo; verbo (infinitivo, presente/pasado/futuro); artículo | *c/qu/z*; *ha/a*; *-aba*; *g/gu/gü*; agudas; *-ger/-gir* | agudas: «¿Lleva tilde?» (`main`); *c/qu/z*, *g/gu/gü* (`main`) |
+| 3.º | Pronombres; concordancia; sujeto y predicado; irregulares | Llanas y esdrújulas; *ge/gi/je/ji*; *hie/hue* | llanas y esdrújulas: «¿Lleva tilde?» (`main`) |
 
 Pendiente de confirmar con el índice real: el hiato no sale en la muestra pública.
 
 ## Catalán (3.º, *Superlletres 3*)
 
-Sin índice público ni deberes legibles todavía. Mientras: números hasta 100 con guiones; *s/ss*, *c/ç*, *z*, *g/j*; apóstrofo (*l'*, *d'*). Decret 175/2022: ortografía básica, puntuación, concordancia. En la app: Números 1–20; «Nombres fins a 100» (ficha D-20261208-nombres-100-ca, `lista-para-main` el 2026-12-10). «L’apòstrof» (*l’*, *d’*, vocabulario de Nadal): ficha D-20261210-apostrof-ca, `lista-para-main` el 2026-12-11. «Dies, mesos i estacions» (nota C-20261210-03): ficha D-20261210-dies-mesos-ca aprobada el 2026-12-11. Siguiente de Catalán: *s/ss*, *c/ç*, *z* (sin nota todavía; mejor con los deberes de enero).
+Sin índice público ni deberes legibles todavía. Mientras: números hasta 100 con guiones; *s/ss*, *c/ç*, *z*, *g/j*; apóstrofo (*l'*, *d'*). Decret 175/2022: ortografía básica, puntuación, concordancia. En la app: Números 1–20; «Nombres fins a 100» y «L’apòstrof» (*l’*, *d’*, vocabulario de Nadal): en `main` desde el 2026-12-12. «Dies, mesos i estacions» (nota C-20261210-03): ficha D-20261210-dies-mesos-ca, `lista-para-main` el 2026-12-12. Siguiente de Catalán: *s/ss*, *c/ç*, *z* (sin nota todavía; mejor con los deberes de enero).
 
 ## Francés (A1, *CLIC CLAC 1*)
 
@@ -81,7 +82,7 @@ Sin índice público ni deberes legibles todavía. Mientras: números hasta 100 
 | 0 | Alfabeto, deletrear, órdenes de clase | Parte de «Salutations» |
 | 1 | Saludos, edad, 1–10, colores, familia; *s'appeler*, *avoir*; *mon/ma*; *le/la/l'* | Cubierto (falta el género) |
 | 2 | Juguetes, material, asignaturas, días; *un/une*; *être* + adjetivo; *aimer* | Escuela y días |
-| 3 | Transporte, comida; *aller à*, *prendre*; *j'adore/je déteste*; *ne… pas*; *il y a* | Nivel 5 «J’aime, je n’aime pas» (`lista-para-main` el 2026-12-10, con juguetes de la unidad 2); falta *il y a* |
+| 3 | Transporte, comida; *aller à*, *prendre*; *j'adore/je déteste*; *ne… pas*; *il y a* | Nivel 5 «J’aime, je n’aime pas» (`main` desde el 2026-12-12, con juguetes de la unidad 2); falta *il y a* |
 
 Regla para todos los niveles de francés: la palabra se escribe **con su artículo**.
 
@@ -119,3 +120,4 @@ Trampas: *ch/ci*, dobles consonantes, *gli/gn*, acento final, *h* muda de *ho/ha
 - 2026-12-10, 2.ª ronda (jueves): OK educativo a «L’apòstrof» (2 frases de la final y 2 pistas retocadas) y a «Exchange across zero» (sin cambios). Jugadas enteras en `staging` y `lista-para-main`: «c, qu, z · g, gu, gü» y «J’aime, je n’aime pas» (un retoque de pista cada una, no bloquea); salen el sábado. Semana que viene: la planificación de esta mañana sigue valiendo (última semana antes de Navidad: repaso y vocabulario de Navidad en todas las asignaturas; ver la línea de arriba y sus fuentes); sin deberes nuevos. Notas nuevas para el designer (no quedaba ninguna en `para-designer`): C-20261210-03 (catalán: días, meses y estaciones, para la vuelta de enero, fechas con *d’* que repasan el apóstrofo) y C-20261210-04 (*a/an* por el sonido, gramática de Year 3, Appendix 2 del National Curriculum: https://assets.publishing.service.gov.uk/media/5a7de93840f0b62305b7f8ee/PRIMARY_national_curriculum_-_English_220714.pdf). Producción: `main` no ha cambiado desde la revisión de esta mañana (último cambio, Italiano 1–2, 2026-12-09); sin errores de idioma ni de dificultad que apuntar.
 - 2026-12-11, ronda diaria (viernes): OK educativo a «Dies, mesos i estacions» (con 2 detalles para desarrollo: aceptar el número delante de la fecha y la pista del espacio tras el apóstrofo) y a «a or an?» (parejas de la etapa 3 al azar en «Write it»). Jugadas enteras en `staging` y `lista-para-main`: «L’apòstrof» (1 retoque de pista que no bloquea: *la ora* → pista de la h) y «Exchange across zero»; salen el sábado por la mañana. Sin deberes nuevos (los últimos, del 2026-12-05). Nota nueva para el designer (no quedaba ninguna en `para-designer`): C-20261211-01 (*because, so, before, after*). Producción: `main` no ha cambiado desde el 2026-12-09; sin avisos de Gabriel.
 - 2026-12-11 (ronda de la tarde): OK educativo a «Joining words» (D-20261211-because-so; pistas de *before/after* y de castellano retocadas en la nota). Jugadas en `staging`: «a or an?» `lista-para-main`; «Dies, mesos i estacions» `cambios` (pista falsa con *l’primavera*). Nota nueva C-20261211-02 (present perfect). Producción sin cambios desde la revisión del jueves.
+- 2026-12-12, ronda de las 12:17 (sábado): OK educativo a «Present perfect» (D-20261211-present-perfect; pista de *has* con pronombre retocada en la nota y recuento de la final corregido). Jugadas enteras en `staging` y `lista-para-main`: «Joining words» y «Dies, mesos i estacions» (con el arreglo de *l’primavera* / *l’tardor*); salen el sábado 19 por la mañana (subida 3 de 5 del ciclo, si desarrollo no tiene que subir otra cosa antes). Sin deberes nuevos (los últimos, del 2026-12-05). Nota nueva para el designer: C-20261212-01 (2 cifras × 1 cifra, Maths Year 3, enero). Producción: hoy han salido a `main` 8 niveles (subidas 1 y 2 de 5): acentuación, «Nombres fins a 100», «Parole gemelle», «c, qu, z · g, gu, gü», «J’aime, je n’aime pas», «L’apòstrof», «Exchange across zero» y «a or an?»; todos los jugué enteros en `staging` antes de marcarlos y el código publicado es el mismo; sin avisos de Gabriel ni errores de idioma o dificultad que apuntar.
