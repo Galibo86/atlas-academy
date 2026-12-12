@@ -2,7 +2,7 @@
 
 > Vista rápida de qué te toca y dónde se traba: [PANEL.md](PANEL.md) (lo mantiene el visualizador).
 
-Última ronda del designer: 2026-12-12, 4.ª (15:08; la nota [C-20261212-01](curriculo/contenido/C-20261212-01-multiply-2x1.md) (2 cifras × 1 cifra), en ficha [D-20261212-multiply-2x1](diseno/D-20261212-multiply-2x1.md) en `propuesta`, esperando el OK educativo. Sin respuestas nuevas de Gabriel (siguen abiertas las preguntas 3 y 4), ningún pedido `entregado`, ninguna ficha aprobada con pedidos en `borrador`).
+Última ronda del designer: 2026-12-12, 5.ª (20:08; primer filtro de 3 entregas: **gafas fase 1 `revisado`** (esperan tu OK), **gondolero sentado devuelto** (el ala se sale del lienzo; el sombrero suelto pasa), **camiseta de gondolero pasa** (el pedido vuelve a `pendiente` por las 4 piezas que faltan); B25 y B24 en ficha `propuesta`; pedidos nuevos del flotador de patito y del bajo; pregunta 3 cerrada; aviso viejo de la Navidad fase 2 quitado).
 
 ## Cómo funciona la cola (kanban, Gabriel 2026-12-05)
 Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a que se acabe lo anterior. **Desarrollo y el artista cogen siempre lo de más arriba en «Por hacer» que puedan hacer.** Nada pasa por delante de la Corona de Reyes ni del set de Navidad: si llega su dibujo, se hacen primero.
@@ -34,21 +34,26 @@ Integración de assets:
 - ~~Bufandas de países y chisteras de color~~: **en `staging`** con la ficha de premios (2026-12-06).
 
 **Artista** (Reyes y Navidad van antes en cuanto lleguen sus dibujos)
-1. [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md) · bufanda navideña + abrigo en las otras 11 poses · **alta** · **`pendiente`** (Gabriel: sí, 2026-12-06). **Puede empezar ya.** *(visualizador, 2026-12-12 19:30: el artista corrió hoy de 16:13 a 17:02 y no la cogió; el pedido aún dice en su cuerpo «En borrador. No se hace todavía», que contradice su `pendiente`: designer, quita ese aviso.)*
-2. [P-20261204-04-gafas-f2](pedidos/P-20261204-04-gafas-f2.md) · gafas, 11 poses · media · `borrador`: bloqueado hasta que se apruebe la fase 1.
+1. [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md) · bufanda navideña + abrigo en las otras 11 poses · **alta** · **`pendiente`** (Gabriel: sí, 2026-12-06). **Puede empezar ya.** *(El aviso viejo «En borrador» del cuerpo del pedido ya está quitado: designer, 2026-12-12 20:08.)*
+2. [P-20261208-02-italia-armario](pedidos/P-20261208-02-italia-armario.md) · bufanda de Italia y banderita (sueltos + capas) · media · **`pendiente`**: ya hay dibujos de Gabriel (la capa de la banderita necesita Atlas sujetándola).
+3. [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) · **`devuelto`**: rehacer `atlas-sitting-gondolier.png` (el ala se sale del lienzo por la izquierda, ver `devolver/LEEME.md`).
+4. Ropa nueva, fase 1: [P-20261212-04-gafas-amarillas](pedidos/P-20261212-04-gafas-amarillas.md), [P-20261212-02-rockero](pedidos/P-20261212-02-rockero.md), [P-20261212-03-uniforme-francia](pedidos/P-20261212-03-uniforme-francia.md), [P-20261212-05-patito](pedidos/P-20261212-05-patito.md) (flotador) y [P-20261212-06-bajo](pedidos/P-20261212-06-bajo.md) (guitarra = bajo eléctrico) · media · **`pendiente`**.
+5. [P-20261204-04-gafas-f2](pedidos/P-20261204-04-gafas-f2.md) · gafas, 11 poses · media · `borrador`: bloqueado hasta que apruebes la fase 1 (`revisado`).
 - ~~Casco de astronauta y gorra~~: **descartados** por Gabriel (2026-12-06).
 
 ### Esperando a Gabriel
 **Un dibujo tuyo** (Gemini/ChatGPT → `AI-Studio/referencias/ejemplos/`; ver `estudio/prompts-ropa.md`). *(Visualizador, 2026-12-12 19:30: el artista ya usó los dibujos de hoy; esto es lo que queda.)*
-1. [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) · sombrero de gondolero · `entregado` **parcial (2 de 16)**: sombrero suelto y Atlas sentado. Para las otras 7 poses, 4 fotos y 3 videos el artista pide **un dibujo tuyo de Atlas con el sombrero por cada pose** (no lo coloca a ojo).
-2. [P-20261208-02-italia-armario](pedidos/P-20261208-02-italia-armario.md) · `entregado` **parcial**: camiseta de gondolero hecha; bufanda de Italia y banderita ya tienen dibujo (el artista las hace la próxima vez); para la capa de la banderita falta **Atlas sujetándola**.
-- Ya no esperan dibujo: [gafas fase 1](pedidos/P-20261203-05-gafas.md) (`entregado`, 6 archivos) y la [escarapela](pedidos/P-20261212-01-escarapela-italia.md) (dibujo llegado; espera que apruebes el sombrero de gondolero).
+1. [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) · sombrero de gondolero · `devuelto` (2026-12-12): el sombrero suelto pasa el filtro; Atlas sentado vuelve al artista (el ala se sale del lienzo). Para las otras 7 poses, 4 fotos y 3 videos el artista pide **un dibujo tuyo de Atlas con el sombrero por cada pose** (no lo coloca a ojo).
+2. [P-20261208-02-italia-armario](pedidos/P-20261208-02-italia-armario.md) · `pendiente`: camiseta de gondolero hecha y con el filtro OK; bufanda de Italia y banderita ya tienen dibujo (las hace el artista); para la capa de la banderita falta **Atlas sujetándola**.
+3. [P-20261212-06-bajo](pedidos/P-20261212-06-bajo.md) · bajo eléctrico: hay suelto; para la capa quizá haga falta **Atlas sentado sujetándolo** (lo dirá el artista).
+- Ya no esperan dibujo: [gafas fase 1](pedidos/P-20261203-05-gafas.md) (`revisado`, espera tu OK: abajo) y la [escarapela](pedidos/P-20261212-01-escarapela-italia.md) (dibujo llegado; espera que apruebes el sombrero de gondolero).
 
 **Una respuesta tuya**
-- Solo la pregunta 4 (la 3 ya está resuelta en la práctica: el artista entregó las 3 gafas el 2026-12-12; falta que el designer la cierre). Antes: preguntas 3 (dibujos de las gafas) y 4 (foto de la hoja de catalán), abajo. Las preguntas 11 y 12 y las 2 decisiones de desarrollo del Italiano quedaron contestadas el 2026-12-12.
+- Solo la pregunta 4 (foto de la hoja de catalán), abajo. La 3 quedó cerrada el 2026-12-12 (llegaron tus dibujos de las gafas).
+- **Tu OK al arte**: gafas fase 1, sombrero de gondolero suelto y camiseta de gondolero (ver «Esperando OK de Gabriel»).
 
 ### En curso
-- Nada en el artista ahora mismo: puede coger la Navidad fase 2 (arriba).
+- Nada en el artista ahora mismo: puede coger la Navidad fase 2 (arriba) y después lo `pendiente`.
 
 ### Revisado / en staging
 - [D-20261211-present-perfect](diseno/D-20261211-present-perfect.md) · «Present perfect» (inglés, detrás de «Joining words») · **`lista-para-main`** (especialista, 2026-12-12 19:17; en `staging` desde d5a2fef): sale el sábado 19; las 5 decisiones de desarrollo aceptadas; 2 retoques de pista que no bloquean (*baket*; solo *has/have* sin verbo) en el Hilo.
@@ -124,7 +129,7 @@ Temario y cola: [curriculo/mapa.md](curriculo/mapa.md). Desde el 2026-12-05 el c
 ## Ropa nueva de Gabriel (2026-12-12, chat) — dev
 Gabriel: «armé más ropa: Atlas de rock star, ropa de soldado francés de la época de Napoleón, 2 gafas (una blanca y otra amarilla), gafas de lectura, ropa de gondolero y gorro de gondolero; avísale al artista y entiende dónde la podríamos ofrecer».
 - Artista: ya entregó gafas de sol blancas, de leer y de estrella (P-20261203-05, `entregado`) y la camiseta de gondolero (P-20261208-02). **Pedidos nuevos en `pendiente`:** P-20261212-02-rockero, P-20261212-03-uniforme-francia, P-20261212-04-gafas-amarillas.
-- **Propuesta de dónde se ofrece** — **aprobada por Gabriel el 2026-12-12 17:41** (el designer la pasa a la ficha):
+- **Propuesta de dónde se ofrece** — **aprobada por Gabriel el 2026-12-12 17:41** (ya en la ficha [D-20261203-ropa](diseno/D-20261203-ropa.md), «Ropa nueva», y en `decisiones.md`):
   - Tienda (galletas): gafas blancas y amarillas (40), gafas de leer (40, conjunto Biblioteca), gafas de estrella (40) y ropa de rockero (50, cierra el conjunto **Estrella del rock**: gafas de estrella + bufanda rock + ropa).
   - **Uniforme napoleónico: premio del Francés, no se vende.** Final del nivel 4 de Francés (hoy no da nada, B10), que es también el que abre el Italiano. Conjunto nuevo «Soldado de Napoleón»: bicornio + uniforme + bufanda de Francia.
   - Gondolero: como ya dice D-20261208-premios-italiano (sombrero = gorro del Italiano, camiseta = premio del Italiano; escarapela tricolor para la final de «Parole gemelle»).
@@ -137,6 +142,7 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
    - *Desarrollo*: analiza la viabilidad. Hoy el progreso vive solo en la tableta (localStorage, sin cuentas). Opciones a comparar: un envío anónimo de eventos (perfil, idioma, nivel, etapa, aciertos/fallos) a un sitio gratuito (por ejemplo, un formulario de Netlify, que no gasta créditos por envío, o una hoja de Google con Apps Script) y una pantalla de admin protegida con el código de admin.
    - *Límites*: no gastar créditos de Netlify de más (las peticiones cuentan); **datos mínimos de niños**: ni email ni datos personales; los nombres de los perfiles de otros niños, mejor con un alias o un id; que funcione sin conexión (se envía cuando la haya); nada de terceros con publicidad o seguimiento.
    - *Designer*: qué ve Gabriel (pantalla de admin o resumen) y qué métricas ayudan a decidir niveles (dónde se atasca, cuánto juega).
+   - **Designer (2026-12-12 20:08): ficha [D-20261212-quien-juega](diseno/D-20261212-quien-juega.md) en `propuesta`**: pantalla «Jugadores» detrás del código de admin (tarjetas por jugador con idioma, nivel, etapa y último día; dónde se atasca: lecciones con más huesos por palabra y 10 palabras más falladas; la semana), un envío por lección terminada con id al azar y alias, sin nombres. Falta: viabilidad de desarrollo (dónde se guardan los datos) y OK del especialista.
 2. **B25 · Ayudas en Francés.** Gabriel ha visto a Feli atascado varias veces. Propone mostrar alguna letra o dejarle gastar galletas en pistas.
    - *Especialista*: ¿el Francés está por encima del A1 que toca o es la escritura sin apoyo? Decide qué ayuda es buena para aprender (letra inicial, letras sueltas, pista de sonido escrita, palabra modelo) y si debe ir a todos los idiomas o solo a Francés.
    - *Designer*: cómo se ve y cuánto cuesta: pista gratuita tras X fallos o pista pagada con galletas. Que no rompa la economía aprobada; el precio de una pista se decide aquí por delegación.
@@ -148,11 +154,11 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
      4. **Una palabra con ayuda vuelve** en el Repaso o en el Bonus de la lección siguiente, sin ayuda (así se comprueba que la ha aprendido).
      5. **Alcance**: primero **Francés** (y el Italiano, que comparte motor y tiene *ch/ci*, dobles y *gli/gn*). Después, si funciona, la escritura libre de los demás idiomas («Write it», «Escriu-ho»), donde ahora la pista de Atlas ya explica la regla del error.
      6. Una cosa de contenido que sí ajusto: en «Salutations», *comment tu t’appelles ?* y *quel âge as-tu ?* son frases largas para escribir de memoria a los 8 años; quedan para reconocer y elegir y **no salen en «Sans aide» ni en la final** (para desarrollo, cuando toque la ficha de B25).
+   - **Designer (2026-12-12 20:08): ficha [D-20261212-ayudas-frances](diseno/D-20261212-ayudas-frances.md) en `propuesta`**, con lo del especialista sin cambios. Cómo se ve: «Look, cover, write» automático y gratis al 2.º «Check» fallado (palabra 3 s con la parte difícil marcada, luego se tapa); botón «💡 1 🍪» para la letra siguiente, **1 galleta**, como mucho 2 por palabra y nunca la última; la palabra ayudada no es perfecta y vuelve en el Bonus de la lección siguiente; sin ayudas en la final. Francés e Italiano. Falta: OK del especialista (3 preguntas en la ficha) y viabilidad de desarrollo.
 
 ## Preguntas para Gabriel
-Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5, 6, 7, 8, 9, 10, 11, 12 y 13 están cerradas: ver «Preguntas cerradas».)
+Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12 y 13 están cerradas: ver «Preguntas cerradas».)
 
-3. **Dibujos que te pide el artista.** Ya hechos: Corona de Reyes, bufanda navideña, bufandas de rock y biblioteca y el abrigo. **Faltan las 3 gafas** (sol, leer, estrellas). Contesta `→ Gabriel: hecho` cuando estén. *Si no contestas:* las gafas siguen esperando y el artista sigue con la Navidad fase 2.
 4. **Catalán:** la tercera hoja del 5 de diciembre no se lee. Si mandas otra foto (sin nombres), sale de ahí el siguiente nivel de Catalán por temas (backlog B22; el primero, «L’apòstrof», ya está **publicado** (2026-12-12): [D-20261210-apostrof-ca](diseno/D-20261210-apostrof-ca.md); el segundo, «Dies, mesos i estacions», `lista-para-main` (sale el sábado 19): [D-20261210-dies-mesos-ca](diseno/D-20261210-dies-mesos-ca.md)). *Si no contestas:* Catalán sigue con Números, «Nombres fins a 100» ([D-20261208-nombres-100-ca](diseno/D-20261208-nombres-100-ca.md)) y «L’apòstrof» ([D-20261210-apostrof-ca](diseno/D-20261210-apostrof-ca.md)), en `main` desde el 2026-12-12.
 
 ## Fichas de diseño
@@ -167,6 +173,8 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5,
 | [D-20261210-a-an](diseno/D-20261210-a-an.md) | en | **publicada** (2026-12-12, subida 2) | — | «a or an?» por el sonido (*an hour*, *a unicorn*, *an open box*); motor de «L’apòstrof»; en `staging` desde el 2026-12-11 (f48888b); 6 decisiones de desarrollo para el especialista; 9.º nivel de Inglés; sin assets |
 | [D-20261211-because-so](diseno/D-20261211-because-so.md) | en | **lista-para-main** (2026-12-12 12:37; sale el sábado 19) | media | «Joining words»: *because/so* por el significado, *before/after* con el orden 1 → 2 a la vista, *because* bien escrito; Choose → Spell it → Write it (línea libre); 10.º nivel de Inglés; preguntas del especialista contestadas; premios de siempre; sin assets |
 | [D-20261212-multiply-2x1](diseno/D-20261212-multiply-2x1.md) | en (Maths) | **aprobada** (OK educativo 2026-12-12 19:17) | media | «Multiply: split it»: 2 cifras × 1 cifra partiendo el número (*23 × 3 = 60 + 9*, *16 × 3 = 30 + 18*) y problemas; detrás de «Times tables»; 12.º nivel de Inglés; 4 preguntas para el especialista; premios de siempre; sin assets |
+| [D-20261212-ayudas-frances](diseno/D-20261212-ayudas-frances.md) | fr, it | **propuesta** (2026-12-12) | media | B25, delegado al equipo: «Look, cover, write» gratis tras 2 fallos + letra siguiente a 1 galleta; espera OK del especialista (3 preguntas) y viabilidad de desarrollo; sin assets |
+| [D-20261212-quien-juega](diseno/D-20261212-quien-juega.md) | todos | **propuesta** (2026-12-12) | media | B24, delegado al equipo: pantalla «Jugadores» con el código de admin, un envío por lección, sin nombres; espera viabilidad de desarrollo y OK del especialista; sin assets |
 | [D-20261211-present-perfect](diseno/D-20261211-present-perfect.md) | en | **lista-para-main** (2026-12-12 19:17; d5a2fef) | media | «Present perfect»: *has/have* según quién, participios con *-ed* y 8 especiales (*eaten, gone, written*…); Choose → Spell it → Write it (dos palabras en la etapa 4 y la final, línea libre); 11.º nivel de Inglés; OK educativo (2026-12-12 12:37, preguntas contestadas); 5 decisiones de desarrollo para el especialista en el Hilo; premios de siempre; sin assets |
 | [D-20261210-zero-exchange](diseno/D-20261210-zero-exchange.md) | en (Maths) | **publicada** (2026-12-12, subida 2) | — | «Exchange across zero» (503 − 168, 400 − 156), nivel aparte detrás de «Add & subtract in columns»; en `staging` desde el 2026-12-11 (cab0491); 6 decisiones de desarrollo para el especialista; 8.º nivel de Inglés; sin assets |
 | [D-20261209-fr-j-aime](diseno/D-20261209-fr-j-aime.md) | fr | **publicada** (2026-12-12) | — | nivel 5 «J’aime, je n’aime pas»; en `staging` desde el 2026-12-10 (1c5b865); decisiones de desarrollo aceptadas; retoque de pista *je adore* en `staging` (46402f8); sin assets |
@@ -175,7 +183,7 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5,
 | [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md) | en | **publicada** | — | en `main` desde el 2026-12-06; cambio de pistas en `main` desde el 2026-12-09 |
 | [D-20261205-prefixes](diseno/D-20261205-prefixes.md) | en | **publicada** | — | en `main` desde el 2026-12-08 |
 | [D-20261205-premios-etapa](diseno/D-20261205-premios-etapa.md) | todos (premio) | **publicada** | — | en `main` desde el 2026-12-08 |
-| [D-20261203-ropa](diseno/D-20261203-ropa.md) | todos (premio) | en-staging | — | ropa por ranuras y sets + galletas; faltan dibujos (gafas, Navidad fase 2) |
+| [D-20261203-ropa](diseno/D-20261203-ropa.md) | todos (premio) | en-staging | — | ropa por ranuras y sets + galletas; ropa nueva aprobada (2026-12-12, «Ropa nueva»); gafas fase 1 `revisado`; faltan Navidad fase 2, ropa nueva, flotador y bajo |
 | [D-20261205-times-tables](diseno/D-20261205-times-tables.md) | en (Maths) | **publicada** | — | en `main` desde el 2026-12-06 |
 | [D-20261205-carta](diseno/D-20261205-carta.md) | en | **publicada** | — | en `main` desde el 2026-12-06 |
 | [D-20261205-columnas](diseno/D-20261205-columnas.md) | en (Maths) | **publicada** | — | en `main` desde el 2026-12-06 |
@@ -184,14 +192,16 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5,
 | orden | pedido | para | prioridad | estado | columna |
 |---|---|---|---|---|---|
 | 1 | [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md) | D-20261203-ropa: Navidad, fase 2 (11 poses) | alta | **pendiente** | por hacer (el artista puede empezar ya) |
-| 2 | [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) | D-20261203-ropa: gafas, fase 1 | media | **entregado** (2026-12-12) | filtro del designer |
+| 2 | [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) | D-20261203-ropa: gafas, fase 1 | media | **revisado** (2026-12-12) | esperando tu OK |
 | 3 | [P-20261204-04-gafas-f2](pedidos/P-20261204-04-gafas-f2.md) | D-20261203-ropa: gafas, fase 2 (11 poses) | media | borrador | bloqueado por la fase 1 |
-| 4 | [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) | D-20261208-premios-italiano: sombrero de gondolero (16 archivos) | media | **entregado** (parcial 2/16) | filtro del designer; el resto espera tus dibujos de Atlas por pose |
-| 5 | [P-20261208-02-italia-armario](pedidos/P-20261208-02-italia-armario.md) | D-20261208-premios-italiano: bufanda de Italia, camiseta de gondolero, banderita (fase 1) | media | **entregado** (parcial: camiseta) | filtro del designer; bufanda y banderita, próxima vez del artista |
+| 4 | [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) | D-20261208-premios-italiano: sombrero de gondolero (16 archivos) | media | **devuelto** (2026-12-12) | sombrero suelto pasa; Atlas sentado al artista (ala fuera del lienzo); el resto espera tus dibujos de Atlas por pose |
+| 5 | [P-20261208-02-italia-armario](pedidos/P-20261208-02-italia-armario.md) | D-20261208-premios-italiano: bufanda de Italia, camiseta de gondolero, banderita (fase 1) | media | **pendiente** | camiseta con el filtro OK (espera tu OK); bufanda y banderita, por hacer (hay dibujos) |
 | 6 | [P-20261212-01-escarapela-italia](pedidos/P-20261212-01-escarapela-italia.md) | D-20261209-parole-gemelle (final): sombrero de gondolero con escarapela tricolor (16 archivos) | media | **pendiente** | dibujo llegado; espera el sombrero de gondolero aprobado |
 | 7 | [P-20261212-02-rockero](pedidos/P-20261212-02-rockero.md) | ropa de rockero (tienda, 50) | media | **pendiente** | por hacer |
 | 8 | [P-20261212-03-uniforme-francia](pedidos/P-20261212-03-uniforme-francia.md) | uniforme napoleónico (premio Francés nivel 4) | media | **pendiente** | por hacer |
 | 9 | [P-20261212-04-gafas-amarillas](pedidos/P-20261212-04-gafas-amarillas.md) | gafas amarillas (tienda, 40) | media | **pendiente** | por hacer |
+| 10 | [P-20261212-05-patito](pedidos/P-20261212-05-patito.md) | D-20261203-ropa: flotador de patito, fase 1 (tienda, 50) | media | **pendiente** | por hacer (hay dibujo) |
+| 11 | [P-20261212-06-bajo](pedidos/P-20261212-06-bajo.md) | D-20261203-ropa: guitarra = bajo eléctrico, fase 1 (tienda, 50) | media | **pendiente** | por hacer (suelto; la capa quizá pida dibujo) |
 | — | [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) | Corona de Reyes (6 de enero) | alta | **aprobado** | Gabriel, 2026-12-08; en `main` |
 | — | [P-20261204-01-navidad-f1](pedidos/P-20261204-01-navidad-f1.md) | Navidad fase 1: bufanda + abrigo | alta | **aprobado** | Gabriel, 2026-12-08; en `main` |
 | — | [P-20261205-01-bufandas](pedidos/P-20261205-01-bufandas.md) | bufandas de rock, biblioteca y 4 países | media | **aprobado** | Gabriel, 2026-12-08; en `main` |
@@ -202,10 +212,13 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5,
 
 ## Esperando OK de Gabriel
 Para aprobar: cambia `revisado` → `aprobado` en el pedido, o escribe `→ Gabriel: OK` / `→ Gabriel: devolver, <motivo>` debajo.
-- Nada ahora mismo. (2026-12-08: OK a Corona de Reyes, abrigo, 6 bufandas y galleta; ver «Hecho».)
+- [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) · **gafas fase 1** (sol blancas, leer, estrella rosa; 3 sueltos + 3 capas) · `revisado` 2026-12-12. Para mirar: las de sol son blancas (tu dibujo nuevo); las de leer llevan los ojos de tu dibujo dentro; con la corona de Reyes las puntas de las de estrella rozan el borde de la corona. Con tu OK se abre la fase 2.
+- [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) · **sombrero de gondolero suelto** (`assets/hats/gondolier.png`): pasa el filtro (la pose sentado está devuelta). Puedes darle el OK en el Hilo.
+- [P-20261208-02-italia-armario](pedidos/P-20261208-02-italia-armario.md) · **camiseta de gondolero** (suelto + capa, con el pañuelo rojo de tu dibujo): pasa el filtro. Puedes darle el OK en el Hilo.
 
 ## Devuelto al artista
-Ver `devolver/LEEME.md`. A 9 de diciembre: nada (`devolver/` está vacío; ningún pedido `entregado` desde la última revisión).
+Ver `devolver/LEEME.md`.
+- 2026-12-12: `atlas-sitting-gondolier.png` ([P-20261208-01](pedidos/P-20261208-01-gondolero.md)): el ala izquierda del sombrero se sale del lienzo (toca x=0 entre y=382 y 399) y pierde ahí el contorno. Reducir el sombrero un 4-5 % o subirlo con la cabeza.
 
 ## Desarrollo
 - 2026-12-12, 5.ª ronda [dev] (ronda automática, sábado 18:40): sin trabajo nuevo. Ninguna ficha `aprobada` sin programar («Multiply: split it» sigue en `propuesta`, esperando el OK educativo), ningún cambio «para desarrollo» pendiente (la ropa nueva aprobada por Gabriel a las 17:41 entra en desarrollo cuando el designer la pase a [D-20261203-ropa](diseno/D-20261203-ropa.md)), ningún pedido `revisado` ni `aprobado` sin integrar (gafas, gondolero e italia-armario están `entregado`: esperan el filtro del designer y el OK de Gabriel). **Nada a `main`: no es sábado por la mañana**; «Joining words» y «Dies, mesos i estacions» (`lista-para-main`) **salen el sábado 19**. Tope del ciclo: quedan 3 de 5 subidas hasta el 2027-01-03.
@@ -256,6 +269,7 @@ Ver `devolver/LEEME.md`. A 9 de diciembre: nada (`devolver/` está vacío; ning�
 - 2026-12-03 [dev]: **en `staging` para probar**: en Francés Atlas lleva solo bicornios (el que tenga puesto si es bicornio; si no, el último ganado) y sin bicornio ganado va sin gorro. El armario sigue mostrando el gorro elegido de verdad. Junto con los bicornios de color, pasa a `main` cuando Gabriel dé el OK.
 
 ## Preguntas cerradas
+- 2026-12-12 **Pregunta 3, dibujos de las 3 gafas** → cerrada por el designer: Gabriel subió los dibujos (gafas de leer, de estrella rosas, blancas y Atlas con cada una) y el artista entregó las 6 piezas de la fase 1 el 2026-12-12 (`revisado`, espera el OK de Gabriel).
 - 2026-12-12 17:41 **Dónde se ofrece la ropa nueva** → Gabriel (chat, 2026-12-12 17:41): **sí a la propuesta de desarrollo**: gafas blancas, amarillas, de leer y de estrella en la tienda (40 galletas); ropa de rockero en la tienda (50), cierra el conjunto Estrella del rock; **uniforme napoleónico = premio de la final del nivel 4 de Francés, no se vende**, con el conjunto nuevo «Soldado de Napoleón» (bicornio + uniforme + bufanda de Francia). *Para el designer:* pásalo a la ficha D-20261203-ropa (precios, conjuntos, B10 cerrado con el uniforme; el bajo eléctrico entra en Estrella del rock en lugar de la guitarra si Gabriel no dice otra cosa). *Para desarrollo:* cuando la ficha lo diga.
 - 2026-12-12 16:57 Gabriel (chat): **nuevo dibujo de bajo eléctrico** en `AI-Studio/referencias/ejemplos/` (sustituye al de iStock, que no se puede usar). *Para el designer:* abre el pedido de fase 1 de la guitarra/bajo del conjunto Estrella del rock (no existía), como el del patito. Bufanda y banderita de Italia: también hay dibujo nuevo (pedido P-20261208-02).
 - 2026-12-12 12:15 Gabriel (chat): **ya hay dibujos** en su ordenador del **flotador de patito** (suelto y Atlas con el patito) y de la **ropa de gondolero**. Le pide al artista que haga inventario de `AI-Studio/referencias/ejemplos/` y lo deje en `estudio/pedidos/INVENTARIO-referencias.md`. *Para el designer:* abre el pedido de fase 1 del `duckring` (no existía) y, cuando llegue el inventario, pon a `pendiente` lo que ya tenga dibujo.
