@@ -1,0 +1,38 @@
+# Inventario de `AI-Studio/referencias/ejemplos/` (artista, 2026-12-12)
+
+Fondo: el real del archivo. «Tablero falso» = cuadros grises pintados en la imagen (no es transparencia).
+Uso: **tal cual** = se recorta/limpia y sirve; **rehacer** = hace falta otro dibujo de Gabriel.
+
+## Lo que preguntaba el designer
+| archivo | qué es | id | suelto / Atlas con la prenda | fondo | ¿sirve? |
+|---|---|---|---|---|---|
+| pato.png | flotador de patito amarillo | duckring | suelto | transparente | **tal cual** (buen trazo y contorno). No hay pedido todavía |
+| ropaveranopato.png | Atlas sentado dentro del flotador de patito | duckring | Atlas con la prenda | negro en las esquinas + recuadro redondeado azul claro | **sirve como ejemplo de colocación** (hay que quitar el recuadro). Es la pose `sitting`; el flotador tapa medio cuerpo, así que la capa llevará la parte delantera del aro por encima y la trasera por detrás de Atlas: hay que partirla en 2 |
+| ropagondolero.jpeg | camiseta de rayas blanco/azul marino + **pañuelo rojo al cuello** + pantalón negro | shirt-gondolier | suelto | magenta | **tal cual** → entregado `assets/ropa/shirt-gondolier.png` (incluye pañuelo y pantalón, como el dibujo) |
+| Atlas the gondolier collie.png | Atlas sentado con la camiseta, el pañuelo y el pantalón; **sin sombrero** | shirt-gondolier | Atlas con la prenda | gris claro (224) | **tal cual** → capa `assets/ropa/atlas-sitting-shirt-gondolier.png` (camiseta + pañuelo; el pantalón no se ve encima del cuerpo y queda fuera) |
+| — | sombrero de gondolero | gondolier | — | — | **no hay dibujo** |
+| — | escarapela tricolor | cockade-italy | — | — | **no hay dibujo** |
+| — | bufanda de Italia | scarf-italy | — | — | **no hay dibujo** |
+| — | banderita de Italia | flag-italy | — | — | **no hay dibujo** |
+| gafassol.png | gafas de sol negras | sunglasses | suelto | transparente | **tal cual** → `assets/ropa/sunglasses.png`. Falta Atlas con ellas para la capa |
+| gafasstar.jpeg | gafas de estrella amarillas, patillas verdes | starglasses | suelto | tablero falso | **rehacer**: el tablero está pintado *dentro* de los cristales (mezclado con la patilla que se ve detrás) y es un render 3D brillante sin contorno oscuro |
+| — | gafas de leer | readglasses | — | — | **no hay dibujo** |
+
+## El resto (ya usado o fuera de pedidos abiertos)
+| archivo | qué es | id | suelto / Atlas | fondo | ¿sirve? |
+|---|---|---|---|---|---|
+| atlas navideno.jpeg | Atlas sentado con abrigo de Papá Noel | santacoat | Atlas | gris claro | usado (capa santacoat) |
+| ropa santa.jpeg | abrigo de Papá Noel | santacoat | suelto | magenta | usado |
+| roparockero.jpeg | chupa de cuero + camiseta + vaqueros | (rock, sin id) | suelto | magenta | tal cual; sin pedido |
+| bufanda * para poner a atlas.png (argentina, bibliotecario, catalana, espaniola, francesa, inglesa, navidena, rock) | bufandas | scarf-* | suelto | transparente | usadas (la inglesa sin entregar) |
+| bufanda *.jpeg, bufandaespanola.jpeg | versiones anteriores de las bufandas | scarf-* | suelto | gris / magenta / verde | sustituidas por los PNG |
+| crown.png | corona dorada con joyas | reyes | suelto | transparente | usada |
+| atlasgorra.png | Atlas sentado con gorra roja | cap | Atlas | transparente | pedido descartado |
+| clasicatlas astronauta.png, atlashappyastronaura.png, sadatlasastronauta.png, Sad Atlas Wearing an Astronaut Helmet (1).png | Atlas con casco | astronaut | Atlas | transparente | pedido descartado |
+| Gemini_…6qbm (1).jpeg | Atlas con gorro de fiesta | party | Atlas | blanco | referencia; ya hay `party` |
+| Gemini_…bkue (1).jpeg | Atlas con gorro de chef | chef | Atlas | blanco/azul claro | referencia |
+| Gemini_…v854.jpeg | Atlas con gorro de Papá Noel | santa | Atlas | negro | referencia |
+| orejeras.jpeg | orejeras azules | earmuffs | suelto | tablero falso | rehacer si se piden (tablero pintado) |
+| rocketbagpack.jpeg | mochila cohete | rocketpack | suelto | tablero falso | rehacer si se pide |
+| guitarracriolla.jpeg | guitarra española | guitar | suelto | blanco | tal cual (recortar) |
+| guitarraelectricta.jpg | bajo eléctrico azul | — | suelto | blanco | **no usar**: marca de agua de iStock (imagen con licencia) |

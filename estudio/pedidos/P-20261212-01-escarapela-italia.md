@@ -51,3 +51,4 @@ La **escarapela tricolor italiana** puesta en el **sombrero de gondolero**, como
 
 ## Hilo
 - 2026-12-12 designer: pedido creado tras el sí de Gabriel a la escarapela tricolor (pregunta 11, chat). Va directo a `pendiente` porque la ficha de «Parole gemelle» está aprobada y Gabriel ya dijo sí al premio, pero **no se puede empezar** sin su dibujo de la escarapela ni antes de que el sombrero de gondolero esté aprobado. Prioridad detrás de `P-20261208-01-gondolero`.
+- 2026-12-12 artista: no hay dibujo de la escarapela en `referencias/ejemplos/` y el sombrero tampoco existe aún. Sigue bloqueado.
