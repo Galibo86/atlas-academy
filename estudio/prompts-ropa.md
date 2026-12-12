@@ -70,6 +70,14 @@ Same canvas size as the attached image.
 
 | `reyes` (gorro) | magenta | a tall ornate Three Kings' crown (Spanish Reyes Magos style), gold with red velvet lining showing inside, coloured jewels (red, green, blue) and points topped with small balls, clearly different from a simple king's crown | — (el artista la coloca) |
 
+| `gondolier` (gorro del Italiano) | magenta | a Venetian gondolier's straw boater hat (paglietta): low flat-topped golden-yellow straw crown, wide straight flat brim, a wide red ribbon band around the crown with two short ribbon tails hanging at the back, clearly different from a top hat or a beach sun hat | — (el artista lo coloca) |
+| `scarf-italy` | magenta | a knitted football-style scarf in the colours of the Italian flag: wide blocks of green, white and red across its width, no crest, short fringes | a knitted Italian flag scarf (green, white and red blocks) wrapped around the dog's neck, ends hanging down the chest |
+| `shirt-gondolier` | magenta | a gondolier's T-shirt with bold horizontal white and dark navy-blue stripes, round neck, short sleeves, shown flat from the front | a white and dark navy striped gondolier T-shirt covering the dog's chest and back, round neck below the head; paws, head and ears uncovered |
+| `flag-italy` | magenta | a small hand-held Italian flag on a thin wooden stick, green, white and red vertical stripes in that order from the stick, gently waving | a small Italian flag on a stick held up by one of the dog's front paws, beside the body, not covering the face |
+| `cockade-italy` (escarapela) | magenta | a round Italian tricolour cockade rosette, pleated ribbon in concentric rings: green outer ring, white middle ring, red centre, seen from the front, like the French cockade on a bicorne hat | — (el artista la pone en el sombrero de gondolero) |
+
+Premios del Italiano (ficha D-20261208-premios-italiano, Gabriel 2026-12-09; escarapela: pregunta 11, 2026-12-12). Todos con el prompt A; el artista los coloca.
+
 Bufandas de países (decisión del 2026-12-05; sustituyen a las de 8 colores): Argentina y España (castellano), Francia (francés), Cataluña (catalán). Gabriel ya ha pasado las imágenes al artista.
 
 ## Comprobaciones antes de entregar
