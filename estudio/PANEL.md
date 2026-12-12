@@ -1,20 +1,14 @@
 # Panel del estudio
 
-Actualizado: 2026-12-12 10:25 (Madrid) · 🟡 algo espera
+Actualizado: 2026-12-12 14:30 (Madrid) · 🟡 algo espera
 
-Netlify: 1 de 5 subidas usadas hasta el 2027-01-03 · último aviso: 75 % (9 dic) · próxima salida a producción: sábado 19 dic, 08:40 («Exchange across zero» y «a or an?» si dices sí a la pregunta 12; más «Dies, mesos» y «Joining words» si el especialista las da por buenas)
+Netlify: 2 de 5 subidas usadas hasta el 2027-01-03 · último aviso: 75 % (9 dic) · próxima salida a producción: sábado 19 dic, 08:40 («Joining words» y «Dies, mesos i estacions»; «Present perfect» si el especialista la da por buena)
 
 ## Te toca a ti
-1. **Contesta la pregunta 12** (sí/no al arreglo de la pantalla de niveles). Hoy no salieron «Exchange across zero» ni «a or an?» por esto, y en `main` «A letter to the zoo» sigue sin poder abrirse. Con tu sí salen el sábado 19 (o antes si lo pides en el chat: cuenta para el tope, quedan 4). Desde el 9 dic 13:57. → [pregunta 12](tablero.md#preguntas-para-gabriel) · probar en [staging](https://staging--playful-licorice-fec622.netlify.app) → Inglés
-2. **Abre AI-Studio para la Navidad fase 2** (bufanda + abrigo en 11 poses). El sábado 19 es la última salida a `main` antes de Navidad: tiene que estar dibujada, filtrada y con tu OK antes. `pendiente` desde el 6 dic (6 días). → [pedido](pedidos/P-20261204-03-navidad-f2.md)
-3. **Dibuja las 3 gafas** (sol, leer, estrellas) → `AI-Studio/referencias/ejemplos/`. Bloquean gafas fase 1 y 2. Desde el 3 dic. → `→ Gabriel: hecho` en la [pregunta 3](tablero.md#preguntas-para-gabriel)
-4. **Contesta la pregunta 11**: ¿escarapela tricolor en la final de «Parole gemelle»? Ya está en `main` con bolsa de galletas; si dices sí, hace falta tu dibujo. Desde el 9 dic 11:11. → [pregunta 11](tablero.md#preguntas-para-gabriel)
-5. **OK o cambiar, 2 decisiones de desarrollo** (si no contestas, se quedan así):
-   - Premio del Italiano que llega tarde → se da en el siguiente momento de premio, también en «Parole gemelle». Desde el 10 dic 03:58. → [Hilo de Parole gemelle](diseno/D-20261209-parole-gemelle.md#hilo)
-   - Atlas no cambia de postura al decir «Italian is open!». Desde el 9 dic 14:01. → [Hilo de premios Italia](diseno/D-20261208-premios-italiano.md#hilo)
-6. **Di sí o no a una 2.ª ronda diaria del especialista** (12:17 y 19:47). Si no dices nada, la pongo el lunes 14. Desde el 9 dic 19:25. → contesta en el chat o en el [tablero](tablero.md)
-7. **Dibujos de Italia**: sombrero y camiseta de gondolero, bufanda de Italia, banderita. Mientras, el Italiano da bolsas. Desde el 9 dic 11:10. → [prompts](prompts-ropa.md) · pedidos [gondolero](pedidos/P-20261208-01-gondolero.md) y [armario](pedidos/P-20261208-02-italia-armario.md)
-8. *(Opcional)* **Otra foto de la hoja de catalán**, sin nombres. → [pregunta 4](tablero.md#preguntas-para-gabriel)
+1. **Abre AI-Studio** para dos cosas: (a) la **Navidad fase 2** (bufanda + abrigo en 11 poses): el sábado 19 es la última salida a `main` antes de Navidad y tiene que llegar dibujada, filtrada y con tu OK; `pendiente` desde el 6 dic (6 días). (b) El **inventario** de `AI-Studio/referencias/ejemplos/` que pediste a las 12:15 (patito, ropa de gondolero): sin él, los pedidos de Italia no pueden pasar al artista. → [Navidad fase 2](pedidos/P-20261204-03-navidad-f2.md) · [gondolero](pedidos/P-20261208-01-gondolero.md) · [armario de Italia](pedidos/P-20261208-02-italia-armario.md)
+2. **Dibuja las 3 gafas** (sol, leer, estrellas) → `AI-Studio/referencias/ejemplos/`. Bloquean gafas fase 1 y 2. Desde el 3 dic. → `→ Gabriel: hecho` en la [pregunta 3](tablero.md#preguntas-para-gabriel)
+3. **Dibuja la escarapela tricolor** en el sombrero de gondolero (premio de la final de «Parole gemelle»; hasta entonces da bolsa). Desde hoy 11:10. → [prompt `cockade-italy`](prompts-ropa.md) · [pedido](pedidos/P-20261212-01-escarapela-italia.md)
+4. *(Opcional)* **Otra foto de la hoja de catalán**, sin nombres. → [pregunta 4](tablero.md#preguntas-para-gabriel)
 
 ## Flujo
 
@@ -23,54 +17,51 @@ flowchart LR
   subgraph C["Contenido"]
     direction LR
     c1["Nota"] --> c2["Ficha"] --> c3["OK educativo"] --> c4["Staging"] --> c5["Main"]
-    pp["Present perfect en"]:::avanza -.- c2
-    js["Joining words en"]:::avanza -.- c4
-    dm["Dies mesos ca"]:::avanza -.- c4
-    nv12["Arreglo niveles"]:::traba -.- c4
-    ze["Restas con cero, lista"]:::tu -.- c4
-    aa["a or an, lista"]:::tu -.- c4
+    mx["2 cifras x 1 cifra"]:::avanza -.- c1
+    pp["Present perfect en"]:::avanza -.- c4
+    js["Joining words, lista"]:::avanza -.- c5
+    dm["Dies mesos ca, lista"]:::avanza -.- c5
   end
   subgraph P["Premios"]
     direction LR
     p1["Ficha"] --> p2["Tu sí"] --> p3["Staging"] --> p4["Main"]
-    pe["Premio final Parole"]:::tu -.- p2
-    pt["Premio tardío Italia"]:::tu -.- p2
-    po["Postura Atlas Italia"]:::tu -.- p2
     ro["Ropa y galletas"]:::tu -.- p3
     pi["Premios Italia en bolsas"]:::avanza -.- p4
   end
   subgraph A["Arte"]
     direction LR
     a1["Pedido"] --> a2["Tu dibujo"] --> a3["Artista"] --> a4["Filtro designer"] --> a5["Tu OK"] --> a6["Integrado"]
+    du["Patito por abrir"]:::avanza -.- a1
     g2["Gafas fase 2"]:::traba -.- a1
     ga["Gafas fase 1"]:::traba -.- a2
-    iw["Italia x2"]:::tu -.- a2
+    es["Escarapela Italia"]:::tu -.- a2
+    iw["Italia x2, inventario"]:::tu -.- a3
     nf["Navidad fase 2"]:::traba -.- a3
   end
   classDef traba fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
   classDef tu fill:#FAEEDA,stroke:#854F0B,color:#633806
   classDef avanza fill:#EAF3DE,stroke:#3B6D11,color:#27500A
 ```
-🔴 trabado · 🟠 te espera a ti · 🟢 avanza solo. «lista» = `lista-para-main`, retenida por la pregunta 12. «Present perfect» espera el OK educativo; «Joining words» y «Dies mesos» esperan que el especialista las juegue en `staging` (hoy 12:17).
+🔴 trabado · 🟠 te espera a ti · 🟢 avanza solo. «lista» = `lista-para-main`, sale el sábado 19. «Present perfect» espera que el especialista la juegue en `staging` (hoy 19:17). «2 cifras x 1 cifra» espera al designer (hoy 16:08).
 
 ## Agentes
 | agente | última ronda | próxima | en cola |
 |---|---|---|---|
-| Designer | 12 dic 06:08 · sin novedades, 2.ª vacía seguida | 11:08 | nada; espera respuestas tuyas y entregas del artista |
-| Desarrollo | 12 dic 08:40 · 6 fichas a main, subida 1/5 | 13:40 | nada aprobado sin programar; los retoques que pida el especialista |
-| Especialista | 11 dic 19:24 · OK Joining words, a or an lista | hoy 12:17 | OK educativo de «Present perfect»; jugar «Dies, mesos» y «Joining words» |
-| Artista | — (solo en tu ordenador) | cuando abras AI-Studio | Navidad fase 2 |
+| Designer | 12 dic 11:08 · escarapela en fichas, pedido nuevo | 16:08 | nota «2 cifras × 1 cifra» a ficha; abrir pedido del patito; inventario cuando llegue |
+| Desarrollo | 12 dic 13:40 · Present perfect a staging | 18:40 | nada aprobado sin programar; 2 fichas salen el sábado 19 |
+| Especialista | 12 dic 12:17 · OK Present perfect, 2 listas | 19:17 | jugar «Present perfect» en `staging` |
+| Artista | — (solo en tu ordenador) | cuando abras AI-Studio | Navidad fase 2; inventario de referencias |
 
 ## Trabas y lo que hice
-- **Pregunta 12 sin contestar desde el 9 dic** (más de 48 h): retiene «Exchange across zero» y «a or an?», que hoy no salieron, y deja la carta sin poder abrirse en `main`. No puedo contestar por ti. → Punto 1.
-- **Navidad fase 2 y gafas te esperan más de 48 h.** No puedo lanzar al artista ni dibujar; el sábado 19 es la última salida antes de Navidad. → Puntos 2 y 3.
-- **«Present perfect» en `propuesta` desde ayer 21:11** (13 h, espera el OK educativo). El especialista corre hoy a las 12:17, dentro de menos de 3 h: no lanzo ronda extra.
-- **Tablero corregido**: en la tabla de Educación, las 6 fichas de hoy pasan a `publicada`, «Dies, mesos» de `cambios` a `en-staging` y «Joining words» de `aprobada` a `en-staging`; en la pregunta 4, «L’apòstrof» publicado.
-- Netlify: la subida de hoy (08:41, 6 fichas) está en el registro y es sábado por la mañana: correcta. Quedan 4 de 5. Ningún aviso nuevo (el último, 75 %, 9 dic).
-- Horarios: sin cambios. La 2.ª ronda diaria del especialista va el lunes 14 si no dices que no (punto 6).
+- **Navidad fase 2 y gafas te esperan más de 48 h** (6 y 9 días). No puedo lanzar al artista ni dibujar; el sábado 19 es la última salida antes de Navidad. → Puntos 1 y 2.
+- **Ningún agente parado**: la nota «2 cifras × 1 cifra» espera al designer desde las 12:39 y corre a las 16:08 (menos de 3 h); «Present perfect» está en `staging` desde las 14:04 y el especialista corre a las 19:17. No lanzo rondas extra.
+- **Tablero corregido**: «Joining words» y «Dies, mesos» de `en-staging` a `lista-para-main` (Kanban, Revisado y tabla de fichas); «Present perfect» de `aprobada` a `en-staging` en la tabla de Educación; arreglo de la pantalla de niveles ya en `main`; pregunta 11 ya contestada en «Hecho»; pregunta 4 al día; nota en el pedido del gondolero de que ya tienes dibujos.
+- **Netlify**: las 2 subidas de hoy (08:50 y 10:52) están en el registro; la 2.ª la pediste tú. Correcto, quedan 3. Ningún aviso nuevo. ⚠️ *Propuesta*: con ~225 créditos al 9 dic + 2 × 15 de hoy van ~255 de 300; las 3 subidas que quedan suman 45, o sea justo 300, el punto en el que Netlify para también brickandclick.biz. Si quieres margen, baja el tope a 4 (díselo a Claude en el chat).
+- Horarios: sin cambios (la 2.ª ronda del especialista ya está a las 19:17, como pediste).
 
 ## Hecho en las últimas 24 h
-- `main` (08:41, subida 1 de 5): «¿Lleva tilde?», «Nombres fins a 100», «Parole gemelle», «c, qu, z · g, gu, gü», «J'aime, je n'aime pas» y «L’apòstrof», con sus retoques de pista.
-- `staging`: «Joining words» y cambio de 2 pistas de «Dies, mesos» (00:07); «a or an?» (ayer 18:53).
-- OK educativo: «Joining words»; `lista-para-main`: «a or an?» (ayer 19:34).
-- Ficha nueva: «Present perfect» en `propuesta` (ayer 21:11).
+- `main` (08:50, subida 1): «¿Lleva tilde?», «Nombres fins a 100», «Parole gemelle», «c, qu, z · g, gu, gü», «J'aime, je n'aime pas» y «L’apòstrof».
+- `main` (10:52, subida 2, tu pedido): arreglo de la pantalla de niveles + «Exchange across zero» + «a or an?».
+- `staging`: «Present perfect» (14:04); «Joining words» y 2 pistas de «Dies, mesos» (00:07).
+- OK educativo a «Present perfect»; `lista-para-main` «Joining words» y «Dies, mesos» (12:37). Nota nueva: «2 cifras × 1 cifra».
+- Tus respuestas: sí a la escarapela (pregunta 11), pregunta 12, 2 decisiones del Italiano y 2.ª ronda del especialista.
