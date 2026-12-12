@@ -13,4 +13,4 @@ Cada `git push origin main` es una subida a producción en Netlify y gasta **15 
 Formato: `- AAAA-MM-DD HH:MM · quién · qué (fichas/commits) · subida N de 5`
 
 ### Ciclo 2026-12-04 → 2027-01-03 (300 créditos; ~225 gastados a 2026-12-09 según el aviso del 75 % de Netlify)
-- (sin subidas desde la regla)
+- 2026-12-12 08:50 · desarrollo (ronda del sábado 08:40) · 6 fichas `lista-para-main`: D-20261208-acentuacion, D-20261208-nombres-100-ca, D-20261209-parole-gemelle, D-20261209-c-qu-z-g-gu, D-20261209-fr-j-aime, D-20261210-apostrof-ca (cherry-pick de e93264e, 37190d2, 9d4cd03, f4a7440, bb6d921, e105707, 26e25f2, 1c5b865, 46402f8, d6a1314, 5bdc69f); D-20261210-zero-exchange y D-20261210-a-an se quedan fuera (sin el arreglo de la pantalla de niveles, pregunta 12, dejarían «Times tables» y «Prefixes» fuera de la pantalla) · subida 1 de 5
