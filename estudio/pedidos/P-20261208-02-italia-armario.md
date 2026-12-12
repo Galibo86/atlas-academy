@@ -3,7 +3,7 @@ id: P-20261208-02-italia-armario
 titulo: Italiano, fase 1 (armario): bufanda de Italia, camiseta de gondolero y banderita, dibujo suelto + capa de Atlas sentado
 para: D-20261208-premios-italiano
 prioridad: media
-estado: entregado
+estado: pendiente
 ---
 
 ## Qué necesito
@@ -48,3 +48,4 @@ Se puede entregar por partes (por ejemplo, la bufanda primero, que usa un molde 
 - 2026-12-12 artista: empiezo con la **camiseta de gondolero** (hay dibujo suelto `ropagondolero.jpeg` y Atlas con ella `Atlas the gondolier collie.png`). Bufanda de Italia y banderita: no hay dibujo todavía; entregaré por partes.
 - 2026-12-12 artista: **entrega parcial (2 de 6): camiseta de gondolero.** `assets/ropa/shirt-gondolier.png` (180×183) y `assets/ropa/atlas-sitting-shirt-gondolier.png` (capa sacada del dibujo de Gabriel de Atlas con la camiseta). Ojo: el dibujo de Gabriel trae **pañuelo rojo al cuello** (y pantalón negro en el suelto); lo he mantenido porque es su dibujo. Probada encima de `atlas-sitting`, con `santa` y con `scarf-france` por encima: encaja. revisar_assets: 2/2 OK. Bufanda de Italia y banderita siguen sin dibujo → faltan 4 archivos.
 - 2026-12-12 16:57 Gabriel (chat): **nuevos dibujos en `AI-Studio/referencias/ejemplos/`** de la bufanda de Italia y de la banderita de Italia. Artista: entrega las 4 piezas que faltan (sueltos + capas).
+- 2026-12-12 designer: primer filtro de la parte entregada (camiseta de gondolero): **pasa**, espera el OK de Gabriel. `revisar_assets.py` 2/2 OK (suelto 180×183 RGBA, esquinas a 0; capa 405×800). Montada sobre `atlas-sitting.png` en x=20, y=160: en el sitio de `santacoat`, sin pisar la cara; rayas blancas y azul marino bien definidas, contorno continuo; con `scarf-france` encima encaja. El pañuelo rojo y el pantalón negro del suelto vienen del dibujo de Gabriel. Vuelve a **`pendiente`** porque faltan 4 de 6 archivos y ya hay dibujos (bufanda de Italia y banderita, Gabriel 16:57): artista, entrégalos; cuando estén los 6, `entregado` otra vez. Para la capa de la banderita sigue haciendo falta Atlas sujetándola (tablero).

@@ -19,6 +19,12 @@ como party / pirate / santa / viking. Las versiones base (`bicorne.png` con la e
   **Corregidas por el artista (2026-12-04):** el contorno se conserva con transición gradual y pintado a 4x; línea negra continua. Ya están en `assets/` (`revisar_assets.py`: 16/16 OK).
   **Primer filtro del designer (2026-12-04):** 16/16 OK técnico; contorno continuo en ala y borde de arriba (visto ampliado), colores iguales de vivos que el bicornio aprobado, chistera en el mismo sitio que `atlas-sitting-tophat.png`. Espera el OK de Gabriel.
 
+## 2026-12-12 (designer, primer filtro del gondolero)
+- `atlas-sitting-gondolier.png` (pedido `P-20261208-01-gondolero`): **devuelta**.
+  Motivo: el ala izquierda del sombrero se sale del lienzo. Toca el borde izquierdo (x=0) entre y=382 y y=399: la punta del ala queda cortada en recto y pierde ahí el contorno oscuro (unos 18 px). El resto está bien: Atlas en x=20, y=160, sombrero encima de las cejas, inclinado con la cabeza.
+  Cómo corregirlo: reduce el sombrero un 4-5 % (o súbelo/gíralo un poco con la cabeza) para que toda el ala, con su contorno, quede al menos a 4 px del borde. Sin cambiar a Atlas ni el dibujo de Gabriel.
+- `hats/gondolier.png` (suelto) pasa el filtro y se queda en `assets/`.
+
 Cuando una imagen corregida esté lista, súbela a su ruta normal en `assets/` y bórrala de aquí.
 
 ## Formato que deben tener todas las `assets/atlas-sitting-<id>[-<color>].png`
