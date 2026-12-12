@@ -52,3 +52,15 @@ Uso: **tal cual** = se recorta/limpia y sirve; **rehacer** = hace falta otro dib
 | ROPA soldado frances.jpeg | casaca de soldado napoleónico azul/blanco/rojo, mismo molde que `santacoat` | (uniform-france?) | suelto | magenta | tal cual; **no hay pedido** ni ejemplo de Atlas con ella |
 | — | escarapela tricolor | cockade-italy | — | — | **sigue sin dibujo** |
 | — | bufanda de Italia, banderita | scarf-italy, flag-italy | — | — | **siguen sin dibujo** |
+
+## Nuevos (3.ª ronda, 2026-12-12)
+| archivo | qué es | id | suelto / Atlas | fondo | ¿sirve? |
+|---|---|---|---|---|---|
+| gorrogondolero.jpeg | sombrero de gondolero sin escarapela | gondolier | suelto | blanco | tal cual → `assets/hats/gondolier.png` |
+| atlasgondolero con gorro2.jpeg | Atlas sentado con sombrero, camiseta y pañuelo | gondolier | Atlas | gris claro | tal cual → `atlas-sitting-gondolier.png` |
+| gondolero escarapela italiana.jpeg | sombrero de gondolero con escarapela | gondolier-cockade | suelto | blanco | tal cual (pedido bloqueado hasta aprobar `gondolier`) |
+| italian escarapela.jpeg | escarapela tricolor suelta | cockade-italy | suelto | blanco | tal cual |
+| bufandaitaliana.png | bufanda de Italia | scarf-italy | suelto | transparente | tal cual (molde de las bufandas aprobadas) |
+| bufanda italiana sola.jpeg | bufanda de Italia (otra versión) | scarf-italy | suelto | tablero falso | usar la `.png` |
+| banderaitalaian.jpeg | banderita de Italia con palo | flag-italy | suelto | blanco | tal cual; falta Atlas sujetándola para la capa |
+| guitarraelectricta2.jpeg | bajo eléctrico azul (sin marca de agua) | ¿bass? | suelto | blanco | tal cual; sustituye a `guitarraelectricta.jpg`. Sin pedido abierto |
