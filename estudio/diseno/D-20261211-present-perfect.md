@@ -3,7 +3,7 @@ id: D-20261211-present-perfect
 titulo: Present perfect (*has/have* + participio: *has played*, *has eaten*, *have written*) (inglés)
 idioma: en (mapa de Inglés)
 origen: nota de contenido C-20261211-02-present-perfect (especialista educativo; National Curriculum Year 3, Appendix 2; punto 16 de la cola de `curriculo/mapa.md`)
-estado: aprobada
+estado: en-desarrollo
 ---
 
 ## Objetivo de aprendizaje
