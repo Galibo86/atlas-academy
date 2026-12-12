@@ -31,7 +31,7 @@ Cada ronda: lee `estudio/produccion.md` y busca en Gmail los avisos de Netlify (
 
 ## Formato de `estudio/PANEL.md`
 Corto, para leer en el móvil. En este orden:
-1. Título y una línea: `Actualizado: AAAA-MM-DD HH:MM (Madrid)` y el semáforo del estudio (🟢 fluye / 🟡 algo espera / 🔴 trabado). Debajo, una línea: `Netlify: N de 5 subidas usadas hasta el AAAA-MM-DD · último aviso: X % · próxima salida a producción: sábado DD (qué fichas)`.
+1. Título y una línea: `Actualizado: AAAA-MM-DD HH:MM (Madrid)` y el semáforo del estudio (🟢 fluye / 🟡 algo espera / 🔴 trabado). Debajo, una línea: `Netlify: N de 4 subidas usadas hasta el AAAA-MM-DD · último aviso: X % · próxima salida a producción: sábado DD (qué fichas)`.
 2. **Te toca a ti**: lista numerada, lo más urgente primero. Cada punto: qué hacer en un verbo, por qué importa, desde cuándo, y el enlace exacto donde contestar o dejar el dibujo. Si no hay nada: «Nada. Todo avanza solo.»
 3. **Flujo** en un diagrama Mermaid (`flowchart LR`) con tres carriles (`subgraph`): Contenido (nota → ficha → OK educativo → staging → main), Premios (ficha → tu sí → staging → main) y Arte (pedido → tu dibujo → artista → filtro designer → tu OK → integrado). Cada trabajo vivo es un nodo en su etapa, con nombre corto. Clases: `classDef traba fill:#FCEBEB,stroke:#A32D2D,color:#791F1F`, `classDef tu fill:#FAEEDA,stroke:#854F0B,color:#633806`, `classDef avanza fill:#EAF3DE,stroke:#3B6D11,color:#27500A`. Nada de paréntesis, comillas ni dos puntos dentro de las etiquetas sin comillas dobles alrededor.
 4. **Agentes**: tabla de una fila por agente: última ronda (hora y qué hizo, en 6 palabras), próxima ronda, qué tiene en cola.

@@ -2,7 +2,7 @@
 
 Actualizado: 2026-12-12 19:30 (Madrid) · 🟡 algo espera
 
-Netlify: 2 de 5 subidas usadas hasta el 2027-01-03 · último aviso: 75 % (9 dic) · próxima salida a producción: sábado 19 dic, 08:40 («Joining words», «Dies, mesos i estacions» y «Present perfect»)
+Netlify: 2 de 4 subidas usadas hasta el 2027-01-03 · último aviso: 75 % (9 dic) · próxima salida a producción: sábado 19 dic, 08:40 («Joining words», «Dies, mesos i estacions» y «Present perfect»)
 
 ## Te toca a ti
 1. **Abre AI-Studio y pídele primero la Navidad fase 2** (bufanda + abrigo en 11 poses). Esta tarde el artista hizo gafas y gondolero pero **se saltó la Navidad**, `pendiente` desde el 6 dic (6 días). El sábado 19 es la última salida a `main` antes de Navidad. Ya que lo abres, tiene más cosas que hacer: bufanda y banderita de Italia, rockero, uniforme napoleónico y gafas amarillas. → [Navidad fase 2](pedidos/P-20261204-03-navidad-f2.md)
