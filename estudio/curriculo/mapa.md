@@ -26,7 +26,7 @@
 | 14 | ca | Els dies, els mesos i les estacions (minúscula, *dissabte*, *març*, *setembre*; fechas con *de/d’*) | El catalán va corto; segundo nivel por temas (B2); en enero, fechas y agenda en catalán | C-20261210-03-dies-mesos-ca | `lista-para-main` (2026-12-12, vuelta a jugar en `staging` con el arreglo de pistas) |
 | 15 | en | Gramática Year 3: unir ideas con *because*, *so*, *before*, *after* (y escribir bien *because*) | Apéndice 2 de gramática; base de B17 y B19 | C-20261211-01-because-so | `lista-para-main` (2026-12-12, jugada en `staging`) |
 | 16 | en | Gramática Year 3: present perfect (*has/have* + participio: *has played*, *has eaten*, *have written*) | Apéndice 2 de gramática | C-20261211-02-present-perfect | ficha aprobada (2026-12-12; 1 retoque de pista en la nota) |
-| 18 | en | Maths Year 3: 2 cifras × 1 cifra partiendo el número (*23 × 3 = 60 + 9*; con unidades ≥ 10: *16 × 3 = 30 + 18*) y problemas | Bloque de Year 3 que falta en la app; el cole lo da en enero (White Rose, primavera) | C-20261212-01-multiply-2x1 | para-designer |
+| 18 | en | Maths Year 3: 2 cifras × 1 cifra partiendo el número (*23 × 3 = 60 + 9*; con unidades ≥ 10: *16 × 3 = 30 + 18*) y problemas | Bloque de Year 3 que falta en la app; el cole lo da en enero (White Rose, primavera) | C-20261212-01-multiply-2x1 | en ficha D-20261212-multiply-2x1 (`propuesta`, 2026-12-12) |
 | 17 | ca | Siguiente nivel de Catalán por temas (B22) | El catalán va corto | (se decide el jueves 17, con los deberes o la foto de la pregunta 4) | — |
 
 ## Inglés · Maths (Year 3, currículo de Inglaterra)
