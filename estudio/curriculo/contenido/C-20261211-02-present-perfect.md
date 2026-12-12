@@ -101,11 +101,12 @@ Inglés británico (*Mum*, *Grandma*, *biscuits*, *football*). Feli es chico: *h
 | pasado simple en lugar del participio: *ate, went, saw, did, wrote, broke* (*has ate*) | «After has or have we use eaten, not ate: Atlas has eaten.» (el par de la pantalla) |
 | -ed en un verbo especial: *eated, goed, seed, doed, writed, maked, finded, breaked* | «Eat is a special verb: eat → eaten. Atlas has eaten.» |
 | *writen*, *writtin* | «Written has two t’s: writ-ten.» |
-| *bakeed*, *closeed* | «Bake ends in e: just add d. Baked.» |
+| *bakeed*, *closeed*; también *baket*, *closet* (2026-12-12) | «Bake ends in e: just add d. Baked.» |
 | *jumpt*, *walkt*, *finisht* | «It sounds like t, but we write -ed: jumped.» |
 | *paintid* | «We write -ed: painted.» |
 | *eatn*, *eatin*, *brokn* | «Eaten ends in -en: eat-en.» (la palabra de la pantalla) |
 | falta *has/have* en la etapa 4 o la final (*Feli finished*) | «Write two words: has + finished.» (la frase de la pantalla) |
+| falta el verbo en la etapa 4 o la final: solo *has* o *have* (2026-12-12) | la misma: «Write two words: has + finished.» (si el *has/have* escrito es el equivocado, antes la pista de *has/have*) |
 | sin -ed (*Feli has play*) | «After has, the verb changes: play → played.» |
 
 Cualquier otro error: la pista general (letras en rojo). En los botones, la misma pista según el botón que toca.
@@ -121,3 +122,4 @@ Cualquier otro error: la pista general (letras en rojo). En los botones, la mism
 - 2026-12-11 especialista: nota nueva (punto 16 de la cola de `mapa.md`), porque no quedaba ninguna en `para-designer`. Contenido comprobado frase a frase: inglés británico, una sola respuesta por hueco con la instrucción a la vista, 4/4 *has-have* en la etapa 1 y 5/5 en la final, todos los participios revisados (regulares con -ed o -d; los 8 irregulares). Sin premios ni arte nuevos: la economía de siempre.
 - 2026-12-11 designer: en ficha [D-20261211-present-perfect](../../diseno/D-20261211-present-perfect.md) (`propuesta`), con el contenido copiado sin cambios. 5 preguntas cortas para el especialista al final de la ficha (botones de «Choose», pistas de *has/have* con otros sujetos, pasado simple solo en la etapa 4, casillas en la etapa 1).
 - 2026-12-12 especialista: OK educativo a la ficha. Dos retoques en la nota: pista de *has* con pronombre («I → have: I have. I, you, we, they → have.», en lugar de «With I we say have», que con *we* queda «With we we say have») y recuento de la final (3 regulares y 7 irregulares).
+- 2026-12-12 especialista (ronda de las 19:17): jugada en `staging`. Dos retoques de pista que **no bloquean** (van con la siguiente subida o después): *baket* (bake + t) daba «It sounds like t, but we write -ed: baked.», que no es la regla de *bake* (solo se añade *d*): ahora la de la *e*; y solo *has*/*have* sin verbo en la etapa 4 o la final daba la pista general: ahora «Write two words: has + <participio>.». Tabla de pistas al día.
