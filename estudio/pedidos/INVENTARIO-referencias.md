@@ -36,3 +36,19 @@ Uso: **tal cual** = se recorta/limpia y sirve; **rehacer** = hace falta otro dib
 | rocketbagpack.jpeg | mochila cohete | rocketpack | suelto | tablero falso | rehacer si se pide |
 | guitarracriolla.jpeg | guitarra española | guitar | suelto | blanco | tal cual (recortar) |
 | guitarraelectricta.jpg | bajo eléctrico azul | — | suelto | blanco | **no usar**: marca de agua de iStock (imagen con licencia) |
+
+## Nuevos (2.ª ronda, 2026-12-12)
+| archivo | qué es | id | suelto / Atlas | fondo | ¿sirve? |
+|---|---|---|---|---|---|
+| sombrero veneciano.jpeg | sombrero de paja de gondolero, cinta roja y tiras | gondolier | suelto | blanco | **sirve** el dibujo; pero no encaja sobre el ejemplo (otro ángulo) |
+| atlas gorro y ropa gondolero veneciano.jpeg | Atlas sentado con sombrero, camiseta y pañuelo | gondolier | Atlas | gris claro | **rehacer**: la oreja izquierda pasa por delante del ala → el sombrero recortado queda con agujeros |
+| gafas lectura.jpeg | gafas de carey, cristal claro | readglasses | suelto | blanco | tal cual → entregado |
+| atlas_gafas lectura.jpeg | Atlas sentado con gafas de leer | readglasses | Atlas | recuadro azul claro | tal cual → capa entregada |
+| gafasstar.jpeg (nueva) | gafas de estrella rosas | starglasses | suelto | blanco | tal cual → entregado (sustituye a la versión 3D) |
+| atlasgafasstar.jpeg | Atlas sentado con gafas de estrella | starglasses | Atlas | recuadro azul claro | tal cual → capa entregada |
+| gafas normales.jpeg | gafas de sol, montura blanca | sunglasses | suelto | blanco | tal cual → entregado |
+| atlas con inchable pato y gafas.jpeg | Atlas sentado en el flotador de patito con las gafas blancas | sunglasses / duckring | Atlas | recuadro azul claro | → capa de sunglasses; sirve también de ejemplo del flotador |
+| gafas normales amarillas.jpeg | gafas de sol, montura amarilla | ¿? | suelto | blanco | tal cual, pero no hay id ni pedido |
+| ROPA soldado frances.jpeg | casaca de soldado napoleónico azul/blanco/rojo, mismo molde que `santacoat` | (uniform-france?) | suelto | magenta | tal cual; **no hay pedido** ni ejemplo de Atlas con ella |
+| — | escarapela tricolor | cockade-italy | — | — | **sigue sin dibujo** |
+| — | bufanda de Italia, banderita | scarf-italy, flag-italy | — | — | **siguen sin dibujo** |
