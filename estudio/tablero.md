@@ -120,6 +120,15 @@ Temario y cola: [curriculo/mapa.md](curriculo/mapa.md). Desde el 2026-12-05 el c
 
 - 2026-12-09: nota nueva [C-20261209-01-italiano-parole-gemelle](curriculo/contenido/C-20261209-01-italiano-parole-gemelle.md) · «Parole gemelle»: terminaciones del castellano que cambian de forma fija en italiano (*-ción → -zione*, *-dad → -tà*, *-ble → -bile*, *ct → tt*). Pedido de Gabriel. Para el designer.
 
+## Ropa nueva de Gabriel (2026-12-12, chat) — dev
+Gabriel: «armé más ropa: Atlas de rock star, ropa de soldado francés de la época de Napoleón, 2 gafas (una blanca y otra amarilla), gafas de lectura, ropa de gondolero y gorro de gondolero; avísale al artista y entiende dónde la podríamos ofrecer».
+- Artista: ya entregó gafas de sol blancas, de leer y de estrella (P-20261203-05, `entregado`) y la camiseta de gondolero (P-20261208-02). **Pedidos nuevos en `pendiente`:** P-20261212-02-rockero, P-20261212-03-uniforme-francia, P-20261212-04-gafas-amarillas.
+- **Propuesta de dónde se ofrece** (dev; el designer la cierra en ficha y Gabriel decide, son premios):
+  - Tienda (galletas): gafas blancas y amarillas (40), gafas de leer (40, conjunto Biblioteca), gafas de estrella (40) y ropa de rockero (50, cierra el conjunto **Estrella del rock**: gafas de estrella + bufanda rock + ropa).
+  - **Uniforme napoleónico: premio del Francés, no se vende.** Final del nivel 4 de Francés (hoy no da nada, B10), que es también el que abre el Italiano. Conjunto nuevo «Soldado de Napoleón»: bicornio + uniforme + bufanda de Francia.
+  - Gondolero: como ya dice D-20261208-premios-italiano (sombrero = gorro del Italiano, camiseta = premio del Italiano; escarapela tricolor para la final de «Parole gemelle»).
+- **Bloqueado por dibujos de Gabriel:** «Atlas sentado con el sombrero de gondolero» rehecho editando `atlas-sitting.png` (en el actual la oreja pasa por delante del ala); escarapela tricolor, bufanda de Italia y banderita siguen sin dibujo.
+
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5, 6, 7, 8, 9, 10, 11, 12 y 13 están cerradas: ver «Preguntas cerradas».)
 

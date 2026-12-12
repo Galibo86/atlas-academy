@@ -38,7 +38,7 @@ Estados: `idea` (sin pensar) · `para-ficha` (Gabriel quiere que el designer lo 
 
 | B14 | Videos de Atlas con ropa (estados rest, celebrate, sad con la prenda puesta) | Gabriel, 2026-12-04: «por ahora no, en el futuro los podemos sumar» | por prenda, 3 videos; falta decidir cómo combinarlos con los gorros sin multiplicar los archivos | idea |
 
-| B15 | Ropa típica francesa (por ejemplo, Atlas con uniforme de la Grande Armée) | Gabriel, 2026-12-04: «luego haremos ropa típica francesa» | según las prendas; mismas fases que la ropa | idea |
+| B15 | Ropa típica francesa (por ejemplo, Atlas con uniforme de la Grande Armée) | Gabriel, 2026-12-04: «luego haremos ropa típica francesa» | según las prendas; mismas fases que la ropa | **en marcha**: uniforme napoleónico dibujado por Gabriel (2026-12-12), pedido P-20261212-03 |
 
 
 ## Plataforma

@@ -1,0 +1,24 @@
+---
+id: P-20261212-04-gafas-amarillas
+titulo: Gafas de sol de montura amarilla, dibujo suelto + capa de Atlas sentado
+para: D-20261203-ropa
+prioridad: media
+estado: pendiente
+---
+
+## Qué necesito
+`sunglasses-yellow` · **gafas de sol de montura amarilla**, ranura **ojos**: la segunda de las «dos gafas, una blanca y otra amarilla» de Gabriel (la blanca ya es `sunglasses`). Dibujo de Gabriel: `AI-Studio/referencias/ejemplos/gafas normales amarillas.jpeg` (fondo blanco, «tal cual» según tu inventario).
+Para la capa, usa como molde la capa de `sunglasses` (mismas gafas, otro color): misma posición y tamaño.
+
+## Archivos
+| ruta exacta | tipo | tamaño | fondo | notas |
+|---|---|---|---|---|
+| assets/ropa/sunglasses-yellow.png | PNG RGBA | 180 px de ancho (como `sunglasses.png`) | transparente | dibujo suelto |
+| assets/ropa/atlas-sitting-sunglasses-yellow.png | PNG RGBA | 405×800 | transparente | solo las gafas, en el sitio de `sunglasses` |
+
+## Criterios de OK
+- [ ] Nombres y rutas exactos · `revisar_assets.py` sin fallos
+- [ ] Mismo dibujo y posición que `sunglasses`, montura amarilla
+
+## Hilo
+- 2026-12-12 Gabriel (chat): «2 gafas, una blanca otra amarilla… avísale al artista». Pedido abierto por dev.

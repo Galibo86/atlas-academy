@@ -1,0 +1,28 @@
+---
+id: P-20261212-03-uniforme-francia
+titulo: Uniforme de soldado francés de la época de Napoleón, dibujo suelto + capa de Atlas sentado
+para: B15 ropa típica francesa (premio del Francés; ver propuesta en el tablero)
+prioridad: media
+estado: pendiente
+---
+
+## Qué necesito
+`uniform-fr` · **casaca de soldado napoleónico** azul, blanco y rojo, ranura **cuerpo**. Dibujo de Gabriel: `AI-Studio/referencias/ejemplos/ROPA soldado frances.jpeg` (fondo magenta, mismo molde que `santacoat`; «tal cual» según tu inventario). Va con el **bicornio** (el gorro del Francés): tiene que verse bien con cualquier bicornio puesto.
+Fase 1: dibujo suelto + capa de Atlas sentado.
+
+## Archivos
+| ruta exacta | tipo | tamaño | fondo | notas |
+|---|---|---|---|---|
+| assets/ropa/uniform-fr.png | PNG RGBA | ~180 px de ancho (como `santacoat.png`) | transparente | dibujo suelto |
+| assets/ropa/atlas-sitting-uniform-fr.png | PNG RGBA | 405×800 | transparente | solo la casaca, en el sitio de `santacoat` |
+
+## Si falta el dibujo de Atlas con la casaca
+No hay dibujo de Atlas con ella. Como el dibujo usa el molde de `santacoat`, prueba a colocarla con el molde de `atlas-sitting-santacoat.png`. Si no queda bien, **PREGUNTA** en el Hilo a Gabriel por «Atlas sentado con la casaca», editando `atlas-sitting.png`.
+
+## Criterios de OK
+- [ ] Nombres y rutas exactos · `revisar_assets.py` sin fallos
+- [ ] Mismo estilo y contorno que `santacoat` · azul, blanco y rojo claros
+- [ ] Combina con el bicornio (con escarapela y de colores)
+
+## Hilo
+- 2026-12-12 Gabriel (chat): «ropa de soldado francés de la época de Napoleón… avísale al artista». Pedido abierto por dev.
