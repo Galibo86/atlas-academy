@@ -7,6 +7,8 @@ Para Gabriel y para el artista. Las especificaciones exactas (rutas y tamaños) 
 - **El artista** lo recorta, limpia el contorno, mide y lo coloca en Atlas en todas las poses, y saca las capas y los videos. Para la ropa tiene que aprender a medir cuello y cuerpo (hoy solo mide la cabeza): lo hará al llegar los primeros dibujos.
 - El prompt B (Atlas con la prenda) **no hace falta** con este flujo; queda solo como plan B si el artista no consigue colocar una prenda.
 
+**Regla de las 3 fotos** (Gabriel, 2026-12-13): por cada prenda, Gabriel deja (1) Atlas con la prenda → capa; (2) la prenda sola **completa** → dibujo suelto del armario; (3) la prenda **recortada, sin la parte de atrás** → solo para recortar la capa a mano, nunca para el armario. Detalle en `ARTISTA.md`.
+
 ## Qué hay que hacer por cada prenda
 
 | # | Imagen | Para qué | Fase |
