@@ -2,7 +2,7 @@
 
 > Vista rápida de qué te toca y dónde se traba: [PANEL.md](PANEL.md) (lo mantiene el visualizador).
 
-Última ronda del designer: 2026-12-12, 1.ª (00:08; sin nada nuevo: ninguna respuesta nueva de Gabriel, ningún pedido `entregado`, ninguna nota en `para-designer`, ninguna ficha aprobada con pedidos en `borrador`; [D-20261211-present-perfect](diseno/D-20261211-present-perfect.md) sigue en `propuesta` esperando el OK educativo).
+Última ronda del designer: 2026-12-12, 2.ª (06:08; sin nada nuevo: ninguna respuesta nueva de Gabriel, ningún pedido `entregado`, ninguna nota en `para-designer`, ninguna ficha aprobada con pedidos en `borrador`; [D-20261211-present-perfect](diseno/D-20261211-present-perfect.md) sigue en `propuesta` esperando el OK educativo).
 
 ## Cómo funciona la cola (kanban, Gabriel 2026-12-05)
 Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a que se acabe lo anterior. **Desarrollo y el artista cogen siempre lo de más arriba en «Por hacer» que puedan hacer.** Nada pasa por delante de la Corona de Reyes ni del set de Navidad: si llega su dibujo, se hacen primero.
