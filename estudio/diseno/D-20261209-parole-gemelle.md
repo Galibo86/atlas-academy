@@ -103,11 +103,11 @@ Las de siempre, sin assets nuevos: acierto `happy`; perfecto `celebrate`; error 
 
 ## Premios
 - **Galletas**: las de siempre (lección 2, 3 si perfecta; práctica 1; etapa +5; final +10) y la estrella del nivel.
-- **Momentos de premio**: 5 (4 etapas + final). La ficha de premios del Italiano (aprobada) solo reparte los niveles 1–2 y deja la **escarapela tricolor** para «los niveles 3–6». Mientras Gabriel no decida otra cosa, aquí van **bolsas de galletas (+10)** en las 4 etapas y en la final (como los huecos del Italiano). Pregunta 11 para Gabriel.
+- **Momentos de premio**: 5 (4 etapas + final). Las 4 etapas dan **bolsa de galletas (+10)** (como los huecos del Italiano). La **final** da la **escarapela tricolor** en el sombrero de gondolero (`gondolier-cockade`, como el bicornio con escarapela; Gabriel, pregunta 11, 2026-12-12), +10 y la estrella. Mientras no haya dibujo, la final da la bolsa (+10) y la escarapela llega en el siguiente momento de premio del Italiano (regla del premio que llega tarde).
 - Como todo el Italiano, no da gorros de etapa generales ni chisteras de color.
 
 ## Assets que necesita
-Ninguno (el color del resaltado y las casillas con letras puestas son código). Si Gabriel dice sí a la escarapela (pregunta 11), se abre su pedido, que necesita un dibujo suyo.
+Para el nivel, ninguno (el color del resaltado y las casillas con letras puestas son código). Para el premio de la final: [P-20261212-01-escarapela-italia](../pedidos/P-20261212-01-escarapela-italia.md) (`pendiente`; espera el dibujo de Gabriel y el sombrero de gondolero).
 
 ## Preguntas
 Para el **especialista** (OK educativo):
@@ -129,3 +129,4 @@ Para **Gabriel** (premios, en el tablero):
 - 2026-12-12 desarrollo (ronda del sábado 08:40): **publicada en `main`** (cherry-pick de f4a7440 y bb6d921, en la subida 1 de 5 del ciclo, con las otras fichas del sábado). Probada antes de subir con Playwright sobre la versión de `main`: una lección entera, la pantalla de niveles de cada idioma, el progreso de un jugador de la versión anterior intacto y recarga; cero errores de consola.
 - 2026-12-12 Gabriel (chat, pregunta 11): **sí a la escarapela tricolor** como premio de la final, en el sombrero de gondolero como la del bicornio. Necesita su dibujo; hasta entonces, bolsa de galletas.
 - 2026-12-12 Gabriel (chat): **OK** a la decisión de desarrollo del premio que llega tarde (se da en el siguiente momento de premio, también en «Parole gemelle»). Se queda así.
+- 2026-12-12 designer: aplicada la pregunta 11. Premios: la final da la escarapela tricolor (`gondolier-cockade`) cuando exista el dibujo; hasta entonces, bolsa. Pedido [P-20261212-01-escarapela-italia](../pedidos/P-20261212-01-escarapela-italia.md) abierto en `pendiente`. El contenido del nivel no cambia; la ficha sigue `publicada`. *Para desarrollo:* nada que programar hasta que el pedido esté `aprobado`.

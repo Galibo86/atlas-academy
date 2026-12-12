@@ -20,7 +20,7 @@ Ficha de contenido del idioma: [D-20261208-italiano](D-20261208-italiano.md).
 | `flag-italy` | **banderita de Italia en la pata** (propuesta para «bandera italiana») | Italian flag / Banderita de Italia / Banderola d'Itàlia / Bandierina italiana | pata (como guitarra y libro) | Gabriel (cómo se ve: designer) |
 | ~~`mask-venice`~~ | ~~antifaz de carnaval de Venecia~~ | — | — | especialista (idea; **no**, Gabriel 2026-12-09) |
 | ~~`gelato`~~ | ~~cucurucho de gelato~~ | — | — | especialista (idea; **no**, Gabriel 2026-12-09) |
-| — | escarapela tricolor | — | (en el sombrero, como la del bicornio) | especialista (idea) |
+| `gondolier-cockade` | **sombrero de gondolero con escarapela tricolor** (verde, blanca y roja) | Gondolier hat with cockade / Sombrero de gondolero con escarapela / Barret de gondoler amb escarapel·la / Cappello da gondoliere con coccarda | cabeza (gorro; variante del sombrero, como el bicornio con escarapela) | especialista (idea); **sí**, Gabriel 2026-12-12 (pregunta 11) |
 
 **Por qué la bandera es una banderita en la pata**: hoy no existe ningún premio «bandera» (B5 sigue sin diseñar) y en la pantalla de idiomas cada idioma es una etiqueta de color con su código (EN, CA, ES, FR; Italiano será «IT»), no una bandera. La ranura pata ya existe (guitarra, libro): Atlas sentado sujetando una banderita se entiende a la primera y no hace falta inventar nada. Si funciona, es el molde para las banderas de los demás idiomas (B5).
 
@@ -44,7 +44,7 @@ El Italiano tiene 8 momentos de premio (niveles 1 y 2: 3 etapas + final cada uno
 
 *(Gabriel, 2026-12-09: sí a A, C y D; **no** al antifaz de Venecia ni al gelato, que pasan a bolsas.)*
 
-- La **escarapela tricolor** y lo que haga falta después se reservan para los niveles 3–6 (cuando existan).
+- La **escarapela tricolor** es el premio de la **final de «Parole gemelle»** (nivel 5; Gabriel, pregunta 11, 2026-12-12): sombrero de gondolero con la escarapela puesta, como el bicornio con escarapela. Mientras no haya dibujo, esa final da la bolsa (+10 y estrella). Lo que haga falta para los niveles 3, 4 y 6–9 se decide cuando existan.
 - Las lecciones dan las galletas de siempre (2, 3 si perfecta; práctica 1).
 - Como en Francés, el Italiano **no** da los gorros de etapa generales ni las chisteras de color: esos siguen siendo de inglés, castellano y catalán.
 - **Mientras no haya dibujo** de una pieza (el idioma puede programarse antes que los dibujos): ese momento da la bolsa (+10) y la pieza llega en el **siguiente** momento de Italiano que cierre Feli cuando ya exista (como se hizo con las chisteras de color).
@@ -60,6 +60,7 @@ Todas necesitan **un dibujo tuyo primero** (Gemini/ChatGPT → `AI-Studio/refere
 | sombrero de gondolero: dibujo + 8 poses + 4 fotos de video + 3 videos | no | [P-20261208-01-gondolero](../pedidos/P-20261208-01-gondolero.md) (`pendiente`: espera tu dibujo) |
 | bufanda de Italia, camiseta de gondolero y banderita: dibujo suelto + capa de Atlas sentado (fase 1, armario) | no | [P-20261208-02-italia-armario](../pedidos/P-20261208-02-italia-armario.md) (`pendiente`: espera tu dibujo) |
 | antifaz de Venecia y gelato | — | no se piden (Gabriel: no, 2026-12-09) |
+| sombrero de gondolero con escarapela: dibujo de la escarapela + 8 poses + 4 fotos de video + 3 videos | no | [P-20261212-01-escarapela-italia](../pedidos/P-20261212-01-escarapela-italia.md) (`pendiente`: espera tu dibujo y el sombrero de gondolero) |
 
 Las otras 11 poses de la ropa (fase 2), como con la Navidad, más adelante.
 
@@ -75,3 +76,4 @@ Las otras 11 poses de la ropa (fase 2), como con la Navidad, más adelante.
 - 2026-12-09 [dev]: **reparto programado en `staging`** junto con el Italiano (commit a8addb5). Los 8 momentos (3 etapas + final por nivel) siguen la tabla de la ficha; como aún no hay ningún dibujo, **todos dan bolsa**: etapa +5 y bolsa grande +10; final +10 y bolsa +10, y la estrella. Cuando llegue un dibujo, esa pieza se da en su momento o, si ese momento ya pasó, en el siguiente momento de Italiano que cierre Feli. El Italiano no da gorros de etapa generales ni chisteras de color. En Italiano Atlas solo lleva el sombrero de gondolero (de momento, sin gorro) y de la ropa solo las piezas italianas. Ya están dadas de alta, sin dibujo y ocultas en la tienda: bufanda de Italia (fila «Bufandas»), camiseta y banderita, y el conjunto «Gondolero» (sombrero + camiseta). Al integrar los dibujos: el sombrero se añade a `LIST`/`POSED`/`VIDEOS` de `js/hats.js` con `prize: 'it'` e id `gondolier`; las prendas, a `ART` de `js/ropa.js`. **Decisión de desarrollo, a confirmar por Gabriel:** en la pantalla de idiomas Atlas sigue en su postura de siempre (tumbado, curioso) también cuando dice «Italian is open!»; la ficha pedía Atlas contento, pero cambiar de pose ahí movería el dibujo de sitio.
 - 2026-12-09 [dev]: el reparto (todo bolsas mientras no haya dibujos) **ya está en `main`**, porque va en el mismo commit que el Italiano, que el especialista marcó `lista-para-main`. La ficha sigue en `en-staging` hasta que lleguen e integre los dibujos. La decisión de la postura de Atlas en la pantalla de idiomas sigue esperando tu `OK` o `cambiar`.
 - 2026-12-12 Gabriel (chat): **OK** a la decisión de desarrollo de que Atlas no cambie de postura al decir «Italian is open!». Se queda así.
+- 2026-12-12 designer: aplicada la pregunta 11 (sí a la escarapela tricolor). Nueva pieza `gondolier-cockade` (sombrero de gondolero con escarapela) en la tabla, premio de la final de «Parole gemelle»; pedido [P-20261212-01-escarapela-italia](../pedidos/P-20261212-01-escarapela-italia.md) en `pendiente`, que espera tu dibujo de la escarapela (prompt en `prompts-ropa.md`) y que el sombrero de gondolero esté aprobado. *Para desarrollo:* mientras no haya dibujo, la final sigue dando bolsa; al integrar, la escarapela llega en ese momento o en el siguiente momento de premio del Italiano (regla del premio que llega tarde, OK de Gabriel 2026-12-12).

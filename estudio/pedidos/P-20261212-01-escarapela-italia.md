@@ -1,0 +1,53 @@
+---
+id: P-20261212-01-escarapela-italia
+titulo: Sombrero de gondolero con escarapela tricolor: dibujo + 8 poses + 4 fotos de video + 3 videos
+para: D-20261209-parole-gemelle (premio de la final) · D-20261208-premios-italiano
+prioridad: media
+estado: pendiente
+---
+
+## Qué necesito
+La **escarapela tricolor italiana** puesta en el **sombrero de gondolero**, como la escarapela del bicornio (`bicorne.png`). Es el premio de la final de «Parole gemelle» (Italiano, nivel 5; Gabriel, pregunta 11, 2026-12-12). Es una **variante del sombrero** (`gondolier-cockade`): el mismo sombrero de gondolero ya aprobado, con una escarapela redonda de cinta plisada en anillos (verde fuera, blanco en medio, rojo en el centro) en el lado izquierdo de la copa, sobre la cinta, a la vista en todas las poses. El resto del sombrero, idéntico a `gondolier.png`.
+
+**Bloqueado hasta** que:
+1. Gabriel deje el dibujo de la escarapela en `AI-Studio/referencias/ejemplos/` (prompt en `estudio/prompts-ropa.md`, fila `cockade-italy`); el artista no dibuja ilustraciones nuevas: coloca, recorta, limpia y genera poses y videos.
+2. El sombrero de gondolero ([P-20261208-01-gondolero](P-20261208-01-gondolero.md)) esté `aprobado`: esta tanda se hace encima de sus 16 archivos.
+
+## Archivos
+| ruta exacta | tipo | tamaño | fondo | notas |
+|---|---|---|---|---|
+| assets/hats/gondolier-cockade.png | PNG | igual que `gondolier.png` | transparente | sombrero de gondolero + escarapela |
+| assets/atlas-bone-gondolier-cockade.png | PNG | como `atlas-bone-gondolier.png` | transparente | Atlas idéntico al original en x=20, y=160 |
+| assets/atlas-celebrate-gondolier-cockade.png | PNG | como `atlas-celebrate-gondolier.png` | transparente | ídem |
+| assets/atlas-curious-gondolier-cockade.png | PNG | como `atlas-curious-gondolier.png` | transparente | ídem |
+| assets/atlas-happy-gondolier-cockade.png | PNG | como `atlas-happy-gondolier.png` | transparente | ídem |
+| assets/atlas-sad-gondolier-cockade.png | PNG | como `atlas-sad-gondolier.png` | transparente | ídem |
+| assets/atlas-sitting-gondolier-cockade.png | PNG | 405×800 | transparente | ídem |
+| assets/atlas-verysad-gondolier-cockade.png | PNG | como `atlas-verysad-gondolier.png` | transparente | ídem |
+| assets/atlas-worried-gondolier-cockade.png | PNG | como `atlas-worried-gondolier.png` | transparente | ídem |
+| assets/video/atlas-rest-gondolier-cockade.mp4 | MP4 H.264 | 540×560 | blanco puro (255) | misma duración que `atlas-rest.mp4`; gorro al 85 % |
+| assets/video/atlas-celebrate-gondolier-cockade.mp4 | MP4 H.264 | 490×680 | blanco puro (255) | misma duración que `atlas-celebrate.mp4`; gorro al 85 % |
+| assets/video/atlas-sad-gondolier-cockade.mp4 | MP4 H.264 | 494×560 | blanco puro (255) | misma duración que `atlas-sad.mp4`; gorro al 85 % |
+| assets/atlas-rest-start-gondolier-cockade.jpg | JPG | 540×560 | blanco puro (255) | primer cuadro del video `rest` |
+| assets/atlas-rest-end-gondolier-cockade.jpg | JPG | 540×560 | blanco puro (255) | último cuadro del video `rest` |
+| assets/atlas-celebrate-start-gondolier-cockade.jpg | JPG | 490×680 | blanco puro (255) | primer cuadro del video `celebrate` |
+| assets/atlas-sad-start-gondolier-cockade.jpg | JPG | 494×560 | blanco puro (255) | primer cuadro del video `sad` |
+
+## Referencias de estilo
+- Base: los 16 archivos de `P-20261208-01-gondolero` (cuando estén aprobados); mismas rutas con `-cockade` detrás.
+- Cómo va la escarapela en un gorro: `assets/hats/bicorne.png` y `assets/atlas-<pose>-bicorne.png`.
+- Trazo y color: `assets/hats/santa.png`, `party.png`, `pirate.png`, `viking.png`.
+- Nomenclatura y medidas de video: `assets/video/LEEME.md`.
+
+## Criterios de OK
+- [ ] Nombres y rutas exactos (los 16 archivos)
+- [ ] `revisar_assets.py` sin fallos
+- [ ] Mismo estilo que las referencias; contorno negro continuo y limpio, también alrededor de la escarapela
+- [ ] Escarapela con los tres anillos claros y saturados (verde fuera, blanco en medio, rojo en el centro), en el orden correcto en todas las poses
+- [ ] La escarapela se ve entera en todas las poses y videos y va pegada al sombrero en todos los cuadros
+- [ ] El sombrero, idéntico al de `gondolier` (forma, paja, cinta, posición): solo cambia la escarapela
+- [ ] Atlas en la misma posición y tamaño que el original; sombrero nunca por debajo de las cejas
+- [ ] Sin variantes de color
+
+## Hilo
+- 2026-12-12 designer: pedido creado tras el sí de Gabriel a la escarapela tricolor (pregunta 11, chat). Va directo a `pendiente` porque la ficha de «Parole gemelle» está aprobada y Gabriel ya dijo sí al premio, pero **no se puede empezar** sin su dibujo de la escarapela ni antes de que el sombrero de gondolero esté aprobado. Prioridad detrás de `P-20261208-01-gondolero`.
