@@ -179,3 +179,4 @@ Una línea por decisión nueva: `- AAAA-MM-DD: decisión (dónde se aplica)`.
 - 2026-12-12: la final de «Parole gemelle» (Italiano) da la **escarapela tricolor**, en el sombrero de gondolero como la del bicornio (Gabriel, pregunta 11).
 - 2026-12-12: OK de Gabriel a 2 decisiones de desarrollo del Italiano: el premio que llega tarde se da en el siguiente momento de premio (también en «Parole gemelle»), y Atlas no cambia de postura al decir «Italian is open!».
 - 2026-12-12: el especialista educativo corre dos veces al día, 12:17 y 19:17 (la planificación semanal, solo el jueves a las 12:17) (Gabriel, chat).
+- 2026-12-12: Gabriel **delega al equipo** (designer + especialista + desarrollo) decidir y desarrollar o no B24 (saber quién juega y en qué etapa está) y B25 (ayudas en Francés: letras o pistas pagadas con galletas, incluido el precio). Si los tres están de acuerdo, se programa sin su OK; lo de siempre en producción.

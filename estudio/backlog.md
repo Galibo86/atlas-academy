@@ -20,6 +20,7 @@ Estados: `idea` (sin pensar) · `para-ficha` (Gabriel quiere que el designer lo 
 | B19 | Escribir su propia carta corta (a Atlas, a un amigo) con plantilla de partes: address, date, greeting, paragraph, ending | deberes 2026-12-05 (designer) | ninguno; necesita B18 | idea |
 | B21 | Dibujo de Pebble el pingüino (y Pip) para la carta de `D-20261205-carta` | designer | `assets/ui/pebble.png` en el estilo de los gorros | idea |
 | B22 | Catalán: la tercera hoja del 2026-12-05 («per la setmana del 14…») no se lee; con otra foto puede salir el primer nivel de Catalán por temas (B2) | deberes 2026-12-05 | según el tema | idea |
+| B25 | **Ayudas en Francés**: Gabriel ha visto a Feli atascado varias veces. Ideas: mostrar alguna letra de la palabra (la primera, o una al azar) y/o **gastar galletas para comprar pistas** | Gabriel, 2026-12-12 (chat) | quizá un icono de pista | `para-ficha` (**delegado al equipo**, ver tablero) |
 
 ## Premios y armario
 
@@ -46,6 +47,7 @@ Estados: `idea` (sin pensar) · `para-ficha` (Gabriel quiere que el designer lo 
 | # | Elemento | Origen | Assets que necesitaría | Estado |
 |---|---|---|---|---|
 | B11 | Dar la app a amigos de Feli, cada uno con su progreso | Gabriel | ninguno | idea |
+| B24 | **Saber quién juega y por dónde va**: ver desde fuera qué jugadores usan la app, en qué idioma, nivel y etapa están, cuándo jugaron por última vez y dónde fallan más | Gabriel, 2026-12-12 (chat) | ninguno | `para-ficha` (**delegado al equipo**, ver tablero) |
 | B12 | Audio (pronunciación) | descartado para v1 | grabaciones o voz sintética por idioma | aparcado |
 
 ## Ideas sueltas

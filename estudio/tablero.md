@@ -129,6 +129,18 @@ Gabriel: «armé más ropa: Atlas de rock star, ropa de soldado francés de la �
   - Gondolero: como ya dice D-20261208-premios-italiano (sombrero = gorro del Italiano, camiseta = premio del Italiano; escarapela tricolor para la final de «Parole gemelle»).
 - **Bloqueado por dibujos de Gabriel:** «Atlas sentado con el sombrero de gondolero» rehecho editando `atlas-sitting.png` (en el actual la oreja pasa por delante del ala); escarapela tricolor, bufanda de Italia y banderita siguen sin dibujo.
 
+## A la mesa: 2 temas que Gabriel delega al equipo (2026-12-12, chat)
+Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desarrollen o no». **Por delegación de Gabriel, el equipo decide** estos dos temas sin esperar su OK: el designer los propone en ficha, el especialista da el OK educativo, desarrollo dice si es viable, y si los tres están de acuerdo se programa. Si alguno lo rechaza, se apunta el motivo y se cierra. Gabriel solo quiere el resultado en el resumen. Lo que se publique sigue la regla de producción (sábados por la mañana, `produccion.md`).
+
+1. **B24 · Saber quién juega y por dónde va.** Gabriel quiere ver qué jugadores usan la app y en qué etapa están.
+   - *Desarrollo*: analiza la viabilidad. Hoy el progreso vive solo en la tableta (localStorage, sin cuentas). Opciones a comparar: un envío anónimo de eventos (perfil, idioma, nivel, etapa, aciertos/fallos) a un sitio gratuito (por ejemplo, un formulario de Netlify, que no gasta créditos por envío, o una hoja de Google con Apps Script) y una pantalla de admin protegida con el código de admin.
+   - *Límites*: no gastar créditos de Netlify de más (las peticiones cuentan); **datos mínimos de niños**: ni email ni datos personales; los nombres de los perfiles de otros niños, mejor con un alias o un id; que funcione sin conexión (se envía cuando la haya); nada de terceros con publicidad o seguimiento.
+   - *Designer*: qué ve Gabriel (pantalla de admin o resumen) y qué métricas ayudan a decidir niveles (dónde se atasca, cuánto juega).
+2. **B25 · Ayudas en Francés.** Gabriel ha visto a Feli atascado varias veces. Propone mostrar alguna letra o dejarle gastar galletas en pistas.
+   - *Especialista*: ¿el Francés está por encima del A1 que toca o es la escritura sin apoyo? Decide qué ayuda es buena para aprender (letra inicial, letras sueltas, pista de sonido escrita, palabra modelo) y si debe ir a todos los idiomas o solo a Francés.
+   - *Designer*: cómo se ve y cuánto cuesta: pista gratuita tras X fallos o pista pagada con galletas. Que no rompa la economía aprobada; el precio de una pista se decide aquí por delegación.
+   - *Desarrollo*: viabilidad y coste de programarlo.
+
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 5, 6, 7, 8, 9, 10, 11, 12 y 13 están cerradas: ver «Preguntas cerradas».)
 
