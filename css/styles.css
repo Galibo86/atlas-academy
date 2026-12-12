@@ -491,3 +491,15 @@ table.chul{background:#fff;border-radius:18px;box-shadow:var(--card);border-coll
 .jorder>span:not(.jarr){display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 6px;border-radius:999px;background:#E7F0FB;color:var(--ink)}
 .jorder b{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;font:800 22px/1 'Baloo 2',sans-serif;color:#fff;background:#7FA8D8}
 .jorder .j1{background:#D0E2F7}.jorder .j1 b{background:#1971C2}.jorder .jarr{color:var(--muted);font-size:28px}
+/* «Multiply: split it» (D-20261212-multiply-2x1): the fact under the sum, the split with arrows, the lines; a step that is right goes down to the adding line */
+.mfact{font:800 26px/1.2 'Baloo 2',sans-serif;color:var(--muted);text-align:center;margin-top:4px}
+.mhead{font:800 36px/1.05 'Baloo 2',sans-serif;text-align:center;letter-spacing:.02em}.mhead.sm{font-size:28px;margin-top:4px}
+.marrow{font:800 22px/1 'Baloo 2',sans-serif;color:var(--blue-d);margin-left:18px;letter-spacing:0;vertical-align:4px}
+.msplit{display:flex;flex-direction:column;align-items:center;gap:1px;margin-top:2px}.msplit .mrow{display:flex;gap:28px}
+.msplit .ml{font:800 30px/1.1 'Baloo 2',sans-serif;padding:0 12px;border-radius:12px}
+.msplit .ml.act{background:#EAF1FF;animation:mpulse 1.2s ease-in-out infinite}.msplit .ml.wait{color:#B3C1D8}.msplit .ml.sum{border-top:3px solid #D5DEEE;border-radius:0 0 12px 12px;padding-top:0}
+.msplit .mok{color:#16794C}
+.msplit .mbox{display:inline-block;width:.9em;height:.8em;border:3px dashed #C2CFE6;border-radius:8px;vertical-align:-2px}
+@keyframes mpulse{50%{background:#D6E4FF}}
+.mhelp.bigbtn.sm{display:block;width:auto;margin:8px auto 0;padding:9px 26px 7px;font-size:22px;background:var(--blue);box-shadow:0 4px 0 var(--blue-d)}
+.freeline.num.art{width:360px;padding:10px 20px;flex-direction:row;flex-wrap:nowrap;white-space:nowrap}.freeline.num.art .fgiven{font-size:36px}

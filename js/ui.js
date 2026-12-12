@@ -1090,6 +1090,8 @@
     const q = $('question'); q.className = 'question topic'; q.innerHTML = (G.done && ex.donePrompt ? ex.donePrompt : ex.prompt).replace(/Feli/g, esc(NAME()));   // donePrompt: the whole word once it's right (c/qu/z)
     const write = ex.kind === 'write', free = ex.kind === 'free', split = ex.kind === 'split', sort = ex.kind === 'sort', col = ex.kind === 'column', tab = !!(ex.table && ex.table.length), side = !!ex.side;
     q.classList.toggle('prob', /tprob/.test(ex.prompt));
+    // «Multiply: split it», stage 4 lesson 1: an optional help button that shows the steps (no bones, no biscuits lost)
+    if (ex.helpSteps && !G.prob && !G.done) { q.insertAdjacentHTML('beforeend', `<button class="bigbtn sm mhelp" id="btnHelp">${esc(ex.helpLabel || 'Help')}</button>`); $('btnHelp').onclick = tUseHelp; }
     view.querySelector('.screen.game').classList.toggle('lt', !!ex.tall);     // a piece of the letter in the question: more room above
     if ($('btnLetter')) $('btnLetter').classList.toggle('blink', ex.kind === 'choice' && G.wrongOpts.length > 0 && !G.done);
     const showChoices = ex.kind === 'choice' || (split && G.splitDone && ex.decide);
@@ -1383,6 +1385,11 @@
     G.hint = { mood: 'happy', say: 'Good! Now work it out.' }; render();
   }
 
+  function tUseHelp() {                                          // the help becomes the steps of a word problem; the bones carry on
+    const ex = G.ex; if (!ex.helpSteps || G.prob || G.done) return;
+    G.prob = { kind: 'problem', steps: ex.helpSteps, explain: ex.explain, help: true }; G.pstep = 0; tSetup(ex.helpSteps[0]);
+    G.hint = { mood: 'curious', say: ex.helpSay || 'Tens first, then ones!' }; render();
+  }
   function tLoseBone() {
     G.failed = true; G.lives -= 1; if (G.cur.final) { G.cur.bonesLeft = G.lives; LE.save(); }
     return G.lives <= 0;
