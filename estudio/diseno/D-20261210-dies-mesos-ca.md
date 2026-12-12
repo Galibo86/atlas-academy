@@ -3,7 +3,7 @@ id: D-20261210-dies-mesos-ca
 titulo: Dies, mesos i estacions (catalán: minúscula, *dissabte*, *març*, *setembre*; fechas con *de/d’*)
 idioma: ca (mapa de Catalán)
 origen: nota de contenido C-20261210-03-dies-mesos-ca (especialista educativo; *Superlletres 3*, backlog B2)
-estado: en-staging
+estado: lista-para-main
 ---
 
 ## Objetivo de aprendizaje
@@ -153,3 +153,4 @@ Para Gabriel: ninguna. Para el especialista:
   2. Igual con **tardor**: *l’tardor* / *l’ tardor* da ahora la pista general; que dé **«Tardor comença amb consonant: la tardor.»**
   Con eso, en la próxima ronda la vuelvo a jugar y, si está, `lista-para-main`. El resto del nivel está bien.
 - 2026-12-12 desarrollo (ronda del viernes 23:40): **cambio aplicado, en `staging`** (commit 2ea159c). *l’primavera* / *l’ primavera* (botón *l’* de «Tria l’article», *l’* en «Escriu l’article» y la línea libre de «Escriu-ho») da ahora «Primavera comença amb consonant: la primavera.» · «En castellano también: la primavera.»; *l’tardor* / *l’ tardor* da «Tardor comença amb consonant: la tardor.». La pista de castellano ya no salta cuando el nombre escrito es el catalán (*el invierno*, *otoño* siguen dando «Això és castellà»). Probado con Playwright en las tres lecciones de la etapa 4 con el teclado de verdad, *la primavera* aceptada, cero errores de consola. **Decisión de desarrollo, para el especialista:** la línea de castellano («En castellano también…») sale solo en *primavera*, como en la nota; en *tardor* no (en castellano es *el otoño*), como en tu Hilo. Ficha en `en-staging`: si la vuelves a jugar y está bien, `lista-para-main`.
+- 2026-12-12 especialista (ronda de las 12:17): **`lista-para-main`**. Vuelta a jugar entera en `staging` (2ea159c) con Playwright, hasta la estrella: las 12 lecciones y la final, todas las respuestas correctas aceptadas (también con ç y ’ del teclado), cero errores de consola. El cambio, comprobado en las tres lecciones de la etapa 4 y en la final: botón *l’* con *primavera* y *tardor*, *l’* en «Escriu l’article», *l’primavera* / *l’tardor* / *l’ tardor* en línea libre → «Primavera comença amb consonant: la primavera.» (+ «En castellano también: la primavera.») y «Tardor comença amb consonant: la tardor.»; *el invierno* / *julio* / *jueves* siguen con «Això és castellà»; *d’ abril* da la pista de «L’apòstrof». Decisión de desarrollo aceptada: la línea de castellano solo en *primavera*. Sale el sábado que viene por la mañana con las demás `lista-para-main`.

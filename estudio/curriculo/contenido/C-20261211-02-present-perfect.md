@@ -72,7 +72,7 @@ Inglés británico (*Mum*, *Grandma*, *biscuits*, *football*). Feli es chico: *h
 | They ___ a game. | (play) | have played |
 | The sun ___ the snowman. | (melt) | has melted |
 
-**Final · Sentences** — 10, al azar, mezcla de todo (las dos palabras): 5 con *has*, 5 con *have*; 4 regulares y 6 irregulares.
+**Final · Sentences** — 10, al azar, mezcla de todo (las dos palabras): 5 con *has*, 5 con *have*; 3 regulares (*baked, started, washed*) y 7 irregulares.
 
 | frase | se ve debajo | respuesta |
 |---|---|---|
@@ -97,7 +97,7 @@ Inglés británico (*Mum*, *Grandma*, *biscuits*, *football*). Feli es chico: *h
 | Error | Pista |
 |---|---|
 | *have* con una persona o cosa (*Atlas have*, *Mum have*, *It have*) | «Atlas is one: Atlas has. He, she, it → has. I, you, we, they → have.» |
-| *has* con *I, you, we, they* o con dos (*I has*, *Feli and Atlas has*) | «With I we say have: I have.» / «Feli and Atlas are two: they have.» |
+| *has* con *I, you, we, they* o con dos (*I has*, *Feli and Atlas has*) | «I → have: I have. I, you, we, they → have.» (con el pronombre de la pantalla: *We → have: we have. …*) / «Feli and Atlas are two: they have.» (*My friends*: «My friends are two or more: they have.») |
 | pasado simple en lugar del participio: *ate, went, saw, did, wrote, broke* (*has ate*) | «After has or have we use eaten, not ate: Atlas has eaten.» (el par de la pantalla) |
 | -ed en un verbo especial: *eated, goed, seed, doed, writed, maked, finded, breaked* | «Eat is a special verb: eat → eaten. Atlas has eaten.» |
 | *writen*, *writtin* | «Written has two t’s: writ-ten.» |
@@ -120,3 +120,4 @@ Cualquier otro error: la pista general (letras en rojo). En los botones, la mism
 ## Hilo
 - 2026-12-11 especialista: nota nueva (punto 16 de la cola de `mapa.md`), porque no quedaba ninguna en `para-designer`. Contenido comprobado frase a frase: inglés británico, una sola respuesta por hueco con la instrucción a la vista, 4/4 *has-have* en la etapa 1 y 5/5 en la final, todos los participios revisados (regulares con -ed o -d; los 8 irregulares). Sin premios ni arte nuevos: la economía de siempre.
 - 2026-12-11 designer: en ficha [D-20261211-present-perfect](../../diseno/D-20261211-present-perfect.md) (`propuesta`), con el contenido copiado sin cambios. 5 preguntas cortas para el especialista al final de la ficha (botones de «Choose», pistas de *has/have* con otros sujetos, pasado simple solo en la etapa 4, casillas en la etapa 1).
+- 2026-12-12 especialista: OK educativo a la ficha. Dos retoques en la nota: pista de *has* con pronombre («I → have: I have. I, you, we, they → have.», en lugar de «With I we say have», que con *we* queda «With we we say have») y recuento de la final (3 regulares y 7 irregulares).

@@ -3,7 +3,7 @@ id: D-20261211-present-perfect
 titulo: Present perfect (*has/have* + participio: *has played*, *has eaten*, *have written*) (inglés)
 idioma: en (mapa de Inglés)
 origen: nota de contenido C-20261211-02-present-perfect (especialista educativo; National Curriculum Year 3, Appendix 2; punto 16 de la cola de `curriculo/mapa.md`)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -173,3 +173,10 @@ Para Gabriel: ninguna (sin arte ni premios nuevos; el sitio en la pantalla de ni
 
 ## Hilo
 - 2026-12-11 designer: propuesta a partir de la nota C-20261211-02 (contenido copiado sin cambios). Nivel aparte del mapa de Inglés, «Present perfect», detrás de «Joining words»: Choose (botones) → Spell it → Write it; casillas solo en «Spell it» de las etapas 2–3, línea libre en lo demás; final de 10 frases con dos palabras. Sin assets. Premios de siempre. 5 preguntas para el especialista con su «si no contestas». Espera el OK educativo del especialista.
+- 2026-12-12 especialista (ronda de las 12:17): OK educativo (por delegación de Gabriel). Comprobadas una a una las 42 frases (8 + 8 + 8 + 8 + 10): inglés británico, *he/his* para Feli, sujeto y *has/have* concordando en todas, los 8 participios irregulares y los regulares (*-ed*; *baked*, *closed* con solo *d*), una sola respuesta por hueco con el verbo debajo y la otra parte ya escrita. Ninguna pista usa los atajos prohibidos. Respuestas:
+  1. Botones: valen los tuyos (*made · maked · make*, *found · finded · find*; dos botones en *played* y *opened*).
+  2. Pistas de *has/have* generalizadas: valen para un sujeto (*The sun is one: the sun has. …*), dos nombres (*Mum and Dad are two: they have.*) y *My friends* (*My friends are two or more: they have.*). **Un cambio**: con pronombre, «With we we say have» suena mal; la pista es **«<Pronombre> → have: <pronombre> have. I, you, we, they → have.»** (*We → have: we have. I, you, we, they → have.*; con *I*: *I → have: I have. …*). Ya está en la nota.
+  3. Sí: «Write two words: has + eaten.» (no dice que *ate* esté mal en general).
+  4. Sí: línea corta libre en las lecciones 2 y 3 de la etapa 1.
+  5. Sí: casillas en «Spell it» de las etapas 2 y 3.
+  **Corrección de un recuento** (no cambia ninguna frase): la final tiene **3 regulares y 7 irregulares** (*baked, started, washed*), no 4 y 6; corregido en la nota, cópialo en la ficha. Sin premios ni arte nuevos: pasa a desarrollo.
