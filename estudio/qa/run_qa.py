@@ -1,0 +1,723 @@
+#!/usr/bin/env python3
+"""Batería de QA de Atlas Academy.
+
+Prueba el código de `staging` y de `main` (prod) tal como lo publica Netlify (la app no tiene build:
+lo publicado es la carpeta de la rama). Cada entorno se saca con `git archive` a una carpeta temporal,
+se sirve en local y se recorre con Playwright (Chromium, tableta 1280x800 y iPad 1024x768).
+
+Uso (desde la raíz de un clon con las ramas remotas):
+    python3 estudio/qa/run_qa.py                 # staging y prod, modo «muestra»
+    python3 estudio/qa/run_qa.py --env staging   # solo staging
+    python3 estudio/qa/run_qa.py --full          # todas las lecciones de todos los niveles (lento)
+Escribe estudio/qa/informes/<fecha>/informe.md + hallazgos.json + capturas/.
+
+Suites:
+  U  unitarias / estáticas: sintaxis de cada JS, sintaxis vetada en Safari antiguo, scripts de index.html,
+     rutas de assets citadas en el código, ortografía de los números 1–20 (en-GB, es, ca), lógica de LEARN
+  C  contenido: genera todas las lecciones y finales de todos los niveles y valida cada ejercicio
+  F  funcionales e2e: portada, alta de jugador, código de Feli, mapas, partidas completas con
+     «Saltar ejercicio», respuestas mal (huesos, reinicio), armario, 404, errores de consola, desbordes
+  B  una prueba por cada bug reportado (BUG_TESTS): si vuelve a fallar, sale «B-… sigue fallando»
+  R  regresión: niveles de prod que faltan en staging, y progreso guardado con prod abierto con staging
+     sin perder nada (lo que le pasará a la tableta de Feli el sábado)
+"""
+import argparse, datetime, functools, hashlib, http.server, json, os, random, re, shutil, socketserver, subprocess, sys, tempfile, threading, time
+from pathlib import Path
+
+ROOT = Path(subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip())
+QA = ROOT / 'estudio' / 'qa'
+ENVS = {'staging': 'origin/staging', 'prod': 'origin/main'}
+VIEWPORTS = {'tableta': (1280, 800), 'ipad': (1024, 768)}
+IGNORE_CONSOLE = re.compile(r'fonts\.(googleapis|gstatic)|ERR_BLOCKED|net::ERR_FAILED|favicon', re.I)   # los fallos de carga propios se cuentan aparte (requestfailed/404)
+
+NUM_OK = {
+    'en': 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(),
+    'es': 'uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte'.split(),
+    'ca': 'u dos tres quatre cinc sis set vuit nou deu onze dotze tretze catorze quinze setze disset divuit dinou vint'.split(),
+}
+
+FINDINGS = []
+
+
+def finding(env, suite, sev, titulo, detalle='', evidencia=None, donde=''):
+    """sev: bloqueante | alta | media | baja | aviso (aviso = revisar a mano, puede no ser bug)."""
+    firma = hashlib.sha1(f'{suite}|{titulo}|{donde}'.encode()).hexdigest()[:10]
+    FINDINGS.append({'firma': firma, 'entorno': env, 'suite': suite, 'severidad': sev, 'titulo': titulo,
+                     'detalle': str(detalle)[:4000], 'evidencia': evidencia or [], 'donde': donde})
+
+
+# ---------------------------------------------------------------- entornos
+def export_branch(ref, dest):
+    dest.mkdir(parents=True)
+    br = ref.split('/', 1)[1]          # trae siempre la última versión de la rama (vale también en un clon de una sola rama)
+    subprocess.check_call(['git', '-C', str(ROOT), 'fetch', '-q', '--depth', '1', 'origin', f'+refs/heads/{br}:refs/remotes/origin/{br}'])
+    p1 = subprocess.Popen(['git', '-C', str(ROOT), 'archive', ref], stdout=subprocess.PIPE)
+    subprocess.check_call(['tar', '-x', '-C', str(dest)], stdin=p1.stdout)
+    p1.wait()
+    return subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', '--short', ref], text=True).strip()
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+class Server(socketserver.ThreadingTCPServer):
+    def handle_error(self, *a):          # el navegador corta descargas de vídeo al cambiar de pantalla: no es un fallo
+        pass
+
+
+def serve(folder):
+    httpd = Server(('127.0.0.1', 0), functools.partial(Quiet, directory=str(folder)))
+    httpd.daemon_threads = True
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd, f'http://127.0.0.1:{httpd.server_address[1]}'
+
+
+# ---------------------------------------------------------------- U · estáticas
+def suite_static(env, d):
+    for js in sorted((d / 'js').glob('*.js')):
+        r = subprocess.run(['node', '--check', str(js)], capture_output=True, text=True)
+        if r.returncode:
+            finding(env, 'U', 'bloqueante', f'Error de sintaxis en js/{js.name}', r.stderr.strip(), donde=f'js/{js.name}')
+        src = js.read_text(encoding='utf-8')
+        for m in re.finditer(r'\(\?<[=!]', src):
+            line = src[:m.start()].count('\n') + 1
+            ltxt = src.splitlines()[line - 1]
+            if '//' in ltxt[:ltxt.find('(?<')]:      # en un comentario no cuenta
+                continue
+            finding(env, 'U', 'alta', f'Lookbehind en js/{js.name} (rompe el Safari de un iPad antiguo)', f'línea {line}', donde=f'js/{js.name}:{line}')
+        for m in re.finditer(r"""['"`](assets/[A-Za-z0-9_\-/.]+\.(?:png|webp|jpg|mp4|svg))['"`]""", src):
+            p = m.group(1)
+            if not (d / p).exists() and not (d / re.sub(r'\.(png|jpg)$', '.webp', p)).exists():
+                line = src[:m.start()].count('\n') + 1
+                finding(env, 'U', 'media', f'Asset citado en el código que no existe: {p}', f'js/{js.name}:{line}', donde=p)
+    html = (d / 'index.html').read_text(encoding='utf-8')
+    for s in re.findall(r'<script src="([^"]+)"', html):
+        if not (d / s).exists():
+            finding(env, 'U', 'bloqueante', f'index.html carga {s}, que no existe', donde=s)
+    listed = set(re.findall(r'src="js/([^"]+)"', html))
+    for js in (d / 'js').glob('*.js'):
+        if js.name not in listed:
+            finding(env, 'U', 'aviso', f'js/{js.name} no se carga en index.html', 'Puede ser código muerto o un olvido.', donde=f'js/{js.name}')
+
+
+# ---------------------------------------------------------------- utilidades de navegador
+def new_page(browser, base, vp=VIEWPORTS['tableta'], storage=None):
+    ctx = browser.new_context(viewport={'width': vp[0], 'height': vp[1]}, device_scale_factor=1, has_touch=True)
+    ctx.route(re.compile(r'^https?://(?!127\.0\.0\.1).*'), lambda r: r.abort())   # sin red de fuera (fuentes de Google)
+    page = ctx.new_page()
+    log = {'console': [], 'pageerror': [], 'http': []}
+    page.on('console', lambda m: m.type == 'error' and not IGNORE_CONSOLE.search(m.text) and log['console'].append(m.text))
+    page.on('pageerror', lambda e: log['pageerror'].append((getattr(e, 'stack', None) or str(e)).replace(base, '')))
+    page.on('requestfailed', lambda r: r.url.startswith(base) and 'ERR_ABORTED' not in (r.failure or '') and log['http'].append(f'falla {r.url[len(base):]} ({r.failure})'))
+    page.on('response', lambda r: r.status >= 400 and r.url.startswith(base) and log['http'].append(f'{r.status} {r.url[len(base):]}'))
+    page.clock.install()
+    if storage is not None:
+        page.goto(base + '/manifest.webmanifest')
+        page.evaluate('s => { localStorage.clear(); for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); }', storage)
+    return ctx, page, log
+
+
+def go(page, base, q='?dev'):
+    page.goto(base + '/' + q)
+    page.wait_for_function('() => !!window.__atlas')
+    page.clock.run_for(500)
+
+
+def dismiss(page, n=8):
+    """Toca el botón principal de las tarjetas que haya encima (gorros de regalo, bolsas, avisos), como haría Feli."""
+    for _ in range(n):
+        b = page.locator('#stage .overlay [data-a="p"], #stage .overlay .btn.primary')
+        if not b.count():
+            return
+        try:
+            b.last.click(timeout=2000)
+        except Exception:
+            page.locator('#stage .overlay').evaluate_all('os => os.forEach((o) => o.remove())')
+        page.clock.run_for(900)
+
+
+def flush_log(env, log, where):
+    for e in log['pageerror']:
+        frames = [re.sub(r':\d+:\d+', '', l.strip()) for l in e.splitlines()[1:3]]   # sin números de línea: la firma aguanta aunque se mueva el código
+        finding(env, 'F', 'alta', f'Error de JavaScript: {e.splitlines()[0][:140]}', f'(durante: {where})\n{e}', donde=e.splitlines()[0][:80] + '|' + '|'.join(frames))
+    for e in log['console']:
+        finding(env, 'F', 'media', f'Error de consola: {e[:140]}', e, donde=where + '|' + e[:80])
+    for e in sorted(set(log['http'])):
+        finding(env, 'F', 'media', f'Recurso que no carga: {e}', where, donde=e)
+    for k in log:
+        log[k].clear()
+
+
+def shot(page, outdir, name):
+    p = outdir / f'{name}.png'
+    page.screenshot(path=str(p))
+    return str(p)
+
+
+QA_PLAYER = {'atlas-academy-players': json.dumps({'active': 'pqa', 'list': [{'id': 'pqa', 'name': 'Qa'}]})}
+
+JS_OVERFLOW = """() => { const st = document.getElementById('stage').getBoundingClientRect(); const out = [];
+  document.querySelectorAll('#view button, #view h1, #view .lname, #view .meta, #view .ovtitle, #view .ovsub, #view p').forEach((el) => {
+    const r = el.getBoundingClientRect(); if (!r.width || getComputedStyle(el).visibility === 'hidden') return;
+    for (let a = el.parentElement; a && a.id !== 'stage'; a = a.parentElement) { const cs = getComputedStyle(a); if (/auto|scroll/.test(cs.overflowX + cs.overflowY)) return; }   // dentro de algo que se desliza: se llega deslizando
+    const cut = el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow !== 'visible';
+    if (r.right > st.right + 2 || r.left < st.left - 2 || r.bottom > st.bottom + 2 || cut) out.push((el.id ? '#' + el.id : el.className || el.tagName) + ': «' + (el.textContent || '').trim().slice(0, 50) + '»'); });
+  return out.slice(0, 8); }"""
+JS_BROKEN_IMG = """() => [...document.querySelectorAll('#stage img')].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.getAttribute('src'))"""
+
+
+# ---------------------------------------------------------------- C · contenido
+JS_CONTENT = r"""() => {
+  const out = { errors: [], counts: {} }; const A = window.__atlas, LEVELS = window.LEVELS;
+  const KINDS = ['write', 'free', 'choice', 'column', 'problem', 'sort', 'split', 'lesson'];
+  const bad = (v) => typeof v === 'string' && /undefined|NaN|\[object Object\]|null(?![a-z])/.test(v);
+  const nl = (lv, s) => ((lv.stageLessons && lv.stageLessons[s]) || lv).lessons.length;
+  const check = (lang, id, where, ex) => {
+    const E = (m) => out.errors.push({ lang, id, where, msg: m, ex: JSON.stringify(ex).slice(0, 300) });
+    if (!ex || typeof ex !== 'object') return E('ejercicio vacío');
+    if (!KINDS.includes(ex.kind)) E('tipo de ejercicio desconocido: ' + ex.kind);
+    Object.entries(ex).forEach(([k, v]) => { if (bad(v)) E(`texto roto en «${k}»: ${v}`); });
+    if (ex.kind === 'problem') { if (!ex.steps || !ex.steps.length) E('problema sin pasos'); else ex.steps.forEach((s) => check(lang, id, where + ' › paso', s)); return; }
+    if (['write', 'free'].includes(ex.kind)) { if (typeof ex.answer !== 'string' || !ex.answer.trim()) E('sin respuesta'); else if (/^\s|\s$/.test(ex.answer)) E('respuesta con espacios al principio o al final: «' + ex.answer + '»'); else if (/  /.test(ex.answer)) E('respuesta con doble espacio'); }
+    if (ex.kind === 'choice') { const o = ex.options || ex.opts; if (!Array.isArray(o) || o.length < 2) E('elección con menos de 2 opciones');
+      else { if (!o.map(String).includes(String(ex.answer))) E('la respuesta no está entre las opciones: ' + ex.answer); if (new Set(o.map(String)).size !== o.length) E('opciones repetidas: ' + o.join(' / ')); } }
+    if (ex.kind === 'sort' && (!ex.words || !ex.words.length)) E('clasificar sin palabras');
+    if (ex.kind === 'split' && (!ex.cuts)) E('separar sin cortes');
+  };
+  Object.entries(LEVELS).forEach(([lang, list]) => list.forEach((lv) => {
+    let n = 0; const ids = list.map((x) => x.id);
+    if (ids.filter((x) => x === lv.id).length > 1) out.errors.push({ lang, id: lv.id, where: 'nivel', msg: 'id de nivel repetido' });
+    if (!lv.title) out.errors.push({ lang, id: lv.id, where: 'nivel', msg: 'nivel sin título' });
+    if (lv.after && !ids.includes(lv.after)) out.errors.push({ lang, id: lv.id, where: 'nivel', msg: 'se abre tras un nivel que no existe: ' + lv.after });
+    for (let rep = 0; rep < 4; rep++) {
+      for (let s = 0; s < lv.stages.length; s++) for (let l = 0; l < nl(lv, s); l++) {
+        let plan; try { plan = lv.plan(s, l); } catch (e) { out.errors.push({ lang, id: lv.id, where: `etapa ${s + 1} lección ${l + 1}`, msg: 'plan() lanza: ' + e.message }); continue; }
+        if (!Array.isArray(plan) || !plan.length) out.errors.push({ lang, id: lv.id, where: `etapa ${s + 1} lección ${l + 1}`, msg: 'lección vacía' });
+        else plan.forEach((ex) => { n++; check(lang, lv.id, `etapa ${s + 1} lección ${l + 1}`, ex); });
+      }
+      let fin; try { fin = lv.final(); } catch (e) { out.errors.push({ lang, id: lv.id, where: 'final', msg: 'final() lanza: ' + e.message }); continue; }
+      if (!Array.isArray(fin) || !fin.length) out.errors.push({ lang, id: lv.id, where: 'final', msg: 'final vacía' }); else fin.forEach((ex) => { n++; check(lang, lv.id, 'final', ex); });
+    }
+    out.counts[lang + '/' + lv.id] = n;
+  }));
+  const seen = new Set(); out.errors = out.errors.filter((e) => { const k = e.lang + e.id + e.where + e.msg; if (seen.has(k)) return false; seen.add(k); return true; });
+  return out; }"""
+
+
+def suite_content(env, browser, base):
+    ctx, page, log = new_page(browser, base, storage=QA_PLAYER)
+    go(page, base)
+    r = page.evaluate(JS_CONTENT)
+    nums = page.evaluate('() => window.CONTENT.numbers')
+    for lang, ok in NUM_OK.items():
+        got = nums.get(lang, [])
+        for i, w in enumerate(ok):
+            g = got[i] if i < len(got) else None
+            if g != w:
+                finding(env, 'U', 'alta', f'Número {i + 1} en {lang} mal escrito: «{g}» (debe ser «{w}»)', donde=f'numbers/{lang}/{i + 1}')
+    for e in r['errors']:
+        finding(env, 'C', 'alta' if 'lanza' in e['msg'] or 'vac' in e['msg'] or 'respuesta' in e['msg'] else 'media',
+                f"{e['lang']}/{e['id']} · {e['where']}: {e['msg']}", e.get('ex', ''), donde=f"{e['lang']}/{e['id']}/{e['where']}/{e['msg'][:40]}")
+    # LEARN: el plan de números no repite el mismo número seguido y la lección 1 empieza por el modelo
+    lr = page.evaluate("""() => { const LE = window.__atlas.LE, errs = []; const st = LE.L('en');
+      for (let s = 0; s < 4; s++) for (let l = 0; l < 5; l++) { st.stagesDone = s; st.lesson = l; st.current = null;
+        const c = LE.startCurrent('en', 'lesson'); const p = c.plan;
+        p.forEach((e, i) => { if (i && e.n === p[i - 1].n && e.type !== 'BONUS') errs.push(`etapa ${s + 1} lección ${l + 1}: ${e.n} dos veces seguidas`);
+          if (e.type !== 'BONUS' && (e.n < 1 || e.n > (s + 1) * 5)) errs.push(`etapa ${s + 1} lección ${l + 1}: sale el ${e.n}, que aún no se ha aprendido`); });
+        if (s === 0 && l === 0 && p[0].type !== 'A') errs.push('la primera lección no empieza por el modelo de copiar');
+        st.current = null; }
+      st.stagesDone = 0; st.lesson = 0; LE.save(); return [...new Set(errs)]; }""")
+    for e in lr:
+        finding(env, 'U', 'media', f'Números 1–20: {e}', donde='learn|' + e[:60])
+    flush_log(env, log, 'contenido')
+    ctx.close()
+    return r['counts']
+
+
+# ---------------------------------------------------------------- F · partidas
+JS_STATE = """() => { const v = document.querySelector('#view .screen'); return { screen: v ? v.className : '', overlay: !!document.querySelector('#stage .overlay'),
+  idx: window.__atlas.G && window.__atlas.G.cur ? window.__atlas.G.cur.idx : null }; }"""
+
+
+def play_session(env, page, label, outdir, max_steps=400):
+    """Juega la sesión abierta con «Saltar ejercicio» hasta la pantalla de fin. Devuelve la pantalla final o None."""
+    last, still = None, 0
+    for _ in range(max_steps):
+        s = page.evaluate(JS_STATE)
+        if 'game' not in s['screen']:
+            return s['screen']
+        if s['overlay']:
+            page.evaluate("""() => { const o = [...document.querySelectorAll('#stage .overlay')].pop();
+              const b = o.querySelector('[data-a="p"]') || o.querySelector('#lread') || o.querySelector('button'); if (b) b.click(); }""")
+        else:
+            page.evaluate('() => window.__atlas.devSkip()')
+        page.clock.run_for(1600)
+        key = (s['screen'], s['overlay'], s['idx'])
+        still = still + 1 if key == last else 0
+        last = key
+        if still >= 12:
+            ev = shot(page, outdir, 'atasco-' + re.sub(r'\W+', '-', label))
+            finding(env, 'F', 'alta', f'Partida atascada: {label}', f'Tras 12 intentos la pantalla no avanza (ejercicio {s["idx"]}).', [ev], donde='atasco|' + label)
+            return None
+    finding(env, 'F', 'alta', f'Partida que no termina: {label}', f'Más de {max_steps} pasos.', donde='largo|' + label)
+    return None
+
+
+def suite_play(env, browser, base, outdir, full, seed):
+    ctx, page, log = new_page(browser, base, storage=QA_PLAYER)
+    go(page, base)
+    levels = page.evaluate("""() => { const nl = (lv, s) => ((lv.stageLessons && lv.stageLessons[s]) || lv).lessons.length;
+      return Object.entries(window.LEVELS).flatMap(([lang, list]) => list.map((lv) => ({ lang, id: lv.id, title: lv.title,
+        per: lv.stages.map((_, s) => nl(lv, s)) }))); }""")
+    rnd = random.Random(seed)
+    played = 0
+    # Números 1–20 (en, ca, es): lección 1 de cada etapa y final (todas con --full)
+    for lang in ['en', 'ca', 'es']:
+        plan = [(s, l) for s in range(4) for l in range(4)] if full else [(0, 0), (rnd.randrange(4), rnd.randrange(1, 4))]
+        for s, l in plan + [(4, 0)]:
+            page.evaluate("""([lang, s, l]) => { const A = window.__atlas, LE = A.LE, st = LE.L(lang); st.stagesDone = s; st.lesson = s >= 4 ? 0 : l;
+              st.finalDone = false; st.current = null; LE.save(); document.querySelectorAll('.overlay').forEach((o) => o.remove()); A.game(lang); }""", [lang, s, l])
+            page.clock.run_for(800)
+            lab = f'{lang}/números · ' + ('final' if s >= 4 else f'etapa {s + 1} lección {l + 1}')
+            end = play_session(env, page, lab, outdir)
+            played += 1
+            if end and not re.search(r'lend|sdone|ldone|done', end):
+                finding(env, 'F', 'media', f'{lab}: al terminar no sale la pantalla de fin', end, donde='fin|' + lab)
+    # Niveles de temas: lección 1 de cada etapa + una lección al azar + final (todas con --full)
+    for lv in levels:
+        combos = [(s, l) for s, n in enumerate(lv['per']) for l in range(n)] if full else \
+            [(s, 0) for s in range(len(lv['per']))] + [(lambda s: (s, rnd.randrange(lv['per'][s])))(rnd.randrange(len(lv['per'])))]
+        for s, l in combos + [(len(lv['per']), 0)]:
+            fin = s >= len(lv['per'])
+            before = page.evaluate("""([lang, id, s, l]) => { const A = window.__atlas, LE = A.LE; const db = LE.db; db.topics = db.topics || {}; db.topics[lang] = db.topics[lang] || {};
+              db.topics[lang][id] = { stage: s, lesson: l, finalDone: false, current: null }; LE.save(); document.querySelectorAll('.overlay').forEach((o) => o.remove());
+              A.tgame(lang, id, true); return JSON.stringify(db.topics[lang][id].stage) + '/' + db.topics[lang][id].lesson; }""", [lv['lang'], lv['id'], s, l])
+            page.clock.run_for(800)
+            lab = f"{lv['lang']}/{lv['id']} · " + ('final' if fin else f'etapa {s + 1} lección {l + 1}')
+            end = play_session(env, page, lab, outdir)
+            played += 1
+            if end is None:
+                continue
+            after = page.evaluate("([lang, id]) => window.__atlas.LE.db.topics[lang][id]", [lv['lang'], lv['id']])
+            if fin and not after.get('finalDone'):
+                finding(env, 'F', 'alta', f'{lab}: terminada la final, el nivel no queda con estrella', json.dumps(after), donde='estrella|' + lab)
+            if not fin and (after['stage'], after['lesson']) == (s, l):
+                finding(env, 'F', 'alta', f'{lab}: terminada la lección, el progreso no avanza', json.dumps(after), donde='avance|' + lab)
+            dismiss(page)
+            if page.locator('#go').count():
+                page.click('#go')
+                page.clock.run_for(2500)
+        flush_log(env, log, f"{lv['lang']}/{lv['id']}")
+    flush_log(env, log, 'partidas')
+    ctx.close()
+    return played, len(levels)
+
+
+def suite_flows(env, browser, base, outdir, vpname):
+    """Recorrido de un niño de verdad: portada, alta, idiomas, niveles, mapas y armario; capturas para mirar."""
+    vp = VIEWPORTS[vpname]
+    shots = []
+    ctx, page, log = new_page(browser, base, vp=vp, storage={})
+    go(page, base, '')                                     # prod tal cual la ve Feli: sin modo prueba
+    shots.append(shot(page, outdir, f'{vpname}-01-portada'))
+    page.click('#play'); page.clock.run_for(300)
+    if not page.locator('#pname').count():
+        finding(env, 'F', 'bloqueante', 'Primera vez: «Let’s play!» no pide el nombre', donde='alta')
+        ctx.close(); return shots
+    page.fill('#pname', 'qa'); page.clock.run_for(100)
+    if page.is_disabled('#ok'):
+        finding(env, 'F', 'alta', 'Alta de jugador: el botón «Let’s go!» sigue desactivado con un nombre escrito', donde='alta-btn')
+    page.click('#ok'); page.clock.run_for(2500)
+    dismiss(page)                                          # bolsas/gorros de bienvenida
+    shots.append(shot(page, outdir, f'{vpname}-02-idiomas'))
+    name = page.evaluate('() => window.__atlas.LE.player() && window.__atlas.LE.player().name')
+    if name != 'Qa':
+        finding(env, 'F', 'media', f'El nombre del jugador se guarda como «{name}» (se escribió «qa», se espera «Qa»)', donde='nombre')
+    ov = page.evaluate(JS_OVERFLOW)
+    if ov:
+        finding(env, 'F', 'aviso', f'[{vpname}] Elementos fuera de pantalla o cortados en Idiomas', '\n'.join(ov), [shots[-1]], donde=f'overflow|{vpname}|idiomas')
+    for lang in ['en', 'ca', 'es', 'fr', 'it']:
+        page.evaluate('l => window.__atlas.levels(l)', lang); page.clock.run_for(1500)
+        dismiss(page)
+        shots.append(shot(page, outdir, f'{vpname}-03-niveles-{lang}'))
+        ov = page.evaluate(JS_OVERFLOW)
+        if ov:
+            finding(env, 'F', 'aviso', f'[{vpname}] Elementos fuera de pantalla o cortados en Niveles ({lang})', '\n'.join(ov), [shots[-1]], donde=f'overflow|{vpname}|niveles|{lang}')
+        broken = page.evaluate(JS_BROKEN_IMG)
+        for b in broken:
+            finding(env, 'F', 'media', f'Imagen rota en Niveles ({lang}): {b}', donde='img|' + b)
+        # entrar en cada tarjeta de nivel (como un dedo) y volver
+        n = page.locator('#view .lv').count()
+        for i in range(n):
+            page.evaluate('l => window.__atlas.levels(l)', lang); page.clock.run_for(900)
+            page.locator('#stage .overlay').evaluate_all('os => os.forEach((o) => o.remove())')
+            card = page.locator('#view .lv').nth(i)
+            cid = card.get_attribute('data-id')
+            card.click(); page.clock.run_for(900)
+            scr = page.evaluate(JS_STATE)['screen']
+            locked = card.get_attribute('data-locked') if card.count() else None
+            if 'map' not in scr and not page.locator('#stage .overlay').count() and not locked:
+                finding(env, 'F', 'alta', f'Tarjeta de nivel {lang}/{cid}: al tocarla no se abre su mapa', scr, donde=f'tarjeta|{lang}|{cid}')
+            if i == 0 or vpname == 'tableta':
+                bi = page.evaluate(JS_BROKEN_IMG)
+                for b in bi:
+                    finding(env, 'F', 'media', f'Imagen rota en el mapa {lang}/{cid}: {b}', donde='img|' + b)
+        if lang == 'en' and vpname == 'tableta':
+            page.evaluate("() => window.__atlas.tmap('en', window.LEVELS.en[0].id)"); page.clock.run_for(1200)
+            shots.append(shot(page, outdir, f'{vpname}-04-mapa-tema'))
+    # armario: las dos pestañas, con galletas para que haya algo que comprar
+    page.evaluate("() => { const A = window.__atlas; A.RO.add(A.LE.db, 200); A.LE.save(); A.levels('en'); }"); page.clock.run_for(1500)
+    for _ in range(3):                                     # las tarjetas de galletas pueden llevar al armario: volver a Niveles
+        dismiss(page)
+        if page.locator('#ward').count():
+            break
+        page.evaluate("() => window.__atlas.levels('en')"); page.clock.run_for(1500)
+    if page.locator('#ward').count():
+        page.click('#ward'); page.clock.run_for(1200)
+        shots.append(shot(page, outdir, f'{vpname}-05-armario-gorros'))
+        for b in page.evaluate(JS_BROKEN_IMG):
+            finding(env, 'F', 'media', f'Imagen rota en el armario (gorros): {b}', donde='img|' + b)
+        dismiss(page)
+        page.click('.wtab[data-tab="ropa"]'); page.clock.run_for(1200)
+        dismiss(page)
+        shots.append(shot(page, outdir, f'{vpname}-06-armario-ropa'))
+        for b in page.evaluate(JS_BROKEN_IMG):
+            finding(env, 'F', 'media', f'Imagen rota en el armario (ropa): {b}', donde='img|' + b)
+        ov = page.evaluate(JS_OVERFLOW)
+        if ov:
+            finding(env, 'F', 'aviso', f'[{vpname}] Elementos fuera de pantalla o cortados en el armario', '\n'.join(ov), [shots[-1]], donde=f'overflow|{vpname}|armario')
+        before = page.evaluate('() => window.__atlas.RO.sweets(window.__atlas.LE.db).n')
+        if page.locator('[data-try]').count():
+            page.locator('[data-try]').first.click(); page.clock.run_for(1200)
+            shots.append(shot(page, outdir, f'{vpname}-07-probar-prenda'))
+            for _ in range(3):
+                btn = page.locator('#stage .overlay [data-a="p"], #stage .overlay .btn.primary, #stage .overlay button.green')
+                if btn.count():
+                    btn.first.click(); page.clock.run_for(1200)
+            after = page.evaluate('() => window.__atlas.RO.sweets(window.__atlas.LE.db).n')
+            if after < 0:
+                finding(env, 'F', 'alta', 'Galletas en negativo tras comprar', f'{before} → {after}', donde='galletas-neg')
+        dismiss(page)
+        page.click('#back'); page.clock.run_for(800)
+    else:
+        finding(env, 'F', 'alta', 'No aparece el botón del armario en Niveles', donde='armario-btn')
+    # recarga: el progreso sigue ahí
+    st1 = page.evaluate('() => localStorage.getItem("atlas-academy-players")')
+    go(page, base, '')
+    st2 = page.evaluate('() => localStorage.getItem("atlas-academy-players")')
+    if st1 != st2:
+        finding(env, 'F', 'alta', 'Al recargar la app cambian los jugadores guardados', f'{st1}\n→\n{st2}', donde='recarga')
+    flush_log(env, log, f'flujos-{vpname}')
+    ctx.close()
+    return shots
+
+
+def suite_wrong(env, browser, base, outdir):
+    """Respuestas mal: quita huesos, al quedarse sin huesos sale «otra vez», y no cuenta como perfecta."""
+    ctx, page, log = new_page(browser, base, storage=QA_PLAYER)
+    go(page, base)
+    page.evaluate("() => { const A = window.__atlas, st = A.LE.L('en'); st.stagesDone = 0; st.lesson = 1; st.current = null; A.LE.save(); A.game('en'); }")
+    page.clock.run_for(800)
+    g = page.evaluate('() => { const G = window.__atlas.G; return { lives: G.lives, n: G.letters.length, letters: G.letters }; }')
+    def type_wrong():
+        empty = page.evaluate('() => window.__atlas.G.typed.filter((c, i) => c == null && !window.__atlas.G.locked[i]).length')
+        for _ in range(empty):
+            page.locator('#keyboard .key[data-ch="z"]').click()
+        page.clock.run_for(200)
+    if not all(c == 'z' for c in g['letters']):
+        type_wrong()
+    if page.is_disabled('#btnCheck'):
+        finding(env, 'F', 'alta', 'Números: con todas las casillas llenas tocando el teclado, «Check» sigue desactivado',
+                [shot(page, outdir, 'check-desactivado')], donde='check-off')
+        ctx.close(); return
+    page.click('#btnCheck'); page.clock.run_for(1200)
+    g2 = page.evaluate('() => window.__atlas.G.lives')
+    if g2 != g['lives'] - 1:
+        finding(env, 'F', 'alta', 'Números: una respuesta mal no quita un hueso', f"huesos {g['lives']} → {g2}", donde='hueso')
+    for _ in range(g2):
+        type_wrong()
+        page.click('#btnCheck'); page.clock.run_for(1200)
+    if not page.locator('#stage .overlay').count():
+        finding(env, 'F', 'alta', 'Números: sin huesos no sale el aviso de volver a empezar', [shot(page, outdir, 'sin-huesos')], donde='sin-huesos')
+    else:
+        page.locator('#stage .overlay [data-a="p"]').click(); page.clock.run_for(600)
+        g3 = page.evaluate('() => window.__atlas.G.lives')
+        if g3 != g['lives']:
+            finding(env, 'F', 'media', 'Números: tras «Try again» Atlas no recupera todos los huesos', f'{g3} de {g["lives"]}', donde='recupera')
+        page.evaluate('() => window.__atlas.devSkip()'); page.clock.run_for(1600)
+        perf = page.evaluate("() => { const G = window.__atlas.G; return window.__atlas.LE.L('en').perf[G.ex.n]; }")
+        if perf and perf.get('fails', 0) < 1:
+            finding(env, 'F', 'media', 'Números: un ejercicio fallado no se apunta como fallo (no volverá a salir más)', json.dumps(perf), donde='fails')
+    flush_log(env, log, 'respuestas-mal')
+    ctx.close()
+
+
+def suite_profiles(env, browser, base, outdir):
+    """Perfil de Feli: protegido y con código; los demás jugadores no lo pueden usar."""
+    store = {'atlas-academy-players': json.dumps({'active': None, 'list': [{'id': 'p1', 'name': 'Feli', 'locked': True, 'pin': '2468'}, {'id': 'p2', 'name': 'Leo'}]}),
+             'atlas-academy-v1:p1': json.dumps({'lastLang': 'en', 'langs': {}})}
+    ctx, page, log = new_page(browser, base, storage=store)
+    go(page, base, '')
+    page.click('#play'); page.clock.run_for(400)
+    if not page.locator('.pcard[data-id="p1"]').count():
+        finding(env, 'F', 'bloqueante', '«Who is playing?» no enseña el perfil de Feli', donde='who')
+        ctx.close(); return
+    page.click('.pcard[data-id="p1"]'); page.clock.run_for(300)
+    if not page.locator('.pinov').count():
+        finding(env, 'F', 'bloqueante', 'El perfil de Feli entra sin pedir su código', donde='pin-falta')
+    else:
+        for k in '1111':
+            page.click(f'.pk[data-k="{k}"]')
+        page.clock.run_for(500)
+        if page.evaluate('() => window.__atlas.LE.player() && window.__atlas.LE.player().id') == 'p1':
+            finding(env, 'F', 'bloqueante', 'El perfil de Feli entra con un código equivocado', donde='pin-malo')
+        for k in '2468':
+            page.click(f'.pk[data-k="{k}"]')
+        page.clock.run_for(800)
+        if page.evaluate('() => window.__atlas.LE.player() && window.__atlas.LE.player().id') != 'p1':
+            finding(env, 'F', 'bloqueante', 'El perfil de Feli no entra con su código correcto', [shot(page, outdir, 'pin-bueno')], donde='pin-bueno')
+    # borrar a Feli manteniendo pulsado: no se puede sin modo admin
+    dismiss(page)
+    page.evaluate('() => window.__atlas.welcome()'); page.clock.run_for(300)
+    page.click('#play'); page.clock.run_for(300)
+    card = page.locator('.pcard[data-id="p1"]')
+    if card.count():
+        card.dispatch_event('pointerdown'); page.clock.run_for(1700)
+        ov = page.locator('#stage .overlay .ovtitle').all_inner_texts()
+        if not any('protected' in t for t in ov):
+            finding(env, 'F', 'bloqueante', 'Mantener pulsado el perfil de Feli ofrece borrarlo (debería estar protegido)', ' / '.join(ov), [shot(page, outdir, 'borrar-feli')], donde='borrar-feli')
+        page.locator('#stage .overlay').evaluate_all('os => os.forEach((o) => o.remove())')
+        card.dispatch_event('pointerup')
+    flush_log(env, log, 'perfiles')
+    ctx.close()
+
+
+# ---------------------------------------------------------------- B · pruebas de regresión de bugs reportados
+# Cada bug confirmado deja aquí su prueba: falla con el bug y pasa sin él. Nombre = id del bug.
+def bug_B_20261213_01(env, page, base):
+    """Clip de Atlas con gorro que empieza a sonar cuando ya se ha salido del ejercicio → TypeError en placeTop."""
+    page.evaluate("""() => { const A = window.__atlas; const id = A.HT.LIST.find((h) => A.HT.video('celebrate', h.id)).id;
+      A.HT.give(A.LE.db, id, false); A.HT.wear(A.LE.db, id); const st = A.LE.L('en'); st.stagesDone = 0; st.lesson = 1; st.current = null; A.LE.save(); A.game('en'); }""")
+    page.clock.run_for(500); page.evaluate('() => window.__atlas.devSkip()'); page.clock.run_for(100)
+    has = page.evaluate("() => { window.__qaVid = document.getElementById('atlasVid'); return !!(window.__qaVid && window.__qaVid.onplaying); }")
+    if not has:
+        return 'no se pudo preparar (el clip no arrancó)'
+    page.evaluate("() => window.__atlas.levels('en')"); page.clock.run_for(100)
+    err = page.evaluate("() => { try { window.__qaVid.onplaying(); return null; } catch (e) { return String(e); } }")
+    return err and f'Al salir del ejercicio, el clip con gorro sigue y lanza: {err}'
+
+
+BUG_TESTS = {'B-20261213-01': bug_B_20261213_01}
+
+
+def suite_bugs(env, browser, base):
+    for bid, fn in BUG_TESTS.items():
+        ctx, page, log = new_page(browser, base, storage=QA_PLAYER)
+        go(page, base)
+        try:
+            res = fn(env, page, base)
+        except Exception as e:
+            res = f'la prueba revienta: {e}'
+        if res:
+            finding(env, 'B', 'aviso' if res.startswith('no se pudo') else 'alta', f'{bid} sigue fallando', res, donde='bug|' + bid)
+        ctx.close()
+
+
+# ---------------------------------------------------------------- R · regresión
+def make_prod_save(browser, base):
+    """Juega en prod como lo haría Feli (una lección de números y una de un tema, galletas, un gorro) y devuelve el localStorage."""
+    ctx, page, log = new_page(browser, base, storage={'atlas-academy-players': json.dumps({'active': 'p1', 'list': [{'id': 'p1', 'name': 'Feli', 'locked': True}]})})
+    go(page, base, '?dev')
+    page.evaluate("() => { const A = window.__atlas; A.LE.usePlayer('p1'); A.game('en'); }"); page.clock.run_for(800)
+    play_session('prod', page, 'regresión: lección en prod', Path(tempfile.mkdtemp()))
+    page.evaluate("""() => { const A = window.__atlas, LE = A.LE; A.RO.add(LE.db, 37); A.HT.give(LE.db, A.HT.FRENCH_ALL[0], false);
+      const lv = window.LEVELS.en[0]; LE.db.topics = LE.db.topics || {}; LE.db.topics.en = LE.db.topics.en || {}; LE.db.topics.en[lv.id] = { stage: 1, lesson: 1, finalDone: false, current: null };
+      const st = LE.L('ca'); st.stagesDone = 2; st.lesson = 3; LE.save(); }""")
+    data = page.evaluate('() => Object.fromEntries(Object.keys(localStorage).map((k) => [k, localStorage.getItem(k)]))')
+    ctx.close()
+    return data
+
+
+def lost(old, new, path=''):
+    """Lo que había en `old` y ya no está, o ha bajado, en `new`."""
+    out = []
+    if isinstance(old, dict):
+        if not isinstance(new, dict):
+            return [f'{path}: era un objeto y ahora es {new!r}'[:200]]
+        for k, v in old.items():
+            if k in ('current', 'shown', 'told', 'when', 'pending', 'cards') or k.startswith('_'):   # colas de avisos: se vacían al enseñarlos
+                continue
+            if k not in new:
+                out.append(f'{path}.{k}: desaparece (era {json.dumps(v)[:80]})')
+            else:
+                out += lost(v, new[k], f'{path}.{k}')
+    elif isinstance(old, list):
+        if isinstance(new, list):
+            miss = [x for x in old if x not in new and not isinstance(x, (dict, list))]
+            if miss:
+                out.append(f'{path}: se pierden {miss}')
+    elif isinstance(old, bool):
+        if old and new is not True:
+            out.append(f'{path}: era true y ahora es {new!r}')
+    elif isinstance(old, (int, float)):
+        if not isinstance(new, (int, float)) or new < old:
+            out.append(f'{path}: baja de {old} a {new!r}')
+    return out
+
+
+def suite_regression(browser, bases, dirs, outdir):
+    if 'prod' not in bases or 'staging' not in bases:
+        return
+    # 1) niveles que hay en prod y faltan en staging
+    ids = {}
+    for env in ('prod', 'staging'):
+        ctx, page, log = new_page(browser, bases[env], storage=QA_PLAYER)
+        go(page, bases[env])
+        ids[env] = set(page.evaluate("() => Object.entries(window.LEVELS).flatMap(([l, v]) => v.map((x) => l + '/' + x.id))"))
+        ids[env + '-hats'] = set(page.evaluate('() => window.__atlas.HT.LIST.map((h) => h.id)'))
+        ids[env + '-ropa'] = set(page.evaluate('() => window.__atlas.RO.ITEMS.map((i) => i.id)'))
+        ctx.close()
+    for k, what in (('', 'Nivel'), ('-hats', 'Gorro'), ('-ropa', 'Prenda')):
+        for x in sorted(ids['prod' + k] - ids['staging' + k]):
+            finding('staging', 'R', 'bloqueante', f'{what} que está en prod y ha desaparecido en staging: {x}',
+                    'Si sale así el sábado, Feli lo pierde (y con él su progreso o su premio).', donde=f'falta{k}|{x}')
+    # 2) progreso guardado con prod, abierto con staging
+    save = make_prod_save(browser, bases['prod'])
+    ctx, page, log = new_page(browser, bases['staging'], storage=save)
+    go(page, bases['staging'], '')
+    page.click('#play'); page.clock.run_for(500)
+    if page.locator('.pcard[data-id="p1"]').count():
+        page.click('.pcard[data-id="p1"]')
+    page.clock.run_for(2500)
+    after = page.evaluate('() => Object.fromEntries(Object.keys(localStorage).map((k) => [k, localStorage.getItem(k)]))')
+    for k, v in save.items():
+        try:
+            o, n = json.loads(v), json.loads(after.get(k, 'null'))
+        except Exception:
+            continue
+        for msg in lost(o, n, k):
+            finding('staging', 'R', 'bloqueante', 'Progreso de prod que se pierde al abrirlo con staging', msg,
+                    [shot(page, outdir, 'regresion-progreso')], donde='save|' + msg[:80])
+    flush_log('staging', log, 'regresión-progreso')
+    ctx.close()
+
+
+def guarded(env, name, fn, *args):
+    """Si una suite revienta, se apunta (para que QA lo mire) y se sigue con las demás."""
+    try:
+        return fn(*args)
+    except Exception as e:
+        import traceback
+        finding(env, 'QA', 'aviso', f'La suite «{name}» no pudo terminar (puede ser un fallo de la app o del test)',
+                traceback.format_exc()[-1500:], donde='suite|' + name + '|' + str(e).splitlines()[0][:60])
+
+
+# ---------------------------------------------------------------- informe
+SEV_ORDER = ['bloqueante', 'alta', 'media', 'baja', 'aviso']
+
+
+def write_report(outdir, meta):
+    ev = outdir / 'evidencia'
+    for f in FINDINGS:                                      # copia al informe solo las capturas de los hallazgos
+        keep = []
+        for e in f['evidencia']:
+            if Path(e).exists():
+                ev.mkdir(exist_ok=True)
+                dst = ev / (Path(e).parent.name + '-' + Path(e).name)
+                shutil.copy(e, dst); keep.append(str(dst))
+        f['evidencia'] = keep
+    uniq = {}
+    for f in FINDINGS:
+        k = (f['firma'], f['entorno'])
+        uniq.setdefault(k, f)
+    items = sorted(uniq.values(), key=lambda f: (SEV_ORDER.index(f['severidad']), f['entorno'], f['suite']))
+    (outdir / 'hallazgos.json').write_text(json.dumps({'meta': meta, 'hallazgos': items}, ensure_ascii=False, indent=1), encoding='utf-8')
+    lines = [f"# Informe de QA · {meta['fecha']}", '',
+             '| entorno | commit | estáticas+contenido | partidas jugadas | niveles |', '|---|---|---|---|---|']
+    for env, m in meta['entornos'].items():
+        lines.append(f"| {env} | `{m['commit']}` | {m.get('ejercicios', '–')} ejercicios generados | {m.get('partidas', '–')} | {m.get('niveles', '–')} |")
+    lines += ['', f"Modo: **{'completo' if meta['full'] else 'muestra'}** · semilla {meta['semilla']} · {meta['segundos']} s", '']
+    if not items:
+        lines.append('**Sin hallazgos.**')
+    for sev in SEV_ORDER:
+        group = [f for f in items if f['severidad'] == sev]
+        if not group:
+            continue
+        lines += [f'## {sev.capitalize()} ({len(group)})', '']
+        for f in group:
+            lines.append(f"- **[{f['entorno']} · {f['suite']}]** {f['titulo']}  `firma {f['firma']}`")
+            if f['detalle']:
+                lines.append('  <details><summary>detalle</summary>\n\n  ```\n  ' + f['detalle'].replace('\n', '\n  ')[:1500] + '\n  ```\n  </details>')
+            for e in f['evidencia']:
+                lines.append(f"  - captura: [{Path(e).name}]({os.path.relpath(e, outdir)})")
+    lines += ['', f"Capturas de las pantallas principales (no se suben al repo): `{meta['carpeta_capturas']}`"]
+    (outdir / 'informe.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    return items
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--env', choices=['staging', 'prod', 'both'], default='both')
+    ap.add_argument('--full', action='store_true', help='todas las lecciones de todos los niveles')
+    ap.add_argument('--seed', type=int, default=None)
+    ap.add_argument('--out', default=None)
+    ap.add_argument('--dir', default=None, help='probar una carpeta (p. ej. tu copia de staging antes de subir) en vez de las ramas')
+    a = ap.parse_args()
+    t0 = time.time()
+    seed = a.seed if a.seed is not None else int(time.time()) % 100000
+    stamp = datetime.datetime.now().strftime('%Y-%m-%d-%H%M')
+    outdir = Path(a.out) if a.out else QA / 'informes' / stamp
+    tmp = Path(tempfile.mkdtemp(prefix='atlas-qa-'))
+    caps = Path(tempfile.mkdtemp(prefix='atlas-qa-capturas-'))   # las capturas para mirar no van al repo; solo las de los hallazgos
+    outdir.mkdir(parents=True, exist_ok=True)
+    envs = ['local'] if a.dir else ['staging', 'prod'] if a.env == 'both' else [a.env]
+    meta = {'fecha': stamp, 'full': a.full, 'semilla': seed, 'entornos': {}, 'capturas': [], 'carpeta_capturas': str(caps)}
+    from playwright.sync_api import sync_playwright
+    servers, bases, dirs = [], {}, {}
+    try:
+        for env in envs:
+            d = tmp / env
+            if a.dir:
+                shutil.copytree(a.dir, d, ignore=shutil.ignore_patterns('.git'))
+                commit = subprocess.run(['git', '-C', a.dir, 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip() or 'carpeta'
+            else:
+                commit = export_branch(ENVS[env], d)
+            meta['entornos'][env] = {'commit': commit}
+            suite_static(env, d)
+            httpd, base = serve(d)
+            servers.append(httpd); bases[env] = base; dirs[env] = d
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            for env in envs:
+                print(f'· {env}: contenido', flush=True)
+                counts = guarded(env, 'contenido', suite_content, env, browser, bases[env]) or {}
+                meta['entornos'][env]['ejercicios'] = sum(counts.values())
+                print(f'· {env}: perfiles, respuestas mal, recorridos', flush=True)
+                ce = caps / env; ce.mkdir(exist_ok=True)
+                guarded(env, 'perfiles', suite_profiles, env, browser, bases[env], ce)
+                guarded(env, 'respuestas mal', suite_wrong, env, browser, bases[env], ce)
+                for vp in VIEWPORTS:
+                    meta['capturas'] += guarded(env, 'recorrido ' + vp, suite_flows, env, browser, bases[env], ce, vp) or []
+                guarded(env, 'bugs', suite_bugs, env, browser, bases[env])
+                print(f'· {env}: partidas', flush=True)
+                played, nlv = guarded(env, 'partidas', suite_play, env, browser, bases[env], ce, a.full, seed) or (0, 0)
+                meta['entornos'][env].update(partidas=played, niveles=nlv)
+            print('· regresión prod → staging', flush=True)
+            (caps / 'regresion').mkdir(exist_ok=True)
+            guarded('staging', 'regresión', suite_regression, browser, bases, dirs, caps / 'regresion')
+            browser.close()
+    finally:
+        for s in servers:
+            s.shutdown()
+        shutil.rmtree(tmp, ignore_errors=True)
+    meta['segundos'] = int(time.time() - t0)
+    items = write_report(outdir, meta)
+    print(f'\n{len(items)} hallazgos → {outdir}/informe.md\ncapturas para mirar: {caps}')
+    for f in items:
+        print(f"  [{f['severidad']}] [{f['entorno']}·{f['suite']}] {f['titulo']}  ({f['firma']})")
+
+
+if __name__ == '__main__':
+    main()

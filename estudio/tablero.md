@@ -169,6 +169,11 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
      6. Una cosa de contenido que sí ajusto: en «Salutations», *comment tu t’appelles ?* y *quel âge as-tu ?* son frases largas para escribir de memoria a los 8 años; quedan para reconocer y elegir y **no salen en «Sans aide» ni en la final** (para desarrollo, cuando toque la ficha de B25).
    - **Designer (2026-12-12 20:08): ficha [D-20261212-ayudas-frances](diseno/D-20261212-ayudas-frances.md) en `propuesta`**, con lo del especialista sin cambios. Cómo se ve: «Look, cover, write» automático y gratis al 2.º «Check» fallado (palabra 3 s con la parte difícil marcada, luego se tapa); botón «💡 1 🍪» para la letra siguiente, **1 galleta**, como mucho 2 por palabra y nunca la última; la palabra ayudada no es perfecta y vuelve en el Bonus de la lección siguiente; sin ayudas en la final. Francés e Italiano. Falta: OK del especialista (3 preguntas en la ficha) y viabilidad de desarrollo.
 
+## QA
+*(Lo mantiene el agente de QA: [estado completo](qa/ESTADO.md).)*
+- 2026-12-13 21:03 · primera ronda. Prod `b99cfb3` y staging `63413d0`: batería en verde salvo [B-20261213-01](qa/bugs/B-20261213-01-clip-gorro-placetop.md) (`baja`, ambos: error de JS si se sale de un ejercicio mientras arranca el clip de Atlas con gorro) → **para desarrollo**, cuando haya hueco.
+- Salida del sábado 19: nada bloqueado. Batería completa el viernes 18 a las 21:13.
+
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12 y 13 están cerradas: ver «Preguntas cerradas».)
 

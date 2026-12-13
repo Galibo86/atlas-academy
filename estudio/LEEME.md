@@ -9,6 +9,7 @@ Nadie se habla en directo: cada parte lee y escribe aquí, y el historial de git
 | **Game designer** | Agente `.claude/agents/game-designer.md`, corre solo cada 5 horas | Fichas de nivel, pedidos de assets, revisiones, tablero |
 | **Artista** | Agente AI-Studio (Claude Code en el ordenador de Gabriel) | Estado y notas de sus pedidos; los assets van a `assets/` |
 | **Especialista educativo** | Agente `.claude/agents/especialista-educativo.md`, corre solo una vez al día (y Claude en el chat del Proyecto) | Mapa curricular y notas de contenido en `curriculo/`; OK educativo de las fichas de contenido; decide qué nivel de contenido pasa a `main` |
+| **QA** | Agente `.claude/agents/qa.md`, corre solo dos veces al día (10:13 y 21:13) | Pruebas de staging y prod, bugs en `qa/bugs/`, `qa/ESTADO.md`, sección «QA» del tablero |
 | **Desarrollo** | Agente `.claude/agents/desarrollo.md`, corre solo cada 5 horas (y Claude en el chat del Proyecto) | Estado de las fichas que programa; código solo en `staging` |
 
 ## Carpetas
@@ -26,6 +27,7 @@ estudio/
   curriculo/contenido/ notas de contenido: qué se aprende, con todas sus palabras (especialista → designer)
   diseno/             fichas de nivel (una por nivel o cambio)
   pedidos/            pedidos de assets (uno por tanda)
+  qa/                 QA: run_qa.py (la batería), ESTADO.md, bugs/ (uno por fallo), informes/ (los 14 últimos)
 devolver/             assets que no pasan la revisión (convención que ya existía)
 ```
 
@@ -65,7 +67,7 @@ devolver/             assets que no pasan la revisión (convención que ya exist
 ## Reglas para todos
 
 - En cada archivo, el **Hilo** es la conversación: una línea por mensaje, con fecha y quién habla. No se borra lo de otros.
-- Commits con prefijo de quien los hace: `[designer]`, `[artista]`, `[gabriel]`, `[dev]`, `[educacion]`.
+- Commits con prefijo de quien los hace: `[designer]`, `[artista]`, `[gabriel]`, `[dev]`, `[educacion]`, `[qa]`.
 - Siempre `git pull --rebase` antes de empezar y antes de hacer push. Commits pequeños.
 - Los assets aprobados no se sobrescriben sin un pedido nuevo.
 - El código de la app (`js/`, `css/`, `index.html`) y las ramas `main`/`staging` son solo de desarrollo. A `main` desarrollo solo sube lo que Gabriel pide o las fichas en `lista-para-main`.
@@ -73,3 +75,9 @@ devolver/             assets que no pasan la revisión (convención que ya exist
 
 ## Visualizador (desde 2026-12-09)
 Un agente programado (`.claude/agents/visualizador.md`) lee el estado de todo después de las rondas y reescribe `estudio/PANEL.md`: qué le toca a Gabriel, el flujo por etapas y las trabas. Por delegación de Gabriel puede lanzar una ronda extra de un agente que tiene algo parado, ajustar los horarios de las tareas del estudio dentro de unos márgenes y corregir líneas del tablero que contradicen los estados. No cambia estados de fichas, pedidos ni notas, ni toca código. Commits `[visualizador]`.
+
+
+## QA (desde 2026-12-13)
+Un agente programado (`.claude/agents/qa.md`) prueba **staging y prod** dos veces al día: unitarias y estáticas, contenido de todos los niveles, partidas completas, perfiles, armario y regresión (que lo de prod no se pierda al pasar a staging). Lo que falla va a `estudio/qa/bugs/B-….md` para desarrollo, con pasos, causa y arreglo sugerido; QA verifica el arreglo y deja una prueba para que no vuelva.
+
+**Bugs** (`estudio/qa/bugs/*.md`, campo `estado:`): `abierto` (QA) → `en-arreglo` (dev) → `arreglado-en-staging` (dev) → `verificado` (QA) → `cerrado` (QA, cuando está bien en prod). También `reabierto` (QA), `no-es-bug` (QA) y `descartado` (Gabriel). Severidad: `bloqueante`, `alta`, `media`, `baja`. Un bug `bloqueante`/`alta` con `bloquea: D-…` impide publicar esa ficha el sábado. Un `bloqueante` en prod se le pregunta a Gabriel (la subida de reserva solo la pide él).
