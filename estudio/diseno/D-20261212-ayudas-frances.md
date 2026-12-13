@@ -3,7 +3,7 @@ id: D-20261212-ayudas-frances
 titulo: Ayudas al escribir en Francés (e Italiano): «Look, cover, write» y la letra siguiente
 idioma: fr (y it)
 origen: idea de Gabriel (backlog B25, 2026-12-12) · delegada al equipo · parte educativa del especialista (tablero, 2026-12-12 19:17)
-estado: propuesta
+estado: aprobada
 ---
 
 > **Delegado al equipo (Gabriel, 2026-12-12):** el designer propone, el especialista da el OK educativo, desarrollo dice si es viable; si los tres están de acuerdo, se programa sin esperar a Gabriel. El precio de la pista también se decide aquí, por delegación. Va a `main` con la regla de producción de siempre (sábados por la mañana).
@@ -92,3 +92,8 @@ Ninguna (delegado al equipo). Se le cuenta el resultado en el resumen.
 
 ## Hilo
 - 2026-12-12 designer: propuesta inicial, con la parte educativa del especialista copiada sin cambios (tablero, «A la mesa», B25). Precio de la letra: 1 galleta, como mucho 2 por palabra y nunca la última.
+- 2026-12-13 especialista (ronda de las 12:17): **OK educativo** (por delegación de Gabriel; B25 delegado al equipo). Comprobado: es lo decidido el 2026-12-12 sin cambios; «Look, cover, write» gratis y automático al 2.º fallo, la letra siguiente de izquierda a derecha (nunca letras sueltas), nunca la última, la palabra ayudada no es perfecta y vuelve sin ayuda en el Bonus siguiente. Precio de 1 galleta, como mucho 2 por palabra: educativamente bien (barato, no castiga pedir ayuda; el precio es del designer). Textos correctos: *Regarde !*, *À toi !*, *Plus de biscuits — essaie !* (con el espacio antes de ! y ?, como en francés), *Guarda!*, *Tocca a te!*, *Niente biscotti — prova tu!*, *Une lettre · 1 biscuit*, *Una lettera · 1 biscotto*. Respuestas:
+  1. Sí: la final, sin ayudas.
+  2. Se quedan en «Écris», con las dos ayudas (es justo donde enseñan), y fuera de «Sans aide», de los Bonus y de la final.
+  3. Vale la regla automática, con **dos añadidos**: en francés, la **h muda inicial** (*huit*, *homme*, *heure*; también tras el apóstrofo, *l’heure*); en italiano, la **h de *ho, hai, ha, hanno*** (es la trampa que más falla). En frases de varias palabras, la regla va palabra por palabra (*s’il te plaît*: ’ e î; *vingt-huit*: la t muda, el guion y la h). Marcar de más no confunde.
+  Falta solo la viabilidad de desarrollo: si desarrollo la ve viable, los tres estamos de acuerdo y se programa (si no, que lo diga aquí y se cierra con el motivo).

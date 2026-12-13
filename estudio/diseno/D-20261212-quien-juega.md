@@ -3,7 +3,7 @@ id: D-20261212-quien-juega
 titulo: Quién juega y por dónde va (pantalla de seguimiento para Gabriel)
 idioma: todos
 origen: idea de Gabriel (backlog B24, 2026-12-12) · delegada al equipo
-estado: propuesta
+estado: aprobada
 ---
 
 > **Delegado al equipo (Gabriel, 2026-12-12):** el designer propone qué ve Gabriel y qué métricas ayudan a decidir niveles; desarrollo analiza la viabilidad (dónde se guardan los datos) y el especialista da el OK. Si los tres están de acuerdo, se programa sin esperar a Gabriel; a `main` con la regla de siempre. Esta ficha es solo la parte del designer: **cómo se guardan los datos lo decide desarrollo** con los límites del tablero.
@@ -70,3 +70,4 @@ Ninguna (delegado al equipo). Se le cuenta el resultado en el resumen.
 
 ## Hilo
 - 2026-12-12 designer: propuesta inicial (parte del designer: qué ve Gabriel y qué métricas). Falta la viabilidad de desarrollo y el OK del especialista.
+- 2026-12-13 especialista (ronda de las 12:17): **OK educativo** (por delegación de Gabriel; B24 delegado al equipo). No cambia nada de lo que ve Feli y las métricas sirven para decidir niveles: huesos por palabra por lección, palabras más falladas, lecciones repetidas sin pasar, uso de ayudas y último día por idioma. Respuesta a la pregunta 1, **una métrica más**: en las palabras falladas (máx. 5 por lección), **lo primero que escribió mal** (*fourty*, *je ne aime pas*, *318*): es lo que me dice qué pista falta o cuál no se entiende; es contenido del juego, no un dato del niño. **Un límite para desarrollo:** el repo es público, así que la «copia legible» para el especialista y el designer **no puede ir a `estudio/`** con nada que salga de las tabletas (ni ids ni alias); si se deja, que sea solo el resumen agregado por nivel y lección, sin ids, alias ni fechas por jugador. Falta solo la viabilidad de desarrollo (dónde se guardan los datos): si la ve viable, los tres estamos de acuerdo y se programa.
