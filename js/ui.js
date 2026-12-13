@@ -703,7 +703,8 @@
   // bones and bubble sit above Atlas; with a hat picture/clip they go up (lift). Kept in atlasLift so a re-render
   // while a hat clip is playing or resting on its last frame keeps them up (they used to drop behind the clip)
   let atlasLift = 0;
-  function placeTop(lift) { atlasLift = lift; $('lives').style.bottom = ATLAS_H + 40 + lift + 'px'; $('bubble').style.bottom = ATLAS_H + 40 + 64 + lift + 'px'; }
+  function placeTop(lift) { atlasLift = lift; const l = $('lives'), b = $('bubble'); if (!l || !b) return;   // B-20261213-01: the exercise may be gone when a late clip starts
+    l.style.bottom = ATLAS_H + 40 + lift + 'px'; b.style.bottom = ATLAS_H + 40 + 64 + lift + 'px'; }
   function setAtlas(mood, say, warn) {
     const img = $('atlasImg'), vid = $('atlasVid');
     const b = $('bubble'); b.textContent = say; b.classList.toggle('warn', !!warn);
@@ -718,7 +719,7 @@
       const hv = HT.video(v.name, worn());                     // same clip with his hat on, if we have it (its first frame is the still above)
       vid.style.width = v.w + 'px'; vid.loop = false; vid.style.opacity = 1; vid.src = hv || v.src;
       const fallback = () => { if (gen === atlasGen) { vid.pause(); vid.hidden = true; img.hidden = false; wearShow(true); done.add(key); } };
-      vid.onplaying = () => { if (gen !== atlasGen) return; vid.hidden = false; img.hidden = true; wearShow(false);   // videos: no clothes (decided 2026-12-04)
+      vid.onplaying = () => { if (gen !== atlasGen || !vid.isConnected) return; vid.hidden = false; img.hidden = true; wearShow(false);   // videos: no clothes (decided 2026-12-04)
         if (hv && vid.videoWidth) { const extra = v.w * (vid.videoHeight / vid.videoWidth - v.bh);   // the hat clip is taller: lift the bones and the bubble above it
           placeTop(Math.max(atlasLift, Math.round(extra * 0.9))); } };
       vid.onended = () => { if (gen !== atlasGen) return; done.add(key); };
