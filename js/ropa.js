@@ -21,6 +21,12 @@ window.ROPA = (function () {
     'scarf-argentina': ['loose', 'sitting'],  // P-20261205-01 (premio de castellano)
     'scarf-catalonia': ['loose', 'sitting'],  // P-20261205-01 (premio de catalán)
     'scarf-france': ['loose', 'sitting'],     // P-20261205-01 (premio de francés)
+    'sunglasses': ['loose', 'sitting'],       // P-20261203-05 (gafas fase 1), revisado 2026-12-12: montura blanca
+    'readglasses': ['loose', 'sitting'],      // P-20261203-05 (gafas fase 1), revisado 2026-12-12
+    'starglasses': ['loose', 'sitting'],      // P-20261203-05 (gafas fase 1), revisado 2026-12-12: estrella rosa
+    'scarf-italy': ['loose', 'sitting'],      // P-20261208-02 (premio del Italiano), revisado 2026-12-13
+    'shirt-gondolier': ['loose', 'sitting'],  // P-20261208-02 (premio del Italiano), revisado 2026-12-13
+    'flag-italy': ['loose'],                  // P-20261208-02 (premio del Italiano), revisado 2026-12-13: sin capa, Atlas no la lleva (Gabriel)
   };
   // Shop (Gabriel, 2026-12-05): only what has a drawing is shown. Drawn and for sale → can be swapped;
   // drawn but not for sale yet ('soon') → "Coming soon"; no drawing at all → not shown (the shop must not look empty).
@@ -31,7 +37,8 @@ window.ROPA = (function () {
   let seeAll = false; try { seeAll = PREVIEW_OK && localStorage.getItem(SEE_ALL_KEY) === '1'; } catch (e) { /* private mode */ }
   function setSeeAll(v) { seeAll = PREVIEW_OK && !!v; try { localStorage.setItem(SEE_ALL_KEY, seeAll ? '1' : '0'); } catch (e) { /* ignore */ } }
   // Just arrived: "New!" tag until NEW_DAYS days after the date (or until he has it).
-  const NEW = { 'scarf-xmas': '2026-12-05', 'santacoat': '2026-12-05', 'scarf-rock': '2026-12-05', 'scarf-library': '2026-12-05' };
+  const NEW = { 'scarf-xmas': '2026-12-05', 'santacoat': '2026-12-05', 'scarf-rock': '2026-12-05', 'scarf-library': '2026-12-05',
+    'sunglasses': '2026-12-13', 'readglasses': '2026-12-13', 'starglasses': '2026-12-13' };
   const NEW_DAYS = 21;
   // Seasonal item, shown big at the top of the shop during its season (month 12 = December; to = last day, month 1).
   const SEASONAL = [{ id: 'scarf-xmas', from: [12, 1], to: [1, 5] }];
@@ -57,7 +64,7 @@ window.ROPA = (function () {
     { id: 'scarf-catalonia', slot: 'neck', prize: 'ca', name: n4('Catalonia scarf', 'Bufanda de Cataluña', 'Bufanda de Catalunya', 'Écharpe de Catalogne'), the: n4('the Catalonia scarf', 'la bufanda de Cataluña', 'la bufanda de Catalunya', 'l’écharpe de Catalogne') },
     { id: 'scarf-france', slot: 'neck', prize: 'fr', name: n4('France scarf', 'Bufanda de Francia', 'Bufanda de França', 'Écharpe de France'), the: n4('the France scarf', 'la bufanda de Francia', 'la bufanda de França', 'l’écharpe de France') },
     // Italian prizes (D-20261208-premios-italiano, approved by Gabriel 2026-12-09): never sold, won in Italian.
-    // No drawing yet (P-20261208-02): hidden in the shop; meanwhile their moments give a bag of biscuits.
+    // Drawn since 2026-12-13 (P-20261208-02): given at their moments (a moment closed before gives it at the next one).
     { id: 'scarf-italy', slot: 'neck', prize: 'it', name: n4('Italy scarf', 'Bufanda de Italia', 'Bufanda d’Itàlia', 'Écharpe d’Italie'), the: n4('the Italy scarf', 'la bufanda de Italia', 'la bufanda d’Itàlia', 'l’écharpe d’Italie') },
     { id: 'shirt-gondolier', slot: 'body', prize: 'it', name: n4('Gondolier shirt', 'Camiseta de gondolero', 'Samarreta de gondoler', 'Marinière de gondolier'), the: n4('the gondolier shirt', 'la camiseta de gondolero', 'la samarreta de gondoler', 'la marinière de gondolier') },
     { id: 'flag-italy', slot: 'paw', prize: 'it', name: n4('Italian flag', 'Banderita de Italia', 'Banderola d’Itàlia', 'Drapeau italien'), the: n4('the Italian flag', 'la banderita de Italia', 'la banderola d’Itàlia', 'le drapeau italien') },
