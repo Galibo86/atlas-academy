@@ -1555,9 +1555,9 @@
     const needPlayer = () => { el.remove(); overlay({ title: 'Primero elige un jugador', sub: 'Los gorros son de cada jugador. Ve a la portada, pulsa «Let’s play!» y crea o elige uno; luego vuelve a PRUEBA.', primary: 'Ir a la portada', onPrimary: welcome }); };
     $('dvHat').onclick = () => { if (!LE.player()) return needPlayer(); el.remove();
       if (document.documentElement.lang === 'it') {             // in Italian only the gondolier hat, once it has its picture
-        const g = HT.ITALIAN_HAT;
-        if (!HT.get(g)) return overlay({ title: 'Aún no hay gorro de italiano', sub: 'El sombrero de gondolero llega con su dibujo (pedido P-20261208-01). Mientras, las etapas de Italiano dan bolsas de galletas.', primary: 'Vale', onPrimary: () => {} });
-        if (!HT.give(LE.db, g, false)) return overlay({ title: 'Ya lo tiene', sub: 'Ya tiene el sombrero de gondolero.', primary: 'Vale', onPrimary: () => {} });
+        const g = HT.ITALIAN_HATS.find((id) => HT.get(id) && !HT.state(LE.db).owned.includes(id));   // gondolier hat, then the one with the cockade
+        if (!g) return overlay({ title: 'Ya los tiene', sub: 'Ya tiene el sombrero de gondolero y el de la escarapela.', primary: 'Vale', onPrimary: () => {} });
+        HT.give(LE.db, g, false);
         LE.save();
       } else if (document.documentElement.lang === 'fr') {             // in French only bicornes
         const next = HT.FRENCH_ALL.find((id) => !HT.state(LE.db).owned.includes(id));

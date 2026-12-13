@@ -119,7 +119,8 @@ window.ROPA = (function () {
   // Italian prize moments (D-20261208-premios-italiano): level 1 = moments 0-3 (3 stages + final), level 2 = 4-7.
   // A piece without its drawing yet is not given: that moment gives a bag, and the piece comes at the next Italian
   // moment Feli closes once it exists (like the coloured top hats).
-  const IT_PRIZES = [{ at: 0, hat: 'gondolier' }, { at: 3, item: 'scarf-italy' }, { at: 6, item: 'flag-italy' }, { at: 7, item: 'shirt-gondolier' }];
+  const IT_PRIZES = [{ at: 0, hat: 'gondolier' }, { at: 3, item: 'scarf-italy' }, { at: 6, item: 'flag-italy' }, { at: 7, item: 'shirt-gondolier' },
+    { at: 12, hat: 'gondolier-cockade' }];   // final of «Parole gemelle» (prizeBase 8 + 4 stages): the tricolour cockade (Gabriel, question 11, 2026-12-12)
   // what Atlas may wear in French (there he wears no clothes, design D-20261203-ropa): the France scarf, with his bicorne
   // and the Napoleonic uniform, the French prize (decisión de desarrollo, 2026-12-13)
   const FRENCH_OK = ['scarf-france', 'uniform-fr'];
