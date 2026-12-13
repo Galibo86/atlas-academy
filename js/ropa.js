@@ -77,9 +77,9 @@ window.ROPA = (function () {
     // Drawn since 2026-12-13 (P-20261208-02): given at their moments (a moment closed before gives it at the next one).
     { id: 'scarf-italy', slot: 'neck', prize: 'it', name: n4('Italy scarf', 'Bufanda de Italia', 'Bufanda d’Itàlia', 'Écharpe d’Italie'), the: n4('the Italy scarf', 'la bufanda de Italia', 'la bufanda d’Itàlia', 'l’écharpe d’Italie') },
     { id: 'shirt-gondolier', slot: 'body', prize: 'it', name: n4('Gondolier shirt', 'Camiseta de gondolero', 'Samarreta de gondoler', 'Marinière de gondolier'), the: n4('the gondolier shirt', 'la camiseta de gondolero', 'la samarreta de gondoler', 'la marinière de gondolier') },
-    // new clothes (Gabriel, 2026-12-12): never sold. Rock star outfit = a prize of English (23:41; where it is won is
-    // up to the team: until then it is shown with its lock and not given). Napoleonic uniform = prize of the final of
-    // French level 4 (LEVEL_PRIZES).
+    // new clothes (Gabriel, 2026-12-12): never sold. Rock star outfit = a prize of English (23:41), won in the final
+    // of «Present perfect» (decided by the team, 2026-12-13). Napoleonic uniform = prize of the final of French level 4.
+    // Both in LEVEL_PRIZES.
     { id: 'rockoutfit', slot: 'body', prize: 'en', name: n4('Rock star outfit', 'Ropa de estrella del rock', 'Roba d’estrella del rock', 'Tenue de rock star'), the: n4('the rock star outfit', 'la ropa de estrella del rock', 'la roba d’estrella del rock', 'la tenue de rock star') },
     { id: 'uniform-fr', slot: 'body', prize: 'fr', name: n4('Napoleonic uniform', 'Uniforme napoleónico', 'Uniforme napoleònic', 'Uniforme napoléonien'), the: n4('the Napoleonic uniform', 'el uniforme napoleónico', 'l’uniforme napoleònic', 'l’uniforme napoléonien') },
     { id: 'flag-italy', slot: 'paw', prize: 'it', name: n4('Italian flag', 'Banderita de Italia', 'Banderola d’Itàlia', 'Drapeau italien'), the: n4('the Italian flag', 'la banderita de Italia', 'la banderola d’Itàlia', 'le drapeau italien') },
@@ -131,7 +131,9 @@ window.ROPA = (function () {
   const FRENCH_OK = ['scarf-france', 'uniform-fr'];
   // prizes for the final of a topic level (its star): level id → item. Also for whoever already had that star when the
   // drawing arrived (checked when the app starts and after each session), like the bicorne of level 1.
-  const LEVEL_PRIZES = { 'fr-time': { lang: 'fr', item: 'uniform-fr' } };
+  const LEVEL_PRIZES = { 'fr-time': { lang: 'fr', item: 'uniform-fr' },
+    // rock star outfit: final of «Present perfect» (designer + desarrollo by Gabriel's delegation, 2026-12-13 21:00), as well as its usual prize
+    'perfect': { lang: 'en', item: 'rockoutfit' } };
   // items taken out of the shop: whoever had one gets its biscuits back (red and blue scarves, 2026-12-05)
   const GONE = { 'scarf-red': 40, 'scarf-blue': 40 };
 
