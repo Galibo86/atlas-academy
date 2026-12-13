@@ -298,6 +298,8 @@ h1{margin:0}
 /* clothes layers over the sitting Atlas: parasol behind him, the rest on top of him and his hat */
 .hatdog .hd-dog{position:relative;z-index:1}.hatdog .hd-full,.hatdog .hd-hat{z-index:2}
 .hatdog .hd-layer{position:absolute;max-width:none;height:auto;pointer-events:none;z-index:3}.hatdog .hd-back{z-index:0}
+/* a whole picture instead of the sitting Atlas (the bass, Gabriel 2026-12-13): it touches its edges, so a little margin */
+.hatdog .hd-whole{transform:scale(.94);transform-origin:50% 100%}
 /* counter + goal bar (map, levels, wardrobe) */
 .pill.sweets{gap:8px;padding:8px 14px;color:var(--ink)}.pill.sweets>b{font:800 26px/1 'Baloo 2',sans-serif;min-width:30px;text-align:left}
 .sgoal{display:flex;flex-direction:column;gap:3px;min-width:84px}.sgoal small{font:800 11px/1 Nunito,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
