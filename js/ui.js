@@ -133,10 +133,12 @@
   // the sitting Atlas with hat and clothes; scene = also the parasol behind him (only wardrobe and front page)
   const dogHTML = (cls, real, scene) => RO.dog(worn(real), clothes(real), cls, undefined, { scene }).replace('<div class="hatdog', `<div data-dog="${cls}"${real ? ' data-real="1"' : ''}${scene ? ' data-scene="1"' : ''} class="hatdog`);
   // Atlas in any pose, with his hat on when there is a picture of that pose with that hat (otherwise without hat)
+  // and with the clothes he has on, where that pose has a layer drawn (fase 2 of the clothes, D-20261203-ropa; none in the videos)
+  const poseLayers = (pose) => { const c = clothes(false); return c && HT.SIZE[pose] ? RO.layers(c, worn(), { pose, cls: 'hp-layer' }).front : ''; };
   function atlasHTML(pose, cls, alt) {
-    const p = HT.posed(pose, worn());
-    if (!p) return `<img class="${cls}" src="${IMG[pose]}" alt="${alt || ''}" draggable="false">`;
-    return `<div class="hatpose ${cls}"><img class="hp-base" src="${IMG[pose]}" alt="${alt || ''}" draggable="false"><img class="hp-full" src="${p.src}" alt="" draggable="false" style="left:${p.left}%;top:${p.top}%;width:${p.width}%"></div>`;
+    const p = HT.posed(pose, worn()), lay = poseLayers(pose);
+    if (!p && !lay) return `<img class="${cls}" src="${IMG[pose]}" alt="${alt || ''}" draggable="false">`;
+    return `<div class="hatpose ${cls}"><img class="hp-base${p ? '' : ' hp-show'}" src="${IMG[pose]}" alt="${alt || ''}" draggable="false">${p ? `<img class="hp-full" src="${p.src}" alt="" draggable="false" style="left:${p.left}%;top:${p.top}%;width:${p.width}%">` : ''}${lay}</div>`;
   }
   // a stage (or a final) was completed: the next hat in the order; when none is left, a final gives a coloured top hat
   // (D-20261205-premios-etapa). Returns true when nothing was given: then the session gives a bag of biscuits.
@@ -584,7 +586,7 @@
       <section id="keyboard" class="keyboard"></section>
       <section id="choices" class="choices" hidden></section>
       <section id="tool" class="tool" hidden></section>
-      <aside class="atlas"><div id="bubble" class="bubble"></div><div id="lives" class="lives" role="img"></div><img id="atlasImg" alt="Atlas" draggable="false"><video id="atlasVid" muted playsinline preload="auto" aria-hidden="true" hidden></video></aside>
+      <aside class="atlas"><div id="bubble" class="bubble"></div><div id="lives" class="lives" role="img"></div><img id="atlasImg" alt="Atlas" draggable="false"><div id="atlasWear" class="awear" hidden></div><video id="atlasVid" muted playsinline preload="auto" aria-hidden="true" hidden></video></aside>
       <div id="hint" class="hint" hidden></div></section>`; }
   function buildKeyboard() {
     const kb = $('keyboard'); const qw = QWERTY(G.lang); const acc = C.keyboard[G.lang].accents.filter((c) => !qw.flat().includes(c))
@@ -680,14 +682,24 @@
     img.style.width = FRAME[key] ? FRAME[key] + 'px' : ''; img.style.right = '';
     const p = HT.posed(key, worn());                          // a picture of this pose with his hat on: same Atlas, bigger canvas
     let lift = 0;
-    if (p) { const cs = getComputedStyle(img), w = parseFloat(cs.width), r = parseFloat(cs.right) || 0;
-      img.style.width = w * p.kw + 'px'; img.style.right = r - w * p.kx + 'px';
+    const cs = getComputedStyle(img), w = parseFloat(cs.width), r = parseFloat(cs.right) || 0;
+    if (p) { img.style.width = w * p.kw + 'px'; img.style.right = r - w * p.kx + 'px';
       lift = Math.round(w * p.ky * 0.9); }                    // the hat makes Atlas taller: lift the bones and the bubble for this picture
+    wearAt(key, w, r);
     placeTop(lift);
     const want = p ? p.src : IMG[key];
     if (!img.src.endsWith(want)) img.src = want;
     img.hidden = false; img.style.opacity = 1; vid.hidden = true; vid.pause();
   }
+  // the clothes over the exercise Atlas: a box exactly over the plain pose (w px wide, r px from the right), with the layers inside
+  function wearAt(key, w, r) {
+    const el = $('atlasWear'); if (!el) return;
+    const sz = HT.SIZE[key], lay = sz ? poseLayers(key) : '';
+    if (el.dataset.k !== lay) { el.innerHTML = lay; el.dataset.k = lay; }
+    el.hidden = !lay;
+    if (lay) { el.style.width = w + 'px'; el.style.right = r + 'px'; el.style.height = w * sz[1] / sz[0] + 'px'; }
+  }
+  const wearShow = (on) => { const el = $('atlasWear'); if (el) el.hidden = !on || !el.innerHTML; };
   // bones and bubble sit above Atlas; with a hat picture/clip they go up (lift). Kept in atlasLift so a re-render
   // while a hat clip is playing or resting on its last frame keeps them up (they used to drop behind the clip)
   let atlasLift = 0;
@@ -705,8 +717,8 @@
       G.clipKey = key;
       const hv = HT.video(v.name, worn());                     // same clip with his hat on, if we have it (its first frame is the still above)
       vid.style.width = v.w + 'px'; vid.loop = false; vid.style.opacity = 1; vid.src = hv || v.src;
-      const fallback = () => { if (gen === atlasGen) { vid.pause(); vid.hidden = true; img.hidden = false; done.add(key); } };
-      vid.onplaying = () => { if (gen !== atlasGen) return; vid.hidden = false; img.hidden = true;
+      const fallback = () => { if (gen === atlasGen) { vid.pause(); vid.hidden = true; img.hidden = false; wearShow(true); done.add(key); } };
+      vid.onplaying = () => { if (gen !== atlasGen) return; vid.hidden = false; img.hidden = true; wearShow(false);   // videos: no clothes (decided 2026-12-04)
         if (hv && vid.videoWidth) { const extra = v.w * (vid.videoHeight / vid.videoWidth - v.bh);   // the hat clip is taller: lift the bones and the bubble above it
           placeTop(Math.max(atlasLift, Math.round(extra * 0.9))); } };
       vid.onended = () => { if (gen !== atlasGen) return; done.add(key); };
