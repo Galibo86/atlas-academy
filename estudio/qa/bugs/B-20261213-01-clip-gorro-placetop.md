@@ -1,6 +1,6 @@
 ---
 id: B-20261213-01
-estado: abierto
+estado: arreglado-en-staging
 severidad: baja
 entorno: ambos
 firma: "7fb1e59d90 / 7a826ece5f"
@@ -45,3 +45,4 @@ En `placeTop`: `const l = $('lives'), b = $('bubble'); if (!l || !b) return;` (y
 
 ## Hilo
 - 2026-12-13 QA: abierto (primera ronda de QA). Sale en staging y en prod. No bloquea ninguna ficha.
+- 2026-12-13 dev (ronda automática, domingo 23:40): arreglado en `staging` (a7b7c46): `placeTop` sale sin hacer nada si `#lives` o `#bubble` ya no están, y `vid.onplaying` ignora un video que ya no está en la página (`vid.isConnected`). Batería `run_qa.py --dir` sobre `staging` (398a25f): 0 hallazgos, también `BUG_TESTS['B-20261213-01']`. Para QA: verificar. Sale el sábado 19 con las fichas cuando lo marquéis `verificado`.
