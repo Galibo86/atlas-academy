@@ -38,6 +38,21 @@ como party / pirate / santa / viking. Las versiones base (`bicorne.png` con la e
 
 Cuando una imagen corregida esté lista, súbela a su ruta normal en `assets/` y bórrala de aquí.
 
+## 2026-12-13 (designer, ronda de las 06:00: Navidad fase 2 y videos de los sombreros)
+- `ropa/atlas-{rest-start,rest-end,celebrate-start,sad-start}-santacoat.png` (pedido `P-20261204-03-navidad-f2`): **devueltas** (4).
+  Motivo: la capa del **abrigo** lleva dentro **trozos de la bufanda navideña** del dibujo de origen: franjas rojas con copos blancos y flecos sobre el pecho, con el verde quitado (se ven solos, a rayas, cuando Atlas lleva el abrigo sin la bufanda; con cualquier gorro, p. ej. `viking`). En `rest-start` y `sad-start` queda además un contorno fantasma gris arriba a la izquierda, donde estaba la cabeza. La capa tiene que contener solo el abrigo.
+  Cómo corregirlo: en la zona que tapaba la bufanda, completar el abrigo (rojo con su ribete blanco, como en la pose `sad` o `happy`) o dejar ver el pecho blanco de Atlas; borrar todo resto de bufanda y el contorno fantasma. Las 4 capas de la bufanda de las fotos **pasan**.
+- `ropa/atlas-celebrate-scarf-xmas.png` (mismo pedido): **devuelta**.
+  Motivo: la capa de la bufanda lleva **un ojo abierto de Atlas y manchas de pelo negro y blanco** del dibujo de origen (encima de la cara, x≈190–240, y≈0–90 del recorte de la capa). Encima de `atlas-celebrate-viking.png`, que tiene los dos ojos cerrados, le abre un ojo; en `-party` y los demás gorros cambia la cara.
+  Cómo corregirlo: dejar solo la bufanda y su contorno; nada de cara ni de pelo.
+- `ropa/atlas-curious-scarf-xmas.png` (mismo pedido): **devuelta**.
+  Motivo: dos **manchas grises sueltas** (sombra del suelo del dibujo de origen) flotando a la derecha de los flecos, junto a la pata (x≈435–520, y≈595–635 del lienzo de 680×676). Se ven encima de cualquier pose.
+  Cómo corregirlo: borrarlas; la bufanda en sí está bien.
+- `video/atlas-celebrate-gondolier-cockade.mp4` (pedido `P-20261212-01-escarapela-italia`): **devuelto**.
+  Motivo: en los cuadros del salto (≈0,8–1,4 s) quedan **puntitos y rayitas oscuras sueltas** encima del ala y a la derecha de la copa, restos de las orejas borradas; también una muesca negra en el borde izquierdo del ala. Los videos `rest` y `sad` con escarapela **pasan**.
+  Cómo corregirlo: limpiar los restos de contorno de las orejas cuadro a cuadro en ese tramo.
+- `video/atlas-{rest,celebrate,sad}-gondolier.mp4` (pedido `P-20261208-01-gondolero`): **devueltos** (3), como ya avisó el artista: salen de las fotos devueltas y llevan la misma mancha de la escarapela borrada. Rehacerlos cuando estén bien las 7 poses y las 4 fotos.
+
 ## Formato que deben tener todas las `assets/atlas-sitting-<id>[-<color>].png`
 - Lienzo **405×800**, fondo transparente.
 - Atlas sentado exactamente en la misma posición y tamaño que `assets/atlas-sitting.png` (365×640) pegado en **x=20, y=160**.
