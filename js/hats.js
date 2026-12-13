@@ -16,7 +16,11 @@ window.HATS = (function () {
     // prize for finishing French level 1 (only French gives bicornes)
     { id: 'bicorne', prize: 'fr', name: { en: 'Bicorne', es: 'Bicornio', ca: 'Bicorn', fr: 'Bicorne' }, x: 55, y: 17, w: 68, r: 12 },
     // birthday present: only for the player whose birthday it is (see BIRTHDAYS)
-    { id: 'party-blue', gift: 'birthday', name: { en: 'Birthday hat', es: 'Gorro de cumpleaños', ca: 'Barret d’aniversari', fr: 'Chapeau d’anniversaire' }, x: 58, y: 14.5, w: 30, r: 14 }
+    { id: 'party-blue', gift: 'birthday', name: { en: 'Birthday hat', es: 'Gorro de cumpleaños', ca: 'Barret d’aniversari', fr: 'Chapeau d’anniversaire' }, x: 58, y: 14.5, w: 30, r: 14 },
+    // Italian prizes (D-20261208-premios-italiano): gondolier hat (1st stage of Italian level 1) and the same hat with the
+    // tricolour cockade (final of «Parole gemelle», like the bicorne with its cockade). Only Italian gives them.
+    { id: 'gondolier', prize: 'it', name: { en: 'Gondolier hat', es: 'Sombrero de gondolero', ca: 'Barret de gondoler', fr: 'Chapeau de gondolier', it: 'Cappello da gondoliere' }, x: 55, y: 17, w: 62, r: 12 },
+    { id: 'gondolier-cockade', prize: 'it', name: { en: 'Gondolier hat with cockade', es: 'Sombrero de gondolero con escarapela', ca: 'Barret de gondoler amb escarapel·la', fr: 'Chapeau de gondolier à cocarde', it: 'Cappello da gondoliere con coccarda' }, x: 55, y: 17, w: 62, r: 12 }
   ];
   // coloured bicornes (French only). Not won yet: they stay hidden in the wardrobe until a player owns one.
   const COLORS = { red: ['Red', 'rojo', 'vermell', 'rouge'], blue: ['Blue', 'azul', 'blau', 'bleu'], yellow: ['Yellow', 'amarillo', 'groc', 'jaune'],
@@ -61,7 +65,12 @@ window.HATS = (function () {
   const ALL = ['santa', 'reyes', 'bicorne', 'chef', 'party', 'pirate', 'tophat', 'viking', 'party-blue'].concat(Object.keys(COLORS).map((c) => `bicorne-${c}`));
   const POSED = { sitting: ALL.concat(TOPHAT_COLORS), happy: ALL, curious: ALL, worried: ALL, sad: ALL, verysad: ALL, celebrate: ALL, bone: ALL,
     restStart: ALL, restEnd: ALL, celebStart: ALL, sadStart: ALL };
-  const VIDEOS = { rest: ALL, celebrate: ALL, sad: ALL };
+  // Italian hats (P-20261208-01, P-20261212-01; approved pieces only, 2026-12-13): no sad clip yet, so no sad-start photo either
+  // (the photo would lose the hat when the clip starts); the gondolier hat has no curious or happy pose yet (Atlas without hat there).
+  const GOND = ['gondolier', 'gondolier-cockade'], GC = ['gondolier-cockade'];
+  ['sitting', 'bone', 'celebrate', 'sad', 'verysad', 'worried', 'restStart', 'restEnd', 'celebStart'].forEach((k) => { POSED[k] = POSED[k].concat(GOND); });
+  ['curious', 'happy'].forEach((k) => { POSED[k] = POSED[k].concat(GC); });
+  const VIDEOS = { rest: ALL.concat(GOND), celebrate: ALL.concat(GOND), sad: ALL };
   const SIZE = { sitting: [365, 640], happy: [640, 344], curious: [640, 516], worried: [640, 357], sad: [640, 415],
     verysad: [640, 560], celebrate: [539, 640], bone: [596, 640],
     restStart: [540, 400], restEnd: [540, 400], celebStart: [490, 520], sadStart: [494, 400] };
@@ -134,10 +143,11 @@ window.HATS = (function () {
   // otherwise the last bicorne won; with no bicorne won yet, no hat. His real choice is not changed.
   const isBicorne = (id) => id === 'bicorne' || /^bicorne-/.test(id || '');
   function frenchHat(s) { if (isBicorne(s.worn)) return s.worn; const b = s.owned.filter(isBicorne); return b.length ? b[b.length - 1] : null; }
-  // In Italian Atlas only wears the gondolier hat (premios del Italiano, Gabriel 2026-12-09, D), like the bicornes in French;
-  // without it (or while it has no picture and is not in LIST), no hat.
-  const ITALIAN_HAT = 'gondolier';
-  function italianHat(s) { return get(ITALIAN_HAT) && s.owned.includes(ITALIAN_HAT) ? ITALIAN_HAT : null; }
+  // In Italian Atlas only wears the gondolier hat (premios del Italiano, Gabriel 2026-12-09, D), like the bicornes in French:
+  // the one he has on if it is a gondolier hat, otherwise the last one won (the cockade one comes later); none won, no hat.
+  const ITALIAN_HAT = 'gondolier', ITALIAN_HATS = ['gondolier', 'gondolier-cockade'];
+  const isItalianHat = (id) => ITALIAN_HATS.includes(id);
+  function italianHat(s) { if (isItalianHat(s.worn) && get(s.worn)) return s.worn; const g = s.owned.filter((id) => isItalianHat(id) && get(id)); return g.length ? g[g.length - 1] : null; }
   function wear(db, id) { const s = state(db); s.worn = id && s.owned.includes(id) ? id : null; }
   function takePending(db) { const s = state(db); const p = s.pending.slice(); s.pending = []; return p; }
 
@@ -151,5 +161,5 @@ window.HATS = (function () {
     const h = id && get(id); const hs = h && src(h);
     return `<div class="hatdog ${cls || ''}">${b}<img class="hd-dog" src="${AV('assets/atlas-sitting.webp')}" alt="${alt || 'Atlas'}" draggable="false">${hs ? `<img class="hd-hat" src="${hs}" alt="" draggable="false" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;transform:translate(-50%,-75%) rotate(${h.r}deg)">` : ''}${f}</div>`;
   }
-  return { SIZE, LIST, ORDER, TOPHAT_COLORS, FRENCH, FRENCH_ALL, FRENCH_COLORS, frenchStages, bicornesFor, frenchSweetStage, box, get, src, available, seasonDue, birthdayOf, state, give, stageCompleted, checkSeason, frenchPrizes, isBicorne, frenchHat, ITALIAN_HAT, italianHat, wear, takePending, dog, posed, video };
+  return { SIZE, LIST, ORDER, TOPHAT_COLORS, FRENCH, FRENCH_ALL, FRENCH_COLORS, frenchStages, bicornesFor, frenchSweetStage, box, get, src, available, seasonDue, birthdayOf, state, give, stageCompleted, checkSeason, frenchPrizes, isBicorne, frenchHat, ITALIAN_HAT, ITALIAN_HATS, isItalianHat, italianHat, wear, takePending, dog, posed, video };
 })();
