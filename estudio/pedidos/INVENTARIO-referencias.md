@@ -64,3 +64,13 @@ Uso: **tal cual** = se recorta/limpia y sirve; **rehacer** = hace falta otro dib
 | bufanda italiana sola.jpeg | bufanda de Italia (otra versión) | scarf-italy | suelto | tablero falso | usar la `.png` |
 | banderaitalaian.jpeg | banderita de Italia con palo | flag-italy | suelto | blanco | tal cual; falta Atlas sujetándola para la capa |
 | guitarraelectricta2.jpeg | bajo eléctrico azul (sin marca de agua) | ¿bass? | suelto | blanco | tal cual; sustituye a `guitarraelectricta.jpg`. Sin pedido abierto |
+
+## 2026-12-13 artista: lo que Gabriel quiere ya en el armario (chat, 19:xx)
+Gabriel: «la guitarra eléctrica, el flotador de patito, las orejeras, la mochila cohete y el sombrero de gondolero con y sin escarapela tendrían que estar en el guardarropa, ¿por qué no están?». Estado real:
+| item | archivos en `assets` | ¿en staging? | falta |
+|---|---|---|---|
+| guitar (bajo eléctrico) | `ropa/guitar.png` (suelto) + `prizes/atlas-guitar.png` (Atlas tocando, se muestra en vez de Atlas sentado) | **no** | **dev**: integrar (decisión de Gabriel en P-20261212-06) |
+| duckring | `ropa/duckring.png` + `ropa/atlas-sitting-duckring.png` | **no** | **designer**: filtro; **dev**: integrar |
+| earmuffs | `ropa/earmuffs.png` (suelto, **nuevo hoy**, de `earmuffs.jpeg`) | no | **designer**: abrir pedido (ranura, precio). Para la capa sobre Atlas falta dibujo de Gabriel de Atlas con las orejeras |
+| rocketpack | `ropa/rocketpack.png` (suelto, **nuevo hoy**, de `rocketbagpack.jpeg`) | no | ídem: pedido + dibujo de Atlas con la mochila |
+| gondolier / gondolier-cockade | `hats/…` y todas las poses | **sí** (63413d0) | nada: en staging solo aparece **al ganarlo en Italiano** (decisión de D-20261208-premios-italiano). Gabriel espera verlo en el armario: designer, revisar si debe verse (bloqueado/«se gana en italiano») antes de ganarlo |
