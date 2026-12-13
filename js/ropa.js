@@ -13,8 +13,9 @@ window.ROPA = (function () {
   // Add the name here when the artist's picture arrives (like the hat lists in hats.js): no 404s, no guessing.
   const CHUCHE_ART = true;                // true when assets/ui/galleta.png exists (until then: 🍪). The currency is shown as biscuits / galletas / galetes / biscuits
   const ART = {
-    'scarf-xmas': ['loose', 'sitting'],       // P-20261204-01 (fase 1), 2026-12-05
-    'santacoat': ['loose', 'sitting'],        // P-20261204-01 (fase 1), revisado 2026-12-05
+    // fase 2 (P-20261204-03, aprobado 2026-12-13): layers of the other poses; pose names as in HATS (restStart = the rest-start photo)
+    'scarf-xmas': ['loose', 'sitting', 'bone', 'happy', 'sad', 'verysad', 'worried', 'restStart', 'restEnd', 'celebStart', 'sadStart'],   // fase 1 2026-12-05; fase 2 sin celebrate ni curious (devueltas)
+    'santacoat': ['loose', 'sitting', 'bone', 'celebrate', 'curious', 'happy', 'sad', 'verysad', 'worried'],   // fase 1 2026-12-05; fase 2 sin las 4 fotos (devueltas)
     'scarf-rock': ['loose', 'sitting'],       // P-20261205-01, revisado 2026-12-05
     'scarf-library': ['loose', 'sitting'],    // P-20261205-01, revisado 2026-12-05
     'scarf-spain': ['loose', 'sitting'],      // P-20261205-01, revisado 2026-12-05 (premio de castellano)
@@ -286,12 +287,15 @@ window.ROPA = (function () {
   // ---------- drawing ----------
   // Layers use the same canvas as the sitting Atlas with a hat: 40 px wider, 160 px taller, Atlas at x=20, y=160.
   // worn: { slot: id }; hat: the hat on his head; opts.scene: draw the parasol (only wardrobe and front page).
+  // opts.pose: another pose than the sitting one (fase 2: happy, bone, restStart…); opts.cls: class of each layer
+  const POSE_FILE = { restStart: 'rest-start', restEnd: 'rest-end', celebStart: 'celebrate-start', sadStart: 'sad-start' };
   function layers(worn, hat, opts) {
-    opts = opts || {}; const box = HT.box('sitting'); const hide = HIDDEN_BY[hat] || [];
-    const img = (it, cls) => `<img class="hd-layer ${cls}" src="${AV(`assets/ropa/atlas-sitting-${it.id}.webp`)}" alt="" draggable="false" onerror="if(/\.webp(\?|$)/.test(this.src))this.src=this.src.replace(/\.webp(\?.*)?$/,'.png');else this.remove()" style="left:${box.left}%;top:${box.top}%;width:${box.width}%">`;
+    opts = opts || {}; const pose = opts.pose || 'sitting', file = POSE_FILE[pose] || pose;
+    const box = HT.box(pose); const hide = HIDDEN_BY[hat] || [], lc = opts.cls || 'hd-layer';
+    const img = (it, cls) => `<img class="${lc} ${cls}" src="${AV(`assets/ropa/atlas-${file}-${it.id}.webp`)}" alt="" draggable="false" onerror="if(/\.webp(\?|$)/.test(this.src))this.src=this.src.replace(/\.webp(\?.*)?$/,'.png');else this.remove()" style="left:${box.left}%;top:${box.top}%;width:${box.width}%">`;
     let back = '', front = '';
     SLOTS.forEach((slot) => {
-      const it = get(worn[slot]); if (!it || hide.includes(slot) || !art(it).includes('sitting')) return;   // no layer drawn yet: Atlas shows without it
+      const it = get(worn[slot]); if (!it || hide.includes(slot) || !art(it).includes(pose)) return;   // no layer drawn yet: Atlas shows without it
       if (slot === 'scene') { if (opts.scene) back += img(it, 'hd-back'); } else front += img(it, 'hd-front');
     });
     return { back, front };

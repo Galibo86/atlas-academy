@@ -97,6 +97,7 @@ h1{margin:0}
 /* videos and their stills come with the game background (#F2F6FD) baked in: iPad Safari ignores mix-blend-mode on <video> */
 .atlas video{position:absolute;right:0;bottom:0;transition:opacity .5s}.atlas video[hidden],.atlas img[hidden]{display:none}
 .atlas img.celebrate{width:260px;right:40px}.atlas img.sitting{width:200px;right:70px}
+.atlas .awear{position:absolute;bottom:0;pointer-events:none}.atlas .awear[hidden]{display:none}.atlas .awear img{position:absolute;right:auto;bottom:auto;max-width:none;height:auto;transition:none}
 .lives{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:2}   /* above Atlas: hat videos have the background baked in */
 .lives svg{width:66px;height:46px;transition:transform .5s,opacity .5s}.lives svg.lost{transform:translateY(26px) rotate(30deg);opacity:.25}
 .bubble{position:absolute;z-index:2;right:10px;max-width:320px;background:#fff;border-radius:22px;padding:14px 18px;font:800 22px/1.2 'Baloo 2',sans-serif;box-shadow:var(--card)}
@@ -251,6 +252,7 @@ h1{margin:0}
 .hatdog .hd-dog{display:block;height:100%;width:auto}
 .hatdog .hd-hat{position:absolute;height:auto;pointer-events:none}
 .hatdog .hd-full,.hatpose>.hp-full{position:absolute;max-width:none;height:auto;pointer-events:none}
+.hatpose>.hp-layer{position:absolute;max-width:none;height:auto;pointer-events:none}.hatpose>.hp-base.hp-show{visibility:visible}
 :where(.hatpose){position:relative}.hatpose{pointer-events:none}.hatpose>.hp-base{display:block;width:100%;height:auto;visibility:hidden}.hatpose.hero>.hp-base{width:auto;height:100%}
 .hatdog.whero{position:absolute;right:170px;bottom:70px;height:600px}
 .hatdog.hero{position:absolute;right:70px;bottom:40px;height:470px}.ldone .hatdog.hero{height:520px;right:80px}

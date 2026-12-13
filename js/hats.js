@@ -151,5 +151,5 @@ window.HATS = (function () {
     const h = id && get(id); const hs = h && src(h);
     return `<div class="hatdog ${cls || ''}">${b}<img class="hd-dog" src="${AV('assets/atlas-sitting.webp')}" alt="${alt || 'Atlas'}" draggable="false">${hs ? `<img class="hd-hat" src="${hs}" alt="" draggable="false" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;transform:translate(-50%,-75%) rotate(${h.r}deg)">` : ''}${f}</div>`;
   }
-  return { LIST, ORDER, TOPHAT_COLORS, FRENCH, FRENCH_ALL, FRENCH_COLORS, frenchStages, bicornesFor, frenchSweetStage, box, get, src, available, seasonDue, birthdayOf, state, give, stageCompleted, checkSeason, frenchPrizes, isBicorne, frenchHat, ITALIAN_HAT, italianHat, wear, takePending, dog, posed, video };
+  return { SIZE, LIST, ORDER, TOPHAT_COLORS, FRENCH, FRENCH_ALL, FRENCH_COLORS, frenchStages, bicornesFor, frenchSweetStage, box, get, src, available, seasonDue, birthdayOf, state, give, stageCompleted, checkSeason, frenchPrizes, isBicorne, frenchHat, ITALIAN_HAT, italianHat, wear, takePending, dog, posed, video };
 })();
