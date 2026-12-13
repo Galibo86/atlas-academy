@@ -31,7 +31,12 @@ window.ROPA = (function () {
     'sunglasses-yellow': ['loose', 'sitting'], // P-20261212-04, revisado 2026-12-13 (tienda, 40)
     'rockoutfit': ['loose', 'sitting'],       // P-20261212-02, revisado 2026-12-13 (premio del inglés, no se vende)
     'uniform-fr': ['loose', 'sitting'],       // P-20261212-03, revisado 2026-12-13 (premio de la final del nivel 4 de Francés)
+    'duckring': ['loose', 'sitting'],         // P-20261212-05, aprobado 2026-12-13 (tienda, 50)
+    'guitar': ['loose'],                      // P-20261212-06, aprobado 2026-12-13 (tienda, 50): no layer, see WHOLE
   };
+  // Items that are not a layer: with them on, the sitting Atlas is replaced by a whole picture (Gabriel, 2026-12-13:
+  // with the bass on, his drawing of Atlas playing it is shown instead of the sitting Atlas; no hat, no other clothes).
+  const WHOLE = { guitar: { src: 'assets/prizes/atlas-guitar.webp', w: 490, h: 640 } };
   // Shop (Gabriel, 2026-12-05): only what has a drawing is shown. Drawn and for sale → can be swapped;
   // drawn but not for sale yet ('soon') → "Coming soon"; no drawing at all → not shown (the shop must not look empty).
   // Test mode only (staging / ?dev / #dev): the PRUEBA panel has a "see everything" switch that shows every item,
@@ -42,7 +47,7 @@ window.ROPA = (function () {
   function setSeeAll(v) { seeAll = PREVIEW_OK && !!v; try { localStorage.setItem(SEE_ALL_KEY, seeAll ? '1' : '0'); } catch (e) { /* ignore */ } }
   // Just arrived: "New!" tag until NEW_DAYS days after the date (or until he has it).
   const NEW = { 'scarf-xmas': '2026-12-05', 'santacoat': '2026-12-05', 'scarf-rock': '2026-12-05', 'scarf-library': '2026-12-05',
-    'sunglasses': '2026-12-13', 'readglasses': '2026-12-13', 'starglasses': '2026-12-13', 'sunglasses-yellow': '2026-12-13' };
+    'sunglasses': '2026-12-13', 'readglasses': '2026-12-13', 'starglasses': '2026-12-13', 'sunglasses-yellow': '2026-12-13', 'duckring': '2026-12-14', 'guitar': '2026-12-14' };
   const NEW_DAYS = 21;
   // Seasonal item, shown big at the top of the shop during its season (month 12 = December; to = last day, month 1).
   const SEASONAL = [{ id: 'scarf-xmas', from: [12, 1], to: [1, 5] }];
@@ -78,8 +83,8 @@ window.ROPA = (function () {
     { id: 'rockoutfit', slot: 'body', prize: 'en', name: n4('Rock star outfit', 'Ropa de estrella del rock', 'Roba d’estrella del rock', 'Tenue de rock star'), the: n4('the rock star outfit', 'la ropa de estrella del rock', 'la roba d’estrella del rock', 'la tenue de rock star') },
     { id: 'uniform-fr', slot: 'body', prize: 'fr', name: n4('Napoleonic uniform', 'Uniforme napoleónico', 'Uniforme napoleònic', 'Uniforme napoléonien'), the: n4('the Napoleonic uniform', 'el uniforme napoleónico', 'l’uniforme napoleònic', 'l’uniforme napoléonien') },
     { id: 'flag-italy', slot: 'paw', prize: 'it', name: n4('Italian flag', 'Banderita de Italia', 'Banderola d’Itàlia', 'Drapeau italien'), the: n4('the Italian flag', 'la banderita de Italia', 'la banderola d’Itàlia', 'le drapeau italien') },
-    // approved 2026-12-04 but not in this delivery (slots paw / ears / back): shown as "Coming soon"
-    { id: 'guitar', slot: 'paw', price: 50, soon: true, name: n4('Toy guitar', 'Guitarra', 'Guitarra', 'Guitare'), the: n4('the toy guitar', 'la guitarra', 'la guitarra', 'la guitare') },
+    // approved 2026-12-04 but not drawn yet (slots paw / ears / back): shown as "Coming soon"
+    { id: 'guitar', slot: 'paw', price: 50, name: n4('Bass guitar', 'Bajo eléctrico', 'Baix elèctric', 'Guitare basse'), the: n4('the bass guitar', 'el bajo eléctrico', 'el baix elèctric', 'la guitare basse') },   // drawn as an electric bass (Gabriel, 2026-12-12)
     { id: 'book', slot: 'paw', price: 40, soon: true, name: n4('Book', 'Libro', 'Llibre', 'Livre'), the: n4('the book', 'el libro', 'el llibre', 'le livre') },
     { id: 'earmuffs', slot: 'ears', price: 40, soon: true, name: n4('Earmuffs', 'Orejeras', 'Orelleres', 'Cache-oreilles'), the: n4('the earmuffs', 'las orejeras', 'les orelleres', 'les cache-oreilles') },
     { id: 'rocketpack', slot: 'back', price: 50, soon: true, name: n4('Rocket backpack', 'Mochila cohete', 'Motxilla coet', 'Sac à dos fusée'), the: n4('the rocket backpack', 'la mochila cohete', 'la motxilla coet', 'le sac à dos fusée') }
@@ -106,7 +111,7 @@ window.ROPA = (function () {
     'scarf-spain': ['Sciarpa della Spagna', 'la sciarpa della Spagna'], 'scarf-argentina': ['Sciarpa dell’Argentina', 'la sciarpa dell’Argentina'],
     'scarf-catalonia': ['Sciarpa della Catalogna', 'la sciarpa della Catalogna'], 'scarf-france': ['Sciarpa della Francia', 'la sciarpa della Francia'],
     'scarf-italy': ['Sciarpa dell’Italia', 'la sciarpa dell’Italia'], 'shirt-gondolier': ['Maglia da gondoliere', 'la maglia da gondoliere'], 'flag-italy': ['Bandierina italiana', 'la bandierina italiana'],
-    guitar: ['Chitarra', 'la chitarra'], book: ['Libro', 'il libro'], earmuffs: ['Paraorecchie', 'i paraorecchie'], rocketpack: ['Zaino razzo', 'lo zaino razzo'] };
+    guitar: ['Basso elettrico', 'il basso elettrico'], book: ['Libro', 'il libro'], earmuffs: ['Paraorecchie', 'i paraorecchie'], rocketpack: ['Zaino razzo', 'lo zaino razzo'] };
   ITEMS.forEach((it) => { if (IT[it.id]) { it.name.it = IT[it.id][0]; it.the.it = IT[it.id][1]; } });
   const IT_SETS = { xmas: 'Natale', beach: 'Spiaggia', rock: 'Rockstar', library: 'Biblioteca', winter: 'Inverno', space: 'Spazio', gondolier: 'Gondoliere', scarves: 'Sciarpe', napoleon: 'Soldato di Napoleone', glasses: 'Occhiali' };
   SETS.forEach((st) => { if (IT_SETS[st.id]) st.name.it = IT_SETS[st.id]; });
@@ -302,7 +307,11 @@ window.ROPA = (function () {
     return { back, front };
   }
   // the sitting Atlas with his hat and clothes. worn = null → no clothes
-  function dog(hat, worn, cls, alt, opts) { return HT.dog(hat, cls, alt, worn ? layers(worn, hat, opts) : null); }
+  function dog(hat, worn, cls, alt, opts) {
+    const wid = worn && Object.values(worn).find((id) => WHOLE[id] && drawn(get(id)));
+    if (wid) return `<div class="hatdog ${cls || ''}"><img class="hd-dog hd-whole" src="${AV(WHOLE[wid].src)}" alt="${alt || 'Atlas'}" draggable="false" onerror="if(/\.webp(\?|$)/.test(this.src))this.src=this.src.replace(/\.webp(\?.*)?$/,'.png')"></div>`;
+    return HT.dog(hat, cls, alt, worn ? layers(worn, hat, opts) : null);
+  }
   // the item on its own: its drawing, or a clean placeholder (its name in a dashed box) until the drawing exists
   function pic(it, lang, cls) {
     const nm = String(it.name[lang] || it.name.en).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -310,6 +319,6 @@ window.ROPA = (function () {
     return `<span class="rpic ph ${cls || ''}"><em>${nm}</em></span>`;
   }
 
-  return { REWARD, ART, COUNTRY, FRENCH_OK, ITALIAN_OK, IT_PRIZES, LEVEL_PRIZES, levelPrizes, italianPrize, countryPrize, CHUCHE_ART, PREVIEW_OK, get PREVIEW() { return seeAll; }, get seeAll() { return seeAll; }, setSeeAll, NEW, SEASONAL, visible, isNew, seasonal, pieceVisible, setProgress, SLOTS, ITEMS, SETS, HIDDEN_BY, get, getSet, drawn, buyable, src, isScarf, sweets, state, add, hadProgress, welcome, reward,
+  return { REWARD, ART, WHOLE, COUNTRY, FRENCH_OK, ITALIAN_OK, IT_PRIZES, LEVEL_PRIZES, levelPrizes, italianPrize, countryPrize, CHUCHE_ART, PREVIEW_OK, get PREVIEW() { return seeAll; }, get seeAll() { return seeAll; }, setSeeAll, NEW, SEASONAL, visible, isNew, seasonal, pieceVisible, setProgress, SLOTS, ITEMS, SETS, HIDDEN_BY, get, getSet, drawn, buyable, src, isScarf, sweets, state, add, hadProgress, welcome, reward,
     owns, give, take, canBuy, buy, wear, takeOff, wearing, pieceOwned, setComplete, wearSet, setsOf, newSets, goal, setGoal, takeCards, layers, dog, pic };
 })();
