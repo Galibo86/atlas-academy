@@ -500,3 +500,5 @@ table.chul{background:#fff;border-radius:18px;box-shadow:var(--card);border-coll
 @keyframes mpulse{50%{background:#D6E4FF}}
 .mhelp.bigbtn.sm{display:block;width:auto;margin:8px auto 0;padding:9px 26px 7px;font-size:22px;background:var(--blue);box-shadow:0 4px 0 var(--blue-d)}
 .freeline.num.art{width:360px;padding:10px 20px;flex-direction:row;flex-wrap:nowrap;white-space:nowrap}.freeline.num.art .fgiven{font-size:36px}
+.mapwalk{position:absolute;width:100px;pointer-events:none;z-index:2;animation:walkin .9s ease-out both}.mapwalk .mini{width:100px;display:block}
+@keyframes walkin{0%{transform:translate(var(--dx),var(--dy))}50%{transform:translate(calc(var(--dx) / 2),calc(var(--dy) / 2 - 16px))}100%{transform:none}}

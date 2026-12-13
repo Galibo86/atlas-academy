@@ -512,6 +512,15 @@
       <path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#FFC83D" clip-path="url(#sq)"/>
       <path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="none" stroke="#E2A400" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
   }
+  // mini Atlas walks to the paw you are on (Gabriel 2026-12-13): the same pictures as always (with his hat and clothes),
+  // only smaller, lying right beside the current paw like a game piece, and hopping in from the previous paw.
+  // Level finished: back to his corner.
+  function mapAtlas(pts, i) {
+    if (i < 0) return atlasHTML('curious', 'corner left', 'Atlas lying down');
+    const p = pts[i], prev = pts[Math.max(0, i - 1)], fin = i === pts.length - 1;
+    const dx = fin ? 0 : prev.x - p.x, dy = fin ? 0 : prev.y - p.y;
+    return `<div class="mapwalk" style="left:${p.x + 8}px;top:${p.y - 43}px;--dx:${dx}px;--dy:${dy}px">${atlasHTML('curious', 'mini', 'Atlas')}</div>`;
+  }
   function map(lang) {
     setTimeout(() => showNewHats(), 600);
     document.documentElement.lang = lang;
@@ -541,7 +550,7 @@
       const p = MAP_PTS[curIdx]; const isFinal = curIdx === 16; const isRev = !isFinal && st.lesson >= 4;
       const title = isFinal ? t.finalStage : isRev ? t.review : t.lessons[st.lesson];
       const desc = isFinal ? t.finalDesc : isRev ? t.reviewDesc : t.lessonDesc[st.lesson];
-      const left = Math.max(200, Math.min(1010, p.x - 115)); const top = 334;
+      const left = Math.max(isFinal ? 236 : 200, Math.min(1010, p.x - 115)); const top = 334;   // final: room for mini Atlas
       const eyebrow = isFinal ? t.finalSub : `${t.stage} ${st.stagesDone + 1}${isRev ? '' : ` · ${st.lesson + 1}/4`}`;
       const resume = st.current && st.current.idx > 0 ? `<div class="rs">${esc(t.paw)} ${st.current.idx + 1} / ${st.current.plan.length}</div>` : '';
       card = `<div class="lcardmap" id="mcard" style="left:${left}px;top:${top}px"><button class="mclose" aria-label="Close">×</button><div class="eb">${esc(eyebrow)}</div><div class="tt">${esc(title)}</div><div class="ds">${esc(tidy(desc))}</div>${resume}
@@ -557,7 +566,7 @@
       ${paws}${stages}${nodes}
       <span class="stg final" style="left:46px;top:450px">${esc(t.finalStage)}</span>
       ${card}
-      ${atlasHTML('curious', 'corner left', 'Atlas lying down')}</section>`;
+      ${mapAtlas(MAP_PTS, curIdx)}</section>`;
     $('back').onclick = () => levels(lang); $('change').onclick = language;
     backHome = () => map(lang); redraw = backHome; if ($('ward')) $('ward').onclick = () => wardrobe(backHome); flySweets();
     view.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => game(lang)));
@@ -1018,7 +1027,7 @@
       const li = lessonInfo(lv, st.stage, st.lesson), title = fin ? lv.finalName || x.finalTitle : li.name, desc = fin ? lv.finalDesc : li.desc;
       const eyebrow = fin ? x.allStages : `${t.stage} ${st.stage + 1} · ${st.lesson + 1}/${nLessons(lv, st.stage)}`;
       const resume = st.current && st.current.idx > 0 ? `<div class="rs">${esc(t.paw)} ${st.current.idx + 1} / ${st.current.plan.length}</div>` : '';
-      card = `<div class="lcardmap" id="mcard" style="left:${Math.max(200, Math.min(1010, p.x - 115))}px;top:334px"><button class="mclose" aria-label="Close">×</button><div class="eb">${esc(eyebrow)}</div><div class="tt">${esc(title)}</div><div class="ds">${esc(tidy(desc))}</div>${resume}<button class="bigbtn blue sm" data-go="1">${esc(t.start)}</button></div>`; }
+      card = `<div class="lcardmap" id="mcard" style="left:${Math.max(fin ? 236 : 200, Math.min(1010, p.x - 115))}px;top:334px"><button class="mclose" aria-label="Close">×</button><div class="eb">${esc(eyebrow)}</div><div class="tt">${esc(title)}</div><div class="ds">${esc(tidy(desc))}</div>${resume}<button class="bigbtn blue sm" data-go="1">${esc(t.start)}</button></div>`; }
     view.innerHTML = `<section class="screen map">
       <div class="topbar"><button class="back" id="back" aria-label="Back">${BACK}</button>
         <div class="mtitle"><div>${esc(lv.title)}</div><small>${esc(lv.sub)}</small></div>
@@ -1027,7 +1036,7 @@
         <button class="pill" id="change"><span class="lc">${lang.toUpperCase()}</span>${esc(t.change)}</button>
         <div class="pill star" role="img">${starSvg(st.finalDone ? 4 : 0)}<span>${esc(st.finalDone ? x.star : x.finalTitle)}</span></div></div>
       ${paws}${stages}${nodes}<span class="stg final" style="left:46px;top:450px">${esc(lv.finalName || x.finalTitle)}</span>${card}
-      ${atlasHTML('curious', 'corner left', 'Atlas lying down')}</section>`;
+      ${mapAtlas(pts, curIdx)}</section>`;
     $('back').onclick = () => levels(lang); $('change').onclick = language;
     backHome = () => tmap(lang, id); redraw = backHome; if ($('ward')) $('ward').onclick = () => wardrobe(backHome); flySweets();
     view.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => tgame(lang, id)));
