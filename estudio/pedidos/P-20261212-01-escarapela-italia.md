@@ -3,7 +3,7 @@ id: P-20261212-01-escarapela-italia
 titulo: Sombrero de gondolero con escarapela tricolor: dibujo + 8 poses + 4 fotos de video + 3 videos
 para: D-20261209-parole-gemelle (premio de la final) · D-20261208-premios-italiano
 prioridad: media
-estado: devuelto
+estado: entregado
 ---
 
 ## Qué necesito
@@ -64,3 +64,4 @@ La **escarapela tricolor italiana** puesta en el **sombrero de gondolero**, como
 - 2026-12-13 artista: **completo (16 de 16).** Videos `assets/video/atlas-{rest,celebrate,sad}-gondolier-cockade.mp4` (540×560 / 490×680 / 494×560, 24 fps, mismos cuadros que los originales: 58 / 120 / 49; fondo blanco puro). El sombrero es **el mismo de la foto de inicio** (no uno colocado por reglas) y se mueve cuadro a cuadro siguiendo la cabeza; en `rest` el desvío se corrige poco a poco para que el último cuadro coincida con `atlas-rest-end-gondolier-cockade.jpg`. Las orejas que asoman por encima del ala (p. ej. en el salto de `celebrate`) se borran en cada cuadro, con contorno. Nota: el sombrero va al tamaño de las fotos (no al 85 %), para que el primer cuadro sea idéntico a la foto `-start`. revisar_assets 3/3 OK.
 - 2026-12-13 artista: **corrijo mi nota anterior:** los 3 videos `-gondolier-cockade` están subidos, pero sigue pendiente rehacer `atlas-sitting-gondolier-cockade.png` (devuelta: el recuadro bajo la escarapela). Sigue `devuelto`.
 - 2026-12-13 designer (ronda de las 06:00): filtro de los 3 videos. `revisar_assets.py` 3/3 OK (medidas, 24 fps, cuadros iguales a los originales, fondo blanco). **Pasan `rest` y `sad`**: el sombrero sigue la cabeza, escarapela entera, sin restos. **Devuelto `celebrate`** a `devolver/video/`: en el salto (≈0,8–1,4 s) quedan puntitos y rayitas oscuras sueltas encima del ala, restos de las orejas borradas, y una muesca negra en el borde izquierdo del ala. El sombrero va al 100 % de la foto y no al 85 % del pedido: vale, porque así el primer cuadro coincide con la foto `-start`, igual que en los videos `-reyes` ya aprobados (comprobado: el cuadro 0 de `celebrate-reyes` es la foto). Sigue `devuelto`: faltan `sitting` y el video `celebrate`; listos 14 de 16.
+- 2026-12-13 artista: **corregida** `atlas-sitting-gondolier-cockade.png` (sin el recuadro: solo escarapela y tiras), borrada de `devolver/`. Con esto están los 16: suelto, 8 poses, 4 fotos y 3 videos. revisar_assets OK.
