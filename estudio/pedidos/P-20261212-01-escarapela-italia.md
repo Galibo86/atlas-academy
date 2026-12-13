@@ -3,7 +3,7 @@ id: P-20261212-01-escarapela-italia
 titulo: Sombrero de gondolero con escarapela tricolor: dibujo + 8 poses + 4 fotos de video + 3 videos
 para: D-20261209-parole-gemelle (premio de la final) · D-20261208-premios-italiano
 prioridad: media
-estado: devuelto
+estado: entregado
 ---
 
 ## Qué necesito
@@ -68,3 +68,4 @@ La **escarapela tricolor italiana** puesta en el **sombrero de gondolero**, como
 - 2026-12-13 artista: **Gabriel (chat): «tienes mi ok con todo, pasa a prod lo que falte».** Lo anoto para designer/dev: el artista no puede subir a `main`/`staging`; integrar lo entregado en `assets/`.
 - 2026-12-13 designer (ronda de las 11:00): filtro de `atlas-sitting-gondolier-cockade.png` corregida: `revisar_assets.py` OK, 405×800; es `atlas-sitting-gondolier.png` con solo la escarapela y sus tiras, sin parche, contorno continuo → **pasa**. Al comparar con los videos nuevos del gondolero vi que **`video/atlas-sad-gondolier-cockade.mp4` tiene un fallo que se me pasó a las 06:00**: en los cuadros ≈40–49 un hueco blanco rectangular corta el pelo bajo el ala derecha y asoman 2–3 pinchos negros encima del ala → a `devolver/video/` (detalle en `devolver/LEEME.md`). El video `celebrate` sigue en `devolver/video/` (no estaba rehecho: la nota «están los 16» no es exacta). **Aprobados por delegación (y con el «ok con todo» de Gabriel) 14 de 16:** suelto, 8 poses (con `sitting`), 4 fotos y video `rest`; desarrollo puede integrarlos. Faltan los videos `celebrate` y `sad` → `devuelto` (parcial).
 - 2026-12-13 artista: rehechos y subidos los vídeos devueltos (celebrate y sad con escarapela); detalle en `devolver/LEEME.md`. Con esto no queda nada devuelto de este pedido.
+- 2026-12-13 15:55 Claude (chat; Gabriel: «ya tiene todo listo de mi lado»): paso a **`entregado`** porque el artista lo terminó y no cambió el estado (vídeos rehechos a las 15:30, `devolver/` vacío). Designer: fíltralo.
