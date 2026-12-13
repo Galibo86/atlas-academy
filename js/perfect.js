@@ -64,7 +64,7 @@
     if (irr && (w === ed(v) || w === v + 'ed')) return `${cap(v)} is a special verb: ${v} → ${p}. ${x.subj} ${x.aux} ${p}.`;
     if (p === 'written' && (w === 'writen' || w === 'writtin')) return 'Written has two t’s: writ-ten.';
     if (EN[p] && (w === EN[p] + 'n' || w === EN[p] + 'in')) return `${cap(p)} ends in -en: ${EN[p]}-en.`;
-    if (!irr && /e$/.test(v) && w === v + 'ed') return `${cap(v)} ends in e: just add d. ${cap(p)}.`;
+    if (!irr && /e$/.test(v) && (w === v + 'ed' || w === v + 't')) return `${cap(v)} ends in e: just add d. ${cap(p)}.`;   // also baket, closet (especialista, 2026-12-12)
     if (!irr && w === v + 't') return `It sounds like t, but we write -ed: ${p}.`;
     if (!irr && w === v + 'id') return `We write -ed: ${p}.`;
     if (w === v) return `After ${x.aux}, the verb changes: ${v} → ${p}.`;
@@ -77,7 +77,10 @@
     if (x.part === 'aux') return (t === 'has' || t === 'have') ? auxTip(x.subj, x.aux) : null;
     if (x.part === 'p') return partTip(t, x);
     const ws = t.split(' ');
-    if (ws.length === 1) return (t === 'has' || t === 'have') ? null : `Write two words: ${x.aux} + ${x.p}.`;   // also «Atlas ate»: it doesn't say ate is wrong English
+    if (ws.length === 1) {                                              // also «Atlas ate»: it doesn't say ate is wrong English
+      if ((t === 'has' || t === 'have') && t !== x.aux) return auxTip(x.subj, x.aux);   // the wrong one first (especialista, 2026-12-12)
+      return `Write two words: ${x.aux} + ${x.p}.`;                      // only has / have, no verb: the same tip (especialista, 2026-12-12)
+    }
     const a = ws[0], w = ws.slice(1).join(' ');
     if (a !== x.aux && (a === 'has' || a === 'have')) return auxTip(x.subj, x.aux);
     if (a === x.aux) return partTip(w, x);
