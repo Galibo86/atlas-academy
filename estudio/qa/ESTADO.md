@@ -1,4 +1,4 @@
-# QA · estado (ronda 2026-12-13 21:03, primera ronda)
+# QA · estado (ronda 2026-12-13 22:5x, batería ampliada · informe `2026-12-13-2250`)
 
 | entorno | commit | deploy Netlify | batería | bugs abiertos (bloq/alta/media/baja) |
 |---|---|---|---|---|
@@ -21,4 +21,10 @@ Regresión prod → staging: ✅ ningún nivel, gorro ni prenda de prod desapare
 ## Cobertura
 **Automatizado** (`run_qa.py`): sintaxis de los 18 JS, sintaxis vetada en Safari antiguo, scripts y assets citados, números 1–20 en en/es/ca, plan de lecciones de números; todas las lecciones y finales de los 25 niveles generadas y validadas (4 veces, por el azar); partidas completas con «Saltar ejercicio» (muestra o `--full`); alta de jugador; código y protección del perfil de Feli; respuestas mal, huesos y «Try again»; tarjetas de nivel de los 5 idiomas; armario (gorros y ropa) e imágenes rotas; errores de consola y recursos que no cargan; desbordes en 1280×800 y 1024×768; regresión prod → staging. Se comprobó que detecta fallos metiendo 4 a propósito (respuesta con espacio, falta en «dieciséis», nivel que no avanza, fallo que no cuenta): los 4 salieron.
 
-**Falta por automatizar**: comprar una prenda de principio a fin (galletas que bajan, prenda en el armario); premios por etapa (gorro, bufanda, bolsas) al terminar etapa y nivel; Italiano bloqueado hasta Francés 4; salir a media lección y volver; copia de seguridad y cargar copia; textos de pistas al fallar en cada nivel.
+**Añadido el 2026-12-13 (noche)**, cada prueba comprobada metiendo el fallo a propósito:
+- **Compra de una prenda de punta a punta**: con 1 galleta de menos no deja cambiar; «no» en la confirmación no gasta nada; «sí» resta el precio exacto y la prenda queda en el armario; «Wear it» se la pone a Atlas; no se puede volver a comprar; sigue ahí al recargar.
+- **Premios al terminar etapa y nivel** (números en/ca/es y el primer nivel de cada idioma): fin de etapa = galletas de lección + etapa y gorro o bolsa; final = +10 y la estrella; en Francés solo bicornios; en Italiano solo premios del Italiano.
+- **Italiano cerrado** hasta la estrella de «Le temps et ma journée» (Francés 4), sin modo prueba; y que se abre al tenerla.
+- **Salir a media lección y volver** (✕ → mapa, y cerrar y abrir la app): sigue en el mismo ejercicio de la misma lección, en los 6 tipos de mapa, y se puede terminar.
+
+**Falta por automatizar**: premios de todos los niveles (hoy, el primero de cada idioma) y de las etapas 2 en adelante; copia de seguridad y cargar copia; textos de pistas al fallar en cada nivel; regalos de temporada (Navidad, Reyes, cumpleaños) en su fecha.

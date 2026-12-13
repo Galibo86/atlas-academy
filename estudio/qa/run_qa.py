@@ -17,6 +17,8 @@ Suites:
   C  contenido: genera todas las lecciones y finales de todos los niveles y valida cada ejercicio
   F  funcionales e2e: portada, alta de jugador, código de Feli, mapas, partidas completas con
      «Saltar ejercicio», respuestas mal (huesos, reinicio), armario, 404, errores de consola, desbordes
+     compra de una prenda de punta a punta, premios al terminar etapa y nivel (galletas, gorros, estrella, Francés solo
+     bicornios, Italiano solo lo suyo), Italiano cerrado hasta Francés 4, salir a media lección y volver (también tras cerrar)
   B  una prueba por cada bug reportado (BUG_TESTS): si vuelve a fallar, sale «B-… sigue fallando»
   R  regresión: niveles de prod que faltan en staging, y progreso guardado con prod abierto con staging
      sin perder nada (lo que le pasará a la tableta de Feli el sábado)
@@ -494,6 +496,215 @@ def suite_profiles(env, browser, base, outdir):
     ctx.close()
 
 
+
+# ---------------------------------------------------------------- F · compra, premios, Italiano, salir y volver
+JS_SNAP = """() => { const A = window.__atlas, db = A.LE.db; return { sweets: A.RO.sweets(db).n, hats: A.HT.state(db).owned.slice(),
+  ropa: A.RO.state(db).owned.slice(), topics: JSON.parse(JSON.stringify(db.topics || {})), langs: JSON.parse(JSON.stringify(db.langs || {})) }; }"""
+
+
+def click_overlay(page, action):
+    b = page.locator(f'#stage .overlay [data-a="{action}"]')
+    if not b.count():
+        return False
+    b.last.click(); page.clock.run_for(900)
+    return True
+
+
+def suite_buy(env, browser, base, outdir):
+    """Comprar una prenda de principio a fin desde el armario, como Feli: probar → cambiar → confirmar → ponérsela."""
+    ctx, page, log = new_page(browser, base, storage=QA_PLAYER)
+    go(page, base, '')
+    item = page.evaluate("""() => { const A = window.__atlas, RO = A.RO, db = A.LE.db;
+      const it = RO.ITEMS.filter((i) => !i.soon && !i.prize && RO.drawn(i)).sort((a, b) => a.price - b.price)[0]; if (!it) return null;
+      RO.sweets(db).n = it.price - 1; RO.sweets(db).shown = it.price - 1; A.LE.save(); A.wardrobe(() => A.levels('en'), 'ropa'); return { id: it.id, price: it.price }; }""")
+    page.clock.run_for(1200); dismiss(page)
+    if not item:
+        finding(env, 'F', 'aviso', 'Compra: no hay ninguna prenda a la venta con dibujo', donde='compra-nada'); ctx.close(); return
+    iid, price = item['id'], item['price']
+    # 1) con una galleta de menos: se puede probar, pero no comprar
+    if not page.locator(f'[data-try="{iid}"]').count():
+        finding(env, 'F', 'alta', f'Compra: «{iid}» está a la venta pero no tiene botón para probarla en el armario',
+                [shot(page, outdir, 'compra-sin-boton')], donde='compra-try|' + iid); ctx.close(); return
+    page.locator(f'[data-try="{iid}"]').first.click(); page.clock.run_for(900)
+    if page.locator('#stage .overlay [data-a="swap"]').count():
+        finding(env, 'F', 'bloqueante', f'Compra: con {price - 1} galletas deja cambiar «{iid}», que cuesta {price}',
+                [shot(page, outdir, 'compra-sin-galletas')], donde='compra-sin-galletas')
+    click_overlay(page, 'back')
+    # 2) con galletas justas: probar → cambiar → «no» no gasta nada
+    page.evaluate('p => { const A = window.__atlas; A.RO.sweets(A.LE.db).n = p; A.LE.save(); A.wardrobe(() => A.levels("en"), "ropa"); }', price)
+    page.clock.run_for(900); dismiss(page)
+    page.locator(f'[data-try="{iid}"]').first.click(); page.clock.run_for(900)
+    if not click_overlay(page, 'swap'):
+        finding(env, 'F', 'bloqueante', f'Compra: con {price} galletas no aparece el botón para cambiar «{iid}» ({price})',
+                [shot(page, outdir, 'compra-sin-swap')], donde='compra-swap'); ctx.close(); return
+    click_overlay(page, 'no')
+    s = page.evaluate(JS_SNAP)
+    if s['sweets'] != price or iid in s['ropa']:
+        finding(env, 'F', 'bloqueante', 'Compra: decir «no» en la confirmación gasta las galletas o da la prenda',
+                f"galletas {price} → {s['sweets']}, tiene la prenda: {iid in s['ropa']}", donde='compra-no')
+    # 3) ahora sí: cambiar → sí → ponérsela
+    page.locator(f'[data-try="{iid}"]').first.click(); page.clock.run_for(900)
+    click_overlay(page, 'swap'); click_overlay(page, 'yes')
+    s = page.evaluate(JS_SNAP)
+    if s['sweets'] != 0:
+        finding(env, 'F', 'bloqueante', f'Compra: las galletas no bajan lo que cuesta la prenda', f"{price} → {s['sweets']} (debía quedar 0)", donde='compra-precio')
+    if iid not in s['ropa']:
+        finding(env, 'F', 'bloqueante', f'Compra: tras confirmar, «{iid}» no queda en el armario de Atlas', donde='compra-tener')
+    evid = shot(page, outdir, 'compra-nueva')
+    click_overlay(page, 'p')                                 # «Ponérsela»
+    worn = page.evaluate(f'() => window.__atlas.RO.wearing(window.__atlas.LE.db, "{iid}")')
+    if not worn:
+        finding(env, 'F', 'alta', f'Compra: «Wear it» no le pone «{iid}» a Atlas', [evid], donde='compra-poner')
+    click_overlay(page, 'ok'); dismiss(page)
+    # 4) no se puede volver a comprar, y sigue ahí al recargar
+    page.evaluate('p => { const A = window.__atlas; A.RO.sweets(A.LE.db).n = p * 3; A.LE.save(); }', price)
+    go(page, base, '')
+    again = page.evaluate(f'() => window.__atlas.RO.canBuy(window.__atlas.LE.db, "{iid}")')
+    s = page.evaluate(JS_SNAP)
+    if again:
+        finding(env, 'F', 'alta', f'Compra: «{iid}» se puede volver a comprar teniéndola', donde='compra-doble')
+    if iid not in s['ropa']:
+        finding(env, 'F', 'bloqueante', f'Compra: al recargar la app, «{iid}» desaparece del armario', donde='compra-recarga')
+    flush_log(env, log, 'compra')
+    ctx.close()
+
+
+def finish_stage(page, lang, lid):
+    """Pone al jugador en la última lección de la etapa 1 (o en la final con lid='…:final') y la juega. Devuelve (antes, después)."""
+    fin = lid.endswith(':final'); lid = lid.replace(':final', '')
+    page.evaluate('l => window.__atlas.levels(l)', lang); page.clock.run_for(3000); dismiss(page)   # que acaben las tarjetas de la partida anterior
+    page.evaluate('l => window.__atlas.levels(l)', lang); page.clock.run_for(300)
+    if lid == 'numbers':
+        page.evaluate("""([lang, fin]) => { const A = window.__atlas, LE = A.LE, st = LE.L(lang);
+          if (fin) { st.stagesDone = 4; st.lesson = 0; } else { st.stagesDone = 0; st.lesson = 3; [1, 2, 3, 4, 5].forEach((n) => { st.perf[n] = { B: 2, C1: 1, C2: 1, fails: 0 }; }); }
+          st.finalDone = false; st.current = null; LE.save(); A.game(lang); }""", [lang, fin])
+    else:
+        page.evaluate("""([lang, id, fin]) => { const A = window.__atlas, LE = A.LE, db = LE.db, lv = window.LEVELS[lang].find((l) => l.id === id);
+          const nl = ((lv.stageLessons && lv.stageLessons[0]) || lv).lessons.length; db.topics = db.topics || {}; db.topics[lang] = db.topics[lang] || {};
+          db.topics[lang][id] = fin ? { stage: lv.stages.length, lesson: 0, finalDone: false, current: null } : { stage: 0, lesson: nl - 1, finalDone: false, current: null };
+          LE.save(); A.tgame(lang, id, true); }""", [lang, lid, fin])
+    before = page.evaluate(JS_SNAP)
+    page.clock.run_for(800)
+    if 'game' not in page.evaluate(JS_STATE)['screen']:
+        return before, before, None
+    end = play_session('?', page, f'{lang}/{lid}', Path(tempfile.mkdtemp()))
+    page.clock.run_for(1500)
+    return before, page.evaluate(JS_SNAP), end
+
+
+def suite_prizes(env, browser, base, outdir):
+    """Premios al terminar etapa y nivel, con las reglas de decisiones.md:
+    - toda lección da galletas; terminar etapa da +5 más (REWARD.stage) y, en inglés/catalán/castellano, un gorro nuevo (o bolsa si no quedan);
+    - terminar un nivel deja su estrella y da +10 (REWARD.level);
+    - en Francés solo se ganan bicornios; en Italiano, solo premios del Italiano o bolsas."""
+    ctx, page, log = new_page(browser, base, storage=QA_PLAYER)
+    go(page, base)
+    R = page.evaluate('() => window.__atlas.RO.REWARD')
+    fr_ok = set(page.evaluate("() => [...(window.__atlas.HT.FRENCH_ALL || [])]"))
+    first = page.evaluate("() => Object.fromEntries(Object.entries(window.LEVELS).map(([l, v]) => [l, v.map((x) => x.id)]))")
+    cases = [('en', 'numbers'), ('ca', 'numbers'), ('es', 'numbers')]
+    for lang in ('en', 'es', 'ca', 'fr', 'it'):
+        if first.get(lang):
+            cases.append((lang, first[lang][0]))
+    for lang, lid in cases:
+        for fin in (False, True):
+            key = lid + (':final' if fin else '')
+            lab = f"{lang}/{lid} · {'final' if fin else 'fin de la etapa 1'}"
+            b, a, end = finish_stage(page, lang, key)
+            if end is None:
+                finding(env, 'F', 'aviso', f'Premios: {lab} no se pudo jugar entera', donde='premio-nojugada|' + lab)
+                continue
+            got = a['sweets'] - b['sweets']
+            new_hats = [h for h in a['hats'] if h not in b['hats']]
+            new_ropa = [r for r in a['ropa'] if r not in b['ropa']]
+            need = R['level'] if fin else R['stage'] + R['lesson']   # la final no es lección: da solo lo del nivel
+            if got < need:
+                finding(env, 'F', 'alta', f'Premios: {lab} da solo {got} galletas (mínimo {need}: {"nivel" if fin else "lección + etapa"})',
+                        json.dumps({'antes': b['sweets'], 'después': a['sweets']}), [shot(page, outdir, 'premio-' + re.sub(r'\W+', '-', lab))], donde='galletas|' + lab)
+            if lang == 'fr':
+                bad = [h for h in new_hats if h not in fr_ok]
+                if bad:
+                    finding(env, 'F', 'alta', f'Premios: {lab} da gorros que no son bicornios: {bad}', 'Decisión de Gabriel: en Francés solo bicornios.', donde='fr-hats|' + lab)
+            elif lang == 'it':
+                bad = [h for h in new_hats if not h.startswith('gondolier')]
+                if bad:
+                    finding(env, 'F', 'alta', f'Premios: {lab} da gorros que no son del Italiano: {bad}', donde='it-hats|' + lab)
+            elif lid == 'numbers' and not fin and not new_hats and got < R['stage'] + R.get('bag', 5) + 1:
+                finding(env, 'F', 'alta', f'Premios: {lab} no da gorro ni bolsa', f'gorros nuevos: {new_hats}, galletas +{got}', donde='hat|' + lab)
+            if fin:
+                done = a['langs'][lang]['finalDone'] if lid == 'numbers' else a['topics'][lang][lid]['finalDone']
+                if not done:
+                    finding(env, 'F', 'bloqueante', f'Premios: {lab} terminada y el nivel no queda con estrella', donde='star|' + lab)
+            dismiss(page)
+    flush_log(env, log, 'premios')
+    ctx.close()
+
+
+def suite_italian_lock(env, browser, base, outdir):
+    """Italiano cerrado hasta la estrella de Francés nivel 4 («Le temps et ma journée», fr-time); en la versión de Feli no se puede abrir antes."""
+    ctx, page, log = new_page(browser, base, storage=QA_PLAYER)
+    go(page, base, '')                                       # sin modo prueba: como Feli
+    if not page.evaluate("() => (window.LEVELS.fr || []).some((l) => l.id === 'fr-time')"):
+        finding(env, 'F', 'bloqueante', 'Italiano: ya no existe el nivel de Francés «fr-time», que es el que lo abre', donde='it-llave'); ctx.close(); return
+    page.evaluate('() => window.__atlas.language()'); page.clock.run_for(800); dismiss(page)
+    card = page.locator('#view .lcard[data-l="it"], #view .lcard[data-lang="it"], #view button:has-text("Italiano")').first
+    if not card.count():
+        finding(env, 'F', 'alta', 'Italiano: no aparece la tarjeta en Idiomas', [shot(page, outdir, 'it-sin-tarjeta')], donde='it-card'); ctx.close(); return
+    card.click(); page.clock.run_for(900)
+    if page.evaluate('() => document.documentElement.lang') == 'it':
+        finding(env, 'F', 'bloqueante', 'Italiano: se puede entrar sin haber terminado Francés nivel 4', [shot(page, outdir, 'it-abierto')], donde='it-abierto')
+    page.evaluate("""() => { const A = window.__atlas, db = A.LE.db; db.topics = db.topics || {}; db.topics.fr = db.topics.fr || {};
+      db.topics.fr['fr-time'] = { stage: 99, lesson: 0, finalDone: true, current: null }; A.LE.save(); A.language(); }""")
+    page.clock.run_for(900); dismiss(page)
+    card = page.locator('#view .lcard[data-l="it"], #view .lcard[data-lang="it"], #view button:has-text("Italiano")').first
+    card.click(); page.clock.run_for(1200); dismiss(page)
+    if page.evaluate('() => document.documentElement.lang') != 'it':
+        finding(env, 'F', 'bloqueante', 'Italiano: con la estrella de Francés nivel 4 sigue cerrado', [shot(page, outdir, 'it-cerrado')], donde='it-cerrado')
+    flush_log(env, log, 'italiano')
+    ctx.close()
+
+
+def suite_resume(env, browser, base, outdir):
+    """Salir a media lección (botón ✕ → «al mapa») y volver, también tras cerrar la app: sigue en el mismo ejercicio."""
+    ctx, page, log = new_page(browser, base, storage=QA_PLAYER)
+    go(page, base)
+    lvs = page.evaluate("() => [['en', 'numbers'], ...Object.entries(window.LEVELS).map(([l, v]) => [l, v[0] && v[0].id]).filter((x) => x[1])]")
+    for lang, lid in lvs:
+        lab = f'{lang}/{lid}'
+        if lid == 'numbers':
+            page.evaluate("l => { const A = window.__atlas, st = A.LE.L(l); st.stagesDone = 0; st.lesson = 1; st.current = null; A.LE.save(); A.game(l); }", lang)
+        else:
+            page.evaluate("([l, id]) => { const A = window.__atlas, db = A.LE.db; db.topics = db.topics || {}; db.topics[l] = db.topics[l] || {}; db.topics[l][id] = { stage: 0, lesson: 1, finalDone: false, current: null }; A.LE.save(); A.tgame(l, id, true); }", [lang, lid])
+        page.clock.run_for(800)
+        for _ in range(2):                                    # dos ejercicios hechos
+            if page.locator('#stage .overlay').count():
+                dismiss(page)
+            page.evaluate('() => window.__atlas.devSkip()'); page.clock.run_for(1600)
+            click_overlay(page, 'p')
+        page.locator('#stage .overlay').evaluate_all('os => os.forEach((o) => o.remove())')
+        st0 = page.evaluate("() => { const G = window.__atlas.G; return { idx: G.cur.idx, plan: JSON.stringify(G.cur.plan).slice(0, 400) }; }")
+        page.click('#btnClose'); page.clock.run_for(400)
+        if not click_overlay(page, 's'):
+            finding(env, 'F', 'alta', f'Salir a media lección ({lab}): el ✕ no ofrece volver al mapa', [shot(page, outdir, 'salir-' + lab.replace('/', '-'))], donde='salir|' + lab); continue
+        if 'game' in page.evaluate(JS_STATE)['screen']:
+            finding(env, 'F', 'alta', f'Salir a media lección ({lab}): sigue en el ejercicio', donde='salir2|' + lab); continue
+        go(page, base)                                        # cerrar y abrir la app
+        if lid == 'numbers':
+            page.evaluate('l => window.__atlas.game(l)', lang)
+        else:
+            page.evaluate('([l, id]) => window.__atlas.tgame(l, id)', [lang, lid])
+        page.clock.run_for(800)
+        st1 = page.evaluate("() => { const G = window.__atlas.G; return { idx: G.cur.idx, plan: JSON.stringify(G.cur.plan).slice(0, 400) }; }")
+        if st1['idx'] != st0['idx'] or st1['plan'] != st0['plan']:
+            finding(env, 'F', 'alta', f'Salir y volver ({lab}): no sigue donde lo dejó', f"ejercicio {st0['idx'] + 1} → {st1['idx'] + 1}; misma lección: {st1['plan'] == st0['plan']}",
+                    [shot(page, outdir, 'volver-' + lab.replace('/', '-'))], donde='volver|' + lab)
+        end = play_session(env, page, f'{lab} · tras volver', outdir)
+        if end is None:
+            continue
+    flush_log(env, log, 'salir-volver')
+    ctx.close()
+
+
 # ---------------------------------------------------------------- B · pruebas de regresión de bugs reportados
 # Cada bug confirmado deja aquí su prueba: falla con el bug y pasa sin él. Nombre = id del bug.
 def bug_B_20261213_01(env, page, base):
@@ -504,6 +715,10 @@ def bug_B_20261213_01(env, page, base):
     has = page.evaluate("() => { window.__qaVid = document.getElementById('atlasVid'); return !!(window.__qaVid && window.__qaVid.onplaying); }")
     if not has:
         return 'no se pudo preparar (el clip no arrancó)'
+    try:                                                     # que el vídeo tenga ya sus medidas, como cuando arranca de verdad
+        page.wait_for_function('() => window.__qaVid.videoWidth > 0', timeout=8000)
+    except Exception:
+        return 'no se pudo preparar (el vídeo no cargó)'
     page.evaluate("() => window.__atlas.levels('en')"); page.clock.run_for(100)
     err = page.evaluate("() => { try { window.__qaVid.onplaying(); return null; } catch (e) { return String(e); } }")
     return err and f'Al salir del ejercicio, el clip con gorro sigue y lanza: {err}'
@@ -700,6 +915,11 @@ def main():
                 guarded(env, 'respuestas mal', suite_wrong, env, browser, bases[env], ce)
                 for vp in VIEWPORTS:
                     meta['capturas'] += guarded(env, 'recorrido ' + vp, suite_flows, env, browser, bases[env], ce, vp) or []
+                print(f'· {env}: compra, premios, Italiano, salir y volver', flush=True)
+                guarded(env, 'compra', suite_buy, env, browser, bases[env], ce)
+                guarded(env, 'premios', suite_prizes, env, browser, bases[env], ce)
+                guarded(env, 'Italiano cerrado', suite_italian_lock, env, browser, bases[env], ce)
+                guarded(env, 'salir y volver', suite_resume, env, browser, bases[env], ce)
                 guarded(env, 'bugs', suite_bugs, env, browser, bases[env])
                 print(f'· {env}: partidas', flush=True)
                 played, nlv = guarded(env, 'partidas', suite_play, env, browser, bases[env], ce, a.full, seed) or (0, 0)
