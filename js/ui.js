@@ -1414,6 +1414,7 @@
     G.typed = Array.from(s);
     if (s === want || (G.ex.alts && G.ex.alts.includes(s))) return tComplete();   // alts: other right forms (Catalan vint-i-un)
     let k = 0; while (k < s.length && s[k] === want[k]) k++;
+    if (G.ex.wipe && G.ex.wipe.includes(s)) k = 0;               // a wrong start that must not stay (Multiply: 12 for 4 × 30, not «add a 0»)
     const tip = tipFor(G.ex, s) || G.ex.hint; G.hint = tip ? { say: tip, warn: true } : null;
     G.bad = Array.from({ length: s.length - k }, (_, i) => k + i); const out = tLoseBone(); render();
     setTimeout(() => { G.typed = G.typed.slice(0, k); G.bad = []; if (out) { G.phase = 'reset'; render(); tOut(); } else render(); }, 750);

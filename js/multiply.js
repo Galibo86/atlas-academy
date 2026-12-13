@@ -86,7 +86,8 @@
   // ---- exercises ----
   function tensEx(d, T, withFact) {            // stage 1 (and the final): one line, 2 bones
     const f = d * (T / 10);
-    return { kind: 'free', numeric: true, id: `t${d}x${T}`, bones: 2, answer: String(d * T), tips: 'mul', mt: { f: 'tens', d, T },
+    // wipe: the table fact without the tens (4 × 30 → 12) is rubbed out whole, not kept to add a 0 (specialist, 2026-12-13)
+    return { kind: 'free', numeric: true, id: `t${d}x${T}`, bones: 2, answer: String(d * T), tips: 'mul', mt: { f: 'tens', d, T }, wipe: [String(f)],
       prompt: `<div class="tsent csum">${d} ${X} ${T} = ${gap}</div>` + (withFact ? `<div class="mfact">${d} ${X} ${T / 10} = ${f}</div>` : ''),
       explain: `${d} × ${T / 10} = ${f}, so ${d} × ${T} = ${f} tens = ${d * T}` };
   }
@@ -103,7 +104,9 @@
   function splitSteps(N, m, arrows, head, last) {    // last: the answer line of the third step (word problems: the unit)
     const P = parts(N, m), chips = ['Tens', 'Ones', 'Add the two parts'];
     return [P.A, P.B, P.R].map((ans, i) => Object.assign({ kind: 'free', numeric: true, answer: String(ans), tips: 'mul', chip: chips[i],
-      mt: { f: ['tstep', 'ustep', 'sum'][i], n: [N, m] }, prompt: splitLines(N, m, i, arrows, head) }, i === 2 ? last || {} : {}));
+      mt: { f: ['tstep', 'ustep', 'sum'][i], n: [N, m] }, prompt: splitLines(N, m, i, arrows, head) },
+      i === 0 ? { wipe: [String((P.t / 10) * m)] } : {},    // 20 × 3 → 6: rubbed out whole (specialist, 2026-12-13)
+      i === 2 ? last || {} : {}));
   }
   const head = (N, m) => (arrow) => `<div class="mhead">${N} ${X} ${m}${arrow}</div>`;
   const splitExplain = (N, m) => { const P = parts(N, m); return `${N} × ${m} = ${P.A} + ${P.B} = ${P.R}`; };
