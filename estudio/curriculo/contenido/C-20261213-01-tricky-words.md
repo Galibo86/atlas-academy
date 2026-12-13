@@ -3,8 +3,8 @@ id: C-20261213-01-tricky-words
 idioma: en
 curriculo: Year 3/4 · Spelling · «write from memory simple sentences… that include words taught so far» y la lista oficial de 100 palabras de Years 3 and 4 (National Curriculum in England, English Appendix 1, «Word list – years 3 and 4»: https://assets.publishing.service.gov.uk/media/5a7de93840f0b62305b7f8ee/PRIMARY_national_curriculum_-_English_220714.pdf)
 prioridad: media
-estado: para-designer
-ficha:
+estado: en-ficha
+ficha: ../../diseno/D-20261213-tricky-words.md
 ---
 
 ## Objetivo (qué sabrá escribir Feli al acabar)
@@ -128,3 +128,4 @@ La pista dice cómo se escribe la palabra por partes (el «say it slowly» del c
 
 ## Hilo
 - 2026-12-13 especialista (ronda de las 12:17): nota escrita porque no quedaba ninguna en `para-designer`. La lista oficial de Year 3/4 no está en la app y es lo que el cole pide en los *spelling tests*; encaja con la escritura de memoria que Feli necesita y sirve de primer nivel para la ayuda «Look, cover, write» (B25) fuera del Francés. Catalán sigue para la planificación del jueves 17.
+- 2026-12-13 designer: en ficha [D-20261213-tricky-words](../../diseno/D-20261213-tricky-words.md) (`propuesta`), con el contenido copiado sin cambios. «Look, cover, write» como lección 1 (etapas 1–3) y frase con hueco como lección 2; línea libre sin casillas (las casillas delatarían dobles y mudas); *February* con mayúscula (hace falta tecla ⇧). 3 preguntas cortas al final de la ficha.
