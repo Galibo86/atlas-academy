@@ -27,6 +27,9 @@ window.ROPA = (function () {
     'scarf-italy': ['loose', 'sitting'],      // P-20261208-02 (premio del Italiano), revisado 2026-12-13
     'shirt-gondolier': ['loose', 'sitting'],  // P-20261208-02 (premio del Italiano), revisado 2026-12-13
     'flag-italy': ['loose'],                  // P-20261208-02 (premio del Italiano), revisado 2026-12-13: sin capa, Atlas no la lleva (Gabriel)
+    'sunglasses-yellow': ['loose', 'sitting'], // P-20261212-04, revisado 2026-12-13 (tienda, 40)
+    'rockoutfit': ['loose', 'sitting'],       // P-20261212-02, revisado 2026-12-13 (premio del inglés, no se vende)
+    'uniform-fr': ['loose', 'sitting'],       // P-20261212-03, revisado 2026-12-13 (premio de la final del nivel 4 de Francés)
   };
   // Shop (Gabriel, 2026-12-05): only what has a drawing is shown. Drawn and for sale → can be swapped;
   // drawn but not for sale yet ('soon') → "Coming soon"; no drawing at all → not shown (the shop must not look empty).
@@ -38,7 +41,7 @@ window.ROPA = (function () {
   function setSeeAll(v) { seeAll = PREVIEW_OK && !!v; try { localStorage.setItem(SEE_ALL_KEY, seeAll ? '1' : '0'); } catch (e) { /* ignore */ } }
   // Just arrived: "New!" tag until NEW_DAYS days after the date (or until he has it).
   const NEW = { 'scarf-xmas': '2026-12-05', 'santacoat': '2026-12-05', 'scarf-rock': '2026-12-05', 'scarf-library': '2026-12-05',
-    'sunglasses': '2026-12-13', 'readglasses': '2026-12-13', 'starglasses': '2026-12-13' };
+    'sunglasses': '2026-12-13', 'readglasses': '2026-12-13', 'starglasses': '2026-12-13', 'sunglasses-yellow': '2026-12-13' };
   const NEW_DAYS = 21;
   // Seasonal item, shown big at the top of the shop during its season (month 12 = December; to = last day, month 1).
   const SEASONAL = [{ id: 'scarf-xmas', from: [12, 1], to: [1, 5] }];
@@ -50,6 +53,7 @@ window.ROPA = (function () {
     { id: 'scarf-xmas', slot: 'neck', price: 40, name: n4('Christmas scarf', 'Bufanda de Navidad', 'Bufanda de Nadal', 'Écharpe de Noël'), the: n4('the Christmas scarf', 'la bufanda de Navidad', 'la bufanda de Nadal', 'l’écharpe de Noël') },
     { id: 'santacoat', slot: 'body', price: 50, name: n4('Santa coat', 'Abrigo de Papá Noel', 'Abric de Pare Noel', 'Manteau du Père Noël'), the: n4('the Santa coat', 'el abrigo de Papá Noel', 'l’abric de Pare Noel', 'le manteau du Père Noël') },
     { id: 'sunglasses', slot: 'eyes', price: 40, name: n4('Sunglasses', 'Gafas de sol', 'Ulleres de sol', 'Lunettes de soleil'), the: n4('the sunglasses', 'las gafas de sol', 'les ulleres de sol', 'les lunettes de soleil') },
+    { id: 'sunglasses-yellow', slot: 'eyes', price: 40, name: n4('Yellow sunglasses', 'Gafas de sol amarillas', 'Ulleres de sol grogues', 'Lunettes de soleil jaunes'), the: n4('the yellow sunglasses', 'las gafas de sol amarillas', 'les ulleres de sol grogues', 'les lunettes de soleil jaunes') },
     { id: 'duckring', slot: 'body', price: 50, name: n4('Duck rubber ring', 'Flotador de patito', 'Flotador d’aneguet', 'Bouée canard'), the: n4('the duck rubber ring', 'el flotador de patito', 'el flotador d’aneguet', 'la bouée canard') },
     { id: 'parasol', slot: 'scene', price: 50, name: n4('Beach parasol', 'Sombrilla', 'Para-sol', 'Parasol'), the: n4('the beach parasol', 'la sombrilla', 'el para-sol', 'le parasol') },
     { id: 'starglasses', slot: 'eyes', price: 40, name: n4('Rock star glasses', 'Gafas de estrella del rock', 'Ulleres d’estrella del rock', 'Lunettes de rock star'), the: n4('the rock star glasses', 'las gafas de estrella del rock', 'les ulleres d’estrella del rock', 'les lunettes de rock star') },
@@ -67,6 +71,11 @@ window.ROPA = (function () {
     // Drawn since 2026-12-13 (P-20261208-02): given at their moments (a moment closed before gives it at the next one).
     { id: 'scarf-italy', slot: 'neck', prize: 'it', name: n4('Italy scarf', 'Bufanda de Italia', 'Bufanda d’Itàlia', 'Écharpe d’Italie'), the: n4('the Italy scarf', 'la bufanda de Italia', 'la bufanda d’Itàlia', 'l’écharpe d’Italie') },
     { id: 'shirt-gondolier', slot: 'body', prize: 'it', name: n4('Gondolier shirt', 'Camiseta de gondolero', 'Samarreta de gondoler', 'Marinière de gondolier'), the: n4('the gondolier shirt', 'la camiseta de gondolero', 'la samarreta de gondoler', 'la marinière de gondolier') },
+    // new clothes (Gabriel, 2026-12-12): never sold. Rock star outfit = a prize of English (23:41; where it is won is
+    // up to the team: until then it is shown with its lock and not given). Napoleonic uniform = prize of the final of
+    // French level 4 (LEVEL_PRIZES).
+    { id: 'rockoutfit', slot: 'body', prize: 'en', name: n4('Rock star outfit', 'Ropa de estrella del rock', 'Roba d’estrella del rock', 'Tenue de rock star'), the: n4('the rock star outfit', 'la ropa de estrella del rock', 'la roba d’estrella del rock', 'la tenue de rock star') },
+    { id: 'uniform-fr', slot: 'body', prize: 'fr', name: n4('Napoleonic uniform', 'Uniforme napoleónico', 'Uniforme napoleònic', 'Uniforme napoléonien'), the: n4('the Napoleonic uniform', 'el uniforme napoleónico', 'l’uniforme napoleònic', 'l’uniforme napoléonien') },
     { id: 'flag-italy', slot: 'paw', prize: 'it', name: n4('Italian flag', 'Banderita de Italia', 'Banderola d’Itàlia', 'Drapeau italien'), the: n4('the Italian flag', 'la banderita de Italia', 'la banderola d’Itàlia', 'le drapeau italien') },
     // approved 2026-12-04 but not in this delivery (slots paw / ears / back): shown as "Coming soon"
     { id: 'guitar', slot: 'paw', price: 50, soon: true, name: n4('Toy guitar', 'Guitarra', 'Guitarra', 'Guitare'), the: n4('the toy guitar', 'la guitarra', 'la guitarra', 'la guitare') },
@@ -78,16 +87,19 @@ window.ROPA = (function () {
   const SETS = [
     { id: 'xmas', name: n4('Christmas', 'Navidad', 'Nadal', 'Noël'), pieces: ['hat:santa', 'scarf-xmas', 'santacoat'] },
     { id: 'beach', name: n4('Beach', 'Playa', 'Platja', 'Plage'), pieces: ['sunglasses', 'duckring', 'parasol'] },
-    { id: 'rock', name: n4('Rock star', 'Estrella del rock', 'Estrella del rock', 'Star du rock'), pieces: ['starglasses', 'guitar', 'scarf-rock'] },
+    { id: 'rock', name: n4('Rock star', 'Estrella del rock', 'Estrella del rock', 'Star du rock'), pieces: ['starglasses', 'guitar', 'scarf-rock', 'rockoutfit'] },
     { id: 'library', name: n4('Library', 'Biblioteca', 'Biblioteca', 'Bibliothèque'), pieces: ['readglasses', 'scarf-library', 'book'] },
     { id: 'winter', name: n4('Winter', 'Invierno', 'Hivern', 'Hiver'), pieces: ['scarf-stripes', 'earmuffs'] },
     { id: 'space', name: n4('Space', 'Espacio', 'Espai', 'Espace'), pieces: ['rocketpack'] },   // the astronaut helmet was dropped (Gabriel, 2026-12-06)
+    { id: 'napoleon', name: n4('Napoleon’s soldier', 'Soldado de Napoleón', 'Soldat de Napoleó', 'Soldat de Napoléon'), pieces: ['hat:bicorne', 'uniform-fr', 'scarf-france'] },   // Gabriel, 2026-12-12
     { id: 'gondolier', name: n4('Gondolier', 'Gondolero', 'Gondoler', 'Gondolier'), pieces: ['hat:gondolier', 'shirt-gondolier'] },   // Italian prizes (shown once drawn)
-    { id: 'scarves', row: true, name: n4('Scarves', 'Bufandas', 'Bufandes', 'Écharpes'), pieces: ['scarf-spain', 'scarf-argentina', 'scarf-catalonia', 'scarf-france', 'scarf-italy'] }   // not a set: where the country scarves live
+    { id: 'scarves', row: true, name: n4('Scarves', 'Bufandas', 'Bufandes', 'Écharpes'), pieces: ['scarf-spain', 'scarf-argentina', 'scarf-catalonia', 'scarf-france', 'scarf-italy'] },   // not a set: where the country scarves live
+    { id: 'glasses', row: true, name: n4('Glasses', 'Gafas', 'Ulleres', 'Lunettes'), pieces: ['sunglasses-yellow'] }   // not a set: glasses sold on their own (Gabriel, 2026-12-12)
   ];
   // names in Italian (the wardrobe can be opened from the Italian map): [name, the]
   const IT = { 'scarf-xmas': ['Sciarpa di Natale', 'la sciarpa di Natale'], santacoat: ['Cappotto di Babbo Natale', 'il cappotto di Babbo Natale'],
-    sunglasses: ['Occhiali da sole', 'gli occhiali da sole'], duckring: ['Ciambella a paperella', 'la ciambella a paperella'], parasol: ['Ombrellone', 'l’ombrellone'],
+    sunglasses: ['Occhiali da sole', 'gli occhiali da sole'], 'sunglasses-yellow': ['Occhiali da sole gialli', 'gli occhiali da sole gialli'],
+    rockoutfit: ['Vestiti da rockstar', 'i vestiti da rockstar'], 'uniform-fr': ['Uniforme napoleonica', 'l’uniforme napoleonica'], duckring: ['Ciambella a paperella', 'la ciambella a paperella'], parasol: ['Ombrellone', 'l’ombrellone'],
     starglasses: ['Occhiali da rockstar', 'gli occhiali da rockstar'], readglasses: ['Occhiali da lettura', 'gli occhiali da lettura'],
     'scarf-rock': ['Sciarpa da rockstar', 'la sciarpa da rockstar'], 'scarf-library': ['Sciarpa da biblioteca', 'la sciarpa da biblioteca'], 'scarf-stripes': ['Sciarpa a righe', 'la sciarpa a righe'],
     'scarf-spain': ['Sciarpa della Spagna', 'la sciarpa della Spagna'], 'scarf-argentina': ['Sciarpa dell’Argentina', 'la sciarpa dell’Argentina'],
@@ -95,7 +107,7 @@ window.ROPA = (function () {
     'scarf-italy': ['Sciarpa dell’Italia', 'la sciarpa dell’Italia'], 'shirt-gondolier': ['Maglia da gondoliere', 'la maglia da gondoliere'], 'flag-italy': ['Bandierina italiana', 'la bandierina italiana'],
     guitar: ['Chitarra', 'la chitarra'], book: ['Libro', 'il libro'], earmuffs: ['Paraorecchie', 'i paraorecchie'], rocketpack: ['Zaino razzo', 'lo zaino razzo'] };
   ITEMS.forEach((it) => { if (IT[it.id]) { it.name.it = IT[it.id][0]; it.the.it = IT[it.id][1]; } });
-  const IT_SETS = { xmas: 'Natale', beach: 'Spiaggia', rock: 'Rockstar', library: 'Biblioteca', winter: 'Inverno', space: 'Spazio', gondolier: 'Gondoliere', scarves: 'Sciarpe' };
+  const IT_SETS = { xmas: 'Natale', beach: 'Spiaggia', rock: 'Rockstar', library: 'Biblioteca', winter: 'Inverno', space: 'Spazio', gondolier: 'Gondoliere', scarves: 'Sciarpe', napoleon: 'Soldato di Napoleone', glasses: 'Occhiali' };
   SETS.forEach((st) => { if (IT_SETS[st.id]) st.name.it = IT_SETS[st.id]; });
   // hats that cover other slots (none now: the astronaut helmet, which covered glasses and earmuffs, was dropped)
   const HIDDEN_BY = {};
@@ -108,7 +120,11 @@ window.ROPA = (function () {
   // moment Feli closes once it exists (like the coloured top hats).
   const IT_PRIZES = [{ at: 0, hat: 'gondolier' }, { at: 3, item: 'scarf-italy' }, { at: 6, item: 'flag-italy' }, { at: 7, item: 'shirt-gondolier' }];
   // what Atlas may wear in French (there he wears no clothes, design D-20261203-ropa): the France scarf, with his bicorne
-  const FRENCH_OK = ['scarf-france'];
+  // and the Napoleonic uniform, the French prize (decisión de desarrollo, 2026-12-13)
+  const FRENCH_OK = ['scarf-france', 'uniform-fr'];
+  // prizes for the final of a topic level (its star): level id → item. Also for whoever already had that star when the
+  // drawing arrived (checked when the app starts and after each session), like the bicorne of level 1.
+  const LEVEL_PRIZES = { 'fr-time': { lang: 'fr', item: 'uniform-fr' } };
   // items taken out of the shop: whoever had one gets its biscuits back (red and blue scarves, 2026-12-05)
   const GONE = { 'scarf-red': 40, 'scarf-blue': 40 };
 
@@ -206,6 +222,14 @@ window.ROPA = (function () {
     return null;
   }
 
+  // finals already won (topicDone(lang, levelId) → true) whose prize exists and he doesn't have: give them. Cards wait for the map.
+  function levelPrizes(db, topicDone) {
+    const got = [];
+    Object.entries(LEVEL_PRIZES).forEach(([lvl, p]) => { const it = get(p.item);
+      if (it && drawn(it) && !owns(db, p.item) && topicDone(p.lang, lvl) && give(db, p.item)) { state(db).won.push(p.item); got.push(p.item); } });
+    return got;
+  }
+
   // ---------- sets ----------
   function pieceOwned(db, p) {
     if (p.startsWith('hat:')) return hatOwned(db, p.slice(4));
@@ -281,6 +305,6 @@ window.ROPA = (function () {
     return `<span class="rpic ph ${cls || ''}"><em>${nm}</em></span>`;
   }
 
-  return { REWARD, ART, COUNTRY, FRENCH_OK, ITALIAN_OK, IT_PRIZES, italianPrize, countryPrize, CHUCHE_ART, PREVIEW_OK, get PREVIEW() { return seeAll; }, get seeAll() { return seeAll; }, setSeeAll, NEW, SEASONAL, visible, isNew, seasonal, pieceVisible, setProgress, SLOTS, ITEMS, SETS, HIDDEN_BY, get, getSet, drawn, buyable, src, isScarf, sweets, state, add, hadProgress, welcome, reward,
+  return { REWARD, ART, COUNTRY, FRENCH_OK, ITALIAN_OK, IT_PRIZES, LEVEL_PRIZES, levelPrizes, italianPrize, countryPrize, CHUCHE_ART, PREVIEW_OK, get PREVIEW() { return seeAll; }, get seeAll() { return seeAll; }, setSeeAll, NEW, SEASONAL, visible, isNew, seasonal, pieceVisible, setProgress, SLOTS, ITEMS, SETS, HIDDEN_BY, get, getSet, drawn, buyable, src, isScarf, sweets, state, add, hadProgress, welcome, reward,
     owns, give, take, canBuy, buy, wear, takeOff, wearing, pieceOwned, setComplete, wearSet, setsOf, newSets, goal, setGoal, takeCards, layers, dog, pic };
 })();
