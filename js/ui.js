@@ -56,19 +56,19 @@
   const SX = {
     en: { sweets: 'Biscuits', got: (n) => `+${n} ${n === 1 ? 'biscuit' : 'biscuits'}`, more: (n) => `${n} more to go`, goal: 'My goal', enough: (the) => `You’ve got enough biscuits for ${the}!`,
       bag: 'A bag of biscuits for you, Feli!', swap: 'Swap', confirm: (n, the) => `Swap ${n} biscuits for ${the}?`, yes: 'Yes!', no: 'Not now', newClothes: 'New clothes!', wearIt: 'Put it on Atlas',
-      set: (nm) => `${nm} set complete!`, all: 'Put it all on', off: 'Take off', soon: 'Coming soon', hats: 'Hats', clothes: 'Clothes', anyScarf: 'One-colour scarf', anyHint: 'Any one from Scarves', bigBag: 'Big bag of biscuits', stageBag: 'Stage complete', levelBag: 'Level complete', newTag: 'New!', season: 'This season', of: (a, b) => `${a} of ${b}`, tryOn: 'Try it on', back: 'Back', langs: { es: 'Spanish', ca: 'Catalan', fr: 'French', it: 'Italian' }, prizeFrom: (l) => `A prize for playing in ${l}!`, earnIn: (l) => `Win it in ${l}`, },
+      set: (nm) => `${nm} set complete!`, all: 'Put it all on', off: 'Take off', soon: 'Coming soon', hats: 'Hats', clothes: 'Clothes', anyScarf: 'One-colour scarf', anyHint: 'Any one from Scarves', bigBag: 'Big bag of biscuits', stageBag: 'Stage complete', levelBag: 'Level complete', newTag: 'New!', season: 'This season', of: (a, b) => `${a} of ${b}`, tryOn: 'Try it on', back: 'Back', langs: { en: 'English', es: 'Spanish', ca: 'Catalan', fr: 'French', it: 'Italian' }, prizeFrom: (l) => `A prize for playing in ${l}!`, earnIn: (l) => `Win it in ${l}`, },
     es: { sweets: 'Galletas', got: (n) => `+${n} ${n === 1 ? 'galleta' : 'galletas'}`, more: (n) => `Te faltan ${n}`, goal: 'Mi objetivo', enough: (the) => `¡Ya tienes galletas para ${the}!`,
       bag: '¡Una bolsa de galletas para ti, Feli!', swap: 'Cambiar', confirm: (n, the) => `¿Cambias ${n} galletas por ${the}?`, yes: '¡Sí!', no: 'Ahora no', newClothes: '¡Ropa nueva!', wearIt: 'Pónselo a Atlas',
-      set: (nm) => `¡Conjunto de ${nm} completo!`, all: 'Ponérselo todo', off: 'Quitar', soon: 'Próximamente', hats: 'Gorros', clothes: 'Ropa', anyScarf: 'Bufanda de un color', anyHint: 'Cualquiera de Bufandas', bigBag: 'Bolsa grande de galletas', stageBag: 'Etapa completada', levelBag: 'Nivel completado', newTag: '¡Nuevo!', season: 'De temporada', of: (a, b) => `${a} de ${b}`, tryOn: 'Probar', back: 'Volver', langs: { es: 'castellano', ca: 'catalán', fr: 'francés', it: 'italiano' }, prizeFrom: (l) => `¡Un premio por jugar en ${l}!`, earnIn: (l) => `Se gana en ${l}`, },
+      set: (nm) => `¡Conjunto de ${nm} completo!`, all: 'Ponérselo todo', off: 'Quitar', soon: 'Próximamente', hats: 'Gorros', clothes: 'Ropa', anyScarf: 'Bufanda de un color', anyHint: 'Cualquiera de Bufandas', bigBag: 'Bolsa grande de galletas', stageBag: 'Etapa completada', levelBag: 'Nivel completado', newTag: '¡Nuevo!', season: 'De temporada', of: (a, b) => `${a} de ${b}`, tryOn: 'Probar', back: 'Volver', langs: { en: 'inglés', es: 'castellano', ca: 'catalán', fr: 'francés', it: 'italiano' }, prizeFrom: (l) => `¡Un premio por jugar en ${l}!`, earnIn: (l) => `Se gana en ${l}`, },
     ca: { sweets: 'Galetes', got: (n) => `+${n} ${n === 1 ? 'galeta' : 'galetes'}`, more: (n) => `Te’n falten ${n}`, goal: 'El meu objectiu', enough: (the) => `Ja tens prou galetes per a ${the}!`,
       bag: 'Una bossa de galetes per a tu, Feli!', swap: 'Canviar', confirm: (n, the) => `Canvies ${n} galetes per ${the}?`, yes: 'Sí!', no: 'Ara no', newClothes: 'Roba nova!', wearIt: 'Posa-li a l’Atlas',
-      set: (nm) => `Conjunt de ${nm} complet!`, all: 'Posar-li-ho tot', off: 'Treure', soon: 'Properament', hats: 'Barrets', clothes: 'Roba', anyScarf: 'Bufanda d’un color', anyHint: 'Qualsevol de Bufandes', bigBag: 'Bossa gran de galetes', stageBag: 'Etapa completada', levelBag: 'Nivell completat', newTag: 'Nou!', season: 'De temporada', of: (a, b) => `${a} de ${b}`, tryOn: 'Provar', back: 'Tornar', langs: { es: 'castellà', ca: 'català', fr: 'francès', it: 'italià' }, prizeFrom: (l) => `Un premi per jugar en ${l}!`, earnIn: (l) => `Es guanya en ${l}`, },
+      set: (nm) => `Conjunt de ${nm} complet!`, all: 'Posar-li-ho tot', off: 'Treure', soon: 'Properament', hats: 'Barrets', clothes: 'Roba', anyScarf: 'Bufanda d’un color', anyHint: 'Qualsevol de Bufandes', bigBag: 'Bossa gran de galetes', stageBag: 'Etapa completada', levelBag: 'Nivell completat', newTag: 'Nou!', season: 'De temporada', of: (a, b) => `${a} de ${b}`, tryOn: 'Provar', back: 'Tornar', langs: { en: 'anglès', es: 'castellà', ca: 'català', fr: 'francès', it: 'italià' }, prizeFrom: (l) => `Un premi per jugar en ${l}!`, earnIn: (l) => `Es guanya en ${l}`, },
     fr: { sweets: 'Biscuits', got: (n) => `+${n} ${n === 1 ? 'biscuit' : 'biscuits'}`, more: (n) => `Il t’en manque ${n}`, goal: 'Mon objectif', enough: (the) => `Tu as assez de biscuits pour ${the} !`,
       bag: 'Un sac de biscuits pour toi, Feli !', swap: 'Échanger', confirm: (n, the) => `Tu échanges ${n} biscuits contre ${the} ?`, yes: 'Oui !', no: 'Pas maintenant', newClothes: 'De nouveaux vêtements !', wearIt: 'Mets-le à Atlas',
-      set: (nm) => `Tenue de ${nm} complète !`, all: 'Tout lui mettre', off: 'Enlever', soon: 'Bientôt', hats: 'Chapeaux', clothes: 'Vêtements', anyScarf: 'Écharpe d’une couleur', anyHint: 'N’importe laquelle des Écharpes', bigBag: 'Grand sac de biscuits', stageBag: 'Étape terminée', levelBag: 'Niveau terminé', newTag: 'Nouveau !', season: 'De saison', of: (a, b) => `${a} sur ${b}`, tryOn: 'Essayer', back: 'Retour', langs: { es: 'espagnol', ca: 'catalan', fr: 'français', it: 'italien' }, prizeFrom: (l) => `Un cadeau pour avoir joué en ${l} !`, earnIn: (l) => `À gagner en ${l}`, } };
+      set: (nm) => `Tenue de ${nm} complète !`, all: 'Tout lui mettre', off: 'Enlever', soon: 'Bientôt', hats: 'Chapeaux', clothes: 'Vêtements', anyScarf: 'Écharpe d’une couleur', anyHint: 'N’importe laquelle des Écharpes', bigBag: 'Grand sac de biscuits', stageBag: 'Étape terminée', levelBag: 'Niveau terminé', newTag: 'Nouveau !', season: 'De saison', of: (a, b) => `${a} sur ${b}`, tryOn: 'Essayer', back: 'Retour', langs: { en: 'anglais', es: 'espagnol', ca: 'catalan', fr: 'français', it: 'italien' }, prizeFrom: (l) => `Un cadeau pour avoir joué en ${l} !`, earnIn: (l) => `À gagner en ${l}`, } };
   SX.it = { sweets: 'Biscotti', got: (n) => `+${n} ${n === 1 ? 'biscotto' : 'biscotti'}`, more: (n) => `Te ne mancano ${n}`, goal: 'Il mio obiettivo', enough: (the) => `Hai abbastanza biscotti per ${the}!`,
     bag: 'Un sacchetto di biscotti per te, Feli!', swap: 'Scambia', confirm: (n, the) => `Scambi ${n} biscotti con ${the}?`, yes: 'Sì!', no: 'Non ora', newClothes: 'Vestiti nuovi!', wearIt: 'Mettilo ad Atlas',
-    set: (nm) => `Completo da ${nm} finito!`, all: 'Mettigli tutto', off: 'Togli', soon: 'Presto', hats: 'Cappelli', clothes: 'Vestiti', anyScarf: 'Sciarpa di un colore', anyHint: 'Una qualsiasi delle Sciarpe', bigBag: 'Sacchetto grande di biscotti', stageBag: 'Tappa finita', levelBag: 'Livello finito', newTag: 'Nuovo!', season: 'Di stagione', of: (a, b) => `${a} su ${b}`, tryOn: 'Prova', back: 'Indietro', langs: { es: 'spagnolo', ca: 'catalano', fr: 'francese', it: 'italiano' }, prizeFrom: (l) => `Un premio per aver giocato in ${l}!`, earnIn: (l) => `Si vince in ${l}` };
+    set: (nm) => `Completo da ${nm} finito!`, all: 'Mettigli tutto', off: 'Togli', soon: 'Presto', hats: 'Cappelli', clothes: 'Vestiti', anyScarf: 'Sciarpa di un colore', anyHint: 'Una qualsiasi delle Sciarpe', bigBag: 'Sacchetto grande di biscotti', stageBag: 'Tappa finita', levelBag: 'Livello finito', newTag: 'Nuovo!', season: 'Di stagione', of: (a, b) => `${a} su ${b}`, tryOn: 'Prova', back: 'Indietro', langs: { en: 'inglese', es: 'spagnolo', ca: 'catalano', fr: 'francese', it: 'italiano' }, prizeFrom: (l) => `Un premio per aver giocato in ${l}!`, earnIn: (l) => `Si vince in ${l}` };
   const LG = () => (['en', 'es', 'ca', 'fr', 'it'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en');
   const SL = () => new Proxy(SX[LG()], { get: (o, k) => swapName(o[k]) });
   // the sweet: its drawing when it exists (assets/ui/chuche.png), otherwise an emoji
@@ -127,8 +127,9 @@
   const clothes = (real) => { if (!LE.player()) return null; const w = RO.state(LE.db).worn;
     const lang = document.documentElement.lang;
     if (real || (lang !== 'fr' && lang !== 'it')) return w;
-    if (lang === 'it') { const o = {}; Object.keys(w).forEach((k) => { if (RO.ITALIAN_OK.includes(w[k])) o[k] = w[k]; }); return Object.keys(o).length ? o : null; }   // Italian: only the Italian pieces
-    return RO.FRENCH_OK.includes(w.neck) ? { neck: w.neck } : null; };
+    // Italian: only the Italian pieces
+    const ok = lang === 'it' ? RO.ITALIAN_OK : RO.FRENCH_OK;   // French: the France scarf and the Napoleonic uniform
+    const o = {}; Object.keys(w).forEach((k) => { if (ok.includes(w[k])) o[k] = w[k]; }); return Object.keys(o).length ? o : null; };
   // the sitting Atlas with hat and clothes; scene = also the parasol behind him (only wardrobe and front page)
   const dogHTML = (cls, real, scene) => RO.dog(worn(real), clothes(real), cls, undefined, { scene }).replace('<div class="hatdog', `<div data-dog="${cls}"${real ? ' data-real="1"' : ''}${scene ? ' data-scene="1"' : ''} class="hatdog`);
   // Atlas in any pose, with his hat on when there is a picture of that pose with that hat (otherwise without hat)
@@ -142,6 +143,9 @@
   function earnHat(final) { if (!LE.player()) return false; const got = HT.stageCompleted(LE.db, !!final); LE.save(); return !got; }
   // country scarf of this language (Spain, Argentina, Catalonia, France): its card waits for the map
   function earnScarf(lang, r) { if (LE.player() && RO.countryPrize(LE.db, lang, r)) LE.save(); }
+  // prize of a level's final (Napoleonic uniform for French level 4), also for a star won before the drawing arrived
+  const topicDone = (lang, id) => { const t = LE.db.topics && LE.db.topics[lang] && LE.db.topics[lang][id]; return !!(t && t.finalDone); };
+  function earnLevelPrizes() { if (LE.player() && RO.levelPrizes(LE.db, topicDone).length) LE.save(); }
   // sweets for a finished session (every language): lesson 2 (3 if all perfect), practice 1, stage +5, star +10
   // «¡Nuevo!» on the Ropa tab and on the wardrobe buttons while a new item is in the shop and not bought yet
   // (Gabriel, 2026-12-05: to catch Feli's eye). It goes away by itself after NEW_DAYS or once he buys it.
@@ -414,7 +418,7 @@
   // warm the cache: Atlas's poses with the hat he wears, quietly in the background, so screens open at once
   const preloadLook = () => { const id = worn(true); if (!id) return;
     Object.keys(IMG).forEach((pose) => { const p = HT.posed(pose, id); if (p) { const i = new Image(); i.src = p.src; } }); };
-  const start = () => { HT.checkSeason(LE.db, null, LE.player()); HT.frenchPrizes(LE.db); RO.welcome(LE.db); LE.save(); LE.db.lastLang ? levels(LE.db.lastLang) : language(); showNewHats(); setTimeout(preloadLook, 1500); };
+  const start = () => { HT.checkSeason(LE.db, null, LE.player()); HT.frenchPrizes(LE.db); RO.welcome(LE.db); earnLevelPrizes(); LE.save(); LE.db.lastLang ? levels(LE.db.lastLang) : language(); showNewHats(); setTimeout(preloadLook, 1500); };
 
   // ---------- 1b · who is playing / what's your name ----------
   const PCOL = ['#2F6FED', '#22A86B', '#FF9F1C', '#E5484D', '#8B5CF6', '#0EA5B7'];
@@ -1427,6 +1431,7 @@
     else if (lang === 'it') { if (res.stageCompleted || cur.final) itBag = !RO.italianPrize(LE.db, (lv.prizeBase || 0) + (cur.final ? lv.stages.length : res.stage)); }
     else if (res.stageCompleted || cur.final) bag = earnHat(cur.final);
     earnScarf(lang, { stage: res.stageCompleted, final: cur.final });
+    if (cur.final) earnLevelPrizes();
     // French, from the 4th stage (level 2 on): the stages without a bicorne give a big bag of +10 sweets
     const frBag = lang === 'fr' && res.stageCompleted && !HT.FRENCH[id] && HT.frenchSweetStage(HT.frenchStages(LE.db));
     res.sweets = earnSweets({ kind: cur.final ? 'final' : 'lesson', allPerfect: cur.perfect >= cur.plan.length, stageCompleted: res.stageCompleted,
