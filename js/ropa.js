@@ -14,8 +14,8 @@ window.ROPA = (function () {
   const CHUCHE_ART = true;                // true when assets/ui/galleta.png exists (until then: 🍪). The currency is shown as biscuits / galletas / galetes / biscuits
   const ART = {
     // fase 2 (P-20261204-03, aprobado 2026-12-13): layers of the other poses; pose names as in HATS (restStart = the rest-start photo)
-    'scarf-xmas': ['loose', 'sitting', 'bone', 'happy', 'sad', 'verysad', 'worried', 'restStart', 'restEnd', 'celebStart', 'sadStart'],   // fase 1 2026-12-05; fase 2 sin celebrate ni curious (devueltas)
-    'santacoat': ['loose', 'sitting', 'bone', 'celebrate', 'curious', 'happy', 'sad', 'verysad', 'worried'],   // fase 1 2026-12-05; fase 2 sin las 4 fotos (devueltas)
+    'scarf-xmas': ['loose', 'sitting', 'bone', 'celebrate', 'curious', 'happy', 'sad', 'verysad', 'worried', 'restStart', 'restEnd', 'celebStart', 'sadStart'],   // fase 1 2026-12-05; fase 2 completa (22/22, 2026-12-13)
+    'santacoat': ['loose', 'sitting', 'bone', 'celebrate', 'curious', 'happy', 'sad', 'verysad', 'worried', 'restStart', 'restEnd', 'celebStart', 'sadStart'],   // fase 1 2026-12-05; fase 2 completa (22/22, 2026-12-13)
     'scarf-rock': ['loose', 'sitting'],       // P-20261205-01, revisado 2026-12-05
     'scarf-library': ['loose', 'sitting'],    // P-20261205-01, revisado 2026-12-05
     'scarf-spain': ['loose', 'sitting'],      // P-20261205-01, revisado 2026-12-05 (premio de castellano)
