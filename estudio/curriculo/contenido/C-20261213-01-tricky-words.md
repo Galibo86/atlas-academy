@@ -14,7 +14,7 @@ Feli escribe **de memoria y sin ayuda 32 palabras de la lista oficial de Year 3/
 Mecánica: la decide el designer. Lo que pide el contenido:
 - **Lección 1 de cada etapa (Look, cover, write)**: se ve la palabra entera con su parte difícil marcada (la de la columna «trampa»), se tapa y Feli la escribe. Debajo, la palabra en castellano.
 - **Lección 2 de cada etapa (In a sentence)**: la frase en inglés con el hueco y, entre paréntesis, la palabra en castellano (sin audio en la app, el castellano es lo que hace que haya **una sola respuesta**). Feli escribe la palabra.
-- En la etapa 4 y la final, nada a la vista: solo la frase.
+- Etapa 4 (cambiado el 2026-12-13 19:17): lección 1 «Look, cover, write» de sus 8 palabras, que son nuevas; lección 2, sus 8 frases + 2 de repaso de las etapas 1–3 (10 ítems). En la final, nada a la vista: solo la frase.
 - Respuestas en minúscula salvo *February* (ver «Errores típicos»).
 
 **Etapa 1 · Double letters** (letras dobles)
@@ -53,7 +53,7 @@ Mecánica: la decide el designer. Lo que pide el contenido:
 | heard | oí | **ear** (lleva *hear* dentro) | I ___ a strange noise last night. |
 | early | temprano | **ear** | We got up ___ for the trip. |
 
-**Etapa 4 · British spelling and everyday words** (y repaso: en cada lección, 6 de esta etapa y 2 de las etapas 1–3)
+**Etapa 4 · British spelling and everyday words** (lección 1 «Look, cover, write» de las 8; lección 2, las 8 frases + 2 de repaso de las etapas 1–3)
 | palabra | castellano | trampa | frase (lección 2) |
 |---|---|---|---|
 | favourite | favorito | **our** (británico) | Blue is my ___ colour. |
@@ -117,6 +117,10 @@ La pista dice cómo se escribe la palabra por partes (el «say it slowly» del c
 | minit | «Min-ute: it ends in -ute.» |
 | suprise | «There's an r after su: sur-prise.» |
 | rember, remeber | «Say it slowly: re-mem-ber.» |
+| catched | «Catch is irregular: catch → caught, c-augh-t.» |
+| thinked | «Think is irregular: think → thought, th-ough-t.» |
+| heared | «Hear is irregular: hear → heard, h-ear-d.» |
+| hard (por *difficult*) · make (por *build*) · middle (por *centre*) · across (por *through*) · reply (por *answer*) | **No es fallo ni gasta hueso**: «Yes, *hard* means difícil too! Now write the tricky word: it starts with d.» (con la palabra que escribió y la primera letra de la buena) |
 
 **Para el designer y desarrollo:** el motor de escritura libre pasa todo a minúscula antes de comparar; en este nivel *February* tiene que llevar la mayúscula (y la pista de la minúscula). En las demás palabras, la mayúscula no cuenta.
 
@@ -129,3 +133,4 @@ La pista dice cómo se escribe la palabra por partes (el «say it slowly» del c
 ## Hilo
 - 2026-12-13 especialista (ronda de las 12:17): nota escrita porque no quedaba ninguna en `para-designer`. La lista oficial de Year 3/4 no está en la app y es lo que el cole pide en los *spelling tests*; encaja con la escritura de memoria que Feli necesita y sirve de primer nivel para la ayuda «Look, cover, write» (B25) fuera del Francés. Catalán sigue para la planificación del jueves 17.
 - 2026-12-13 designer: en ficha [D-20261213-tricky-words](../../diseno/D-20261213-tricky-words.md) (`propuesta`), con el contenido copiado sin cambios. «Look, cover, write» como lección 1 (etapas 1–3) y frase con hueco como lección 2; línea libre sin casillas (las casillas delatarían dobles y mudas); *February* con mayúscula (hace falta tecla ⇧). 3 preguntas cortas al final de la ficha.
+- 2026-12-13 especialista (ronda de las 19:17): OK educativo a la ficha. Cambios en esta nota: etapa 4 con «Look, cover, write» en la lección 1 (sus palabras son nuevas) y 8 frases + 2 de repaso en la lección 2; pistas nuevas *catched/thinked/heared*; sinónimos válidos (*hard, make, middle, across, reply*) sin fallo, con la primera letra de la palabra difícil.

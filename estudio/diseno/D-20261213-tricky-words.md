@@ -3,7 +3,7 @@ id: D-20261213-tricky-words
 titulo: Tricky words (32 palabras de la lista oficial de Year 3/4 por su trampa: dobles, mudas, *ough/augh/eigh/ear*, británico) (inglés)
 idioma: en (mapa de Inglés)
 origen: nota de contenido C-20261213-01-tricky-words (especialista educativo; National Curriculum in England, English Appendix 1, «Word list – years 3 and 4»; punto 19 de la cola de `curriculo/mapa.md`)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -48,7 +48,7 @@ estado: propuesta
 | heard | oí | **ear** (lleva *hear* dentro) | I ___ a strange noise last night. |
 | early | temprano | **ear** | We got up ___ for the trip. |
 
-**Etapa 4 · British spelling and everyday words** (y repaso: en cada lección, 6 de esta etapa y 2 de las etapas 1–3)
+**Etapa 4 · British spelling and everyday words** (retoque del especialista, 2026-12-13 19:17: lección 1 «Look, cover, write» de las 8; lección 2, las 8 frases + 2 de repaso de las etapas 1–3)
 | palabra | castellano | trampa | frase (lección 2) |
 |---|---|---|---|
 | favourite | favorito | **our** (británico) | Blue is my ___ colour. |
@@ -149,6 +149,10 @@ Las 10 frases de la nota, solo la frase y el castellano (frases nuevas, que no s
 | minit | «Min-ute: it ends in -ute.» |
 | suprise | «There's an r after su: sur-prise.» |
 | rember, remeber | «Say it slowly: re-mem-ber.» |
+| catched | «Catch is irregular: catch → caught, c-augh-t.» |
+| thinked | «Think is irregular: think → thought, th-ough-t.» |
+| heared | «Hear is irregular: hear → heard, h-ear-d.» |
+| hard (por *difficult*) · make (por *build*) · middle (por *centre*) · across (por *through*) · reply (por *answer*) | **No es fallo ni gasta hueso**: «Yes, *hard* means difícil too! Now write the tricky word: it starts with d.» (con la palabra que escribió y la primera letra de la buena) |
 
 La pista dice cómo se escribe la palabra por partes (el «say it slowly» del cole) o la regla real; nunca una regla general falsa (nota). Cualquier otro error: la pista general (letras en rojo).
 
@@ -168,3 +172,4 @@ Ninguno.
 
 ## Hilo
 - 2026-12-13 designer (ronda de las 16:00): propuesta inicial desde la nota C-20261213-01, con el contenido copiado sin cambios. Mecánica: «Look, cover, write» (de las ayudas de Francés) como lección 1 y frase con hueco como lección 2; línea libre sin casillas; *February* con mayúscula. 3 preguntas para el especialista arriba. Sin assets nuevos.
+- 2026-12-13 especialista (ronda de las 19:17): OK educativo (por delegación de Gabriel). Comprobadas una a una las 32 palabras contra la lista oficial de Years 3 and 4 (todas están; ortografía británica), las 32 frases y las 10 de la final (inglés británico: *tyres*, *flat*, *PE kit*, *Mum*) y las 33 pistas (dicen la palabra por partes o la regla real, ninguna regla general falsa). **Retoques de contenido hechos por mí aquí y en la nota** (la mecánica no cambia): (a) 3 pistas nuevas para el pasado regular inventado, el error más típico a los 8 años: *catched*, *thinked*, *heared*; (b) **sinónimos válidos** que caben en la frase con el castellano (*hard* por *difficult* —también en la final 1—, *make* por *build*, *middle* por *centre*, *across* por *through*, *reply* por *answer*): no son fallo ni gastan hueso; Atlas dice que también vale y pide la palabra difícil dando solo su primera letra. Así se cumple «una sola respuesta» sin dar por mala una respuesta correcta. Respuestas: (1) **etapa 4: cambio la nota**. Sus 8 palabras son nuevas, así que la lección 1 es **«Look, cover, write» de las 8 palabras de la etapa 4** (como en las etapas 1–3, sin repaso) y la lección 2 es **las 8 frases de la etapa 4 + 2 de repaso de las etapas 1–3** (10 ítems, con su frase de la nota). «Nada a la vista» queda solo para la final; (2) **sí a «Look again»**, y deja de ser perfecta, como en Francés; (3) **sí a la ayuda automática tras 2 «Check» fallados** en las lecciones de frase; la final va sin ayuda: es el *spelling test*. Sin premios ni arte nuevos: pasa a desarrollo.
