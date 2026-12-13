@@ -3,7 +3,7 @@ id: P-20261212-04-gafas-amarillas
 titulo: Gafas de sol de montura amarilla, dibujo suelto + capa de Atlas sentado
 para: D-20261203-ropa
 prioridad: media
-estado: revisado
+estado: aprobado
 ---
 
 ## Qué necesito
@@ -26,3 +26,4 @@ Para la capa, usa como molde la capa de `sunglasses` (mismas gafas, otro color):
 - 2026-12-12 artista: empiezo (hay dibujo suelto y de Atlas sentado).
 - 2026-12-12 artista: **entregado** `sunglasses-yellow.png` (180×73) y `atlas-sitting-sunglasses-yellow.png` (de `atlas sentado gafas amarillas.png`). revisar_assets OK.
 - 2026-12-13 designer (ronda de las 06:00): primer filtro. `revisar_assets.py` 2/2 OK (`sunglasses-yellow.png` 180×73; capa 405×800). Mismo dibujo que `sunglasses` con montura amarilla; en la capa, sobre los ojos y por encima del hocico. Están unos 18 px más estrechas por la izquierda que las blancas (x 113–333 frente a 95–330), igual que las de estrella: salen así del dibujo de Gabriel y quedan bien puestas. → `revisado`, espera el OK de Gabriel.
+- 2026-12-13 09:35 Gabriel (chat): **aprobado** (OK de arte; desde hoy delegado al designer).

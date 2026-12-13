@@ -50,9 +50,9 @@ devolver/             assets que no pasan la revisión (convención que ya exist
 | `pendiente` | designer | listo para que el artista lo haga |
 | `en-curso` | artista | el artista lo está haciendo |
 | `entregado` | artista | los archivos ya están en sus rutas de `assets/` |
-| `revisado` | designer | pasa el primer filtro; espera el OK de Gabriel |
+| `revisado` | designer | (ya no se usa desde 2026-12-13: lo que pasa el filtro va directo a `aprobado`) |
 | `devuelto` | designer o Gabriel | algo no vale: los archivos están en `devolver/` con el motivo; el artista lo rehace |
-| `aprobado` | Gabriel | OK artístico final; desarrollo ya puede usarlo |
+| `aprobado` | designer (OK de arte delegado por Gabriel, 2026-12-13) | OK artístico final; desarrollo ya puede usarlo |
 | `descartado` | Gabriel | ya no hace falta |
 
 ## Cómo aprueba Gabriel (cualquiera de estas vale)

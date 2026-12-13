@@ -11,7 +11,7 @@ El estudio (agentes y cuándo corren, hora de Madrid):
 - **Desarrollo**: tarea programada `trig_01V634YJnWDhw8CqMTsU5pUw`, 03:40, 08:40, 13:40, 18:40, 23:40. Fichas aprobadas → `staging`; `lista-para-main` → `main`.
 - **Especialista educativo**: tarea programada `trig_018NoKUXNQinJNeGzgzHzZqh`, a diario 12:17 y 19:17 (los jueves a las 12:17, además, planificación semanal). Notas de contenido, OK educativo, `lista-para-main`.
 - **Artista** (AI-Studio): solo corre en el ordenador de Gabriel, cuando él lo abre. **No lo puedes lanzar**: si algo espera al artista, es tarea de Gabriel («abre AI-Studio»).
-- **Gabriel**: OK de arte, premios, gorros, ropa, galletas; sus dibujos (Gemini/ChatGPT); `main` fuera de lo delegado.
+- **Gabriel**: decisiones de premios, gorros, ropa y galletas (el OK de arte lo da el designer por delegación desde el 2026-12-13); sus dibujos (Gemini/ChatGPT); `main` fuera de lo delegado.
 
 ## Lo primero, cada ronda
 Lee enteros: `estudio/tablero.md`, `estudio/LEEME.md`, `estudio/decisiones.md`, el frontmatter (`estado:`) de cada ficha en `estudio/diseno/`, de cada pedido en `estudio/pedidos/` y de cada nota en `estudio/curriculo/contenido/`; `git log` de las ramas `assets`, `staging` y `main` (últimos 3 días, con fecha y hora); y, con `list_triggers`, la última ejecución y la próxima de cada tarea programada del estudio. **El estado de los archivos manda sobre el texto del tablero.**

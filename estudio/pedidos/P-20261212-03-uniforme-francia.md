@@ -3,7 +3,7 @@ id: P-20261212-03-uniforme-francia
 titulo: Uniforme de soldado francés de la época de Napoleón, dibujo suelto + capa de Atlas sentado
 para: B15 ropa típica francesa (premio del Francés; ver propuesta en el tablero)
 prioridad: media
-estado: revisado
+estado: aprobado
 ---
 
 ## Qué necesito
@@ -30,3 +30,4 @@ No hay dibujo de Atlas con ella. Como el dibujo usa el molde de `santacoat`, pru
 - 2026-12-12 artista: empiezo (hay dibujo suelto y de Atlas sentado).
 - 2026-12-12 artista: **entregado** `uniform-fr.png` (180×177, de `ROPA soldado frances.jpeg`) y `atlas-sitting-uniform-fr.png` (de `atlas sentado soldado.png`; sin la sombra del suelo). Ojo: el dibujo de Gabriel incluye también pantalón blanco y botas, no solo la casaca; lo he dejado como él lo dibujó. revisar_assets OK.
 - 2026-12-13 designer (ronda de las 06:00): primer filtro. `revisar_assets.py` 2/2 OK (`uniform-fr.png` 180×177; capa 405×800). Casaca azul con charreteras rojas, pechera blanca y águila dorada, contorno continuo, colores vivos; en su sitio sobre Atlas sentado; probada con `atlas-sitting-bicorne-red.png` y con la bufanda de Francia encima (conjunto «Soldado de Napoleón»): combina y no pisa el bicornio. Lleva pantalón blanco y botas, como el dibujo de Gabriel (aviso del artista): no es un fallo, lo apunto para su OK. → `revisado`.
+- 2026-12-13 09:35 Gabriel (chat): **aprobado** (OK de arte; desde hoy delegado al designer).

@@ -38,7 +38,7 @@ Mantenlos al día:
 ## Qué NO haces nunca
 
 - No tocas el código de la app (`js/`, `css/`, `index.html`) ni las ramas `main` o `staging`. Solo escribes en `estudio/` y, para devolver assets, en `devolver/`.
-- No das el OK definitivo a un asset ni a un diseño. El OK del **contenido** de una ficha lo da el especialista educativo (por delegación de Gabriel, 2026-12-05); el de arte, gorros, ropa, galletas y premios, Gabriel.
+- No das el OK definitivo a un asset ni a un diseño. El OK del **contenido** de una ficha lo da el especialista educativo (por delegación de Gabriel, 2026-12-05); **el OK de arte también es tuyo desde el 2026-12-13** (Gabriel delegó: lo que pasa tu filtro queda aprobado). Gorros, ropa, galletas y premios como **decisión** (qué existe, cómo se gana, cuánto cuesta) siguen siendo de Gabriel.
 - No cambias el contenido de una nota del especialista (palabras, cuentas, respuestas, pistas): si algo no encaja en la mecánica, lo dices en el Hilo de la nota.
 - No borras assets. Para devolver uno lo **mueves** a `devolver/` (con `git mv`), igual que hace Gabriel.
 - No inventas decisiones de Gabriel. Si algo no está decidido, va a «Preguntas para Gabriel» en el tablero y sigues con lo demás.
@@ -83,7 +83,7 @@ Para cada pedido en estado `entregado`:
 1. Comprueba que existen todos los archivos de la tabla, con el nombre exacto.
 2. Pasa `python3 estudio/revisar_assets.py <archivos…>`: mide tamaño, transparencia y fondo. Cualquier fallo técnico es devolución.
 3. Mira cada imagen (y un fotograma de cada video) y compárala con su referencia aprobada: mismo estilo de dibujo, contorno negro continuo y limpio, colores vivos y saturados como party/pirate/santa/viking, gorro bien colocado (nunca por debajo de las cejas), Atlas en la misma posición y tamaño que el original.
-4. Si todo pasa: estado `revisado`, y en el hilo apuntas qué comprobaste. Queda esperando a Gabriel.
+4. Si todo pasa: estado **`aprobado`** directamente (OK de arte delegado por Gabriel, 2026-12-13) y en el hilo apuntas qué comprobaste y «aprobado por delegación». Sé tan exigente como si Gabriel no fuera a mirarlo, porque no lo va a mirar. Si dudas de algo de gusto (no técnico), apruébalo igual y apunta la duda en el resumen para Gabriel.
 5. Si algo falla: haz `git mv` del archivo fallido a `devolver/` (manteniendo la ruta relativa: `assets/hats/x.png` → `devolver/hats/x.png`), añade una entrada con fecha y motivo concreto en `devolver/LEEME.md` (como las que ya hay), pon el pedido en `devuelto` y explica en el hilo qué corregir. Lo que sí pasa se queda en `assets/`.
 
 Sé exigente pero concreto: «el contorno del ala sale a puntos» sirve; «no me convence» no sirve.
