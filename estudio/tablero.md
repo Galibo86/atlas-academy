@@ -2,7 +2,7 @@
 
 > Vista rápida de qué te toca y dónde se traba: [PANEL.md](PANEL.md) (lo mantiene el visualizador).
 
-Última ronda del designer: 2026-12-13, 06:00. **Navidad fase 2** (22 capas): pasan 16, **devueltas 6** (los 4 abrigos de las fotos llevan trozos de bufanda; la bufanda de `celebrate` lleva un ojo de Atlas; la de `curious`, manchas de sombra). **Rockero, uniforme napoleónico y gafas amarillas: `revisado`**, esperan tu OK. Videos con escarapela: `rest` y `sad` pasan, `celebrate` devuelto (restos de orejas); los 3 del gondolero, devueltos (llevan la mancha). **Rockero premio del inglés:** propuesta en la ficha de ropa (final de «Present perfect»), espera al especialista y a desarrollo.
+Última ronda del designer: 2026-12-13, 11:00. **OK de arte delegado** (Gabriel, chat, 09:35) y **«ok con todo, pasa a prod lo que falte»**: quedan `aprobado` gafas fase 1, rockero, uniforme napoleónico, gafas amarillas y armario del Italiano; y, dentro de pedidos aún `devuelto`, las **16 capas de Navidad f2**, **14 de 16 de la escarapela** y **6 de 16 del gondolero** (suelto, sentado, 4 fotos, video `rest`). Devueltos hoy: gondolero `celebrate` y `curious` (restos de oreja cortados en recto) y sus videos `celebrate` y `sad`; video `sad` con escarapela (hueco blanco bajo el ala; se me pasó a las 06:00). **Gafas fase 2 → `pendiente`.**
 
 ## Cómo funciona la cola (kanban, Gabriel 2026-12-05)
 Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a que se acabe lo anterior. **Desarrollo y el artista cogen siempre lo de más arriba en «Por hacer» que puedan hacer.** Nada pasa por delante de la Corona de Reyes ni del set de Navidad: si llega su dibujo, se hacen primero.
@@ -46,17 +46,17 @@ Integración de assets:
 
 ### Esperando a Gabriel
 **Un dibujo tuyo** (Gemini/ChatGPT → `AI-Studio/referencias/ejemplos/`; ver `estudio/prompts-ropa.md`). *(Visualizador, 2026-12-12 19:30: el artista ya usó los dibujos de hoy; esto es lo que queda.)*
-1. [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) · **Atlas con el sombrero de gondolero SIN escarapela** en las 7 poses (`bone`, `celebrate`, `curious`, `happy`, `sad`, `verysad`, `worried`) y las 4 fotos: el artista no consigue borrar la escarapela limpia y pide tus dibujos (2026-12-13 09:09). *(Visualizador, 2026-12-13 09:23.)*
+1. [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) · **Atlas con el sombrero de gondolero SIN escarapela** en 5 poses (`bone`, `happy`, `sad`, `verysad`, `worried`): faltan tus dibujos sin escarapela de esas 5. `celebrate`, `curious` y los videos `celebrate`/`sad` los rehace el artista con los dibujos que ya tiene (restos de oreja). *(Designer, 2026-12-13 11:00.)*
 3. [P-20261212-06-bajo](pedidos/P-20261212-06-bajo.md) · bajo eléctrico: hay suelto; para la capa quizá haga falta **Atlas sentado sujetándolo** (lo dirá el artista).
-- Ya no esperan dibujo: [gafas fase 1](pedidos/P-20261203-05-gafas.md) (`revisado`, espera tu OK: abajo).
+- Ya no esperan dibujo: [gafas fase 1](pedidos/P-20261203-05-gafas.md) (`aprobado` 2026-12-13; la fase 2 ya está `pendiente`).
 
 **Una respuesta tuya**
-- **Desarrollo (2026-12-13 08:50):** ¿integro ya las 16 capas de Navidad fase 2 que pasan, y el gondolero suelto + sentado (pestaña Gorros), aunque sus pedidos sigan `devuelto` por otras piezas? Basta «OK, integrar lo que pasa» en el Hilo de [Navidad f2](pedidos/P-20261204-03-navidad-f2.md) y del [gondolero](pedidos/P-20261208-01-gondolero.md). Es ropa de temporada: tiene que entrar antes del sábado 19. Y 5 decisiones de desarrollo de la ropa nueva en el Hilo de [D-20261203-ropa](diseno/D-20261203-ropa.md) (si no contestas, se quedan así). *(Visualizador, 09:23: la pregunta está en «Desarrollo»; la copio aquí.)*
+- ~~**Desarrollo (2026-12-13 08:50):** ¿integro ya las 16 capas de Navidad fase 2 que pasan, y el gondolero suelto + sentado?~~ **Contestada** (Gabriel, chat, vía artista 10:09): «tienes mi ok con todo, pasa a prod lo que falte». *Desarrollo:* integra todo lo `aprobado` (también lo aprobado dentro de pedidos `devuelto`: lista en «Arte aprobado», abajo) para el sábado 19. Las 5 decisiones de desarrollo de la ropa nueva en [D-20261203-ropa](diseno/D-20261203-ropa.md) se quedan como están.
 - La pregunta 4 (foto de la hoja de catalán), abajo. La 3 quedó cerrada el 2026-12-12 (llegaron tus dibujos de las gafas).
-- **Tu OK al arte**: gafas fase 1, sombrero de gondolero (suelto + sentado), escarapela (suelto + 7 poses), bufanda de Italia, banderita y camiseta, **rockero, uniforme napoleónico y gafas amarillas** (ver «Esperando OK de Gabriel»).
+- ~~**Tu OK al arte**~~: ya no hace falta, el OK de arte lo da el designer desde el 2026-12-13 (tú, en el chat). Si algo aprobado no te gusta, dilo en su Hilo.
 
 ### En curso
-- Nada en el artista ahora mismo: lo primero son las 6 capas devueltas de la Navidad fase 2 (temporada), después el gondolero y la escarapela devueltos y luego lo `pendiente`.
+- Nada en el artista ahora mismo. Orden: las 6 capas devueltas de la Navidad fase 2 (temporada) → videos `celebrate` y `sad` de la escarapela → gondolero (`celebrate`, `curious`, videos `celebrate` y `sad`; las otras 5 poses cuando lleguen los dibujos) → gafas fase 2 → patito → bajo.
 
 ### Revisado / en staging
 - [D-20261212-multiply-2x1](diseno/D-20261212-multiply-2x1.md) · «Multiply: split it» (Maths, detrás de «Times tables») · **`en-staging`** (2026-12-13, fcf7931): espera que el especialista lo juegue; 6 decisiones de desarrollo en el Hilo.
@@ -68,6 +68,7 @@ Integración de assets:
 - [D-20261203-ropa](diseno/D-20261203-ropa.md) · ropa y galletas · `en-staging` (lo que no depende de dibujos ya está en `main`; faltan los dibujos de las gafas y la Navidad fase 2).
 
 ### Hecho (últimos)
+- 2026-12-13: **arte aprobado** (Gabriel, chat 09:35 y «ok con todo» 10:09; desde hoy el OK de arte lo da el designer): gafas fase 1, armario del Italiano, rockero, uniforme napoleónico y gafas amarillas; y lo que pasa de Navidad f2, escarapela y gondolero (ver «Arte aprobado»).
 - 2026-12-12: **publicadas** en `main` (desarrollo, ronda del sábado 08:40, subida 1 de 5): [¿Lleva tilde?](diseno/D-20261208-acentuacion.md), [Nombres fins a 100](diseno/D-20261208-nombres-100-ca.md), [Parole gemelle](diseno/D-20261209-parole-gemelle.md) (final con bolsa hasta que haya dibujo de la escarapela: pregunta 11, sí), [c, qu, z · g, gu, gü](diseno/D-20261209-c-qu-z-g-gu.md), [J’aime, je n’aime pas](diseno/D-20261209-fr-j-aime.md) y [L’apòstrof](diseno/D-20261210-apostrof-ca.md).
 - 2026-12-09: [D-20261208-italiano](diseno/D-20261208-italiano.md) **publicada** en `main` (desarrollo, cherry-pick de a8addb5, con el reparto de premios del Italiano en bolsas).
 - 2026-12-09: [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md) · cambio de pistas **publicado** en `main` (desarrollo, cherry-pick de 25e03c5).
@@ -187,7 +188,7 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 3,
 | [D-20261205-numbers-1000](diseno/D-20261205-numbers-1000.md) | en | **publicada** | — | en `main` desde el 2026-12-06; cambio de pistas en `main` desde el 2026-12-09 |
 | [D-20261205-prefixes](diseno/D-20261205-prefixes.md) | en | **publicada** | — | en `main` desde el 2026-12-08 |
 | [D-20261205-premios-etapa](diseno/D-20261205-premios-etapa.md) | todos (premio) | **publicada** | — | en `main` desde el 2026-12-08 |
-| [D-20261203-ropa](diseno/D-20261203-ropa.md) | todos (premio) | en-staging | — | ropa por ranuras y sets + galletas; ropa nueva aprobada (2026-12-12, «Ropa nueva»); gafas fase 1 `revisado`; faltan Navidad fase 2, ropa nueva, flotador y bajo |
+| [D-20261203-ropa](diseno/D-20261203-ropa.md) | todos (premio) | en-staging | — | ropa por ranuras y sets + galletas; ropa nueva aprobada (2026-12-12, «Ropa nueva»); gafas fase 1, rockero, uniforme y gafas amarillas `aprobado`; 16 capas de Navidad f2 aprobadas; faltan 6 de Navidad f2, gafas fase 2, flotador y bajo |
 | [D-20261205-times-tables](diseno/D-20261205-times-tables.md) | en (Maths) | **publicada** | — | en `main` desde el 2026-12-06 |
 | [D-20261205-carta](diseno/D-20261205-carta.md) | en | **publicada** | — | en `main` desde el 2026-12-06 |
 | [D-20261205-columnas](diseno/D-20261205-columnas.md) | en (Maths) | **publicada** | — | en `main` desde el 2026-12-06 |
@@ -195,15 +196,15 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 3,
 ## Pedidos al artista
 | orden | pedido | para | prioridad | estado | columna |
 |---|---|---|---|---|---|
-| 1 | [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md) | D-20261203-ropa: Navidad, fase 2 (11 poses) | alta | **devuelto** (2026-12-13, parcial) | **16 de 22 listas para integrar**; 6 capas al artista (abrigos de las 4 fotos, bufandas de `celebrate` y `curious`) |
-| 2 | [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) | D-20261203-ropa: gafas, fase 1 | media | **revisado** (2026-12-12) | esperando tu OK |
-| 3 | [P-20261204-04-gafas-f2](pedidos/P-20261204-04-gafas-f2.md) | D-20261203-ropa: gafas, fase 2 (11 poses) | media | borrador | bloqueado por la fase 1 |
-| 4 | [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) | D-20261208-premios-italiano: sombrero de gondolero (16 archivos) | media | **devuelto** (2026-12-13, parcial) | **listos para integrar: suelto + sentado**; 7 poses y 4 fotos al artista (mancha de la escarapela borrada); 3 videos devueltos (llevan la mancha) |
-| 5 | [P-20261208-02-italia-armario](pedidos/P-20261208-02-italia-armario.md) | D-20261208-premios-italiano: bufanda de Italia, camiseta de gondolero, banderita (fase 1) | media | **revisado** (2026-12-13) | completo (banderita sin capa, decisión tuya); esperando tu OK, listo para integrar |
-| 6 | [P-20261212-01-escarapela-italia](pedidos/P-20261212-01-escarapela-italia.md) | D-20261209-parole-gemelle (final): sombrero de gondolero con escarapela tricolor (16 archivos) | media | **entregado** (2026-12-13 09:09, sentado corregido) | espera filtro del designer; suelto + 7 poses + 4 fotos + videos `rest` y `sad` ya pasaron; video `celebrate` sigue en `devolver/video/` |
-| 7 | [P-20261212-02-rockero](pedidos/P-20261212-02-rockero.md) | ropa de rockero (**premio del inglés**, no se vende) | media | **revisado** (2026-12-13) | esperando tu OK |
-| 8 | [P-20261212-03-uniforme-francia](pedidos/P-20261212-03-uniforme-francia.md) | uniforme napoleónico (premio Francés nivel 4) | media | **revisado** (2026-12-13) | esperando tu OK |
-| 9 | [P-20261212-04-gafas-amarillas](pedidos/P-20261212-04-gafas-amarillas.md) | gafas amarillas (tienda, 40) | media | **revisado** (2026-12-13) | esperando tu OK |
+| 1 | [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md) | D-20261203-ropa: Navidad, fase 2 (11 poses) | alta | **devuelto** (2026-12-13, parcial) | **16 de 22 aprobadas** (para integrar); 6 capas al artista (abrigos de las 4 fotos, bufandas de `celebrate` y `curious`) |
+| 2 | [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) | D-20261203-ropa: gafas, fase 1 | media | **aprobado** (Gabriel, 2026-12-13 09:35) | listo para integrar |
+| 3 | [P-20261204-04-gafas-f2](pedidos/P-20261204-04-gafas-f2.md) | D-20261203-ropa: gafas, fase 2 (11 poses) | media | **pendiente** (2026-12-13) | por hacer: la fase 1 está aprobada |
+| 4 | [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) | D-20261208-premios-italiano: sombrero de gondolero (16 archivos) | media | **devuelto** (2026-12-13 11:00, parcial) | **6 de 16 aprobados**: suelto, sentado, 4 fotos, video `rest`; al artista `celebrate`, `curious` y videos `celebrate`/`sad` (restos de oreja); 5 poses esperan dibujos de Gabriel |
+| 5 | [P-20261208-02-italia-armario](pedidos/P-20261208-02-italia-armario.md) | D-20261208-premios-italiano: bufanda de Italia, camiseta de gondolero, banderita (fase 1) | media | **aprobado** (Gabriel, 2026-12-13 09:35) | completo (banderita sin capa), listo para integrar |
+| 6 | [P-20261212-01-escarapela-italia](pedidos/P-20261212-01-escarapela-italia.md) | D-20261209-parole-gemelle (final): sombrero de gondolero con escarapela tricolor (16 archivos) | media | **devuelto** (2026-12-13 11:00, parcial) | **14 de 16 aprobados**: suelto, 8 poses, 4 fotos, video `rest`; al artista los videos `celebrate` y `sad` |
+| 7 | [P-20261212-02-rockero](pedidos/P-20261212-02-rockero.md) | ropa de rockero (**premio del inglés**, no se vende) | media | **aprobado** (Gabriel, 2026-12-13 09:35) | listo para integrar |
+| 8 | [P-20261212-03-uniforme-francia](pedidos/P-20261212-03-uniforme-francia.md) | uniforme napoleónico (premio Francés nivel 4) | media | **aprobado** (Gabriel, 2026-12-13 09:35) | listo para integrar |
+| 9 | [P-20261212-04-gafas-amarillas](pedidos/P-20261212-04-gafas-amarillas.md) | gafas amarillas (tienda, 40) | media | **aprobado** (Gabriel, 2026-12-13 09:35) | listo para integrar |
 | 10 | [P-20261212-05-patito](pedidos/P-20261212-05-patito.md) | D-20261203-ropa: flotador de patito, fase 1 (tienda, 50) | media | **pendiente** | por hacer (hay dibujo) |
 | 11 | [P-20261212-06-bajo](pedidos/P-20261212-06-bajo.md) | D-20261203-ropa: guitarra = bajo eléctrico, fase 1 (tienda, 50) | media | **pendiente** | por hacer (suelto; la capa quizá pida dibujo) |
 | — | [P-20261203-01-reyes](pedidos/P-20261203-01-reyes.md) | Corona de Reyes (6 de enero) | alta | **aprobado** | Gabriel, 2026-12-08; en `main` |
@@ -214,20 +215,20 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 3,
 | — | [P-20261203-02-gorra](pedidos/P-20261203-02-gorra.md) | gorro `cap` | — | **descartado** | Gabriel, 2026-12-06 |
 | — | [P-20261203-03-corona](pedidos/P-20261203-03-corona.md) | gorro `crown` | — | **descartado** | hay una sola corona, la de Reyes (Gabriel, 2026-12-05) |
 
-## Esperando OK de Gabriel
-Para aprobar: cambia `revisado` → `aprobado` en el pedido, o escribe `→ Gabriel: OK` / `→ Gabriel: devolver, <motivo>` debajo.
-- [P-20261203-05-gafas](pedidos/P-20261203-05-gafas.md) · **gafas fase 1** (sol blancas, leer, estrella rosa; 3 sueltos + 3 capas) · `revisado` 2026-12-12. Para mirar: las de sol son blancas (tu dibujo nuevo); las de leer llevan los ojos de tu dibujo dentro; con la corona de Reyes las puntas de las de estrella rozan el borde de la corona. Con tu OK se abre la fase 2.
-- [P-20261208-01-gondolero](pedidos/P-20261208-01-gondolero.md) · **sombrero de gondolero suelto + Atlas sentado con él** (`assets/hats/gondolier.png`, `assets/atlas-sitting-gondolier.png`): pasan el filtro (2026-12-13). Es lo que necesita la pestaña Gorros. Con tu OK en el Hilo, desarrollo lo integra (las otras 7 poses están devueltas). *El artista escribe que ya aprobaste el gondolero en el chat; si es así, basta con escribirlo en el Hilo del pedido.*
-- [P-20261212-01-escarapela-italia](pedidos/P-20261212-01-escarapela-italia.md) · **sombrero con escarapela, suelto + 7 poses**: pasan el filtro (2026-12-13). Puedes darle el OK en el Hilo.
-- [P-20261208-02-italia-armario](pedidos/P-20261208-02-italia-armario.md) · **bufanda de Italia (suelto + capa), banderita (suelto) y camiseta de gondolero** (suelto + capa, con el pañuelo rojo de tu dibujo): pedido completo, `revisado` 2026-12-13. Puedes darle el OK en el Hilo.
-- [P-20261212-02-rockero](pedidos/P-20261212-02-rockero.md) · **ropa de rockero** (chupa, camiseta y vaqueros; suelto + capa) · `revisado` 2026-12-13. Combina con la bufanda rock y las gafas de estrella.
-- [P-20261212-03-uniforme-francia](pedidos/P-20261212-03-uniforme-francia.md) · **uniforme napoleónico** (suelto + capa) · `revisado` 2026-12-13. Para mirar: lleva también pantalón blanco y botas, como tu dibujo; combina con el bicornio y la bufanda de Francia.
-- [P-20261212-04-gafas-amarillas](pedidos/P-20261212-04-gafas-amarillas.md) · **gafas de sol amarillas** (suelto + capa) · `revisado` 2026-12-13.
-- [P-20261204-03-navidad-f2](pedidos/P-20261204-03-navidad-f2.md) · **las 16 capas de Navidad que pasan** (el pedido sigue `devuelto` por las otras 6). Para mirar: en `worried` el abrigo se ve solo como una franja en el lomo (sale así de tu dibujo).
-- Bufandas sueltas rehechas desde la versión completa (8; pedidos [bufandas](pedidos/P-20261205-01-bufandas.md) y [Navidad f1](pedidos/P-20261204-01-navidad-f1.md), ya `aprobado`): pasan el filtro; si no te gustan, dilo en el Hilo.
+## Arte aprobado (OK de arte delegado al designer desde el 2026-12-13)
+Gabriel ya no tiene que aprobar el arte: lo que pasa el filtro del designer queda `aprobado` (decisiones.md, 2026-12-13). Si algo no te gusta, escribe `→ Gabriel: devolver, <motivo>` en su Hilo. **Desarrollo: todo esto se puede integrar** (Gabriel: «pasa a prod lo que falte»).
+- Pedidos completos `aprobado`: [gafas fase 1](pedidos/P-20261203-05-gafas.md), [armario del Italiano](pedidos/P-20261208-02-italia-armario.md) (bufanda de Italia, banderita, camiseta de gondolero), [rockero](pedidos/P-20261212-02-rockero.md), [uniforme napoleónico](pedidos/P-20261212-03-uniforme-francia.md), [gafas amarillas](pedidos/P-20261212-04-gafas-amarillas.md).
+- Dentro de pedidos aún `devuelto` (lo que falta no bloquea integrar lo aprobado):
+  - [Navidad f2](pedidos/P-20261204-03-navidad-f2.md): las 16 capas que pasaron (7 abrigos de las poses; bufandas de `bone`, `happy`, `sad`, `verysad`, `worried` y de las 4 fotos).
+  - [Escarapela](pedidos/P-20261212-01-escarapela-italia.md): `hats/gondolier-cockade.png`, las 8 poses `-gondolier-cockade` (con `sitting`), las 4 fotos y `video/atlas-rest-gondolier-cockade.mp4`.
+  - [Gondolero](pedidos/P-20261208-01-gondolero.md): `hats/gondolier.png`, `atlas-sitting-gondolier.png` (pestaña Gorros), las 4 fotos `-gondolier.jpg` y `video/atlas-rest-gondolier.mp4`.
+- Dudas de gusto sobre lo aprobado (no bloquean): en `worried` el abrigo de Navidad se ve solo como una franja en el lomo (sale así de tu dibujo); con la corona de Reyes las puntas de las gafas de estrella rozan el borde de la corona; en las fotos nuevas del gondolero el pelo de la cabeza pisa un poco el borde de abajo del ala derecha.
+- Bufandas sueltas rehechas desde la versión completa (8; [bufandas](pedidos/P-20261205-01-bufandas.md) y [Navidad f1](pedidos/P-20261204-01-navidad-f1.md), `aprobado`).
 
 ## Devuelto al artista
 Ver `devolver/LEEME.md`.
+- 2026-12-13 11:00: gondolero ([P-20261208-01](pedidos/P-20261208-01-gondolero.md)) `atlas-celebrate-gondolier.png` (bloque negro de oreja cortado en recto detrás del ala), `atlas-curious-gondolier.png` (punta de oreja cortada en horizontal), videos `atlas-celebrate-gondolier.mp4` (manchas negras flotando junto al ala en el salto) y `atlas-sad-gondolier.mp4` (hueco blanco bajo el ala y pinchos encima, al final).
+- 2026-12-13 11:00: escarapela ([P-20261212-01](pedidos/P-20261212-01-escarapela-italia.md)) video `atlas-sad-gondolier-cockade.mp4` (el mismo hueco blanco y pinchos; se me pasó a las 06:00). El video `celebrate` con escarapela sigue en `devolver/video/` sin rehacer.
 - 2026-12-13 06:00: 6 capas de Navidad fase 2 ([P-20261204-03](pedidos/P-20261204-03-navidad-f2.md)): `atlas-{rest-start,rest-end,celebrate-start,sad-start}-santacoat.png` (trozos de la bufanda dentro del abrigo; contorno fantasma de la cabeza en 2), `atlas-celebrate-scarf-xmas.png` (ojo abierto y pelo de Atlas en la capa), `atlas-curious-scarf-xmas.png` (2 manchas grises de sombra sueltas).
 - 2026-12-13 06:00: videos `atlas-{rest,celebrate,sad}-gondolier.mp4` (salen de las fotos con mancha) y `atlas-celebrate-gondolier-cockade.mp4` (restos de las orejas borradas en el salto).
 - 2026-12-13: 7 poses `atlas-<pose>-gondolier.png` y las 4 fotos `atlas-<foto>-gondolier.jpg` ([P-20261208-01](pedidos/P-20261208-01-gondolero.md)): mancha en estrella de paja difuminada donde se borró la escarapela; corta la cinta roja y su contorno. Partir de la pose `-gondolier-cockade` y poner cinta roja continua.

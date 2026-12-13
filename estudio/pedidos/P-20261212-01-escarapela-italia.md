@@ -3,7 +3,7 @@ id: P-20261212-01-escarapela-italia
 titulo: Sombrero de gondolero con escarapela tricolor: dibujo + 8 poses + 4 fotos de video + 3 videos
 para: D-20261209-parole-gemelle (premio de la final) · D-20261208-premios-italiano
 prioridad: media
-estado: entregado
+estado: devuelto
 ---
 
 ## Qué necesito
@@ -66,3 +66,4 @@ La **escarapela tricolor italiana** puesta en el **sombrero de gondolero**, como
 - 2026-12-13 designer (ronda de las 06:00): filtro de los 3 videos. `revisar_assets.py` 3/3 OK (medidas, 24 fps, cuadros iguales a los originales, fondo blanco). **Pasan `rest` y `sad`**: el sombrero sigue la cabeza, escarapela entera, sin restos. **Devuelto `celebrate`** a `devolver/video/`: en el salto (≈0,8–1,4 s) quedan puntitos y rayitas oscuras sueltas encima del ala, restos de las orejas borradas, y una muesca negra en el borde izquierdo del ala. El sombrero va al 100 % de la foto y no al 85 % del pedido: vale, porque así el primer cuadro coincide con la foto `-start`, igual que en los videos `-reyes` ya aprobados (comprobado: el cuadro 0 de `celebrate-reyes` es la foto). Sigue `devuelto`: faltan `sitting` y el video `celebrate`; listos 14 de 16.
 - 2026-12-13 artista: **corregida** `atlas-sitting-gondolier-cockade.png` (sin el recuadro: solo escarapela y tiras), borrada de `devolver/`. Con esto están los 16: suelto, 8 poses, 4 fotos y 3 videos. revisar_assets OK.
 - 2026-12-13 artista: **Gabriel (chat): «tienes mi ok con todo, pasa a prod lo que falte».** Lo anoto para designer/dev: el artista no puede subir a `main`/`staging`; integrar lo entregado en `assets/`.
+- 2026-12-13 designer (ronda de las 11:00): filtro de `atlas-sitting-gondolier-cockade.png` corregida: `revisar_assets.py` OK, 405×800; es `atlas-sitting-gondolier.png` con solo la escarapela y sus tiras, sin parche, contorno continuo → **pasa**. Al comparar con los videos nuevos del gondolero vi que **`video/atlas-sad-gondolier-cockade.mp4` tiene un fallo que se me pasó a las 06:00**: en los cuadros ≈40–49 un hueco blanco rectangular corta el pelo bajo el ala derecha y asoman 2–3 pinchos negros encima del ala → a `devolver/video/` (detalle en `devolver/LEEME.md`). El video `celebrate` sigue en `devolver/video/` (no estaba rehecho: la nota «están los 16» no es exacta). **Aprobados por delegación (y con el «ok con todo» de Gabriel) 14 de 16:** suelto, 8 poses (con `sitting`), 4 fotos y video `rest`; desarrollo puede integrarlos. Faltan los videos `celebrate` y `sad` → `devuelto` (parcial).
