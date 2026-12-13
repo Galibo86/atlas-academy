@@ -148,7 +148,7 @@
     L(['¿gu o gü? ¿La u suena o no?', 'Escribe la palabra en las casillas, por parejas', 'Sin casillas, y vuelven 2 palabras de antes'])
   ];
   const CQZ = {
-    id: 'cqz', lang: 'es', title: 'c, qu, z · g, gu, gü', sub: 'queso · cena · pingüino', color: '#E8590C',
+    id: 'cqz', lang: 'es', title: 'Letras que suenan igual', sub: '¿c, qu o z? · ¿g, gu o gü?', color: '#E8590C',
     stages: [{ label: 'c o qu' }, { label: 'z o c' }, { label: 'g o gu' }, { label: '¿gu o gü?' }],
     lessons: STAGE_L[0].lessons, lessonDesc: STAGE_L[0].lessonDesc, chip: STAGE_L[0].chip,
     stageLessons: STAGE_L,
