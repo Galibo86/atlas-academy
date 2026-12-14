@@ -8,7 +8,6 @@ Netlify: 2 de 4 subidas usadas hasta el 2027-01-03 · último aviso: 75 % (9 dic
 1. **Activa los formularios en Netlify** (pregunta 15, un clic, no gasta créditos). Es lo que deja ver quién juega y por dónde va (B24). Netlify → proyecto *playful-licorice-fec622* → Project configuration → Forms → **Enable form detection**. Si no lo haces, desarrollo programa el envío igual y las lecciones se guardan en la tableta hasta que lo actives. Desde hoy a las 03:40. → [pregunta 15](tablero.md#preguntas-para-gabriel)
 2. **Dibuja a Atlas sentado con las orejeras y con la mochila cohete** (pregunta 14). Sin esos dibujos no se ven puestas sobre Atlas. Mientras tanto ya están en el armario de `staging` como «Próximamente», en color con candado (la opción A). Desde hoy a las 00:08. → prompts en [orejeras](pedidos/P-20261214-01-orejeras.md) y [mochila](pedidos/P-20261214-02-mochila-cohete.md)
 3. **Abre AI-Studio cuando puedas** (sin prisa). Esta mañana el artista rehízo todo lo devuelto. Solo le quedan las **gafas fase 2**, en cola desde el 13 a las 10:13. → [gafas fase 2](pedidos/P-20261204-04-gafas-f2.md)
-4. *(Opcional, desde el 5 dic)* **Manda otra foto de la hoja de catalán**, sin nombres. → [pregunta 4](tablero.md#preguntas-para-gabriel)
 
 ## Flujo
 
