@@ -1111,7 +1111,7 @@
   function tLoad() {
     const item = G.cur.plan[G.cur.idx], fin = G.cur.final, prob = item.kind === 'problem' ? item : null, first = prob ? prob.steps[0] : item;
     const max = fin ? CFG.finalBones : prob ? prob.bones : first.bones ? first.bones : first.kind === 'write' || first.kind === 'free' ? CFG.livesFor(Array.from(first.answer).filter((c, i) => !FIXED.test(c) && !(first.given && first.given[i])).length) : 3;
-    Object.assign(G, { prob, pstep: 0, max, lives: fin ? G.cur.bonesLeft : max, resets: 0, failed: false, hinted: false, ghost: false, isBonus: false, nfail: 0, lcw: false, bought: 0, helped: false, flash: null });
+    Object.assign(G, { prob, pstep: 0, max, lives: fin ? G.cur.bonesLeft : max, resets: 0, failed: false, hinted: false, ghost: false, isBonus: false, nfail: 0, lcw: false, bought: 0, helped: false, softSay: null, flash: null });
     tSetup(first);
   }
   function tSetup(ex) {                                           // one exercise, or one step of a word problem (the bones carry on)
@@ -1180,7 +1180,7 @@
     $('lives').innerHTML = Array.from({ length: G.max }, (_, i) => BONE(i >= G.lives ? 'lost' : '')).join('');
     $('lives').setAttribute('aria-label', t.bonesLeft(G.lives, G.max));
     let mood = 'happy', say = t.idle, warn = false;
-    if (G.done) { mood = 'celebrate'; say = ex.doneSay || t.wellDone; }
+    if (G.done) { mood = 'celebrate'; say = G.softSay || ex.doneSay || t.wellDone; }
     else if (G.phase === 'reset') { mood = 'verysad'; say = t.resetTitle; warn = true; }
     else if (drag && drag.moved) { mood = 'curious'; say = t.drag; }
     else if (G.hint) { mood = G.hint.warn && G.lives === 1 ? 'sad' : G.hint.mood || 'worried'; say = swapName(G.hint.say); warn = !!G.hint.warn; }
@@ -1559,6 +1559,9 @@
     const s = G.typed.join('').toLowerCase().replace(/'/g, '’').replace(/\s+/g, ' ').trim(), want = G.ex.answer;   // ' and ’ both count; capital letters too
     G.typed = Array.from(s);
     if (s === want || (G.ex.alts && G.ex.alts.includes(s))) return tComplete();   // alts: other right forms (Catalan vint-i-un)
+    // soft: another right form that is not the one taught («Quina hora és?»: les tres i quart): no bone lost, not perfect,
+    // and the exercise comes back at the end of the lesson; Atlas says why (ex.soft[typed] = what he says)
+    if (G.ex.soft && G.ex.soft[s]) { G.softSay = G.ex.soft[s]; G.helped = true; return tComplete(); }
     let k = 0; while (k < s.length && s[k] === want[k]) k++;
     if (G.ex.wipe && G.ex.wipe.includes(s)) k = 0;               // a wrong start that must not stay (Multiply: 12 for 4 × 30, not «add a 0»)
     const tip = tipFor(G.ex, s) || G.ex.hint; G.hint = tip ? { say: tip, warn: true } : null;
@@ -1583,6 +1586,7 @@
     G.done = true; render();
     const perfect = !G.failed && G.resets === 0 && !G.helped;
     if (G.helped) rememberHelped();
+    if (G.softSay && !G.cur.final && !G.ex.again) G.cur.plan.push(Object.assign({}, G.ex, { again: true }));   // «Quina hora és?»: once more, with quarts
     if (perfect) G.cur.perfect += 1; G.cur.idx += 1; LE.save();
     const last = G.cur.idx >= G.cur.plan.length, t = G.t;
     setTimeout(() => overlay({ side: true, title: G.ex.bonus ? t.bonusWon : t.wellDone, sub: `${perfect ? t.perfect : t.done} · ${(G.prob || G.ex).explain}`, primary: t.next, green: true,
