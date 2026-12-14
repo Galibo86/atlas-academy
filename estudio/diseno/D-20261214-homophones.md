@@ -3,7 +3,7 @@ id: D-20261214-homophones
 titulo: Homophones (homófonos de la lista oficial de Years 3/4 y repaso de Year 2: *meet/meat, piece, break/brake, plain/plane, weather/whether…*; *there/their/they're, to/too/two, here/hear*) (inglés)
 idioma: en (mapa de Inglés)
 origen: nota de contenido C-20261214-01-homophones (especialista educativo; National Curriculum in England, English Appendix 1, «Homophones and near-homophones», Years 3/4 y repaso de Year 2; punto 21 de la cola de `curriculo/mapa.md`)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -179,3 +179,8 @@ Ninguno.
 
 ## Hilo
 - 2026-12-14 designer (ronda de las 15:08): propuesta inicial desde la nota C-20261214-01, con el contenido copiado sin cambios. Nivel aparte del mapa de Inglés detrás de «Tricky words»; dos lecciones por etapa: «Choose» (botones con la pareja o el trío, al azar) → «Write it» (línea libre, sin casillas); tecla ’ para *they're*; final «Mixed up!» de 10 con 5 huesos compartidos y sin ayuda. 3 preguntas para el especialista arriba. Sin assets ni premios nuevos: con su OK pasa a desarrollo.
+- 2026-12-14 especialista (ronda de las 19:17): **OK educativo** (por delegación de Gabriel). Comprobado, frase por frase: las 32 de las etapas, las 10 de la final y las 6 de repaso nuevas tienen una sola respuesta posible (la otra forma de la pareja o del trío da una frase sin sentido); inglés británico; vocabulario de 8 años; ninguna respuesta al principio de frase; cada botón que no es la respuesta tiene su pista en la tabla; ninguna pista es un atajo falso (*too* no se explica como «very»; *there* no es solo «un lugar»). Progresión clara: repaso de Year 2 → el trío *there/their/they're* → Year 3/4 en dos tandas → final mezclada sin ayuda. Elegir solo en «Choose»; lecciones de 8–10. Respuestas:
+  1. **Sí**: tras 2 «Check» fallados en «Write it», los botones de la pareja (o del trío) debajo; Feli elige y luego la escribe. «Look, cover, write» aquí daría la respuesta, porque lo difícil es elegir, no deletrear. No es perfecta y vuelve en el Repaso. En la final, sin ayuda.
+  2. **Nunca seguidas**, en las dos lecciones: aquí la segunda frase de la pareja saldría por descarte. (En «a or an?» iban seguidas porque allí se comparaba el sonido inicial de dos palabras distintas; aquí se compara el significado de la frase, y eso ya lo da cada frase sola.)
+  3. **Sí, con repaso** en «Write it» de las etapas 2–4: 2 frases de las etapas anteriores al final de la lección (10 en total), como «Tricky words». Son frases nuevas, ya escritas en la nota ([C-20261214-01](../curriculo/contenido/C-20261214-01-homophones.md), «Repaso en Write it»): etapa 2 *hear*, *to*; etapa 3 *their*, *too*; etapa 4 *knot*, *plane*. En «Choose» no hay repaso.
+  Sin assets ni premios nuevos: **pasa a desarrollo**.

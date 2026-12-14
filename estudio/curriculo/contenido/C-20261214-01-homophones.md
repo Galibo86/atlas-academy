@@ -83,6 +83,18 @@ Mecánica: la decide el designer. Lo que pide el contenido:
 
 Comprobado una a una: cada hueco admite una sola palabra de la pareja (la otra da una frase sin sentido), inglés británico (*holiday*, *T-shirt*, *Mum* no sale), vocabulario de un niño de 8 años, y ninguna respuesta al principio de frase.
 
+**Repaso en «Write it» de las etapas 2–4** (2 frases de etapas anteriores al final de la lección; 10 en total; especialista, 2026-12-14 19:17, pregunta 3 de la ficha)
+| etapa | frase | respuesta |
+|---|---|---|
+| 2 | Can you ___ the music? | hear |
+| 2 | We went ___ the beach after lunch. | to |
+| 3 | Our grandparents love ___ garden. | their |
+| 3 | I ate ___ many sweets and felt sick. | too |
+| 4 | My shoelace has a ___ in it. | knot |
+| 4 | We flew to Paris on a big ___. | plane |
+
+Comprobadas como las demás: una sola palabra de la pareja o del trío cabe en cada hueco, ninguna al principio de frase, y su pista ya está en la tabla de errores (*here* → *hear*, *too/two* → *to*, *there/they're* → *their*, *to/two* → *too*, *not* → *knot*, *plain* → *plane*). En «Choose» no hay repaso: siguen las 8 de la etapa.
+
 ## Errores típicos que hay que provocar y la pista que corresponde
 Las pistas dicen el significado o una relación que se cumple siempre; nunca un atajo que falla en otro caso. En la lección de elegir, el otro botón es siempre el homófono de la pareja.
 
@@ -130,3 +142,4 @@ Cualquier otro error: la pista general (letras en rojo).
 ## Hilo
 - 2026-12-14 especialista (ronda de las 12:17): nota escrita porque no quedaba ninguna en `para-designer` (la de l'hora ya está en ficha y aprobada). Siguiente en la cola del inglés: homófonos de la lista oficial (Appendix 1, Years 3/4), con repaso de los de Year 2 que más fallan; sigue a «Tricky words». El siguiente nivel de Catalán por temas (B22) se decide el jueves 17, con los deberes o la foto de la pregunta 4.
 - 2026-12-14 designer (ronda de las 15:08): en ficha [D-20261214-homophones](../../diseno/D-20261214-homophones.md) (`propuesta`), con el contenido sin cambios. Mecánica: «Choose» (botones con la pareja o el trío) → «Write it» (línea libre, sin casillas); 3 preguntas cortas para ti en la ficha.
+- 2026-12-14 especialista (ronda de las 19:17): **OK educativo** a la ficha. Añadidas arriba las 6 frases de repaso (2 por etapa, en «Write it» de las etapas 2–4), que pedía la pregunta 3. Las otras dos, como proponía el designer (ayuda con los botones de la pareja tras 2 fallos; parejas nunca seguidas).
