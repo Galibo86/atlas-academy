@@ -65,12 +65,10 @@ window.HATS = (function () {
   const ALL = ['santa', 'reyes', 'bicorne', 'chef', 'party', 'pirate', 'tophat', 'viking', 'party-blue'].concat(Object.keys(COLORS).map((c) => `bicorne-${c}`));
   const POSED = { sitting: ALL.concat(TOPHAT_COLORS), happy: ALL, curious: ALL, worried: ALL, sad: ALL, verysad: ALL, celebrate: ALL, bone: ALL,
     restStart: ALL, restEnd: ALL, celebStart: ALL, sadStart: ALL };
-  // Italian hats (P-20261208-01, P-20261212-01; approved pieces only, 2026-12-13): no sad clip yet, so no sad-start photo either
-  // (the photo would lose the hat when the clip starts); the gondolier hat has no curious or happy pose yet (Atlas without hat there).
-  const GOND = ['gondolier', 'gondolier-cockade'], GC = ['gondolier-cockade'];
-  ['sitting', 'bone', 'celebrate', 'sad', 'verysad', 'worried', 'restStart', 'restEnd', 'celebStart'].forEach((k) => { POSED[k] = POSED[k].concat(GOND); });
-  ['curious', 'happy'].forEach((k) => { POSED[k] = POSED[k].concat(GC); });
-  const VIDEOS = { rest: ALL.concat(GOND), celebrate: ALL.concat(GOND), sad: ALL };
+  // Italian hats (P-20261208-01, P-20261212-01): both complete, 16 of 16 (approved 2026-12-14 10:08): every pose, photo and clip
+  const GOND = ['gondolier', 'gondolier-cockade'];
+  ['sitting', 'happy', 'curious', 'bone', 'celebrate', 'sad', 'verysad', 'worried', 'restStart', 'restEnd', 'celebStart', 'sadStart'].forEach((k) => { POSED[k] = POSED[k].concat(GOND); });
+  const VIDEOS = { rest: ALL.concat(GOND), celebrate: ALL.concat(GOND), sad: ALL.concat(GOND) };
   const SIZE = { sitting: [365, 640], happy: [640, 344], curious: [640, 516], worried: [640, 357], sad: [640, 415],
     verysad: [640, 560], celebrate: [539, 640], bone: [596, 640],
     restStart: [540, 400], restEnd: [540, 400], celebStart: [490, 520], sadStart: [494, 400] };
