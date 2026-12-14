@@ -58,6 +58,11 @@
     return { kind: 'choice', id: it[0], prompt: clue(it), options: shuffle([it[0], ...others]), answer: it[0], explain: `${it[1]} → ${it[0]}` };
   }
 
+  // D-20261212-ayudas-frances (specialist, point 6): two long phrases of «Salutations» stay to recognise and to write
+  // in «Écris» (with the helps), but not from memory: not in «Sans aide», in the Bonus of other stages or in the final
+  const NOT_MEMO = ['comment tu t’appelles ?', 'quel âge as-tu ?'];
+  const memo = (it) => !NOT_MEMO.includes(it[0]);
+
   // Same order as the numbers: meet (choose) → write → write without help, and a Bonus from stage 2
   function make(id, title, sub, color, labels, data) {
     return {
@@ -67,13 +72,13 @@
       lessonDesc: ['Choisis le bon mot en français', 'Écris le mot en français', 'Écris de mémoire, mélangé avec les étapes d’avant'],
       chip: ['Choisis le mot', 'Écris le mot', 'Écris de mémoire'],
       plan(stage, lesson) {
-        const items = shuffle(data[stage]).slice(0, PER_LESSON);
+        const items = shuffle(lesson === 2 ? data[stage].filter(memo) : data[stage]).slice(0, PER_LESSON);
         let ex = lesson === 0 ? items.map((it) => choose(it, data[stage], stage === 0 ? 3 : 4)) : items.map((it) => write(it));
-        if (lesson === 2 && stage > 0) ex = shuffle(ex.slice(0, PER_LESSON - 2).concat(shuffle(data.slice(0, stage).flat()).slice(0, 2).map((it) => write(it))));
-        if (stage > 0) ex = ex.concat(shuffle(data.slice(0, stage).flat()).slice(0, BONUS).map((it) => write(it, 'Bonus · révision')));
+        if (lesson === 2 && stage > 0) ex = shuffle(ex.slice(0, PER_LESSON - 2).concat(shuffle(data.slice(0, stage).flat().filter(memo)).slice(0, 2).map((it) => write(it))));
+        if (stage > 0) ex = ex.concat(shuffle(data.slice(0, stage).flat().filter(memo)).slice(0, BONUS).map((it) => write(it, 'Bonus · révision')));
         return ex;
       },
-      final() { return shuffle(data.flat()).slice(0, 10).map((it) => write(it, 'Étape finale')); },
+      final() { return shuffle(data.flat().filter(memo)).slice(0, 10).map((it) => write(it, 'Étape finale')); },
       finalDesc: '10 mots de toutes les étapes. Atlas a 5 os pour tout le défi.'
     };
   }
