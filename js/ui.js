@@ -581,13 +581,13 @@
       <header class="topbar"><button id="btnClose" class="iconbtn" aria-label="Leave lesson"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8FA3C7" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <div id="progress" class="progress"></div></header>
       <section class="prompt"><span id="chip" class="chip"></span><div id="question" class="question"></div></section>
-      <section class="row"><div id="slots" class="slots"></div><button id="btnCheck" class="check" disabled></button></section>
+      <section class="row"><div id="slots" class="slots"></div><button id="btnCheck" class="check" disabled></button><button id="btnAyuda" class="ayuda" hidden></button></section>
       <section id="bonus" class="bonus" hidden><span class="chip bonuschip" id="bchip"></span><div class="bwrap"><div id="brows" class="brows"></div><button id="btnCheckB" class="check" disabled></button></div></section>
       <section id="keyboard" class="keyboard"></section>
       <section id="choices" class="choices" hidden></section>
       <section id="tool" class="tool" hidden></section>
       <aside class="atlas"><div id="bubble" class="bubble"></div><div id="lives" class="lives" role="img"></div><img id="atlasImg" alt="Atlas" draggable="false"><div id="atlasWear" class="awear" hidden></div><video id="atlasVid" muted playsinline preload="auto" aria-hidden="true" hidden></video></aside>
-      <div id="hint" class="hint" hidden></div></section>`; }
+      <div id="hint" class="hint" hidden></div><div id="lcw" class="hint lcw" hidden></div></section>`; }
   function buildKeyboard() {
     const kb = $('keyboard'); const qw = QWERTY(G.lang); const acc = C.keyboard[G.lang].accents.filter((c) => !qw.flat().includes(c))
       .concat(G.ex && G.ex.typeApos && G.ex.kind !== 'free' ? ['’'] : []);   // «J’aime» stage 4: Feli types the apostrophe
@@ -771,6 +771,7 @@
   }
   // put a letter in a box (on-screen key tap or real keyboard)
   function typeKey(ch) {
+    if (G.phase === 'look') return;                                // «Look, cover, write»: the keyboard waits while the word is shown
     if (G.col) return colType(ch);
     if (G.free) { if (ch === '⌫') G.typed.pop(); else if (G.typed.length < (G.ex.numeric ? 3 : 40) && !(ch === ' ' && (!G.typed.length || G.typed[G.typed.length - 1] === ' '))) G.typed.push(ch); return; }
     if (G.isBonus) {                                               // Bonus: type at the cursor and move right along the same word
@@ -1040,6 +1041,7 @@
     if (!st.current || fresh) {
       const final = st.stage >= lv.stages.length;
       st.current = { final, stage: st.stage, lesson: st.lesson, plan: final ? lv.final() : lv.plan(st.stage, st.lesson), idx: 0, perfect: 0, bonesLeft: CFG.finalBones };
+      if (!final) helpedToBonus(lang, st);
       LE.save();
     }
     G = { lang, id, lv, st, cur: st.current, t: T(lang), topic: true };
@@ -1065,7 +1067,7 @@
   function tLoad() {
     const item = G.cur.plan[G.cur.idx], fin = G.cur.final, prob = item.kind === 'problem' ? item : null, first = prob ? prob.steps[0] : item;
     const max = fin ? CFG.finalBones : prob ? prob.bones : first.bones ? first.bones : first.kind === 'write' || first.kind === 'free' ? CFG.livesFor(Array.from(first.answer).filter((c, i) => !FIXED.test(c) && !(first.given && first.given[i])).length) : 3;
-    Object.assign(G, { prob, pstep: 0, max, lives: fin ? G.cur.bonesLeft : max, resets: 0, failed: false, hinted: false, ghost: false, isBonus: false });
+    Object.assign(G, { prob, pstep: 0, max, lives: fin ? G.cur.bonesLeft : max, resets: 0, failed: false, hinted: false, ghost: false, isBonus: false, nfail: 0, lcw: false, bought: 0, helped: false, flash: null });
     tSetup(first);
   }
   function tSetup(ex) {                                           // one exercise, or one step of a word problem (the bones carry on)
@@ -1110,7 +1112,7 @@
       slots.innerHTML = tag() + G.letters.map((c, i) => { if (c === '|') { row++; return `<div class="brk"></div>${tag()}`; } if (c === ' ') return `<div class="slot gap" style="width:${Math.round(size[0] / 2)}px"></div>`;
         if (isFixed(ex, c)) return `<div class="slot gap punct" style="font-size:${size[2]}px">${esc(c)}</div>`;
         const has = G.typed[i] != null;
-        const cls = 'slot' + (ex.given && ex.given[i] ? ' given' : G.locked[i] ? ' ok' : G.bad.includes(i) ? ' bad' : has ? ' filled' : '') + (G.cursor === i && !has ? ' target' : '');
+        const cls = 'slot' + (ex.given && ex.given[i] ? ' given' : G.locked[i] ? ' ok' : G.bad.includes(i) ? ' bad' : has ? ' filled' : '') + (G.cursor === i && !has ? ' target' : '') + (G.flash === i ? ' glow' : '');
         return `<div class="${cls}" data-i="${i}" style="width:${size[0]}px;font-size:${size[2]}px">${esc(has ? G.typed[i] : '')}</div>`; }).join('');
       slots.querySelectorAll('.slot:not(.gap)').forEach((d) => d.addEventListener('pointerdown', (e) => onSlotDown(e, Number(d.dataset.i))));
       full = G.typed.every((x) => x != null);
@@ -1120,10 +1122,11 @@
       const slots = $('slots'); slots.style.gap = ''; slots.classList.remove('two', 'wide');
       // «L’apòstrof», «Escriu l’article»: the words before and after the article are already written in the line (ex.before / ex.after)
       const glue = /’$/.test(G.typed.join('')) ? ' glue' : '', nm = (w) => esc(w).replace(/Feli/g, esc(NAME()));
-      slots.innerHTML = `<div class="freeline${ex.numeric ? ' num' : ''}${ex.after != null ? ' art' : ''}${G.done ? ' ok' : ''}">${ex.before ? `<span class="fgiven pre">${nm(ex.before)}</span>` : ''}${G.typed.map((c, i) => `<span class="${G.bad.includes(i) ? 'fbad' : ''}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}${G.done ? '' : '<span class="caret"></span>'}${ex.after != null ? `<span class="fgiven${glue}">${nm(ex.after)}</span>` : ''}</div>`;
+      slots.innerHTML = `<div class="freeline${ex.numeric ? ' num' : ''}${ex.after != null ? ' art' : ''}${G.done ? ' ok' : ''}">${ex.before ? `<span class="fgiven pre">${nm(ex.before)}</span>` : ''}${G.typed.map((c, i) => `<span class="${G.bad.includes(i) ? 'fbad' : G.flash === i ? 'fglow' : ''}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}${G.done ? '' : '<span class="caret"></span>'}${ex.after != null ? `<span class="fgiven${glue}">${nm(ex.after)}</span>` : ''}</div>`;
       full = G.typed.join('').trim().length > 0;
       const btn = $('btnCheck'); btn.textContent = t.check; btn.disabled = !full || G.bad.length > 0 || G.done;
     }
+    renderAyuda();
     if (showChoices) {
       const c = $('choices');
       c.innerHTML = ex.options.map((o, i) => { const cls = G.done && o === ex.answer ? ' right' : G.wrongOpts.includes(o) ? ' wrong' : '';
@@ -1385,6 +1388,105 @@
     G.hint = { mood: 'happy', say: 'Good! Now work it out.' }; render();
   }
 
+  // ---- Ayudas al escribir en Francés e Italiano (D-20261212-ayudas-frances, B25) ----
+  // A) «Look, cover, write»: free and automatic at the 2nd failed Check of a word (if bones are left), once per word:
+  //    the whole word 3 s with the tricky part marked, the keyboard waits, then it is covered and Feli writes it.
+  // B) «Una letra»: 1 biscuit, the first empty letter from the left; at most 2 per word and never the last one.
+  // C) A helped word is not perfect and comes back first in the Bonus of the next lesson, without the letter button.
+  // D) No help in the final.
+  const AYUDA = {
+    fr: { look: 'Regarde !', cover: 'À toi !', none: 'Plus de biscuits — essaie !', label: 'Une lettre · 1 biscuit' },
+    it: { look: 'Guarda!', cover: 'Tocca a te!', none: 'Niente biscotti — prova tu!', label: 'Una lettera · 1 biscotto' }
+  };
+  const ayudaOn = () => !!(G && G.topic && AYUDA[G.lang] && !G.cur.final && !G.prob && G.ex && (G.ex.kind === 'write' || G.ex.kind === 'free'));
+  // the tricky part: an automatic rule per language, word by word (specialist's OK 2026-12-13, with the 2 additions)
+  function markHard(text, lang) {
+    const w = String(text).replace(/\|/g, ' '), m = Array.from(w).map(() => false), L = Array.from(w);
+    const isL = (c) => /[a-zàâäçéèêëîïôöùûüÿœæì]/i.test(c);
+    if (lang === 'fr') {
+      L.forEach((c, i) => { if (/[éèêàâùûîïôëçœ’-]/.test(c)) m[i] = true; });
+      // pieces between spaces, hyphens and apostrophes: initial h, and the silent last letter (-s -t -d -x, -e after a consonant)
+      let i = 0;
+      while (i < L.length) {
+        if (!isL(L[i])) { i++; continue; }
+        let j = i; while (j < L.length && isL(L[j])) j++;
+        if (L[i] === 'h') m[i] = true;
+        const last = L[j - 1], prev = L[j - 2];
+        if (j - i > 1 && (/[stdx]/.test(last) || (last === 'e' && j - i > 2 && !/[aeiouyéèêàâùûîïôë]/.test(prev)))) m[j - 1] = true;   // not je, le, te, de
+        i = j;
+      }
+    } else {
+      const s = w.toLowerCase();
+      L.forEach((c, i) => { if (/[àèéìòù]/.test(c)) m[i] = true; if (i > 0 && isL(c) && c === L[i - 1]) { m[i] = true; m[i - 1] = true; } });
+      [/gli/g, /gn/g, /sc/g, /ch/g, /gh/g].forEach((re) => { let r; while ((r = re.exec(s))) for (let k = r.index; k < r.index + r[0].length; k++) m[k] = true; });
+      let r; const re = /(^|[^a-z])(h)(o|ai|a|anno)(?![a-z])/g; while ((r = re.exec(s))) m[r.index + r[1].length] = true;
+    }
+    return L.map((c, i) => (c === ' ' ? '<span class="sp"> </span>' : m[i] ? `<b class="hd">${esc(c)}</b>` : esc(c))).join('');
+  }
+  function lookCover() {
+    if (!ayudaOn() || G.lcw || G.nfail !== 2 || G.lives <= 0 || G.done) return false;
+    const ex = G.ex, a = AYUDA[G.lang], el = $('lcw'), word = ex.answerText || ex.answer;
+    G.lcw = true; G.helped = true; G.phase = 'look'; G.cursor = null;
+    if (!G.free) G.letters.forEach((c, i) => { if (!G.locked[i]) G.typed[i] = null; });   // what he had right stays; the rest is empty
+    el.innerHTML = `<div class="lwcard"><span class="lword${word.length > 16 ? ' long' : ''}">${markHard(word, G.lang)}</span></div>`; el.className = 'hint lcw'; el.hidden = false;
+    G.hint = { mood: 'curious', say: a.look }; render();
+    setTimeout(() => {
+      if (G.ex !== ex) { el.hidden = true; return; }
+      el.className = 'hint lcw cover';
+      setTimeout(() => { el.hidden = true; el.className = 'hint lcw'; if (G.ex !== ex) return; G.phase = 'play'; G.hint = { mood: 'curious', say: a.cover }; render(); }, 450);
+    }, 3000);
+    return true;
+  }
+  // what the letter button would write: [index or chars, remaining letters]
+  function ayudaNext() {
+    const ex = G.ex;
+    if (G.free) {
+      const want = ex.answer, s = G.typed.join('').toLowerCase().replace(/'/g, '’');
+      let k = 0; while (k < s.length && s[k] === want[k]) k++;
+      let add = ''; let j = k; while (j < want.length && want[j] === ' ') add += want[j++];
+      if (j >= want.length) return null;
+      add += want[j];
+      const left = Array.from(want.slice(j)).filter((c) => c !== ' ').length;
+      return { k, add, left };
+    }
+    const free = G.letters.map((c, i) => (!G.locked[i] && !preset(ex, c, i) && c !== '|' ? i : -1)).filter((i) => i >= 0);
+    return free.length ? { i: free[0], left: free.length } : null;
+  }
+  function renderAyuda() {
+    const b = $('btnAyuda'); if (!b) return;
+    const show = ayudaOn() && !G.ex.noBuy && !G.done;
+    b.hidden = !show; if (!show) return;
+    const nx = ayudaNext(), have = RO.sweets(LE.db).n;
+    const can = G.phase === 'play' && !G.bad.length && G.bought < 2 && nx && nx.left > 1;
+    b.innerHTML = `<span aria-hidden="true">💡</span> 1 ${CHU('sm')}`; b.setAttribute('aria-label', AYUDA[G.lang].label);
+    b.disabled = !can; b.classList.toggle('poor', have < 1);
+    b.onclick = buyLetter;
+  }
+  function buyLetter() {
+    if (!ayudaOn() || G.ex.noBuy || G.done || G.phase !== 'play' || G.bad.length || G.bought >= 2) return;
+    const nx = ayudaNext(); if (!nx || nx.left <= 1) return;
+    const c = RO.sweets(LE.db);
+    if (c.n < 1) { G.hint = { mood: 'curious', say: AYUDA[G.lang].none }; return render(); }
+    c.n -= 1; c.shown = Math.max(0, c.shown - 1);                  // same counter as the wardrobe: the map shows what is left
+    G.bought += 1; G.helped = true; G.cursor = null;
+    if (G.free) { G.typed = Array.from(G.ex.answer.slice(0, nx.k) + nx.add); G.flash = G.typed.length - 1; }
+    else { G.typed[nx.i] = G.letters[nx.i]; G.locked[nx.i] = true; G.flash = nx.i; }
+    LE.save(); render();
+    const f = G.flash, ex = G.ex; setTimeout(() => { if (G.ex === ex && G.flash === f) { G.flash = null; render(); } }, 900);
+  }
+  function rememberHelped() {
+    const st = G.st, ex = G.ex; if (!st || !AYUDA[G.lang]) return;
+    st.helped = (st.helped || []).filter((x) => x.id !== ex.id);
+    const keep = Object.assign({}, ex); delete keep.chip; delete keep.noBuy; delete keep.start; delete keep.given;
+    st.helped.push(keep); if (st.helped.length > 8) st.helped = st.helped.slice(-8);
+  }
+  function helpedToBonus(lang, st) {
+    if (!AYUDA[lang] || !st.helped || !st.helped.length) return;
+    const plan = st.current.plan, slots = plan.map((x, i) => (/^Bonus/.test(x.chip || '') ? i : -1)).filter((i) => i >= 0);
+    const n = Math.min(2, slots.length, st.helped.length);
+    for (let k = 0; k < n; k++) { const h = st.helped.shift(); plan[slots[k]] = Object.assign({}, h, { chip: plan[slots[k]].chip, noBuy: true }); }
+  }
+
   function tUseHelp() {                                          // the help becomes the steps of a word problem; the bones carry on
     const ex = G.ex; if (!ex.helpSteps || G.prob || G.done) return;
     G.prob = { kind: 'problem', steps: ex.helpSteps, explain: ex.explain, help: true }; G.pstep = 0; tSetup(ex.helpSteps[0]);
@@ -1406,8 +1508,8 @@
     if (G.ex.tips) { const tip = tipFor(G.ex, G.letters.map((c, i) => (G.typed[i] == null ? '?' : G.typed[i])).join('').replace(/\|/g, ' ')); G.hint = tip ? { say: tip, warn: true } : null; }
     G.letters.forEach((c, i) => { if (G.locked[i]) return; if (G.typed[i] === c) G.locked[i] = true; else bad.push(i); });
     if (!bad.length) return tComplete();
-    G.bad = bad; const out = tLoseBone(); render();
-    setTimeout(() => { bad.forEach((i) => { G.typed[i] = null; }); G.bad = []; if (out) { G.phase = 'reset'; render(); tOut(); } else render(); }, 750);
+    G.bad = bad; G.nfail += 1; const out = tLoseBone(); render();
+    setTimeout(() => { bad.forEach((i) => { G.typed[i] = null; }); G.bad = []; if (out) { G.phase = 'reset'; render(); tOut(); } else if (!lookCover()) render(); }, 750);
   }
   function tCheckFree() {                                         // the whole line: the right start stays, the rest goes red and is rubbed out
     const s = G.typed.join('').toLowerCase().replace(/'/g, '’').replace(/\s+/g, ' ').trim(), want = G.ex.answer;   // ' and ’ both count; capital letters too
@@ -1416,8 +1518,8 @@
     let k = 0; while (k < s.length && s[k] === want[k]) k++;
     if (G.ex.wipe && G.ex.wipe.includes(s)) k = 0;               // a wrong start that must not stay (Multiply: 12 for 4 × 30, not «add a 0»)
     const tip = tipFor(G.ex, s) || G.ex.hint; G.hint = tip ? { say: tip, warn: true } : null;
-    G.bad = Array.from({ length: s.length - k }, (_, i) => k + i); const out = tLoseBone(); render();
-    setTimeout(() => { G.typed = G.typed.slice(0, k); G.bad = []; if (out) { G.phase = 'reset'; render(); tOut(); } else render(); }, 750);
+    G.bad = Array.from({ length: s.length - k }, (_, i) => k + i); G.nfail += 1; const out = tLoseBone(); render();
+    setTimeout(() => { G.typed = G.typed.slice(0, k); G.bad = []; if (out) { G.phase = 'reset'; render(); tOut(); } else if (!lookCover()) render(); }, 750);
   }
   function tOut() {
     const t = G.t;
@@ -1435,7 +1537,8 @@
       return setTimeout(() => { if (!G.prob) return; G.pstep += 1; tSetup(G.prob.steps[G.pstep]); G.hint = { mood: 'happy', say: G.t.wellDone }; render(); }, 800);
     }
     G.done = true; render();
-    const perfect = !G.failed && G.resets === 0;
+    const perfect = !G.failed && G.resets === 0 && !G.helped;
+    if (G.helped) rememberHelped();
     if (perfect) G.cur.perfect += 1; G.cur.idx += 1; LE.save();
     const last = G.cur.idx >= G.cur.plan.length, t = G.t;
     setTimeout(() => overlay({ side: true, title: G.ex.bonus ? t.bonusWon : t.wellDone, sub: `${perfect ? t.perfect : t.done} · ${(G.prob || G.ex).explain}`, primary: t.next, green: true,

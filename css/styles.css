@@ -503,3 +503,20 @@ table.chul{background:#fff;border-radius:18px;box-shadow:var(--card);border-coll
 @keyframes mpulse{50%{background:#D6E4FF}}
 .mhelp.bigbtn.sm{display:block;width:auto;margin:8px auto 0;padding:9px 26px 7px;font-size:22px;background:var(--blue);box-shadow:0 4px 0 var(--blue-d)}
 .freeline.num.art{width:360px;padding:10px 20px;flex-direction:row;flex-wrap:nowrap;white-space:nowrap}.freeline.num.art .fgiven{font-size:36px}
+.mapwalk{position:absolute;width:100px;pointer-events:none;z-index:2;animation:walkin .9s ease-out both}.mapwalk .mini{width:100px;display:block}
+@keyframes walkin{0%{transform:translate(var(--dx),var(--dy))}50%{transform:translate(calc(var(--dx) / 2),calc(var(--dy) / 2 - 16px))}100%{transform:none}}
+/* D-20261212-ayudas-frances: «Look, cover, write» card and the «💡 1 🍪» letter button (Francés e Italiano) */
+.hint.lcw{background:rgba(242,246,253,.97);perspective:900px;letter-spacing:0}
+.lcw .lwcard{flex:none;max-width:830px;box-sizing:border-box;background:#fff;border:3px solid var(--blue);border-radius:22px;box-shadow:0 6px 0 #C2CFE6;padding:6px 34px;transition:transform .45s ease;transform-origin:50% 50%}
+.lcw.cover .lwcard{transform:rotateX(90deg)}
+.lcw .lword{font:800 64px/1.1 'Baloo 2',sans-serif;color:var(--ink);letter-spacing:.03em;white-space:nowrap}
+.lcw .lword.long{font-size:44px}
+.lcw .hd{color:#E5484D;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px;font-weight:800}
+.ayuda{position:absolute;right:-6px;top:-34px;height:52px;padding:0 14px;border-radius:16px;background:#FFF6DD;border:3px solid #FFC83D;box-shadow:0 4px 0 #E0A91C;font:800 24px/1 'Baloo 2',sans-serif;color:#7A4B00;display:flex;align-items:center;gap:6px;z-index:5}
+.ayuda[hidden]{display:none}
+.ayuda .chu{width:26px;height:26px;font-size:22px}
+.ayuda[disabled]{opacity:.45;box-shadow:none}
+.ayuda.poor{filter:grayscale(1)}
+.slot.glow{animation:ayglow .9s ease}
+.freeline .fglow{color:var(--green, #22A86B);animation:ayglow .9s ease;border-radius:6px}
+@keyframes ayglow{0%{box-shadow:0 0 0 0 rgba(255,200,61,.95);background:#FFF0B8}100%{box-shadow:0 0 0 14px rgba(255,200,61,0)}}
