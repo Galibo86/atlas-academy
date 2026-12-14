@@ -32,7 +32,9 @@ window.ROPA = (function () {
     'rockoutfit': ['loose', 'sitting'],       // P-20261212-02, revisado 2026-12-13 (premio del inglés, no se vende)
     'uniform-fr': ['loose', 'sitting'],       // P-20261212-03, revisado 2026-12-13 (premio de la final del nivel 4 de Francés)
     'duckring': ['loose', 'sitting'],         // P-20261212-05, aprobado 2026-12-13 (tienda, 50)
-    'earmuffs': ['loose'],                    // P-20261214-01, suelto aprobado 2026-12-14 (designer): «Próximamente» hasta que haya capa (pregunta 14, A)
+    'earmuffs': ['loose'],                    // P-20261214-01, suelto aprobado 2026-12-14 (designer): con candado y sin venderse hasta que haya capa (Gabriel, 2026-12-14)
+    'rocketpack': ['loose'],                  // P-20261214-02, suelto aprobado 2026-12-14 (Gabriel + designer): con candado y sin venderse hasta que haya capa
+    'scarf-stripes': ['loose', 'sitting'],    // P-20261205-01, bufanda de rayas aprobada 2026-12-14 10:08 (tienda, 40; conjunto Invierno)
     'guitar': ['loose'],                      // P-20261212-06, aprobado 2026-12-13 (tienda, 50): no layer, see WHOLE
   };
   // Items that are not a layer: with them on, the sitting Atlas is replaced by a whole picture (Gabriel, 2026-12-13:
@@ -48,7 +50,7 @@ window.ROPA = (function () {
   function setSeeAll(v) { seeAll = PREVIEW_OK && !!v; try { localStorage.setItem(SEE_ALL_KEY, seeAll ? '1' : '0'); } catch (e) { /* ignore */ } }
   // Just arrived: "New!" tag until NEW_DAYS days after the date (or until he has it).
   const NEW = { 'scarf-xmas': '2026-12-05', 'santacoat': '2026-12-05', 'scarf-rock': '2026-12-05', 'scarf-library': '2026-12-05',
-    'sunglasses': '2026-12-13', 'readglasses': '2026-12-13', 'starglasses': '2026-12-13', 'sunglasses-yellow': '2026-12-13', 'duckring': '2026-12-14', 'guitar': '2026-12-14' };
+    'sunglasses': '2026-12-13', 'readglasses': '2026-12-13', 'starglasses': '2026-12-13', 'sunglasses-yellow': '2026-12-13', 'duckring': '2026-12-14', 'guitar': '2026-12-14', 'scarf-stripes': '2026-12-14' };
   const NEW_DAYS = 21;
   // Seasonal item, shown big at the top of the shop during its season (month 12 = December; to = last day, month 1).
   const SEASONAL = [{ id: 'scarf-xmas', from: [12, 1], to: [1, 5] }];
@@ -84,16 +86,17 @@ window.ROPA = (function () {
     { id: 'rockoutfit', slot: 'body', prize: 'en', name: n4('Rock star outfit', 'Ropa de estrella del rock', 'Roba d’estrella del rock', 'Tenue de rock star'), the: n4('the rock star outfit', 'la ropa de estrella del rock', 'la roba d’estrella del rock', 'la tenue de rock star') },
     { id: 'uniform-fr', slot: 'body', prize: 'fr', name: n4('Napoleonic uniform', 'Uniforme napoleónico', 'Uniforme napoleònic', 'Uniforme napoléonien'), the: n4('the Napoleonic uniform', 'el uniforme napoleónico', 'l’uniforme napoleònic', 'l’uniforme napoléonien') },
     { id: 'flag-italy', slot: 'paw', prize: 'it', noWear: true, name: n4('Italian flag', 'Banderita de Italia', 'Banderola d’Itàlia', 'Drapeau italien'), the: n4('the Italian flag', 'la banderita de Italia', 'la banderola d’Itàlia', 'le drapeau italien') },
-    // approved 2026-12-04 but not drawn yet (slots paw / ears / back): shown as "Coming soon"
+    // approved 2026-12-04: the guitar is drawn; book (no drawing yet) is not shown; earmuffs and rocket backpack have their
+    // loose drawing but no layer yet: locked, not for sale, until the layer arrives (see ready(), Gabriel 2026-12-14)
     { id: 'guitar', slot: 'paw', price: 50, name: n4('Bass guitar', 'Bajo eléctrico', 'Baix elèctric', 'Guitare basse'), the: n4('the bass guitar', 'el bajo eléctrico', 'el baix elèctric', 'la guitare basse') },   // drawn as an electric bass (Gabriel, 2026-12-12)
     { id: 'book', slot: 'paw', price: 40, soon: true, name: n4('Book', 'Libro', 'Llibre', 'Livre'), the: n4('the book', 'el libro', 'el llibre', 'le livre') },
-    { id: 'earmuffs', slot: 'ears', price: 40, soon: true, name: n4('Earmuffs', 'Orejeras', 'Orelleres', 'Cache-oreilles'), the: n4('the earmuffs', 'las orejeras', 'les orelleres', 'les cache-oreilles') },
-    { id: 'rocketpack', slot: 'back', price: 50, soon: true, name: n4('Rocket backpack', 'Mochila cohete', 'Motxilla coet', 'Sac à dos fusée'), the: n4('the rocket backpack', 'la mochila cohete', 'la motxilla coet', 'le sac à dos fusée') }
+    { id: 'earmuffs', slot: 'ears', price: 40, name: n4('Earmuffs', 'Orejeras', 'Orelleres', 'Cache-oreilles'), the: n4('the earmuffs', 'las orejeras', 'les orelleres', 'les cache-oreilles') },
+    { id: 'rocketpack', slot: 'back', price: 50, name: n4('Rocket backpack', 'Mochila cohete', 'Motxilla coet', 'Sac à dos fusée'), the: n4('the rocket backpack', 'la mochila cohete', 'la motxilla coet', 'le sac à dos fusée') }
   ];
   // Sets, one row each in the wardrobe. 'hat:<id>' = a hat (won as always, never bought); 'anyscarf' = any one-colour scarf.
   const SETS = [
     { id: 'xmas', name: n4('Christmas', 'Navidad', 'Nadal', 'Noël'), pieces: ['hat:santa', 'scarf-xmas', 'santacoat'] },
-    { id: 'beach', name: n4('Beach', 'Playa', 'Platja', 'Plage'), pieces: ['sunglasses', 'duckring', 'parasol'] },
+    { id: 'beach', name: n4('Beach', 'Playa', 'Platja', 'Plage'), pieces: ['sunglasses', 'sunglasses-yellow', 'duckring', 'parasol'] },   // yellow glasses moved here from the «Glasses» row (Gabriel, 2026-12-14)
     { id: 'rock', name: n4('Rock star', 'Estrella del rock', 'Estrella del rock', 'Star du rock'), pieces: ['starglasses', 'guitar', 'scarf-rock', 'rockoutfit'] },
     { id: 'library', name: n4('Library', 'Biblioteca', 'Biblioteca', 'Bibliothèque'), pieces: ['readglasses', 'scarf-library', 'book'] },
     { id: 'winter', name: n4('Winter', 'Invierno', 'Hivern', 'Hiver'), pieces: ['scarf-stripes', 'earmuffs'] },
@@ -101,8 +104,8 @@ window.ROPA = (function () {
     { id: 'napoleon', name: n4('Napoleon’s soldier', 'Soldado de Napoleón', 'Soldat de Napoleó', 'Soldat de Napoléon'), pieces: ['hat:bicorne', 'uniform-fr', 'scarf-france'] },   // Gabriel, 2026-12-12
     { id: 'gondolier', name: n4('Gondolier', 'Gondolero', 'Gondoler', 'Gondolier'), pieces: ['hat:gondolier', 'shirt-gondolier'] },   // Italian prizes (shown once drawn)
     { id: 'scarves', row: true, name: n4('Scarves', 'Bufandas', 'Bufandes', 'Écharpes'), pieces: ['scarf-spain', 'scarf-argentina', 'scarf-catalonia', 'scarf-france', 'scarf-italy'] },   // not a set: where the country scarves live
-    { id: 'things', row: true, name: n4('Prizes', 'Premios', 'Premis', 'Prix'), pieces: ['flag-italy'] },   // not a set: prizes Atlas doesn't wear (the Italian flag); shown so every drawn item is in the wardrobe (Gabriel, 2026-12-14)
-    { id: 'glasses', row: true, name: n4('Glasses', 'Gafas', 'Ulleres', 'Lunettes'), pieces: ['sunglasses-yellow'] }   // not a set: glasses sold on their own (Gabriel, 2026-12-12)
+    { id: 'things', row: true, name: n4('Prizes', 'Premios', 'Premis', 'Prix'), pieces: ['flag-italy'] }   // not a set: prizes Atlas doesn't wear (the Italian flag); shown so every drawn item is in the wardrobe (Gabriel, 2026-12-14)
+    // the «Glasses» row is gone (Gabriel, 2026-12-14: a set with only glasses makes no sense): the yellow glasses are in Beach
   ];
   // names in Italian (the wardrobe can be opened from the Italian map): [name, the]
   const IT = { 'scarf-xmas': ['Sciarpa di Natale', 'la sciarpa di Natale'], santacoat: ['Cappotto di Babbo Natale', 'il cappotto di Babbo Natale'],
@@ -144,7 +147,10 @@ window.ROPA = (function () {
   const art = (it) => ART[it.id] || [];
   const drawn = (it) => art(it).includes('loose');
   const src = (it) => AV(`assets/ropa/${it.id}.webp`);
-  const buyable = (it) => !!it && !it.soon && !it.prize && (drawn(it) || seeAll);
+  // all its pictures: the loose drawing and the layer over the sitting Atlas (or the whole picture, or none needed: not worn).
+  // Until then it is shown locked and cannot be bought (Gabriel, chat 2026-12-14); when the layer arrives the lock goes by itself.
+  const ready = (it) => !!it && drawn(it) && (art(it).includes('sitting') || !!WHOLE[it.id] || !!it.noWear);
+  const buyable = (it) => !!it && !it.soon && !it.prize && (ready(it) || seeAll);
   // shown in the shop: drawn, or already his (bought before), or everything with the test switch on
   const visible = (db, it) => !!it && (seeAll || drawn(it) || state(db).owned.includes(it.id));
   function isNew(it, now) { const d = it && NEW[it.id]; if (!d) return false; const t = (now || new Date()).getTime() - new Date(d + 'T00:00:00').getTime(); return t >= 0 && t < NEW_DAYS * 864e5; }
@@ -253,6 +259,18 @@ window.ROPA = (function () {
     if (p === 'anyscarf') return seeAll || ITEMS.some((it) => isScarf(it.id) && visible(db, it));
     return visible(db, get(p));
   }
+  // Wardrobe order (Gabriel, chat 2026-12-14): sets with every piece ready on top, then the half-done ones, then the
+  // rows (Scarves, Prizes), and sets with one ready piece or none at the end. Same order as SETS inside each group.
+  function pieceReady(p) {
+    if (p.startsWith('hat:')) { const h = HT.get(p.slice(4)); return !!h && !h.later && !!HT.src(h); }
+    return ready(get(p));
+  }
+  function setRank(st) {
+    if (st.row) return 2;
+    const n = st.pieces.filter(pieceReady).length;
+    return n === st.pieces.length ? 0 : n >= 2 ? 1 : 3;
+  }
+  function orderedSets() { return SETS.map((st, i) => ({ st, i, r: setRank(st) })).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.st); }
   // "1 of 3": pieces he has of the set, out of all its pieces (also the ones not drawn yet)
   function setProgress(db, setId) { const st = getSet(setId); return st ? { have: st.pieces.filter((p) => pieceOwned(db, p)).length, of: st.pieces.length } : null; }
   function setComplete(db, setId) { const st = getSet(setId); return !!st && !st.row && st.pieces.every((p) => pieceOwned(db, p)); }
@@ -262,6 +280,8 @@ window.ROPA = (function () {
     st.pieces.forEach((p) => {
       if (p.startsWith('hat:')) { if (hatOwned(db, p.slice(4))) HT.wear(db, p.slice(4)); return; }
       if (p === 'anyscarf') { if (!isScarf(s.worn.neck)) { const sc = s.owned.find(isScarf); if (sc) wear(db, sc); } return; }
+      // two pieces for the same slot (Beach: two pairs of sunglasses): keep the one he has on, otherwise the first of the set
+      const it = get(p); if (it && s.worn[it.slot] && s.worn[it.slot] !== p && st.pieces.includes(s.worn[it.slot])) return;
       wear(db, p);
     });
   }
@@ -323,6 +343,6 @@ window.ROPA = (function () {
     return `<span class="rpic ph ${cls || ''}"><em>${nm}</em></span>`;
   }
 
-  return { REWARD, ART, WHOLE, COUNTRY, FRENCH_OK, ITALIAN_OK, IT_PRIZES, LEVEL_PRIZES, levelPrizes, italianPrize, countryPrize, CHUCHE_ART, PREVIEW_OK, get PREVIEW() { return seeAll; }, get seeAll() { return seeAll; }, setSeeAll, NEW, SEASONAL, visible, isNew, seasonal, pieceVisible, setProgress, SLOTS, ITEMS, SETS, HIDDEN_BY, get, getSet, drawn, buyable, src, isScarf, sweets, state, add, hadProgress, welcome, reward,
+  return { REWARD, ART, WHOLE, COUNTRY, FRENCH_OK, ITALIAN_OK, IT_PRIZES, LEVEL_PRIZES, levelPrizes, italianPrize, countryPrize, CHUCHE_ART, PREVIEW_OK, get PREVIEW() { return seeAll; }, get seeAll() { return seeAll; }, setSeeAll, NEW, SEASONAL, visible, isNew, seasonal, pieceVisible, setProgress, SLOTS, ITEMS, SETS, HIDDEN_BY, get, getSet, drawn, ready, orderedSets, buyable, src, isScarf, sweets, state, add, hadProgress, welcome, reward,
     owns, give, take, canBuy, buy, wear, takeOff, wearing, pieceOwned, setComplete, wearSet, setsOf, newSets, goal, setGoal, takeCards, layers, dog, pic };
 })();
