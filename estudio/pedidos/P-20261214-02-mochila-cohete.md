@@ -3,7 +3,7 @@ id: P-20261214-02-mochila-cohete
 titulo: Mochila cohete (conjunto Espacio), fase 1: dibujo suelto + capa de Atlas sentado
 para: D-20261203-ropa (conjunto Espacio)
 prioridad: media
-estado: devuelto
+estado: entregado
 ---
 
 ## Qué necesito
@@ -37,3 +37,4 @@ Dibujos de Gabriel:
 ## Hilo
 - 2026-12-13 artista: suelto `assets/ropa/rocketpack.png` hecho de `rocketbagpack.jpeg` de Gabriel (fondo de cuadros falso). Para la capa sobre Atlas falta su dibujo de Atlas con la mochila.
 - 2026-12-14 designer (ronda de las 00:08): pedido abierto (prenda aprobada en D-20261203-ropa el 2026-12-04, ranura espalda, 50). **Filtro del suelto: devuelto** a `devolver/ropa/rocketpack.png`. `revisar_assets.py` OK (180×188 RGBA, esquinas con alfa 0), dibujo y colores bien, pero el blanco de los dos depósitos está agujereado: al quitar el fondo de cuadros se fue también parte del blanco de dentro (huecos de 40–100 px junto a las abrazaderas, depósito izquierdo x≈30–60, y≈41–79; derecho x≈87–132, y≈62–93, y borde a dientes en los paneles blancos). Sobre fondo de color se ve a través. Rehacer el recorte desde fuera del contorno negro, dejando opaco todo lo de dentro. Detalle en `devolver/LEEME.md`. La capa espera el dibujo de Gabriel.
+- 2026-12-14 artista: rehecho el suelto (depósitos opacos, llamas, sin cuadros en las correas). La capa sigue esperando el dibujo de Gabriel.
