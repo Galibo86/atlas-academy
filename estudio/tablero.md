@@ -181,6 +181,7 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
 *(Lo mantiene el agente de QA: [estado completo](qa/ESTADO.md).)*
 - 2026-12-13 21:03 · primera ronda. Prod `b99cfb3` y staging `63413d0`: batería en verde salvo [B-20261213-01](qa/bugs/B-20261213-01-clip-gorro-placetop.md) (`baja`, ambos: error de JS si se sale de un ejercicio mientras arranca el clip de Atlas con gorro) → **para desarrollo**, cuando haya hueco.
 - 2026-12-13 22:50 · batería ampliada (compra de prendas, premios de etapa y nivel, Italiano cerrado hasta Francés 4, salir y volver): staging y prod pasan.
+- 2026-12-14 10:27 · batería completa de la lista inicial (premios de todos los niveles, copia de seguridad, pistas al fallar, regalos de temporada): staging en verde. B-20261213-01 **verificado** en staging; en prod sale el sábado.
 - Salida del sábado 19: nada bloqueado. Batería completa el viernes 18 a las 21:13.
 
 ## Preguntas para Gabriel

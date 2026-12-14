@@ -17,8 +17,9 @@ Suites:
   C  contenido: genera todas las lecciones y finales de todos los niveles y valida cada ejercicio
   F  funcionales e2e: portada, alta de jugador, código de Feli, mapas, partidas completas con
      «Saltar ejercicio», respuestas mal (huesos, reinicio), armario, 404, errores de consola, desbordes
-     compra de una prenda de punta a punta, premios al terminar etapa y nivel (galletas, gorros, estrella, Francés solo
-     bicornios, Italiano solo lo suyo), Italiano cerrado hasta Francés 4, salir a media lección y volver (también tras cerrar)
+     compra de una prenda de punta a punta, premios al terminar etapa y nivel en todos los niveles (galletas, gorros,
+     estrella, Francés solo bicornios, Italiano solo lo suyo), copia de seguridad (guardar, perderlo todo, cargar),
+     pistas al fallar (datos de todos los ejercicios + fallar de verdad en cada etapa), regalos de temporada en su fecha, Italiano cerrado hasta Francés 4, salir a media lección y volver (también tras cerrar)
   B  una prueba por cada bug reportado (BUG_TESTS): si vuelve a fallar, sale «B-… sigue fallando»
   R  regresión: niveles de prod que faltan en staging, y progreso guardado con prod abierto con staging
      sin perder nada (lo que le pasará a la tableta de Feli el sábado)
@@ -105,7 +106,7 @@ def suite_static(env, d):
 
 
 # ---------------------------------------------------------------- utilidades de navegador
-def new_page(browser, base, vp=VIEWPORTS['tableta'], storage=None):
+def new_page(browser, base, vp=VIEWPORTS['tableta'], storage=None, when=None):
     ctx = browser.new_context(viewport={'width': vp[0], 'height': vp[1]}, device_scale_factor=1, has_touch=True)
     ctx.route(re.compile(r'^https?://(?!127\.0\.0\.1).*'), lambda r: r.abort())   # sin red de fuera (fuentes de Google)
     page = ctx.new_page()
@@ -114,7 +115,7 @@ def new_page(browser, base, vp=VIEWPORTS['tableta'], storage=None):
     page.on('pageerror', lambda e: log['pageerror'].append((getattr(e, 'stack', None) or str(e)).replace(base, '')))
     page.on('requestfailed', lambda r: r.url.startswith(base) and 'ERR_ABORTED' not in (r.failure or '') and log['http'].append(f'falla {r.url[len(base):]} ({r.failure})'))
     page.on('response', lambda r: r.status >= 400 and r.url.startswith(base) and log['http'].append(f'{r.status} {r.url[len(base):]}'))
-    page.clock.install()
+    page.clock.install(time=when) if when else page.clock.install()
     if storage is not None:
         page.goto(base + '/manifest.webmanifest')
         page.evaluate('s => { localStorage.clear(); for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); }', storage)
@@ -130,7 +131,7 @@ def go(page, base, q='?dev'):
 def dismiss(page, n=8):
     """Toca el botón principal de las tarjetas que haya encima (gorros de regalo, bolsas, avisos), como haría Feli."""
     for _ in range(n):
-        b = page.locator('#stage .overlay [data-a="p"], #stage .overlay .btn.primary')
+        b = page.locator('#stage .overlay [data-a="p"], #stage .overlay .btn.primary, #stage .overlay #lread')
         if not b.count():
             return
         try:
@@ -569,20 +570,21 @@ def suite_buy(env, browser, base, outdir):
     ctx.close()
 
 
-def finish_stage(page, lang, lid):
-    """Pone al jugador en la última lección de la etapa 1 (o en la final con lid='…:final') y la juega. Devuelve (antes, después)."""
+def finish_stage(page, lang, lid, stage=0):
+    """Pone al jugador en la última lección de la etapa `stage` (o en la final con lid='…:final') y la juega. Devuelve (antes, después, fin)."""
     fin = lid.endswith(':final'); lid = lid.replace(':final', '')
     page.evaluate('l => window.__atlas.levels(l)', lang); page.clock.run_for(3000); dismiss(page)   # que acaben las tarjetas de la partida anterior
     page.evaluate('l => window.__atlas.levels(l)', lang); page.clock.run_for(300)
     if lid == 'numbers':
-        page.evaluate("""([lang, fin]) => { const A = window.__atlas, LE = A.LE, st = LE.L(lang);
-          if (fin) { st.stagesDone = 4; st.lesson = 0; } else { st.stagesDone = 0; st.lesson = 3; [1, 2, 3, 4, 5].forEach((n) => { st.perf[n] = { B: 2, C1: 1, C2: 1, fails: 0 }; }); }
-          st.finalDone = false; st.current = null; LE.save(); A.game(lang); }""", [lang, fin])
+        page.evaluate("""([lang, fin, s]) => { const A = window.__atlas, LE = A.LE, st = LE.L(lang);
+          if (fin) { st.stagesDone = 4; st.lesson = 0; } else { st.stagesDone = s; st.lesson = 3;
+            for (let n = 1; n <= (s + 1) * 5; n++) st.perf[n] = { B: 2, C1: 1, C2: 1, fails: 0 }; }
+          st.finalDone = false; st.current = null; LE.save(); A.game(lang); }""", [lang, fin, stage])
     else:
-        page.evaluate("""([lang, id, fin]) => { const A = window.__atlas, LE = A.LE, db = LE.db, lv = window.LEVELS[lang].find((l) => l.id === id);
-          const nl = ((lv.stageLessons && lv.stageLessons[0]) || lv).lessons.length; db.topics = db.topics || {}; db.topics[lang] = db.topics[lang] || {};
-          db.topics[lang][id] = fin ? { stage: lv.stages.length, lesson: 0, finalDone: false, current: null } : { stage: 0, lesson: nl - 1, finalDone: false, current: null };
-          LE.save(); A.tgame(lang, id, true); }""", [lang, lid, fin])
+        page.evaluate("""([lang, id, fin, s]) => { const A = window.__atlas, LE = A.LE, db = LE.db, lv = window.LEVELS[lang].find((l) => l.id === id);
+          const nl = ((lv.stageLessons && lv.stageLessons[s]) || lv).lessons.length; db.topics = db.topics || {}; db.topics[lang] = db.topics[lang] || {};
+          db.topics[lang][id] = fin ? { stage: lv.stages.length, lesson: 0, finalDone: false, current: null } : { stage: s, lesson: nl - 1, finalDone: false, current: null };
+          LE.save(); A.tgame(lang, id, true); }""", [lang, lid, fin, stage])
     before = page.evaluate(JS_SNAP)
     page.clock.run_for(800)
     if 'game' not in page.evaluate(JS_STATE)['screen']:
@@ -592,52 +594,63 @@ def finish_stage(page, lang, lid):
     return before, page.evaluate(JS_SNAP), end
 
 
-def suite_prizes(env, browser, base, outdir):
-    """Premios al terminar etapa y nivel, con las reglas de decisiones.md:
-    - toda lección da galletas; terminar etapa da +5 más (REWARD.stage) y, en inglés/catalán/castellano, un gorro nuevo (o bolsa si no quedan);
-    - terminar un nivel deja su estrella y da +10 (REWARD.level);
-    - en Francés solo se ganan bicornios; en Italiano, solo premios del Italiano o bolsas."""
+def suite_prizes(env, browser, base, outdir, full=False, seed=0):
+    """Premios al terminar etapa y nivel, con las reglas de decisiones.md, en TODOS los niveles:
+    - fin de etapa: galletas de lección + etapa, y en inglés/catalán/castellano un gorro nuevo o la bolsa (si no quedan gorros);
+    - final: +10 (REWARD.level) y la estrella;
+    - en Francés solo bicornios; en Italiano solo premios del Italiano.
+    Modo muestra: una etapa al azar + la final de cada nivel (etapa 1 en los números). --full: todas las etapas."""
     ctx, page, log = new_page(browser, base, storage=QA_PLAYER)
     go(page, base)
     R = page.evaluate('() => window.__atlas.RO.REWARD')
     fr_ok = set(page.evaluate("() => [...(window.__atlas.HT.FRENCH_ALL || [])]"))
-    first = page.evaluate("() => Object.fromEntries(Object.entries(window.LEVELS).map(([l, v]) => [l, v.map((x) => x.id)]))")
-    cases = [('en', 'numbers'), ('ca', 'numbers'), ('es', 'numbers')]
-    for lang in ('en', 'es', 'ca', 'fr', 'it'):
-        if first.get(lang):
-            cases.append((lang, first[lang][0]))
-    for lang, lid in cases:
-        for fin in (False, True):
-            key = lid + (':final' if fin else '')
-            lab = f"{lang}/{lid} · {'final' if fin else 'fin de la etapa 1'}"
-            b, a, end = finish_stage(page, lang, key)
-            if end is None:
-                finding(env, 'F', 'aviso', f'Premios: {lab} no se pudo jugar entera', donde='premio-nojugada|' + lab)
-                continue
-            got = a['sweets'] - b['sweets']
-            new_hats = [h for h in a['hats'] if h not in b['hats']]
-            new_ropa = [r for r in a['ropa'] if r not in b['ropa']]
-            need = R['level'] if fin else R['stage'] + R['lesson']   # la final no es lección: da solo lo del nivel
-            if got < need:
-                finding(env, 'F', 'alta', f'Premios: {lab} da solo {got} galletas (mínimo {need}: {"nivel" if fin else "lección + etapa"})',
-                        json.dumps({'antes': b['sweets'], 'después': a['sweets']}), [shot(page, outdir, 'premio-' + re.sub(r'\W+', '-', lab))], donde='galletas|' + lab)
-            if lang == 'fr':
-                bad = [h for h in new_hats if h not in fr_ok]
-                if bad:
-                    finding(env, 'F', 'alta', f'Premios: {lab} da gorros que no son bicornios: {bad}', 'Decisión de Gabriel: en Francés solo bicornios.', donde='fr-hats|' + lab)
-            elif lang == 'it':
-                bad = [h for h in new_hats if not h.startswith('gondolier')]
-                if bad:
-                    finding(env, 'F', 'alta', f'Premios: {lab} da gorros que no son del Italiano: {bad}', donde='it-hats|' + lab)
-            elif lid == 'numbers' and not fin and not new_hats and got < R['stage'] + R.get('bag', 5) + 1:
-                finding(env, 'F', 'alta', f'Premios: {lab} no da gorro ni bolsa', f'gorros nuevos: {new_hats}, galletas +{got}', donde='hat|' + lab)
-            if fin:
-                done = a['langs'][lang]['finalDone'] if lid == 'numbers' else a['topics'][lang][lid]['finalDone']
-                if not done:
-                    finding(env, 'F', 'bloqueante', f'Premios: {lab} terminada y el nivel no queda con estrella', donde='star|' + lab)
-            dismiss(page)
+    lv = page.evaluate("() => Object.entries(window.LEVELS).flatMap(([l, v]) => v.map((x) => [l, x.id, x.stages.length]))")
+    rnd = random.Random(seed)
+    cases = []
+    for lang in ('en', 'ca', 'es'):
+        for st in (range(4) if full else [rnd.randrange(4)]):
+            cases.append((lang, 'numbers', st, False))
+        cases.append((lang, 'numbers', 0, True))
+    for lang, lid, n in lv:
+        for st in (range(n) if full else [rnd.randrange(n)]):
+            cases.append((lang, lid, st, False))
+        cases.append((lang, lid, 0, True))
+    for i, (lang, lid, st, fin) in enumerate(cases):
+        if i and i % 12 == 0:                                 # jugador nuevo cada 12 partidas, para que no se acaben los gorros
+            page.evaluate("() => { localStorage.removeItem('atlas-academy-v1:pqa'); }"); go(page, base)
+        lab = f"{lang}/{lid} · {'final' if fin else f'fin de la etapa {st + 1}'}"
+        b, a, end = finish_stage(page, lang, lid + (':final' if fin else ''), st)
+        if end is None:
+            finding(env, 'F', 'aviso', f'Premios: {lab} no se pudo jugar entera', donde='premio-nojugada|' + lab)
+            continue
+        got = a['sweets'] - b['sweets']
+        new_hats = [h for h in a['hats'] if h not in b['hats']]
+        need = R['level'] if fin else R['stage'] + R['lesson']   # la final no es lección: da solo lo del nivel
+        if got < need:
+            finding(env, 'F', 'alta', f'Premios: {lab} da solo {got} galletas (mínimo {need}: {"nivel" if fin else "lección + etapa"})',
+                    json.dumps({'antes': b['sweets'], 'después': a['sweets']}), [shot(page, outdir, 'premio-' + re.sub(r'\W+', '-', lab))], donde='galletas|' + lab)
+        if lang == 'fr':
+            bad = [h for h in new_hats if h not in fr_ok]
+            if bad:
+                finding(env, 'F', 'alta', f'Premios: {lab} da gorros que no son bicornios: {bad}', 'Decisión de Gabriel: en Francés solo bicornios.', donde='fr-hats|' + lab)
+        elif lang == 'it':
+            bad = [h for h in new_hats if not h.startswith('gondolier')]
+            if bad:
+                finding(env, 'F', 'alta', f'Premios: {lab} da gorros que no son del Italiano: {bad}', donde='it-hats|' + lab)
+        elif not new_hats and got < need + R.get('bag', 5):
+            finding(env, 'F', 'alta', f'Premios: {lab} no da gorro ni bolsa', f'gorros nuevos: {new_hats}, galletas +{got}', donde='hat|' + lab)
+        if fin:
+            done = a['langs'][lang]['finalDone'] if lid == 'numbers' else a['topics'][lang][lid]['finalDone']
+            if not done:
+                finding(env, 'F', 'bloqueante', f'Premios: {lab} terminada y el nivel no queda con estrella', donde='star|' + lab)
+        elif lid != 'numbers':
+            t = a['topics'][lang][lid]
+            if (t['stage'], t['lesson']) != (st + 1, 0):
+                finding(env, 'F', 'alta', f'Premios: {lab}: tras la última lección no pasa a la etapa {st + 2}', json.dumps(t), donde='etapa|' + lab)
+        dismiss(page)
     flush_log(env, log, 'premios')
     ctx.close()
+    return len(cases)
 
 
 def suite_italian_lock(env, browser, base, outdir):
@@ -703,6 +716,206 @@ def suite_resume(env, browser, base, outdir):
             continue
     flush_log(env, log, 'salir-volver')
     ctx.close()
+
+
+
+def open_panel(page):
+    """Abre el panel PRUEBA (si no está ya abierto) quitando lo que haya encima."""
+    if page.locator('#dvFile').count():
+        return True
+    dismiss(page)
+    page.locator('.devbtn').click(); page.clock.run_for(400)
+    return page.locator('#dvFile').count() > 0
+
+
+def suite_backup(env, browser, base, outdir):
+    """Copia de seguridad (panel PRUEBA, ?dev): guardar → la tableta pierde todo → cargar la copia → vuelve todo, de todos los jugadores.
+    Un archivo que no es copia no toca nada."""
+    ctx, page, log = new_page(browser, base, storage={})
+    go(page, base, '?dev')
+    page.evaluate("""() => { const A = window.__atlas, LE = A.LE; LE.addPlayer('Feli'); const f = LE.players.list[LE.players.list.length - 1]; LE.usePlayer(f.id);
+      const st = LE.L('en'); st.stagesDone = 3; st.lesson = 2; A.RO.add(LE.db, 77); A.HT.give(LE.db, 'chef', true);
+      LE.db.topics = { fr: { 'fr-greet': { stage: 2, lesson: 1, finalDone: true, current: null } } }; LE.save(); LE.setPin(f.id, '1357');
+      LE.addPlayer('Leo'); const l = LE.players.list[LE.players.list.length - 1]; LE.usePlayer(l.id); LE.L('ca').stagesDone = 1; A.RO.add(LE.db, 5); LE.save(); }""")
+    snap = "() => Object.fromEntries(Object.keys(localStorage).filter((k) => k.startsWith('atlas-academy')).sort().map((k) => [k, localStorage.getItem(k)]))"
+    before = page.evaluate(snap)
+    if not page.locator('.devbtn').count():
+        finding(env, 'F', 'alta', 'Copia de seguridad: con ?dev no aparece el botón PRUEBA', donde='copia-boton'); ctx.close(); return
+    open_panel(page)
+    if not page.locator('#dvSave').count():
+        finding(env, 'F', 'alta', 'Copia de seguridad: el panel PRUEBA no tiene «Guardar copia»', [shot(page, outdir, 'copia-panel')], donde='copia-save'); ctx.close(); return
+    with page.expect_download() as dl:
+        page.click('#dvSave')
+    path = Path(tempfile.mkdtemp()) / dl.value.suggested_filename
+    dl.value.save_as(str(path))
+    if not re.match(r'atlas-academy-copia-\d{4}-\d{2}-\d{2}\.json$', path.name):
+        finding(env, 'F', 'baja', f'Copia de seguridad: el archivo se llama «{path.name}»', donde='copia-nombre')
+    # un archivo que no es copia: aviso y no cambia nada
+    junk = path.with_name('no-es-copia.json'); junk.write_text('{"hola": 1}')
+    page.evaluate('() => window.__atlas.welcome()'); page.clock.run_for(300)
+    open_panel(page)
+    page.set_input_files('#dvFile', str(junk)); page.clock.run_for(800)
+    if page.evaluate(snap) != before:
+        finding(env, 'F', 'bloqueante', 'Copia de seguridad: cargar un archivo que no es copia cambia los datos de la tableta', donde='copia-basura')
+    dismiss(page)
+    # la tableta lo pierde todo, y se carga la copia
+    page.evaluate("() => { Object.keys(localStorage).forEach((k) => localStorage.removeItem(k)); }")
+    go(page, base, '?dev')
+    open_panel(page)
+    page.set_input_files('#dvFile', str(path)); page.clock.run_for(800)
+    if not click_overlay(page, 's'):                          # «Cargar» (el «No» es el botón principal, para que no se cargue sin querer)
+        finding(env, 'F', 'bloqueante', 'Copia de seguridad: al elegir la copia no sale «Cargar»', [shot(page, outdir, 'copia-cargar')], donde='copia-cargar'); ctx.close(); return
+    after = page.evaluate(snap)
+    for k, v in before.items():
+        if k not in after:
+            finding(env, 'F', 'bloqueante', f'Copia de seguridad: tras cargarla falta «{k}»', donde='copia-falta|' + k.split(':')[0])
+            continue
+        try:
+            o, n = json.loads(v), json.loads(after[k])
+        except Exception:
+            continue
+        for msg in lost(o, n, k):
+            finding(env, 'F', 'bloqueante', 'Copia de seguridad: al cargarla se pierde progreso', msg, donde='copia-pierde|' + msg[:60])
+    if 'game' in page.evaluate(JS_STATE)['screen'] or not page.locator('#play').count():
+        finding(env, 'F', 'media', 'Copia de seguridad: tras cargarla no vuelve a la portada', donde='copia-portada')
+    flush_log(env, log, 'copia')
+    ctx.close()
+
+
+JS_TIPS = r"""() => { const errs = [], seen = new Set(); const T = window.LEVEL_TIPS || {};
+  const bad = (v) => typeof v === 'string' && (!v.trim() || /undefined|NaN|\[object|null(?![a-z])/.test(v));
+  const wrongs = (a) => { a = String(a); return ['', 'z', a.slice(0, -1), a + 'z', 'z' + a.slice(1), a.split('').reverse().join(''), a.replace(/[aeiouàèéíòóú]/, 'x'), a.toUpperCase()]; };
+  const E = (lang, id, where, msg) => { const k = lang + id + msg; if (!seen.has(k)) { seen.add(k); errs.push({ lang, id, where, msg }); } };
+  const check = (lang, id, where, ex) => {
+    if (ex.kind === 'problem') return (ex.steps || []).forEach((st) => check(lang, id, where, st));
+    if (bad(ex.hint)) E(lang, id, where, 'pista vacía o rota: «' + ex.hint + '»');
+    if (ex.optHints) { const o = (ex.options || []).map(String);
+      Object.entries(ex.optHints).forEach(([k, v]) => { if (!o.includes(String(k))) E(lang, id, where, 'pista para una opción que no existe: «' + k + '»'); if (bad(v)) E(lang, id, where, 'pista de opción vacía o rota: «' + v + '»'); });
+      if (String(ex.answer) in ex.optHints) E(lang, id, where, 'hay pista de «fallo» para la respuesta correcta «' + ex.answer + '»'); }
+    if (ex.tips) { const f = T[ex.tips]; if (typeof f !== 'function') return E(lang, id, where, 'usa pistas «' + ex.tips + '», que no existen');
+      wrongs(ex.answerText || ex.answer).forEach((w) => { let r; try { r = f(w, ex.answerText || ex.answer, ex); } catch (e) { return E(lang, id, where, `las pistas «${ex.tips}» revientan con «${w}»: ${e.message}`); }
+        if (r != null && (typeof r !== 'string' || bad(r))) E(lang, id, where, `las pistas «${ex.tips}» devuelven algo roto con «${w}»: ${r}`); }); }
+  };
+  Object.entries(window.LEVELS).forEach(([lang, list]) => list.forEach((lv) => {
+    for (let rep = 0; rep < 3; rep++) { lv.stages.forEach((_, s) => { const n = ((lv.stageLessons && lv.stageLessons[s]) || lv).lessons.length;
+      for (let l = 0; l < n; l++) { try { lv.plan(s, l).forEach((ex) => check(lang, lv.id, `etapa ${s + 1} lección ${l + 1}`, ex)); } catch (e) {} } });
+      try { lv.final().forEach((ex) => check(lang, lv.id, 'final', ex)); } catch (e) {} } }));
+  return errs; }"""
+
+
+def suite_hints(env, browser, base, outdir):
+    """Pistas al fallar. 1) Datos: todas las pistas de todos los ejercicios de todos los niveles existen, no están vacías y
+    las funciones de pistas no revientan con respuestas mal típicas. 2) Juego: en la primera lección de cada etapa de cada nivel,
+    se falla cada ejercicio una vez como lo haría Feli: quita un hueso y Atlas dice algo con sentido (la pista, si la hay)."""
+    ctx, page, log = new_page(browser, base, storage=QA_PLAYER)
+    go(page, base)
+    for e in page.evaluate(JS_TIPS):
+        finding(env, 'C', 'alta' if 'revientan' in e['msg'] or 'no existen' in e['msg'] else 'media',
+                f"Pistas {e['lang']}/{e['id']} · {e['where']}: {e['msg']}", donde=f"pista|{e['lang']}/{e['id']}|{e['msg'][:50]}")
+    lv = page.evaluate("() => Object.entries(window.LEVELS).flatMap(([l, v]) => v.map((x) => [l, x.id, x.stages.length]))")
+    for lang, lid, n in lv:
+        for st in range(n):
+            lab = f'{lang}/{lid} · etapa {st + 1}'
+            page.evaluate("""([l, id, s]) => { const A = window.__atlas, db = A.LE.db; db.topics = db.topics || {}; db.topics[l] = db.topics[l] || {};
+              db.topics[l][id] = { stage: s, lesson: 0, finalDone: false, current: null }; A.LE.save(); document.querySelectorAll('.overlay').forEach((o) => o.remove()); A.tgame(l, id, true); }""", [lang, lid, st])
+            page.clock.run_for(800)
+            for _ in range(40):
+                if 'game' not in page.evaluate(JS_STATE)['screen']:
+                    break
+                dismiss(page)
+                page.clock.run_for(3500)                      # «mira, tapa, escribe»: que pase la parte de mirar
+                ex = page.evaluate("() => { const G = window.__atlas.G; return G.ex ? { kind: G.ex.kind, answer: G.ex.answer, free: !!G.free, hint: G.ex.hint || null, opt: G.ex.optHints || null, tips: G.ex.tips || null, lives: G.lives, idx: G.cur.idx, bonus: !!G.ex.bonus } : null; }")
+                if not ex:
+                    break
+                said = page.evaluate("() => (document.getElementById('bubble') || {}).textContent || ''")
+                acted = False
+                if ex['kind'] == 'choice':
+                    opts = page.locator('#choices .opt:not([disabled])')
+                    for i in range(opts.count()):
+                        if opts.nth(i).inner_text().strip() != str(ex['answer']).strip():
+                            wrong = opts.nth(i).inner_text().strip(); opts.nth(i).click(); acted = True; break
+                elif ex['kind'] in ('write', 'free') and page.locator('#keyboard .key[data-ch="z"]').count():
+                    k = 3 if ex['free'] else page.evaluate('() => window.__atlas.G.typed.filter((c, i) => c == null && !window.__atlas.G.locked[i]).length')
+                    if 'z' * max(k, 1) != str(ex['answer']).replace(' ', '')[:k]:
+                        for _ in range(max(k, 1)):
+                            page.locator('#keyboard .key[data-ch="z"]').click()
+                        page.click('#btnCheck'); acted = True; wrong = 'z' * k
+                if acted:
+                    page.clock.run_for(300)
+                    g = page.evaluate("() => ({ lives: window.__atlas.G.lives, hint: window.__atlas.G.hint, say: (document.getElementById('bubble') || {}).textContent || '' })")
+                    where = f"{lab}, ejercicio {ex['idx'] + 1} ({ex['kind']})"
+                    if g['lives'] != ex['lives'] - 1 and not page.locator('#stage .overlay').count():
+                        finding(env, 'F', 'alta', f'Pistas: fallar no quita un hueso en {where}', f"huesos {ex['lives']} → {g['lives']}", donde='pista-hueso|' + lab + ex['kind'])
+                    if re.search(r'undefined|NaN|\[object|null(?![a-z])', g['say']):
+                        finding(env, 'F', 'alta', f'Pistas: Atlas dice un texto roto en {where}', g['say'], [shot(page, outdir, 'pista-rota')], donde='pista-rota|' + lab)
+                    wanted = (ex['opt'] or {}).get(wrong) if ex['kind'] == 'choice' else None
+                    wanted = wanted or (ex['hint'] if ex['kind'] in ('choice', 'free') else None)
+                    if wanted and not g['hint']:
+                        finding(env, 'F', 'media', f'Pistas: el ejercicio tiene pista para ese fallo y Atlas no la dice, en {where}', f'pista: {wanted}\\nAtlas dice: {g["say"]}', donde='pista-muda|' + lab + ex['kind'])
+                    page.clock.run_for(1200)
+                    dismiss(page)
+                    if 'game' not in page.evaluate(JS_STATE)['screen']:
+                        break
+                page.evaluate('() => window.__atlas.devSkip()'); page.clock.run_for(1600)
+                click_overlay(page, 'p')
+        flush_log(env, log, f'pistas {lang}/{lid}')
+    ctx.close()
+
+
+def suite_seasons(env, browser, base, outdir):
+    """Regalos de temporada en su fecha (reloj simulado), entrando como lo hace Feli («Let's play!» → su perfil):
+    gorro de Papá Noel en diciembre (puesto), Corona de Reyes desde el 6 de enero, gorro de cumpleaños azul solo para Feli desde el
+    3 de diciembre, nada fuera de temporada, y cada regalo una sola vez."""
+    import datetime as dt
+    def enter_at(when, name, pid):
+        store = {'atlas-academy-players': json.dumps({'active': None, 'list': [{'id': pid, 'name': name}]}), f'atlas-academy-v1:{pid}': json.dumps({'lastLang': 'en', 'langs': {}})}
+        ctx, page, log = new_page(browser, base, storage=store, when=when)
+        go(page, base, '')
+        page.click('#play'); page.clock.run_for(400)
+        if page.locator(f'.pcard[data-id="{pid}"]').count():
+            page.click(f'.pcard[data-id="{pid}"]')
+        page.clock.run_for(2500)
+        h = page.evaluate('() => { const s = window.__atlas.HT.state(window.__atlas.LE.db); return { owned: s.owned.slice(), worn: s.worn }; }')
+        return ctx, page, log, h
+    avail = None
+    cases = [  # fecha, jugador, debe tener, no debe tener, lleva puesto uno de estos
+        (dt.datetime(2026, 12, 1, 17), 'Feli', 'p1', ['santa'], ['party-blue', 'reyes'], ['santa']),
+        (dt.datetime(2026, 12, 3, 17), 'Feli', 'p1', ['santa', 'party-blue'], ['reyes'], ['santa', 'party-blue']),
+        (dt.datetime(2026, 12, 3, 17), 'Leo', 'p7', ['santa'], ['party-blue', 'reyes'], ['santa']),
+        (dt.datetime(2027, 1, 6, 17), 'Leo', 'p7', ['santa', 'reyes'], ['party-blue'], ['santa', 'reyes']),
+        (dt.datetime(2027, 7, 15, 17), 'Leo', 'p7', [], ['santa', 'reyes', 'party-blue'], [None]),
+    ]
+    for when, name, pid, must, mustnt, worn in cases:
+        lab = f"{name} el {when:%d/%m/%Y}"
+        ctx, page, log, h = enter_at(when, name, pid)
+        if avail is None:
+            avail = set(page.evaluate("() => window.__atlas.HT.LIST.filter((h) => window.__atlas.HT.available(h)).map((h) => h.id)"))
+        for x in must:
+            if x not in avail:
+                finding(env, 'F', 'aviso', f'Temporada: «{x}» aún no se puede dar (le falta el dibujo); {lab} no lo recibirá', donde='temp-sin-dibujo|' + x)
+            elif x not in h['owned']:
+                finding(env, 'F', 'alta', f'Temporada: {lab} no recibe «{x}»', json.dumps(h), [shot(page, outdir, 'temporada-' + re.sub(r'\W+', '-', lab))], donde=f'temp-falta|{x}|{name}|{when:%m%d}')
+        for x in mustnt:
+            if x in h['owned']:
+                finding(env, 'F', 'alta', f'Temporada: {lab} recibe «{x}», que no le toca', json.dumps(h), donde=f'temp-sobra|{x}|{name}|{when:%m%d}')
+        wv = [w for w in worn if w is None or w in avail]
+        if wv and h['worn'] not in wv:
+            finding(env, 'F', 'media', f'Temporada: {lab} Atlas lleva «{h["worn"]}» (debería llevar puesto uno de {wv})', donde=f'temp-puesto|{name}|{when:%m%d}')
+        # una sola vez: volver a entrar el mismo día no repite el regalo
+        dismiss(page)
+        st1 = page.evaluate('() => localStorage.getItem("atlas-academy-v1:' + pid + '")')
+        go(page, base, ''); page.click('#play'); page.clock.run_for(400)
+        if page.locator(f'.pcard[data-id="{pid}"]').count():
+            page.click(f'.pcard[data-id="{pid}"]')
+        page.clock.run_for(2500)
+        again = page.evaluate("() => [...document.querySelectorAll('#stage .overlay')].length")
+        h2 = page.evaluate('() => window.__atlas.HT.state(window.__atlas.LE.db).owned.slice()')
+        if len(h2) != len(set(h2)):
+            finding(env, 'F', 'alta', f'Temporada: {lab} tiene gorros repetidos al volver a entrar', json.dumps(h2), donde=f'temp-dup|{name}|{when:%m%d}')
+        if must and again:
+            finding(env, 'F', 'media', f'Temporada: {lab} vuelve a ver la tarjeta del regalo al entrar otra vez', [shot(page, outdir, 'temporada-repite')], donde=f'temp-repite|{name}|{when:%m%d}')
+        flush_log(env, log, f'temporada {lab}')
+        ctx.close()
 
 
 # ---------------------------------------------------------------- B · pruebas de regresión de bugs reportados
@@ -917,9 +1130,13 @@ def main():
                     meta['capturas'] += guarded(env, 'recorrido ' + vp, suite_flows, env, browser, bases[env], ce, vp) or []
                 print(f'· {env}: compra, premios, Italiano, salir y volver', flush=True)
                 guarded(env, 'compra', suite_buy, env, browser, bases[env], ce)
-                guarded(env, 'premios', suite_prizes, env, browser, bases[env], ce)
+                guarded(env, 'premios', suite_prizes, env, browser, bases[env], ce, a.full, seed)
                 guarded(env, 'Italiano cerrado', suite_italian_lock, env, browser, bases[env], ce)
                 guarded(env, 'salir y volver', suite_resume, env, browser, bases[env], ce)
+                print(f'· {env}: copia de seguridad, pistas, regalos de temporada', flush=True)
+                guarded(env, 'copia de seguridad', suite_backup, env, browser, bases[env], ce)
+                guarded(env, 'pistas', suite_hints, env, browser, bases[env], ce)
+                guarded(env, 'regalos de temporada', suite_seasons, env, browser, bases[env], ce)
                 guarded(env, 'bugs', suite_bugs, env, browser, bases[env])
                 print(f'· {env}: partidas', flush=True)
                 played, nlv = guarded(env, 'partidas', suite_play, env, browser, bases[env], ce, a.full, seed) or (0, 0)
