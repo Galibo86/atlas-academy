@@ -263,7 +263,7 @@ h1{margin:0}
 .wardrobe .hgrid{position:absolute;left:520px;top:180px;width:700px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .hslot{position:relative;height:200px;border-radius:24px;background:#fff;border:3px solid var(--line);box-shadow:0 6px 0 #C2CFE6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px}
 .hslot img{max-width:100px;max-height:90px}.hslot.on{border-color:var(--blue);background:#EEF3FF;box-shadow:0 6px 0 #A9C1F5}
-.hslot.lock{box-shadow:none;background:#F3F5FA}.hslot.lock img{filter:grayscale(1) brightness(1.15);opacity:.35}
+.hslot.lock{box-shadow:none;background:#F3F5FA}.hslot.lock img{filter:none;opacity:1}
 .hslot .lk{position:absolute;top:10px;right:12px;font-size:20px}.hslot small{font:700 13px/1.2 Nunito,sans-serif;color:var(--muted);text-align:center}
 .hslot .q{font:800 60px/1 'Baloo 2',sans-serif;color:#C8D3E6}
 .wardrobe .nohat{position:absolute;left:520px;top:640px;background:#fff;box-shadow:var(--card);font-size:20px;padding:12px 22px}.wardrobe .nohat.on{outline:3px solid var(--blue)}
@@ -330,7 +330,7 @@ h1{margin:0}
 .rslot{position:relative;min-height:196px;border-radius:22px;background:#fff;border:3px solid var(--line);box-shadow:0 5px 0 #C2CFE6;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:12px 8px 10px;text-align:center}
 .rslot .rname{font:800 14px/1.15 Nunito,sans-serif}.rslot small{font:700 13px/1.2 Nunito,sans-serif;color:var(--muted)}
 .rslot.on{border-color:var(--green);background:#ECF8F1;box-shadow:0 5px 0 #9ED7B7}.rslot .roff{color:var(--green-d);font-weight:800}
-.rslot.lock{box-shadow:none;background:#F3F5FA}.rslot.lock .rpic img{filter:grayscale(1) brightness(1.15);opacity:.35}
+.rslot.lock{box-shadow:none;background:#F3F5FA}.rslot.lock .rpic img{filter:none;opacity:1}
 .rslot .q{font:800 56px/80px 'Baloo 2',sans-serif;color:#C8D3E6;height:80px}
 .rslot.buy{padding-top:14px}.rslot.buy.goal{border-color:var(--orange)}
 .rgoaltag{position:absolute;top:-12px;left:10px;background:var(--orange);color:#fff;font:800 11px/1 Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:5px 8px;border-radius:99px}
@@ -355,7 +355,8 @@ h1{margin:0}
 .devsw{align-items:center}.devsw span{flex:1;font:800 16px/1 Nunito,sans-serif}.dvsel{flex:1.3;font:700 15px Nunito,sans-serif;padding:8px;border-radius:10px;border:2px solid var(--line)}
 .hatdog{isolation:isolate}
 /* shop (Gabriel, 2026-12-05): drawings, "New!", seasonal item on top, set progress, Atlas tries it on */
-.rslot.lock .rpic.sil img{filter:brightness(0);opacity:.22}
+.rslot.lock .rpic.sil img{filter:none;opacity:1}   /* locked = in colour with a lock, never grey (Gabriel, chat 2026-12-14) */
+.rslot .lk{position:absolute;top:8px;right:10px;font-size:20px;line-height:1}
 .rslot.lock.prize .rpic img{filter:none;opacity:1}   /* prizes to win: in colour, with the lock (Gabriel, 2026-12-08) */
 .rslot.buy{cursor:pointer}
 .rnew{position:absolute;top:-14px;right:-8px;z-index:2;background:#E8414F;color:#fff;font:800 13px/1 Nunito,sans-serif;letter-spacing:.03em;padding:6px 10px 5px;border-radius:99px;box-shadow:0 3px 0 #B52C38;transform:rotate(4deg);white-space:nowrap}
@@ -520,3 +521,5 @@ table.chul{background:#fff;border-radius:18px;box-shadow:var(--card);border-coll
 .slot.glow{animation:ayglow .9s ease}
 .freeline .fglow{color:var(--green, #22A86B);animation:ayglow .9s ease;border-radius:6px}
 @keyframes ayglow{0%{box-shadow:0 0 0 0 rgba(255,200,61,.95);background:#FFF0B8}100%{box-shadow:0 0 0 14px rgba(255,200,61,0)}}
+/* every hat with a drawing in the wardrobe (Gabriel, 2026-12-14): 4 rows of 7, "No hat" below them */
+.wardrobe .hgrid.tons{top:168px}.hgrid.tons .hslot{height:118px;gap:3px}.hgrid.tons .hslot img{max-width:66px;max-height:52px}.hgrid.tons .hslot .lk{top:6px;right:7px;font-size:16px}.wardrobe .hgrid.tons~.nohat{top:686px}

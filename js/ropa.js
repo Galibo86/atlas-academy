@@ -82,7 +82,7 @@ window.ROPA = (function () {
     // Both in LEVEL_PRIZES.
     { id: 'rockoutfit', slot: 'body', prize: 'en', name: n4('Rock star outfit', 'Ropa de estrella del rock', 'Roba d’estrella del rock', 'Tenue de rock star'), the: n4('the rock star outfit', 'la ropa de estrella del rock', 'la roba d’estrella del rock', 'la tenue de rock star') },
     { id: 'uniform-fr', slot: 'body', prize: 'fr', name: n4('Napoleonic uniform', 'Uniforme napoleónico', 'Uniforme napoleònic', 'Uniforme napoléonien'), the: n4('the Napoleonic uniform', 'el uniforme napoleónico', 'l’uniforme napoleònic', 'l’uniforme napoléonien') },
-    { id: 'flag-italy', slot: 'paw', prize: 'it', name: n4('Italian flag', 'Banderita de Italia', 'Banderola d’Itàlia', 'Drapeau italien'), the: n4('the Italian flag', 'la banderita de Italia', 'la banderola d’Itàlia', 'le drapeau italien') },
+    { id: 'flag-italy', slot: 'paw', prize: 'it', noWear: true, name: n4('Italian flag', 'Banderita de Italia', 'Banderola d’Itàlia', 'Drapeau italien'), the: n4('the Italian flag', 'la banderita de Italia', 'la banderola d’Itàlia', 'le drapeau italien') },
     // approved 2026-12-04 but not drawn yet (slots paw / ears / back): shown as "Coming soon"
     { id: 'guitar', slot: 'paw', price: 50, name: n4('Bass guitar', 'Bajo eléctrico', 'Baix elèctric', 'Guitare basse'), the: n4('the bass guitar', 'el bajo eléctrico', 'el baix elèctric', 'la guitare basse') },   // drawn as an electric bass (Gabriel, 2026-12-12)
     { id: 'book', slot: 'paw', price: 40, soon: true, name: n4('Book', 'Libro', 'Llibre', 'Livre'), the: n4('the book', 'el libro', 'el llibre', 'le livre') },
@@ -100,6 +100,7 @@ window.ROPA = (function () {
     { id: 'napoleon', name: n4('Napoleon’s soldier', 'Soldado de Napoleón', 'Soldat de Napoleó', 'Soldat de Napoléon'), pieces: ['hat:bicorne', 'uniform-fr', 'scarf-france'] },   // Gabriel, 2026-12-12
     { id: 'gondolier', name: n4('Gondolier', 'Gondolero', 'Gondoler', 'Gondolier'), pieces: ['hat:gondolier', 'shirt-gondolier'] },   // Italian prizes (shown once drawn)
     { id: 'scarves', row: true, name: n4('Scarves', 'Bufandas', 'Bufandes', 'Écharpes'), pieces: ['scarf-spain', 'scarf-argentina', 'scarf-catalonia', 'scarf-france', 'scarf-italy'] },   // not a set: where the country scarves live
+    { id: 'things', row: true, name: n4('Prizes', 'Premios', 'Premis', 'Prix'), pieces: ['flag-italy'] },   // not a set: prizes Atlas doesn't wear (the Italian flag); shown so every drawn item is in the wardrobe (Gabriel, 2026-12-14)
     { id: 'glasses', row: true, name: n4('Glasses', 'Gafas', 'Ulleres', 'Lunettes'), pieces: ['sunglasses-yellow'] }   // not a set: glasses sold on their own (Gabriel, 2026-12-12)
   ];
   // names in Italian (the wardrobe can be opened from the Italian map): [name, the]
@@ -113,7 +114,7 @@ window.ROPA = (function () {
     'scarf-italy': ['Sciarpa dell’Italia', 'la sciarpa dell’Italia'], 'shirt-gondolier': ['Maglia da gondoliere', 'la maglia da gondoliere'], 'flag-italy': ['Bandierina italiana', 'la bandierina italiana'],
     guitar: ['Basso elettrico', 'il basso elettrico'], book: ['Libro', 'il libro'], earmuffs: ['Paraorecchie', 'i paraorecchie'], rocketpack: ['Zaino razzo', 'lo zaino razzo'] };
   ITEMS.forEach((it) => { if (IT[it.id]) { it.name.it = IT[it.id][0]; it.the.it = IT[it.id][1]; } });
-  const IT_SETS = { xmas: 'Natale', beach: 'Spiaggia', rock: 'Rockstar', library: 'Biblioteca', winter: 'Inverno', space: 'Spazio', gondolier: 'Gondoliere', scarves: 'Sciarpe', napoleon: 'Soldato di Napoleone', glasses: 'Occhiali' };
+  const IT_SETS = { xmas: 'Natale', beach: 'Spiaggia', rock: 'Rockstar', library: 'Biblioteca', winter: 'Inverno', space: 'Spazio', gondolier: 'Gondoliere', scarves: 'Sciarpe', napoleon: 'Soldato di Napoleone', glasses: 'Occhiali', things: 'Premi' };
   SETS.forEach((st) => { if (IT_SETS[st.id]) st.name.it = IT_SETS[st.id]; });
   // hats that cover other slots (none now: the astronaut helmet, which covered glasses and earmuffs, was dropped)
   const HIDDEN_BY = {};
