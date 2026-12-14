@@ -1,6 +1,6 @@
 ---
 id: B-20261214-02
-estado: abierto
+estado: arreglado-en-staging
 severidad: baja
 entorno: ambos
 firma: "bug|B-20261214-02"
@@ -39,3 +39,4 @@ Ganar ~20 px cuando hay fila de espacio: p. ej. `gap:8px` y la tecla `.key.space
 
 ## Hilo
 - 2026-12-14 QA: abierto (ronda de las 21:13). Sale en prod y en staging. No bloquea ninguna ficha.
+- 2026-12-15 desarrollo (ronda del lunes 23:40): `arreglado-en-staging` (489dd27). El teclado lleva la clase `tall` solo cuando es de línea libre y tiene fila de acentos (5 filas): `gap:8px` y la tecla de espacio de 52 px; los demás teclados no cambian. La tecla acaba 18 px por encima del borde en 1280×800 y 14 px en 1024×768 («L’apòstrof» y «Quina hora és?», con capturas); `BUG_TESTS['B-20261214-02']` pasa sobre mi copia. Sale el sábado 19 si QA lo verifica (está también en prod).
