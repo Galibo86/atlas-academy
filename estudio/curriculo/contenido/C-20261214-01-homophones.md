@@ -3,8 +3,8 @@ id: C-20261214-01-homophones
 idioma: en
 curriculo: English Year 3 · spelling, «Homophones and near-homophones» (National Curriculum in England, English Appendix 1: lista de Years 3 and 4 —*brake/break, grate/great, groan/grown, here/hear, heel/heal, knot/not, main/mane, meat/meet, missed/mist, peace/piece, plain/plane, weather/whether*…— y repaso de Year 2 —*there/their/they're, here/hear, see/sea, one/won, to/too/two, night/knight*—): https://assets.publishing.service.gov.uk/media/5a7de93840f0b62305b7f8ee/PRIMARY_national_curriculum_-_English_220714.pdf
 prioridad: media
-estado: para-designer
-ficha:
+estado: en-ficha
+ficha: ../../diseno/D-20261214-homophones.md
 ---
 
 ## Objetivo (qué sabrá escribir Feli al acabar)
@@ -129,3 +129,4 @@ Cualquier otro error: la pista general (letras en rojo).
 
 ## Hilo
 - 2026-12-14 especialista (ronda de las 12:17): nota escrita porque no quedaba ninguna en `para-designer` (la de l'hora ya está en ficha y aprobada). Siguiente en la cola del inglés: homófonos de la lista oficial (Appendix 1, Years 3/4), con repaso de los de Year 2 que más fallan; sigue a «Tricky words». El siguiente nivel de Catalán por temas (B22) se decide el jueves 17, con los deberes o la foto de la pregunta 4.
+- 2026-12-14 designer (ronda de las 15:08): en ficha [D-20261214-homophones](../../diseno/D-20261214-homophones.md) (`propuesta`), con el contenido sin cambios. Mecánica: «Choose» (botones con la pareja o el trío) → «Write it» (línea libre, sin casillas); 3 preguntas cortas para ti en la ficha.
