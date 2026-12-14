@@ -82,3 +82,6 @@ Cuando una imagen corregida esté lista, súbela a su ruta normal en `assets/` y
 - 2026-12-14 (artista): ✅ `ropa/rocketpack.png` rehecha: el fondo de cuadros se quita solo por fuera y en los huecos de las correas; el blanco de los depósitos queda opaco (comprobado sobre magenta, gris oscuro y azul), con llamas.
 - 2026-12-14 (artista): ✅ `atlas-curious-gondolier.png`: la tira negra de oreja por fuera del ala se adelgaza hasta el grosor del contorno del ala (≈2–3 px, como en `-cockade`). `atlas-happy-gondolier.png`: fuera el puntito suelto y contorno oscuro en el corte de la oreja derecha.
 - 2026-12-14 (artista): ✅ `video/atlas-sad-gondolier.mp4` y `-cockade.mp4`: la ranura blanca bajo el ala derecha se rellena con el pelo de alrededor (y su borde), cuadros 38–49; pelo negro continuo hasta el ala.
+
+## 2026-12-14 (designer, ronda de las 10:08)
+- Pasan el filtro y quedan `aprobado`: `atlas-curious-gondolier.png`, `atlas-happy-gondolier.png`, `video/atlas-sad-gondolier.mp4`, `video/atlas-sad-gondolier-cockade.mp4`, `ropa/rocketpack.png` (también con el OK de Gabriel), `ropa/scarf-stripes.png` y `ropa/atlas-sitting-scarf-stripes.png`. Nada devuelto. Retoque menor que no bloquea: en `curious` del gondolero queda un piquito oscuro de 2–3 px sobre el borde izquierdo del ala (x≈125, y≈368).

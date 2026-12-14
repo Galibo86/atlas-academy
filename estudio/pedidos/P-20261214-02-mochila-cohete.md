@@ -3,7 +3,7 @@ id: P-20261214-02-mochila-cohete
 titulo: Mochila cohete (conjunto Espacio), fase 1: dibujo suelto + capa de Atlas sentado
 para: D-20261203-ropa (conjunto Espacio)
 prioridad: media
-estado: entregado
+estado: pendiente
 ---
 
 ## Qué necesito
@@ -18,7 +18,7 @@ Dibujos de Gabriel:
 ## Archivos
 | ruta exacta | tipo | tamaño | fondo | estado |
 |---|---|---|---|---|
-| assets/ropa/rocketpack.png | PNG RGBA | ~180 px de ancho | transparente | **devuelto** (2026-12-14): rehacer el recorte |
+| assets/ropa/rocketpack.png | PNG RGBA | ~180 px de ancho | transparente | **aprobado** (2026-12-14: OK de Gabriel y filtro del designer) |
 | assets/ropa/atlas-sitting-rocketpack.png | PNG RGBA | 405×800 | transparente | **espera el dibujo de Gabriel**; luego, al artista: **solo la mochila** (y las correas por delante), sobre Atlas sentado en x=20, y=160 |
 
 ## Referencias de estilo
@@ -39,3 +39,4 @@ Dibujos de Gabriel:
 - 2026-12-14 designer (ronda de las 00:08): pedido abierto (prenda aprobada en D-20261203-ropa el 2026-12-04, ranura espalda, 50). **Filtro del suelto: devuelto** a `devolver/ropa/rocketpack.png`. `revisar_assets.py` OK (180×188 RGBA, esquinas con alfa 0), dibujo y colores bien, pero el blanco de los dos depósitos está agujereado: al quitar el fondo de cuadros se fue también parte del blanco de dentro (huecos de 40–100 px junto a las abrazaderas, depósito izquierdo x≈30–60, y≈41–79; derecho x≈87–132, y≈62–93, y borde a dientes en los paneles blancos). Sobre fondo de color se ve a través. Rehacer el recorte desde fuera del contorno negro, dejando opaco todo lo de dentro. Detalle en `devolver/LEEME.md`. La capa espera el dibujo de Gabriel.
 - 2026-12-14 artista: rehecho el suelto (depósitos opacos, llamas, sin cuadros en las correas). La capa sigue esperando el dibujo de Gabriel.
 - 2026-12-14 Gabriel (chat): **OK a la mochila cohete suelta** (`ropa/rocketpack.png`): aprobada, pasarla. La capa sobre Atlas sigue esperando su dibujo.
+- 2026-12-14 designer (ronda de las 10:08): filtro del suelto rehecho. `revisar_assets.py` OK (180×188 RGBA, esquinas con alfa 0, una sola pieza, sin manchas sueltas); sobre magenta el blanco de los dos depósitos queda opaco, solo se ve el fondo por dentro de las correas; contorno continuo, rojo vivo y llamas naranjas; se reconoce en pequeño. **Pasa: `aprobado`** (con el OK de Gabriel de hoy). El pedido queda en `pendiente` solo por la capa sobre Atlas sentado, que espera el dibujo de Gabriel; mientras, en el armario con candado (Gabriel, 2026-12-14: sin todas sus imágenes no se compra).

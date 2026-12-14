@@ -3,7 +3,7 @@ id: P-20261212-01-escarapela-italia
 titulo: Sombrero de gondolero con escarapela tricolor: dibujo + 8 poses + 4 fotos de video + 3 videos
 para: D-20261209-parole-gemelle (premio de la final) · D-20261208-premios-italiano
 prioridad: media
-estado: devuelto
+estado: aprobado
 ---
 
 ## Qué necesito
@@ -72,3 +72,4 @@ La **escarapela tricolor italiana** puesta en el **sombrero de gondolero**, como
 - 2026-12-13 designer (ronda de las 16:00): filtro de los 2 videos rehechos. `revisar_assets.py` 2/2 OK (24 fps, 120 y 49 cuadros, fondo blanco). **`video/atlas-celebrate-gondolier-cockade.mp4` pasa: aprobado por delegación** (en el salto ya no hay puntitos ni muesca; escarapela entera). **`video/atlas-sad-gondolier-cockade.mp4` devuelto otra vez** a `devolver/video/`: la ranura blanca bajo el ala derecha sigue (≈3×13 px, cuadros ≈38–48, también el último, que se queda en pantalla). **Aprobados 15 de 16**; falta solo el video `sad`. Sigue `devuelto`.
 - 2026-12-13 artista: Gabriel (chat) pide que el sombrero se vea en el armario **antes de ganarlo, bloqueado con «Se gana en italiano»**.
 - 2026-12-14 artista: rehecho el vídeo `sad` con escarapela (ranura blanca rellena).
+- 2026-12-14 designer (ronda de las 10:08): filtro del video `sad` rehecho. `revisar_assets.py` OK (494×560, 24 fps, 49 cuadros, fondo blanco); en los cuadros 38–49 y en el último el pelo bajo el ala derecha es negro continuo, sin ranura; escarapela entera. **Pasa: aprobado por delegación. Pedido completo, 16 de 16: `aprobado`.** Desarrollo: copiar `video/atlas-sad-gondolier-cockade.mp4`.
