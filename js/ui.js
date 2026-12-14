@@ -176,7 +176,8 @@
       <div class="pill sweets wsweets">${CHU()}<b>${c.n}</b></div>${dogHTML('wdog', true, true)}`;
     if (tab === 'ropa') {
       // only what has a drawing (Gabriel, 2026-12-05): rows with nothing to show are left out
-      const rows = RO.SETS.filter((st) => st.pieces.some((p) => RO.pieceVisible(LE.db, p))).map((st) => setRow(st)).join('');
+      // complete sets on top, sets with one piece or none at the end (Gabriel, 2026-12-14): RO.orderedSets()
+      const rows = RO.orderedSets().filter((st) => st.pieces.some((p) => RO.pieceVisible(LE.db, p))).map((st) => setRow(st)).join('');
       const feat = featured();
       view.innerHTML = `<section class="screen lang wardrobe ropa">${head}<div class="rpanel" id="rpanel">${feat}${rows || (feat ? '' : `<p class="rempty">${esc(sx.soon)}</p>`)}</div></section>`;
     } else {
@@ -186,13 +187,15 @@
       // bicornes and top hats included (before: hidden until won). The birthday hat stays only for the player whose present it is.
       const shown = HT.LIST.filter((h) => (!h.gift && (!h.color || HT.src(h))) || s.owned.includes(h.id) || (bday && bday.hat === h.id));
       const slots = shown.map((h) => { const has = s.owned.includes(h.id), img = HT.src(h);
-        return `<button class="hslot${has ? '' : ' lock'}${s.worn === h.id ? ' on' : ''}" data-h="${h.id}" ${has ? '' : 'disabled'} aria-label="${esc(h.name[lang] || h.name.en)}">
+        return `<button class="hslot${has ? '' : ' lock'}${s.worn === h.id ? ' on' : ''}" data-h="${h.id}" aria-label="${esc(h.name[lang] || h.name.en)}">
           ${img ? `<img src="${img}" alt="">` : '<span class="q">?</span>'}${has ? '' : `<span class="lk">🔒</span><small>${esc(hatHint(h))}</small>`}</button>`; }).join('');
       view.innerHTML = `<section class="screen lang wardrobe">${head}
         <p class="sub">${esc(x.count(won, HT.ORDER.length))}</p>
         <div class="hgrid${shown.length > 21 ? ' many lots tons' : shown.length > 15 ? ' many lots' : shown.length > 10 ? ' many' : ''}">${slots}</div>
         <button class="pill nohat${s.worn ? '' : ' on'}" id="nohat">${esc(x.none)}</button></section>`;
       view.querySelectorAll('.hslot:not(.lock)').forEach((b) => (b.onclick = () => { HT.wear(LE.db, b.dataset.h); LE.save(); wardrobe(back); }));
+      // a hat he hasn't won: Atlas tries it on, with the lock (Gabriel, chat 2026-12-14)
+      view.querySelectorAll('.hslot.lock').forEach((b) => (b.onclick = () => peek({ hat: b.dataset.h })));
       $('nohat').onclick = () => { HT.wear(LE.db, null); LE.save(); wardrobe(back); };
     }
     $('back').onclick = back;
@@ -206,6 +209,25 @@
     view.querySelectorAll('[data-swap]').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); swapFlow(b.dataset.swap, keep); }));
     view.querySelectorAll('[data-try]').forEach((b) => (b.onclick = () => tryOn(b.dataset.try, keep)));
     view.querySelectorAll('[data-set]').forEach((b) => (b.onclick = () => { RO.wearSet(LE.db, b.dataset.set); LE.save(); keep(); }));
+    view.querySelectorAll('[data-peek]').forEach((b) => (b.onclick = () => peek({ item: b.dataset.peek })));
+    view.querySelectorAll('[data-peekhat]').forEach((b) => (b.onclick = () => peek({ hat: b.dataset.peekhat })));
+  }
+  // Preview of a prize he hasn't won yet (Gabriel, chat 2026-12-14): Atlas tries it on, big, with a lock and where it is won.
+  // Nothing is bought or put on; "Back" closes. o: { hat } or { item }.
+  function peek(o) {
+    const sx = SL(), lang = LG(), db = LE.db, h = o.hat && HT.get(o.hat), it = o.item && RO.get(o.item); if (!h && !it) return;
+    const look = Object.assign({}, RO.state(db).worn); if (it) look[it.slot] = it.id;
+    Object.keys(look).forEach((k) => { if (RO.WHOLE[look[k]]) delete look[k]; });   // the bass picture would hide what he is trying on
+    const nm = esc(h ? h.name[lang] || h.name.en : nameOf(it)), hint = h ? hatHint(h) : sx.earnIn(sx.langs[it.prize]);
+    const img = h ? (HT.src(h) ? `<span class="rpic mid"><img src="${HT.src(h)}" alt="" draggable="false"></span>` : '') : RO.pic(it, lang, 'mid');
+    const el = document.createElement('div'); el.className = 'overlay hatnew';
+    el.innerHTML = `<div class="card tryon peek" role="dialog" aria-modal="true">
+      <div class="tleft">${RO.dog(h ? h.id : worn(true), look, 'tdog', 'Atlas')}</div>
+      <div class="tright"><div class="ovtitle sm">${nm}</div>${img}
+        <div class="peeklock"><span aria-hidden="true">🔒</span> ${esc(hint)}</div>
+        <button class="btn secondary" data-a="back">${esc(sx.back)}</button></div></div>`;
+    el.addEventListener('click', (e) => { const a = e.target.closest('[data-a]'); if (!a && e.target !== el) return; el.remove(); });
+    stage.appendChild(el);
   }
   function hatHint(h) { const x = HL();
     return h.season === 'christmas' ? x.dec : h.season === 'reyes' ? x.jan : h.gift === 'birthday' ? x.bdayHint : h.prize === 'fr' ? (h.color ? x.frColorHint : x.frHint) : h.prize === 'it' ? x.itHint : h.prize === 'final' ? x.starHint : h.later ? x.soon : x.locked; }
@@ -233,7 +255,7 @@
     const sx = SL(), lang = LG(), db = LE.db, r = RO.state(db);
     if (p.startsWith('hat:')) {                 // hats of a set: won as always (never bought), shown with their usual hint
       const h = HT.get(p.slice(4)), hs = HT.state(db), has = hs.owned.includes(h.id), img = HT.src(h), nm = esc(h.name[lang] || h.name.en);
-      return `<button class="rslot rhat${has ? '' : ' lock'}${hs.worn === h.id ? ' on' : ''}" ${has ? `data-hat="${h.id}"` : 'disabled'} aria-label="${nm}">
+      return `<button class="rslot rhat${has ? '' : ' lock'}${hs.worn === h.id ? ' on' : ''}" ${has ? `data-hat="${h.id}"` : `data-peekhat="${h.id}"`} aria-label="${nm}">
         ${img && !h.later ? `<span class="rpic"><img src="${img}" alt="" draggable="false"></span>` : '<span class="q">?</span>'}<b class="rname">${nm}</b>${has ? (hs.worn === h.id ? `<small class="roff">${esc(sx.off)}</small>` : '') : `<span class="lk">🔒</span><small>${esc(hatHint(h))}</small>`}</button>`;
     }
     if (p === 'anyscarf') {                     // any one-colour scarf: the one he wears or owns, otherwise a hint
@@ -246,8 +268,9 @@
   function itemTile(it) {
     const sx = SL(), lang = LG(), db = LE.db, nm = esc(nameOf(it));
     // country scarf not won yet: never sold; in colour (Gabriel, 2026-12-08: he must see what he can win), a lock and where it is won
-    if (it.prize && !RO.owns(db, it.id)) return `<div class="rslot lock prize">${RO.pic(it, lang)}<span class="lk">🔒</span><b class="rname">${nm}</b><small>${esc(sx.earnIn(sx.langs[it.prize]))}</small></div>`;
-    // drawn but not for sale yet: in colour with a lock and "Coming soon" (Gabriel, chat 2026-12-14: no grey, no silhouette);
+    // tap = preview on Atlas, still locked (Gabriel, chat 2026-12-14); a prize he wouldn't wear (the flag) has nothing to try on
+    if (it.prize && !RO.owns(db, it.id)) return `<${it.noWear ? 'div' : `button data-peek="${it.id}"`} class="rslot lock prize">${RO.pic(it, lang)}<span class="lk">🔒</span><b class="rname">${nm}</b><small>${esc(sx.earnIn(sx.langs[it.prize]))}</small></${it.noWear ? 'div' : 'button'}>`;
+    // drawn but not for sale yet (no layer over Atlas yet, or not approved): in colour with a lock and "Coming soon" (Gabriel, chat 2026-12-14: no grey, no silhouette);
     // undrawn ones only appear with the test switch on
     if (!RO.buyable(it) && !RO.owns(db, it.id)) return `<div class="rslot lock soon">${RO.drawn(it) ? RO.pic(it, lang) : '<span class="q">?</span>'}<span class="lk">🔒</span><b class="rname">${nm}</b><small>${esc(sx.soon)}</small></div>`;
     const label = RO.drawn(it) ? `<b class="rname">${nm}</b>` : '';
