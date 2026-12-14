@@ -37,19 +37,19 @@
   // ---------- hats ----------
   const HX = {
     en: { wardrobe: 'Atlas’s wardrobe', newHat: 'New hat!', earned: 'You finished a stage — this is for Atlas.', wearIt: 'Put it on Atlas', later: 'Later', great: 'Great!',
-      christmas: 'Merry Christmas! A present for Atlas.', reyes: 'The Three Kings brought Atlas a present!', none: 'No hat', locked: 'Finish a stage to win it', dec: 'Comes in December', jan: 'Comes on 6 January', bday: (n) => `Happy birthday${n ? ', ' + n : ''}! A present from Atlas.`, french: 'Bravo! You finished French level 1.', frStage: 'Bravo! You finished a French stage.', finalHat: 'You won the star — a new top hat for Atlas!', bdayHint: 'Comes on your birthday', frHint: 'Finish French level 1', itHint: 'Win it in Italian', italian: 'Bravo! You finished an Italian stage.', soon: 'Coming soon', looks: 'Looking good, Atlas!', seeWard: 'Open the wardrobe',
+      christmas: 'Merry Christmas! A present for Atlas.', reyes: 'The Three Kings brought Atlas a present!', none: 'No hat', locked: 'Finish a stage to win it', dec: 'Comes in December', jan: 'Comes on 6 January', bday: (n) => `Happy birthday${n ? ', ' + n : ''}! A present from Atlas.`, french: 'Bravo! You finished French level 1.', frStage: 'Bravo! You finished a French stage.', finalHat: 'You won the star — a new top hat for Atlas!', bdayHint: 'Comes on your birthday', frHint: 'Finish French level 1', itHint: 'Win it in Italian', frColorHint: 'Win it in French', starHint: 'Win a final with all the hats', italian: 'Bravo! You finished an Italian stage.', soon: 'Coming soon', looks: 'Looking good, Atlas!', seeWard: 'Open the wardrobe',
       count: (a, b) => `${a} of ${b} hats`, open: 'Wardrobe' },
     es: { wardrobe: 'El armario de Atlas', newHat: '¡Nuevo gorro!', earned: 'Has terminado una etapa: esto es para Atlas.', wearIt: 'Pónselo a Atlas', later: 'Luego', great: '¡Genial!',
-      christmas: '¡Feliz Navidad! Un regalo para Atlas.', reyes: '¡Los Reyes le han traído un regalo a Atlas!', none: 'Sin gorro', locked: 'Termina una etapa para ganarlo', dec: 'Llega en diciembre', jan: 'Llega el 6 de enero', bday: (n) => `¡Feliz cumpleaños${n ? ', ' + n : ''}! Un regalo de Atlas.`, french: '¡Bravo! Has terminado el nivel 1 de Francés.', frStage: '¡Bravo! Has terminado una etapa de Francés.', finalHat: '¡Has ganado la estrella: una chistera nueva para Atlas!', bdayHint: 'Llega en tu cumpleaños', frHint: 'Termina el nivel 1 de Francés', itHint: 'Se gana en italiano', italian: '¡Bravo! Has terminado una etapa de Italiano.', soon: 'Próximamente', looks: '¡Qué guapo está Atlas!', seeWard: 'Ver el armario',
+      christmas: '¡Feliz Navidad! Un regalo para Atlas.', reyes: '¡Los Reyes le han traído un regalo a Atlas!', none: 'Sin gorro', locked: 'Termina una etapa para ganarlo', dec: 'Llega en diciembre', jan: 'Llega el 6 de enero', bday: (n) => `¡Feliz cumpleaños${n ? ', ' + n : ''}! Un regalo de Atlas.`, french: '¡Bravo! Has terminado el nivel 1 de Francés.', frStage: '¡Bravo! Has terminado una etapa de Francés.', finalHat: '¡Has ganado la estrella: una chistera nueva para Atlas!', bdayHint: 'Llega en tu cumpleaños', frHint: 'Termina el nivel 1 de Francés', itHint: 'Se gana en italiano', frColorHint: 'Se gana en francés', starHint: 'Gana una final con todos los gorros', italian: '¡Bravo! Has terminado una etapa de Italiano.', soon: 'Próximamente', looks: '¡Qué guapo está Atlas!', seeWard: 'Ver el armario',
       count: (a, b) => `${a} de ${b} gorros`, open: 'Armario' },
     ca: { wardrobe: 'L’armari de l’Atlas', newHat: 'Barret nou!', earned: 'Has acabat una etapa: això és per a l’Atlas.', wearIt: 'Posa-li a l’Atlas', later: 'Després', great: 'Genial!',
-      christmas: 'Bon Nadal! Un regal per a l’Atlas.', reyes: 'Els Reis li han portat un regal a l’Atlas!', none: 'Sense barret', locked: 'Acaba una etapa per guanyar-lo', dec: 'Arriba al desembre', jan: 'Arriba el 6 de gener', bday: (n) => `Per molts anys${n ? ', ' + n : ''}! Un regal de l’Atlas.`, french: 'Bravo! Has acabat el nivell 1 de Francès.', frStage: 'Bravo! Has acabat una etapa de Francès.', finalHat: 'Has guanyat l’estrella: un barret de copa nou per a l’Atlas!', bdayHint: 'Arriba pel teu aniversari', frHint: 'Acaba el nivell 1 de Francès', itHint: 'Es guanya en italià', italian: 'Bravo! Has acabat una etapa d’Italià.', soon: 'Properament', looks: 'Que guapo que està l’Atlas!', seeWard: 'Veure l’armari',
+      christmas: 'Bon Nadal! Un regal per a l’Atlas.', reyes: 'Els Reis li han portat un regal a l’Atlas!', none: 'Sense barret', locked: 'Acaba una etapa per guanyar-lo', dec: 'Arriba al desembre', jan: 'Arriba el 6 de gener', bday: (n) => `Per molts anys${n ? ', ' + n : ''}! Un regal de l’Atlas.`, french: 'Bravo! Has acabat el nivell 1 de Francès.', frStage: 'Bravo! Has acabat una etapa de Francès.', finalHat: 'Has guanyat l’estrella: un barret de copa nou per a l’Atlas!', bdayHint: 'Arriba pel teu aniversari', frHint: 'Acaba el nivell 1 de Francès', itHint: 'Es guanya en italià', frColorHint: 'Es guanya en francès', starHint: 'Guanya una final amb tots els barrets', italian: 'Bravo! Has acabat una etapa d’Italià.', soon: 'Properament', looks: 'Que guapo que està l’Atlas!', seeWard: 'Veure l’armari',
       count: (a, b) => `${a} de ${b} barrets`, open: 'Armari' } };
   HX.fr = { wardrobe: 'L’armoire d’Atlas', newHat: 'Nouveau chapeau !', earned: 'Tu as fini une étape : c’est pour Atlas.', wearIt: 'Mets-le à Atlas', later: 'Plus tard', great: 'Super !',
-    christmas: 'Joyeux Noël ! Un cadeau pour Atlas.', reyes: 'Les Rois mages ont apporté un cadeau à Atlas !', none: 'Sans chapeau', locked: 'Finis une étape pour le gagner', dec: 'Arrive en décembre', jan: 'Arrive le 6 janvier', bday: (n) => `Joyeux anniversaire${n ? ', ' + n : ''} ! Un cadeau d’Atlas.`, french: 'Bravo ! Tu as fini le niveau 1 de français.', frStage: 'Bravo ! Tu as fini une étape de français.', finalHat: 'Tu as gagné l’étoile : un nouveau haut-de-forme pour Atlas !', bdayHint: 'Arrive pour ton anniversaire', frHint: 'Finis le niveau 1 de français', itHint: 'À gagner en italien', italian: 'Bravo ! Tu as fini une étape d’italien.', soon: 'Bientôt', looks: 'Qu’il est beau, Atlas !', seeWard: 'Voir l’armoire',
+    christmas: 'Joyeux Noël ! Un cadeau pour Atlas.', reyes: 'Les Rois mages ont apporté un cadeau à Atlas !', none: 'Sans chapeau', locked: 'Finis une étape pour le gagner', dec: 'Arrive en décembre', jan: 'Arrive le 6 janvier', bday: (n) => `Joyeux anniversaire${n ? ', ' + n : ''} ! Un cadeau d’Atlas.`, french: 'Bravo ! Tu as fini le niveau 1 de français.', frStage: 'Bravo ! Tu as fini une étape de français.', finalHat: 'Tu as gagné l’étoile : un nouveau haut-de-forme pour Atlas !', bdayHint: 'Arrive pour ton anniversaire', frHint: 'Finis le niveau 1 de français', itHint: 'À gagner en italien', frColorHint: 'À gagner en français', starHint: 'Gagne une finale avec tous les chapeaux', italian: 'Bravo ! Tu as fini une étape d’italien.', soon: 'Bientôt', looks: 'Qu’il est beau, Atlas !', seeWard: 'Voir l’armoire',
     count: (a, b) => `${a} chapeaux sur ${b}`, open: 'Armoire' };
   HX.it = { wardrobe: 'L’armadio di Atlas', newHat: 'Cappello nuovo!', earned: 'Hai finito una tappa: è per Atlas.', wearIt: 'Mettilo ad Atlas', later: 'Dopo', great: 'Che bello!',
-    christmas: 'Buon Natale! Un regalo per Atlas.', reyes: 'I Re Magi hanno portato un regalo ad Atlas!', none: 'Senza cappello', locked: 'Finisci una tappa per vincerlo', dec: 'Arriva a dicembre', jan: 'Arriva il 6 gennaio', bday: (n) => `Buon compleanno${n ? ', ' + n : ''}! Un regalo di Atlas.`, french: 'Bravo! Hai finito il livello 1 di francese.', frStage: 'Bravo! Hai finito una tappa di francese.', finalHat: 'Hai vinto la stella: un cilindro nuovo per Atlas!', bdayHint: 'Arriva per il tuo compleanno', frHint: 'Finisci il livello 1 di francese', itHint: 'Si vince in italiano', italian: 'Bravo! Hai finito una tappa di italiano.', soon: 'Presto', looks: 'Che bello, Atlas!', seeWard: 'Vedi l’armadio',
+    christmas: 'Buon Natale! Un regalo per Atlas.', reyes: 'I Re Magi hanno portato un regalo ad Atlas!', none: 'Senza cappello', locked: 'Finisci una tappa per vincerlo', dec: 'Arriva a dicembre', jan: 'Arriva il 6 gennaio', bday: (n) => `Buon compleanno${n ? ', ' + n : ''}! Un regalo di Atlas.`, french: 'Bravo! Hai finito il livello 1 di francese.', frStage: 'Bravo! Hai finito una tappa di francese.', finalHat: 'Hai vinto la stella: un cilindro nuovo per Atlas!', bdayHint: 'Arriva per il tuo compleanno', frHint: 'Finisci il livello 1 di francese', itHint: 'Si vince in italiano', frColorHint: 'Si vince in francese', starHint: 'Vinci una finale con tutti i cappelli', italian: 'Bravo! Hai finito una tappa di italiano.', soon: 'Presto', looks: 'Che bello, Atlas!', seeWard: 'Vedi l’armadio',
     count: (a, b) => `${a} cappelli su ${b}`, open: 'Armadio' };
   const HL = () => HX[['en', 'es', 'ca', 'fr', 'it'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en'];
   // ---------- sweets and clothes (design D-20261203-ropa) ----------
@@ -182,13 +182,15 @@
     } else {
       const won = HT.ORDER.filter((id) => s.owned.includes(id)).length;
       const bday = HT.birthdayOf(LE.player());
-      const shown = HT.LIST.filter((h) => (!h.gift && !h.color) || s.owned.includes(h.id) || (bday && bday.hat === h.id));
+      // every hat with a drawing is shown, won or not: locked ones in colour with a lock (Gabriel, chat 2026-12-14), coloured
+      // bicornes and top hats included (before: hidden until won). The birthday hat stays only for the player whose present it is.
+      const shown = HT.LIST.filter((h) => (!h.gift && (!h.color || HT.src(h))) || s.owned.includes(h.id) || (bday && bday.hat === h.id));
       const slots = shown.map((h) => { const has = s.owned.includes(h.id), img = HT.src(h);
         return `<button class="hslot${has ? '' : ' lock'}${s.worn === h.id ? ' on' : ''}" data-h="${h.id}" ${has ? '' : 'disabled'} aria-label="${esc(h.name[lang] || h.name.en)}">
           ${img ? `<img src="${img}" alt="">` : '<span class="q">?</span>'}${has ? '' : `<span class="lk">🔒</span><small>${esc(hatHint(h))}</small>`}</button>`; }).join('');
       view.innerHTML = `<section class="screen lang wardrobe">${head}
         <p class="sub">${esc(x.count(won, HT.ORDER.length))}</p>
-        <div class="hgrid${shown.length > 15 ? ' many lots' : shown.length > 10 ? ' many' : ''}">${slots}</div>
+        <div class="hgrid${shown.length > 21 ? ' many lots tons' : shown.length > 15 ? ' many lots' : shown.length > 10 ? ' many' : ''}">${slots}</div>
         <button class="pill nohat${s.worn ? '' : ' on'}" id="nohat">${esc(x.none)}</button></section>`;
       view.querySelectorAll('.hslot:not(.lock)').forEach((b) => (b.onclick = () => { HT.wear(LE.db, b.dataset.h); LE.save(); wardrobe(back); }));
       $('nohat').onclick = () => { HT.wear(LE.db, null); LE.save(); wardrobe(back); };
@@ -206,7 +208,7 @@
     view.querySelectorAll('[data-set]').forEach((b) => (b.onclick = () => { RO.wearSet(LE.db, b.dataset.set); LE.save(); keep(); }));
   }
   function hatHint(h) { const x = HL();
-    return h.season === 'christmas' ? x.dec : h.season === 'reyes' ? x.jan : h.gift === 'birthday' ? x.bdayHint : h.prize === 'fr' ? x.frHint : h.prize === 'it' ? x.itHint : h.later ? x.soon : x.locked; }
+    return h.season === 'christmas' ? x.dec : h.season === 'reyes' ? x.jan : h.gift === 'birthday' ? x.bdayHint : h.prize === 'fr' ? (h.color ? x.frColorHint : x.frHint) : h.prize === 'it' ? x.itHint : h.prize === 'final' ? x.starHint : h.later ? x.soon : x.locked; }
   // one row per set: its name (★ when complete) and its pieces
   function setRow(st) {
     const sx = SL(), lang = LG(), done = RO.setComplete(LE.db, st.id), pr = RO.setProgress(LE.db, st.id);
@@ -232,7 +234,7 @@
     if (p.startsWith('hat:')) {                 // hats of a set: won as always (never bought), shown with their usual hint
       const h = HT.get(p.slice(4)), hs = HT.state(db), has = hs.owned.includes(h.id), img = HT.src(h), nm = esc(h.name[lang] || h.name.en);
       return `<button class="rslot rhat${has ? '' : ' lock'}${hs.worn === h.id ? ' on' : ''}" ${has ? `data-hat="${h.id}"` : 'disabled'} aria-label="${nm}">
-        ${img && !h.later ? `<span class="rpic${has ? '' : ' sil'}"><img src="${img}" alt="" draggable="false"></span>` : '<span class="q">?</span>'}<b class="rname">${nm}</b>${has ? (hs.worn === h.id ? `<small class="roff">${esc(sx.off)}</small>` : '') : `<small>${esc(hatHint(h))}</small>`}</button>`;
+        ${img && !h.later ? `<span class="rpic"><img src="${img}" alt="" draggable="false"></span>` : '<span class="q">?</span>'}<b class="rname">${nm}</b>${has ? (hs.worn === h.id ? `<small class="roff">${esc(sx.off)}</small>` : '') : `<span class="lk">🔒</span><small>${esc(hatHint(h))}</small>`}</button>`;
     }
     if (p === 'anyscarf') {                     // any one-colour scarf: the one he wears or owns, otherwise a hint
       const sc = RO.isScarf(r.worn.neck) ? r.worn.neck : r.owned.find(RO.isScarf);
@@ -244,11 +246,14 @@
   function itemTile(it) {
     const sx = SL(), lang = LG(), db = LE.db, nm = esc(nameOf(it));
     // country scarf not won yet: never sold; in colour (Gabriel, 2026-12-08: he must see what he can win), a lock and where it is won
-    if (it.prize && !RO.owns(db, it.id)) return `<div class="rslot lock prize">${RO.pic(it, lang)}<b class="rname">${nm}</b><small>🔒 ${esc(sx.earnIn(sx.langs[it.prize]))}</small></div>`;
-    // drawn but not for sale yet: its silhouette and "Coming soon" (undrawn ones only appear with the test switch on)
-    if (!RO.buyable(it) && !RO.owns(db, it.id)) return `<div class="rslot lock soon">${RO.drawn(it) ? RO.pic(it, lang, 'sil') : '<span class="q">?</span>'}<b class="rname">${nm}</b><small>${esc(sx.soon)}</small></div>`;
+    if (it.prize && !RO.owns(db, it.id)) return `<div class="rslot lock prize">${RO.pic(it, lang)}<span class="lk">🔒</span><b class="rname">${nm}</b><small>${esc(sx.earnIn(sx.langs[it.prize]))}</small></div>`;
+    // drawn but not for sale yet: in colour with a lock and "Coming soon" (Gabriel, chat 2026-12-14: no grey, no silhouette);
+    // undrawn ones only appear with the test switch on
+    if (!RO.buyable(it) && !RO.owns(db, it.id)) return `<div class="rslot lock soon">${RO.drawn(it) ? RO.pic(it, lang) : '<span class="q">?</span>'}<span class="lk">🔒</span><b class="rname">${nm}</b><small>${esc(sx.soon)}</small></div>`;
     const label = RO.drawn(it) ? `<b class="rname">${nm}</b>` : '';
     const fresh = RO.isNew(it) && !RO.owns(db, it.id) ? `<span class="rnew">${esc(sx.newTag)}</span>` : '';
+    // a prize Atlas doesn't wear (the Italian flag, Gabriel 2026-12-12): shown as his, not a button
+    if (it.noWear && RO.owns(db, it.id)) return `<div class="rslot own">${RO.pic(it, lang)}${label}</div>`;
     if (RO.owns(db, it.id)) { const on = RO.wearing(db, it.id);
       return `<button class="rslot own${on ? ' on' : ''}" data-item="${it.id}" aria-label="${nm}">${RO.pic(it, lang)}${label}${on ? `<small class="roff">${esc(sx.off)}</small>` : ''}</button>`; }
     const n = RO.sweets(db).n, ok = n >= it.price, g = RO.goal(db), isGoal = g && g.id === it.id;
