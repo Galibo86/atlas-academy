@@ -596,6 +596,7 @@
     const rows = qw.map((r, i) => (i === qw.length - 1 ? r.concat(extra) : r));
     kb.innerHTML = (G.ex && G.ex.digits ? row('1234567890'.split('')) : '') + rows.map((r) => row(r)).join('') + (acc.length ? row(acc, true) : '')
       + (G.ex && G.ex.kind === 'free' ? `<div class="krow"><button class="key space" data-ch=" " aria-label="Space">${({ ca: 'espai', es: 'espacio', fr: 'espace', it: 'spazio' })[G.lang] || 'space'}</button></div>` : '');
+    kb.classList.toggle('tall', !!(G.ex && G.ex.kind === 'free' && acc.length));   // B-20261214-02: letters + accents + space must fit
     kb.querySelectorAll('.key[data-ch="⌫"]').forEach((k) => { k.classList.add('del'); k.setAttribute('aria-label', 'Delete'); });
     kb.querySelectorAll('.key[data-ch="-"]').forEach((k) => { k.classList.add('hyph'); k.setAttribute('aria-label', 'Hyphen'); });
     kb.querySelectorAll('.key[data-ch="’"]').forEach((k) => { k.classList.add('hyph'); k.setAttribute('aria-label', 'Apostrophe'); });

@@ -454,6 +454,7 @@ h1{margin:0}
 .key.hyph{background:#EEF3FF;border-color:#B8C9F2;box-shadow:0 6px 0 #9DB3E8;font-size:46px}
 .keyboard .key.del{background:#FFF1F0;border-color:#F5C9C5;box-shadow:0 6px 0 #E8A9A3;color:#B4232A;font-size:34px}
 .key.space{width:420px;font-size:26px;color:#8FA3C7}
+.keyboard.tall{gap:8px}.keyboard.tall .key.space{height:52px}   /* B-20261214-02: 5 rows (accents + space) inside the 800 px stage */
 /* Times tables (ficha D-20261205-times-tables): one answer line on the digit keypad, and the table in a column on the left */
 .keyboard.digits.numpad{left:334px;top:396px;width:280px}
 .freeline.art{justify-content:center}.freeline .fgiven{color:#8A97B3;margin-left:.3em}.freeline .fgiven.pre{margin:0 .3em 0 0}.freeline .fgiven.glue{margin-left:0}.freeline.ok .fgiven{color:#16794C}
