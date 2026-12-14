@@ -75,7 +75,8 @@
     // Castilian instead of Catalan: «las tres y media», «les tres i cuart», «en punto»
     if (/\b(las|y|media|cuarto|punto|menos)\b/.test(t) || / i cuart\b/.test(t)) return `En català: ${qx}.`;
     // the hour of before: «dos quarts de tres» for 3:30 (also with the verb)
-    if (m && tr === exprBefore(h, m)) return `Els quarts compten cap a l’hora que ve. ${passed(h)}: ${towards(next(h))}. ${show(qx)}`;
+    // (B-20261214-01) also when written «de una» / «de onze»: the mistake is the hour, not the apostrophe
+    if (m && (tr === exprBefore(h, m) || tr.replace(/\bde (una|onze)\b/, 'd’$1') === exprBefore(h, m))) return `Els quarts compten cap a l’hora que ve. ${passed(h)}: ${towards(next(h))}. ${show(qx)}`;
     if (/\bl’ ?una\b/.test(t)) return 'Davant de l’hora, la no s’apostrofa: la una.';
     if (/\bles una\b|\bla un\b/.test(t)) return 'Només n’hi ha una, i és femenina: la una.';
     if (/\b(les|de) dos\b/.test(t)) return 'Les hores són femenines: les dues, de dues.';
@@ -89,6 +90,9 @@
       if (/^(dos|tres) quarts/.test(rest)) return `${cap(rest.split(' ')[0])} quarts són més d’un: són ${rest}.`;
       if (/^les /.test(rest)) return `${cap(rest.replace(/ en punt$/, ''))}: són ${rest.replace(/ en punt$/, '')}.`;
     }
+    // the wrong number of quarts (retoque del especialista, 2026-12-14): reading the clock, not the trap of the level
+    const qn = tr.match(/^(un quart|dos quarts|tres quarts)\b/);
+    if (m && qn && qn[1] !== Q[m]) return 'Mira la busca llarga: al 3 és un quart; al 6, dos quarts; al 9, tres quarts.';
     if (/\b(tres|dos) quart\b/.test(t)) return 'N’hi ha més d’un: quarts, amb s.';
     if (/\bun quarts\b/.test(t)) return 'Només n’hi ha un: un quart, sense s.';
     if (/\bcuarts?\b|\bquatr\b/.test(t)) return 'Quart s’escriu amb qu: quart.';
