@@ -1,13 +1,14 @@
 # Panel del estudio
 
-Actualizado: 2026-12-14 09:30 (Madrid) · 🟡 algo espera
+Actualizado: 2026-12-14 14:30 (Madrid) · 🟡 algo espera
 
-Netlify: 2 de 4 subidas usadas hasta el 2027-01-03 · último aviso: 75 % (9 dic) · próxima salida a producción: sábado 19 dic, 08:40 («Joining words», «Dies, mesos i estacions», «Present perfect», «Multiply: split it», la ropa con Navidad f2, patito, bajo y rockero, y los premios del Italiano; las ayudas de Francés si el especialista las marca antes)
+Netlify: 2 de 4 subidas usadas hasta el 2027-01-03 · último aviso: 75 % (9 dic) · próxima salida a producción: sábado 19 dic, 08:40 («Joining words», «Dies, mesos i estacions», «Present perfect», «Multiply: split it», ayudas en Francés e Italiano, la ropa con el armario nuevo y los premios del Italiano; «Quina hora és?» y «Tricky words» si el especialista las marca antes)
 
 ## Te toca a ti
-1. **Activa los formularios en Netlify** (pregunta 15, un clic, no gasta créditos). Es lo que deja ver quién juega y por dónde va (B24). Netlify → proyecto *playful-licorice-fec622* → Project configuration → Forms → **Enable form detection**. Si no lo haces, desarrollo programa el envío igual y las lecciones se guardan en la tableta hasta que lo actives. Desde hoy a las 03:40. → [pregunta 15](tablero.md#preguntas-para-gabriel)
-2. **Dibuja a Atlas sentado con las orejeras y con la mochila cohete** (pregunta 14). Sin esos dibujos no se ven puestas sobre Atlas. Mientras tanto ya están en el armario de `staging` como «Próximamente», en color con candado (la opción A). Desde hoy a las 00:08. → prompts en [orejeras](pedidos/P-20261214-01-orejeras.md) y [mochila](pedidos/P-20261214-02-mochila-cohete.md)
-3. **Abre AI-Studio cuando puedas** (sin prisa). Esta mañana el artista rehízo todo lo devuelto. Solo le quedan las **gafas fase 2**, en cola desde el 13 a las 10:13. → [gafas fase 2](pedidos/P-20261204-04-gafas-f2.md)
+1. **Activa los formularios en Netlify** (pregunta 15, un clic, no gasta créditos). Sin eso no verás quién juega ni por dónde va (B24): desarrollo lo programa igual y las lecciones esperan en la tableta. Netlify → *playful-licorice-fec622* → Project configuration → Forms → **Enable form detection**. Desde hoy a las 03:40. → [pregunta 15](tablero.md#preguntas-para-gabriel)
+2. **Dibuja a Atlas sentado con las orejeras y con la mochila cohete.** Hasta entonces las dos salen con candado y sin venderse. Desde hoy a las 00:08 y a las 10:08. → prompts en [orejeras](pedidos/P-20261214-01-orejeras.md) y [mochila](pedidos/P-20261214-02-mochila-cohete.md)
+3. **Mira el armario nuevo en `staging`** (sin prisa). Tus órdenes de esta mañana ya están. Desarrollo tomó 3 decisiones pequeñas: Playa cuenta las dos gafas, Bufandas y Premios van en medio, y la vista previa vale para todos los gorros. Si no dices nada, se quedan así. Desde las 13:40. → [Hilo de la ropa](diseno/D-20261203-ropa.md) · [staging](https://staging--playful-licorice-fec622.netlify.app)
+4. **Abre AI-Studio cuando puedas** (sin prisa). Al artista solo le quedan las **gafas fase 2**, en cola desde el 13 a las 10:13. → [gafas fase 2](pedidos/P-20261204-04-gafas-f2.md)
 
 ## Flujo
 
@@ -16,10 +17,11 @@ flowchart LR
   subgraph C["Contenido"]
     direction LR
     c1["Nota"] --> c2["Ficha"] --> c3["OK educativo"] --> c4["Staging"] --> c5["Main"]
-    hc["Quina hora és, espera OK 13 h"]:::traba -.- c3
-    tw["Tricky words, aprobada sin programar"]:::traba -.- c3
-    qj["B24 Quién juega, fase 1 en cola"]:::tu -.- c3
-    af["B25 Ayudas Francés"]:::avanza -.- c4
+    ho["Homófonos, nota para el designer"]:::avanza -.- c1
+    hc["Quina hora és, aprobada"]:::avanza -.- c3
+    tw["Tricky words, aprobada sin programar 19 h"]:::traba -.- c3
+    qj["B24 Quién juega, fase 1 sin programar"]:::traba -.- c3
+    af["B25 Ayudas Francés, lista"]:::avanza -.- c5
     pp["Present perfect, lista"]:::avanza -.- c5
     js["Joining words, lista"]:::avanza -.- c5
     dm["Dies mesos ca, lista"]:::avanza -.- c5
@@ -28,17 +30,18 @@ flowchart LR
   subgraph P["Premios"]
     direction LR
     p1["Ficha"] --> p2["Tu sí"] --> p3["Staging"] --> p4["Main"]
+    ar["Armario nuevo, 3 decisiones a mirar"]:::tu -.- p3
     ro["Ropa, Navidad f2, patito, bajo, rockero, lista"]:::avanza -.- p4
-    pi["Premios Italia y sombreros, lista"]:::avanza -.- p4
+    pi["Premios Italia y sombreros 16 de 16, lista"]:::avanza -.- p4
   end
   subgraph A["Arte"]
     direction LR
     a1["Pedido"] --> a2["Tu dibujo"] --> a3["Artista"] --> a4["Filtro designer"] --> a5["Aprobado"] --> a6["Integrado"]
     om["Orejeras y mochila sobre Atlas"]:::tu -.- a2
     g2["Gafas fase 2"]:::tu -.- a3
-    gv["Gondolero curious, happy y 2 videos sad"]:::avanza -.- a4
-    mc["Mochila cohete suelta"]:::avanza -.- a4
-    os["Orejeras sueltas, Próximamente"]:::avanza -.- a6
+    gv["Gondolero y escarapela completos"]:::avanza -.- a6
+    br["Bufanda de rayas"]:::avanza -.- a6
+    os["Orejeras y mochila sueltas, con candado"]:::avanza -.- a6
   end
   classDef traba fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
   classDef tu fill:#FAEEDA,stroke:#854F0B,color:#633806
@@ -49,24 +52,22 @@ flowchart LR
 ## Agentes
 | agente | última ronda | próxima | en cola |
 |---|---|---|---|
-| Designer | hoy 06:08 · sin novedades | 11:08 | filtrar la mochila, el gondolero (3) y el video `sad` de la escarapela, que el artista rehízo a las 08:25 |
-| Desarrollo | hoy 08:40 · armario bloqueado en color, orejeras «Próximamente» | 13:40 | B24 fase 1 (envío), luego «Tricky words» |
-| Especialista | ayer 19:17 · OK a Tricky words, nota l'hora | 12:17 | OK educativo a «Quina hora és?»; jugar B25 para `lista-para-main` |
-| QA | ayer 22:50 · batería ampliada, staging y prod verdes | 10:13 | verificar el arreglo de B-20261213-01 |
-| Artista | hoy 08:25 · gondolero, videos sad y mochila rehechos | cuando abras AI-Studio | gafas fase 2; capas de orejeras y mochila cuando lleguen tus dibujos |
+| Designer | hoy 11:08 · gondolero y escarapela aprobados, 16/16 | 16:08 | pasar la nota de homófonos a ficha |
+| Desarrollo | hoy 13:40 · armario con tus órdenes, gondolero completo | 18:40 | «Quina hora és?», luego B24 fase 1 y «Tricky words» |
+| Especialista | hoy 12:17 · OK a «Quina hora és?», ayudas listas | 19:17 | OK educativo a la ficha de homófonos; jugar en `staging` lo que llegue |
+| QA | hoy 10:13 · batería completa, B-20261213-01 verificado | 21:13 | probar el armario nuevo y el gondolero completo |
+| Artista | hoy 11:57 · apuntó tus órdenes del armario | cuando abras AI-Studio | gafas fase 2; capas de orejeras y mochila cuando lleguen tus dibujos |
 
 ## Trabas y lo que hice
-- 🟡 **«Quina hora és?» lleva 13 h esperando el OK educativo** (en `propuesta` desde ayer a las 21:00). No lancé una ronda extra: la del especialista es a las 12:17, dentro de menos de 3 h.
-- 🟡 **«Tricky words» lleva 14 h `aprobada` sin programar.** Desarrollo hizo antes las ayudas de Francés (B25) y lo del armario que pediste esta mañana. En su cola va primero B24 fase 1 y después «Tricky words». No lancé nada: corrió hace 50 min y vuelve a las 13:40. Si no llega a `staging` y a `lista-para-main` antes del sábado, sale el 9 de enero.
-- 🟡 **Gondolero y escarapela siguen en `devuelto`, aunque el artista ya los rehízo** (08:25). La mochila sí la pasó a `entregado`. Lo dejé dicho en el tablero para que el designer los filtre a las 11:08. El estado es del artista: al entregar debería poner `entregado`.
-- **Tablero corregido:** la mochila figuraba `devuelto` y está `entregado`. «En curso» decía que el artista no tenía nada hecho. En el gondolero y la escarapela se anota lo rehecho.
-- **Resuelto desde el último panel:** dónde se gana el rockero (en la final de «Present perfect», ya en `staging`). QA no ve nada que bloquee el sábado: un solo bug, de severidad baja y ya arreglado en `staging`.
-- **Horarios sin cambios:** el ritmo encaja con la carga. **Netlify en orden:** 2 subidas, las dos en el registro, ningún aviso nuevo desde el 75 % y nada subido a `main` desde el 12 a las 10:52.
+- 🟡 **«Tricky words» lleva 19 h `aprobada` sin programar** (desde ayer a las 19:21). **B24 fase 1** también espera, aunque desarrollo dijo a las 03:40 que iría en la siguiente ronda. La causa: las rondas de las 08:40 y las 13:40 fueron para tus órdenes del armario, que pasaron delante. Ahora el orden de desarrollo es: «Quina hora és?» a las 18:40, B24 a las 23:40 y «Tricky words» el martes a las 03:40. Así llega a `staging` con tiempo para el sábado. **No lancé nada:** desarrollo corrió hace 45 min, y el límite es no lanzarlo si corrió hace menos de 2 h.
+- **Tablero corregido:** la línea de desarrollo decía «B24 en la siguiente ronda, después Tricky words», y ahora pone el orden real. «En curso» decía que lo del artista esperaba el filtro, y ya está aprobado y en `staging`. Las fichas de premios del Italiano y de ropa aún decían «devuelto» y «rockero por programar». Quité además una nota vieja mía de ayer y la lista de aprobados dentro de pedidos devueltos.
+- **Resuelto desde el último panel:** «Quina hora és?» ya tiene el OK educativo (12:17). El designer filtró a las 10:08 todo lo que el artista rehízo. Gondolero y escarapela están completos 16/16 y en `staging`. Pregunta 14 contestada (A) y pregunta 4 cerrada sin foto.
+- **Horarios sin cambios:** a desarrollo le quedan 3 trabajos y tiene 19 rondas hasta el sábado. **Netlify en orden:** 2 subidas, las dos en el registro, ningún aviso nuevo desde el 75 % y nada subido a `main` desde el 12 a las 10:52. **QA:** ningún bug abierto que bloquee el sábado.
 
 ## Hecho en las últimas 24 h
-- `staging`: **Navidad f2 completa (22/22)** y los sombreros de gondolero en el armario. **Patito y bajo** a la venta, y el **rockero** se gana en la final de «Present perfect». **Ayudas al escribir en Francés e Italiano** (B25).
-- `staging` (pedido tuyo de esta mañana): **armario con todo lo que tiene dibujo**; lo bloqueado se ve en color con candado y las orejeras salen como «Próximamente». También el arreglo del bug B-20261213-01.
-- Tú: ropa y premios del Italiano a `lista-para-main` para el sábado 19; el gondolero se ve en el armario antes de ganarlo, bloqueado.
-- Designer: ficha «Quina hora és?»; rockero decidido con desarrollo; orejeras sueltas aprobadas.
-- Especialista: OK educativo a «Tricky words», «Multiply» `lista-para-main` y nota «L'hora amb quarts».
-- Artista: rehechos el gondolero `curious` y `happy`, los 2 videos `sad` y la mochila cohete. QA empezó a probar: staging y prod en verde.
+- `staging`: **Navidad f2 completa (22/22)**, **patito y bajo** a la venta, **rockero** en la final de «Present perfect» y el arreglo de B-20261213-01 (verificado por QA).
+- `staging`: **ayudas al escribir en Francés e Italiano** (B25), ya `lista-para-main`.
+- `staging`: **armario con tus órdenes** (todo en color con candado, conjuntos completos arriba, vista previa de premios), **gondolero y escarapela completos**, **bufanda de rayas** a la venta y mochila suelta con candado.
+- Especialista: OK educativo a «Tricky words» y a «Quina hora és?», y nota nueva de homófonos.
+- Designer: ficha «Quina hora és?», rockero decidido con desarrollo, y aprobados las orejeras sueltas, la mochila, la bufanda de rayas y lo rehecho del gondolero.
+- Tú: ropa y premios del Italiano a `lista-para-main`, órdenes del armario y OK a la mochila y a la bufanda de rayas.
