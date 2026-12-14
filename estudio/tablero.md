@@ -188,10 +188,11 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
 
 ## QA
 *(Lo mantiene el agente de QA: [estado completo](qa/ESTADO.md).)*
-- 2026-12-13 21:03 · primera ronda. Prod `b99cfb3` y staging `63413d0`: batería en verde salvo [B-20261213-01](qa/bugs/B-20261213-01-clip-gorro-placetop.md) (`baja`, ambos: error de JS si se sale de un ejercicio mientras arranca el clip de Atlas con gorro) → **para desarrollo**, cuando haya hueco.
-- 2026-12-13 22:50 · batería ampliada (compra de prendas, premios de etapa y nivel, Italiano cerrado hasta Francés 4, salir y volver): staging y prod pasan.
-- 2026-12-14 10:27 · batería completa de la lista inicial (premios de todos los niveles, copia de seguridad, pistas al fallar, regalos de temporada): staging en verde. B-20261213-01 **verificado** en staging; en prod sale el sábado.
-- Salida del sábado 19: nada bloqueado. Batería completa el viernes 18 a las 21:13.
+- 2026-12-14 21:13 · prod `b99cfb3` (deploy `ready` = `main`) y staging `e64b998`: batería en verde salvo [B-20261213-01](qa/bugs/B-20261213-01-clip-gorro-placetop.md) en prod (`baja`, verificado en staging, sale el sábado).
+- **Nuevo, `alta`** [B-20261214-01](qa/bugs/B-20261214-01-hora-ca-pista-una.md) (staging, **para desarrollo**): en «Quina hora és?», *de una* / *de onze* a la 1:30, 1:45 y 11:45 dan la pista del apóstrofo. Es lo que vio el especialista, más las 11:45. Bloquea D-20261213-hora-ca.
+- **Nuevo, `baja`** [B-20261214-02](qa/bugs/B-20261214-02-tecla-espai-cortada.md) (ambos): la tecla de espacio sobresale 14–18 px por abajo en los teclados con acentos. No bloquea nada.
+- Probado a mano lo nuevo: armario con las órdenes de Gabriel (orden de filas, candados, vista previa) y gondolero 16/16: ✅.
+- Salida del sábado 19: nada de lo que está en `lista-para-main` bloqueado. Batería completa el viernes 18 a las 21:13.
 
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13 y 14 están cerradas: ver «Preguntas cerradas».)

@@ -937,7 +937,40 @@ def bug_B_20261213_01(env, page, base):
     return err and f'Al salir del ejercicio, el clip con gorro sigue y lanza: {err}'
 
 
-BUG_TESTS = {'B-20261213-01': bug_B_20261213_01}
+def bug_B_20261214_01(env, page, base):
+    """«Quina hora és?»: «la hora de antes» con *de una* / *de onze* (dos quarts de una a la 1:30) debe dar la pista de los
+    quarts, no la del apóstrofo; y a las 12:30, donde *una* es la hora buena, *dos quarts de una* sí da la del apóstrofo."""
+    if not page.evaluate('() => !!window.CAHORA_TEST'):
+        return None                                          # el nivel aún no está en este entorno
+    bad = page.evaluate("""() => { const T = window.CAHORA_TEST, out = [];
+      const times = T.S2.concat(T.S3, T.S4, T.FINAL.map((f) => [f[1], f[2]])).filter(([, m]) => m);
+      times.forEach(([h, m]) => { const w = T.exprBefore(h, m).replace(/d’(una|onze)/, 'de $1'); if (w === T.exprBefore(h, m)) return;
+        const r = T.tip(w, T.expr(h, m), { time: [h, m] }) || ''; if (!/^Els quarts/.test(r)) out.push(`${h}:${m} «${w}» → «${r}»`); });
+      const r12 = T.tip('dos quarts de una', T.expr(12, 30), { time: [12, 30] }) || '';
+      if (!/d’una/.test(r12)) out.push(`12:30 «dos quarts de una» → «${r12}» (debía ser la del apóstrofo)`);
+      return out; }""")
+    return bad and 'Pista equivocada para la hora de antes: ' + '; '.join(bad)
+
+
+def bug_B_20261214_02(env, page, base):
+    """Teclado libre con fila de acentos (ca, es, fr): la tecla «espai» no debe salirse por abajo de la pantalla (1280×800 y 1024×768)."""
+    out = []
+    for vp in VIEWPORTS.values():
+        page.set_viewport_size({'width': vp[0], 'height': vp[1]})
+        page.evaluate("""() => { const A = window.__atlas, db = A.LE.db; db.topics = db.topics || {}; db.topics.ca = db.topics.ca || {};
+          db.topics.ca['ca-apostrof'] = { stage: 0, lesson: 2, finalDone: false, current: null }; A.LE.save();
+          document.querySelectorAll('.overlay').forEach((o) => o.remove()); A.tgame('ca', 'ca-apostrof', true); }""")
+        page.clock.run_for(1200); dismiss(page); page.clock.run_for(3500)
+        r = page.evaluate("""() => { const k = document.querySelector('#keyboard .key[data-ch=" "]'); if (!k) return null;
+          return Math.round(k.getBoundingClientRect().bottom - document.getElementById('stage').getBoundingClientRect().bottom); }""")
+        if r is None:
+            return 'no se pudo preparar (no hay tecla de espacio en «L’apòstrof», Escriu-ho)'
+        if r > 1:
+            out.append(f'{vp[0]}×{vp[1]}: {r} px por debajo')
+    return out and 'La tecla «espai» se sale de la pantalla: ' + ', '.join(out)
+
+
+BUG_TESTS = {'B-20261213-01': bug_B_20261213_01, 'B-20261214-01': bug_B_20261214_01, 'B-20261214-02': bug_B_20261214_02}
 
 
 def suite_bugs(env, browser, base):
