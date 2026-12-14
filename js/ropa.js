@@ -32,6 +32,7 @@ window.ROPA = (function () {
     'rockoutfit': ['loose', 'sitting'],       // P-20261212-02, revisado 2026-12-13 (premio del inglés, no se vende)
     'uniform-fr': ['loose', 'sitting'],       // P-20261212-03, revisado 2026-12-13 (premio de la final del nivel 4 de Francés)
     'duckring': ['loose', 'sitting'],         // P-20261212-05, aprobado 2026-12-13 (tienda, 50)
+    'earmuffs': ['loose'],                    // P-20261214-01, suelto aprobado 2026-12-14 (designer): «Próximamente» hasta que haya capa (pregunta 14, A)
     'guitar': ['loose'],                      // P-20261212-06, aprobado 2026-12-13 (tienda, 50): no layer, see WHOLE
   };
   // Items that are not a layer: with them on, the sitting Atlas is replaced by a whole picture (Gabriel, 2026-12-13:
