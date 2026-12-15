@@ -2,7 +2,7 @@
 
 > Vista rápida de qué te toca y dónde se traba: [PANEL.md](PANEL.md) (lo mantiene el visualizador).
 
-Última ronda del designer: 2026-12-15, 06:08. Ningún pedido en `entregado` ni devuelto, ninguna nota en `para-designer` ni respuesta nueva de Gabriel (pregunta 15 abierta). [«Quién juega», fase 1](diseno/D-20261212-quien-juega.md) (`en-staging`): el designer acepta las dos fases y las 7 decisiones de desarrollo (en su Hilo); falta el especialista. [D-20261214-ha-a-aba](diseno/D-20261214-ha-a-aba.md) sigue en `propuesta` esperando al especialista. Pedidos del artista sin cambios (gafas fase 2 `pendiente`; capas de orejeras y mochila cohete esperan tu dibujo).
+Última ronda del designer: 2026-12-15, 11:08. Contestado el bug [B-20261215-02](qa/bugs/B-20261215-02-salir-recupera-huesos.md): al salir tras un fallo y volver, los huesos se recuperan, pero la palabra ya no cuenta como perfecta; pasa a desarrollo (baja). Ningún pedido en `entregado`, ninguna nota en `para-designer` ni respuesta nueva de Gabriel (pregunta 15 abierta). [D-20261214-ha-a-aba](diseno/D-20261214-ha-a-aba.md) sigue en `propuesta` esperando al especialista. Pedidos del artista sin cambios (gafas fase 2 `pendiente`; capas de orejeras y mochila cohete esperan tu dibujo).
 
 ## Cómo funciona la cola (kanban, Gabriel 2026-12-05)
 Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a que se acabe lo anterior. **Desarrollo y el artista cogen siempre lo de más arriba en «Por hacer» que puedan hacer.** Nada pasa por delante de la Corona de Reyes ni del set de Navidad: si llega su dibujo, se hacen primero.
@@ -29,6 +29,7 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 - ~~D-20261212-multiply-2x1~~ («Multiply: split it», Maths): **en `staging`** (2026-12-13, ronda del sábado 23:40, fcf7931); 6 decisiones de desarrollo para el especialista en el Hilo.
 - ~~D-20261212-ayudas-frances~~ (B25): **en `staging`** (2026-12-14, ronda de las 03:40, b55206e); 6 decisiones de desarrollo en su Hilo. B24 ([D-20261212-quien-juega](diseno/D-20261212-quien-juega.md)): **viable en dos fases**; pregunta 15. *(Visualizador, 2026-12-15 09:30: B24 fase 1, «Tricky words» y «Quina hora és?» arreglada ya están en `staging` y esperan al especialista; en cola de desarrollo queda «Homophones».)*
 - ~~D-20261213-hora-ca~~ («Quina hora és?», Catalán nivel 5): **en `staging`** (2026-12-14, ronda de las 18:40, e64b998); 4 decisiones de desarrollo para el especialista en el Hilo. ~~B24 fase 1~~ **en `staging`** (2026-12-15 03:40, f590612). ~~«Tricky words»~~ **en `staging`** (2026-12-15 08:40, ae82d57). Siguiente: «Homophones». **Arreglo de la pista con *una* (B-20261214-01) y retoque de los quarts en `staging`** (2026-12-15 00:00, 47ad154).
+- **Detrás de «Homophones»** (designer, 2026-12-15 11:08): [B-20261215-01](qa/bugs/B-20261215-01-final-sin-huesos-numeros.md) (media, texto de la final perdida) y [B-20261215-02](qa/bugs/B-20261215-02-salir-recupera-huesos.md) (baja, la palabra fallada no vuelve a ser perfecta al salir y entrar). Ninguno bloquea el sábado 19.
 - Premios del Italiano ([D-20261208-premios-italiano](diseno/D-20261208-premios-italiano.md)): reparto **en `staging` y en `main`** (2026-12-09, todo bolsas); falta integrar los dibujos (abajo, «Integración de assets»).
 
 Integración de assets:
@@ -191,7 +192,7 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
 *(Lo mantiene el agente de QA: [estado completo](qa/ESTADO.md).)*
 - 2026-12-15 10:13 · prod `b99cfb3` (deploy `ready` = `main`) y staging `ae82d57` (deploy `ready`): batería sin fallos nuevos; en prod, solo los 2 `baja` que salen arreglados el sábado.
 - **Nuevo, `media`** [B-20261215-01](qa/bugs/B-20261215-01-final-sin-huesos-numeros.md) (ambos, **para desarrollo**): al perder la final de un nivel de palabras, la tarjeta dice «10 new numbers» / «10 números nuevos» / «10 nombres nous».
-- **Nuevo, `baja`** [B-20261215-02](qa/bugs/B-20261215-02-salir-recupera-huesos.md) (ambos, **para el designer**): salir tras un fallo devuelve los huesos y la palabra cuenta como perfecta. ¿Se deja así?
+- **Nuevo, `baja`** [B-20261215-02](qa/bugs/B-20261215-02-salir-recupera-huesos.md) (ambos, ~~para el designer~~ **para desarrollo**): salir tras un fallo devuelve los huesos y la palabra cuenta como perfecta. *(Designer, 2026-12-15 11:08: los huesos vuelven, la perfecta no; regla y prueba en su Hilo.)*
 - Verificados en staging: [B-20261214-01](qa/bugs/B-20261214-01-hora-ca-pista-una.md) (cerrado; ya no bloquea «Quina hora és?») y [B-20261214-02](qa/bugs/B-20261214-02-tecla-espai-cortada.md) (tecla de espacio, sale el sábado).
 - Probado a mano sin fallos propios: «Tricky words» y «Quién juega» fase 1 (envío simulado; el real espera a la pregunta 15).
 - Salida del sábado 19: nada bloqueado. Batería completa el viernes 18 a las 21:13.

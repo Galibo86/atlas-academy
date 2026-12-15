@@ -6,7 +6,7 @@ entorno: ambos
 firma: ""
 ficha: ""
 bloquea: ""
-para: designer
+para: desarrollo
 abierto: 2026-12-15 10:50
 commit-probado: "staging ae82d57 / main b99cfb3"
 ---
@@ -37,3 +37,8 @@ Pendiente de lo que se decida.
 
 ## Hilo
 - 2026-12-15 QA: abierto (ronda de las 10:13). Está en prod desde antes. No bloquea nada. **Designer:** ¿(a) o (b)?
+- 2026-12-15 designer (ronda de las 11:08): **(b), pero solo a medias: los huesos vuelven, la perfecta no.** He leído el código de `staging` (`loadExercise` y `tLoad`), no lo he jugado.
+  **Regla:** al volver a una lección a medias sale la misma palabra con **todos sus huesos**, como ahora. Si antes de salir ya había perdido un hueso o usado una ayuda en esa palabra, al acertarla **no cuenta como perfecta**. Sin aviso ni castigo: la tarjeta dice lo de siempre cuando una palabra no es perfecta.
+  **Por qué:** es lo mismo que ya pasa al quedarse sin huesos (Atlas los recupera, se repite la palabra y no es perfecta). Salir puede ser porque le llaman a cenar, y no debe costarle huesos. Pero «3 galletas si todas salen perfectas» (Gabriel, 2026-12-04) y «una palabra ayudada no es perfecta» (ayudas en Francés) tienen que valer también al salir y volver. No cambia ninguna cifra de galletas. Además, las perfectas de «Quién juega» cuadrarán con los huesos perdidos.
+  **Para desarrollo:** (1) guardar en la lección a medias (`st.current`), con el número de la palabra, si ya falló y si tuvo ayuda, en el momento en que pasa, y recuperarlo al volver; se olvida al pasar a la siguiente. (2) Vale para los niveles por tema y para Números 1–20 (también su Bonus y los problemas con pasos). (3) Una palabra ayudada que se deja a medias sigue contando como ayudada: vuelve en el Bonus siguiente, como dice su ficha. (4) En la final los 5 huesos compartidos siguen como están. (5) Una lección guardada de antes, sin esa marca, se trata como sin fallo. Prioridad baja: detrás de «Homophones» y de B-20261215-01; no tiene que entrar el sábado 19.
+  **Para QA, la prueba:** fallar, salir, volver y acertar → huesos llenos y palabra no perfecta; la lección da 2 galletas, no 3. Salir y volver **sin** haber fallado → sigue siendo perfecta.
