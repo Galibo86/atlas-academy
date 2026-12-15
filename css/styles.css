@@ -534,3 +534,10 @@ table.chul{background:#fff;border-radius:18px;box-shadow:var(--card);border-coll
 .tsent.hq{font-size:44px}.tsent.hans{font-size:40px;max-width:520px;text-align:left}
 .hrow .tsent{max-width:560px;text-align:left}
 .hface.side{flex-direction:row;gap:18px}.hface.side .hdig{font-size:34px;margin:0;color:var(--ink)}
+/* «Tricky words» (D-20261213-tricky-words): the word big over the question, «Look again» and the ⇧ key */
+.hint.lcw.big{top:104px;height:268px}.hint.lcw.big .lwcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 56px 22px}
+.hint.lcw.big .lword{font-size:92px;line-height:1}.lcw .lwes{font:800 30px/1.1 Nunito,sans-serif;color:var(--muted)}
+.tsent.twes{font-size:46px}.tsent .hd{color:#E5484D}
+.ayuda.again{font-size:22px;top:-42px}
+.key.shift{background:#EEF3FF;border-color:#B8C9F2;box-shadow:0 6px 0 #9DB3E8;color:var(--blue)}
+.keyboard.caps .key:not(.space){text-transform:uppercase}.keyboard.caps .key.shift{background:var(--blue);border-color:var(--blue-d);box-shadow:0 6px 0 var(--blue-d);color:#fff}

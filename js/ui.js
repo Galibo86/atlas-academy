@@ -621,11 +621,12 @@
       .concat(G.ex && G.ex.typeApos && G.ex.kind !== 'free' ? ['’'] : []);   // «J’aime» stage 4: Feli types the apostrophe
     const row = (chars, accent) => `<div class="krow${accent ? ' accents' : ''}${accent && chars.length > 11 ? ' many' : ''}">${chars.map((ch) => `<button class="key${accent ? ' accent' : ''}" data-ch="${esc(ch)}" aria-label="Letter ${esc(ch)}">${esc(ch)}</button>`).join('')}</div>`;
     const extra = G.ex && G.ex.kind === 'free' ? [G.ex.typeApos ? '’' : '-', '⌫'] : G.ex && G.ex.typeHyphen ? ['-'] : [];   // numbers to 1000: Feli types the hyphen (and the spaces)
-    const rows = qw.map((r, i) => (i === qw.length - 1 ? r.concat(extra) : r));
+    const rows = qw.map((r, i) => (i === qw.length - 1 ? (G.ex && G.ex.shift ? ['⇧'] : []).concat(r, extra) : r));   // ⇧: «Tricky words» (February)
     kb.innerHTML = (G.ex && G.ex.digits ? row('1234567890'.split('')) : '') + rows.map((r) => row(r)).join('') + (acc.length ? row(acc, true) : '')
       + (G.ex && G.ex.kind === 'free' ? `<div class="krow"><button class="key space" data-ch=" " aria-label="Space">${({ ca: 'espai', es: 'espacio', fr: 'espace', it: 'spazio' })[G.lang] || 'space'}</button></div>` : '');
     kb.classList.toggle('tall', !!(G.ex && G.ex.kind === 'free' && acc.length));   // B-20261214-02: letters + accents + space must fit
     kb.querySelectorAll('.key[data-ch="⌫"]').forEach((k) => { k.classList.add('del'); k.setAttribute('aria-label', 'Delete'); });
+    kb.querySelectorAll('.key[data-ch="⇧"]').forEach((k) => { k.classList.add('shift'); k.setAttribute('aria-label', 'Capital letter'); });
     kb.querySelectorAll('.key[data-ch="-"]').forEach((k) => { k.classList.add('hyph'); k.setAttribute('aria-label', 'Hyphen'); });
     kb.querySelectorAll('.key[data-ch="’"]').forEach((k) => { k.classList.add('hyph'); k.setAttribute('aria-label', 'Apostrophe'); });
     kb.querySelectorAll('.key').forEach((k) => k.addEventListener('pointerdown', (e) => startDrag(e, { ch: k.dataset.ch, from: 'key' })));
@@ -802,6 +803,8 @@
   function typeKey(ch) {
     if (G.phase === 'look') return;                                // «Look, cover, write»: the keyboard waits while the word is shown
     if (G.col) return colType(ch);
+    if (ch === '⇧') { G.shift = !G.shift; return; }                // capital letter for the next letter only
+    if (G.shift) { G.shift = false; if (/^[a-z]$/.test(ch)) ch = ch.toUpperCase(); }
     if (G.free) { if (ch === '⌫') G.typed.pop(); else if (G.typed.length < (G.ex.numeric ? 3 : 40) && !(ch === ' ' && (!G.typed.length || G.typed[G.typed.length - 1] === ' '))) G.typed.push(ch); return; }
     if (G.isBonus) {                                               // Bonus: type at the cursor and move right along the same word
       const BX = CFG.bonusBoxes; let i = G.cursor;
@@ -836,7 +839,8 @@
     if (e.key.length !== 1) return;
     const keys = [...kb.querySelectorAll('.key')].map((k) => k.dataset.ch);
     const ch = keys.includes(e.key) ? e.key : keys.includes(e.key.toLowerCase()) ? e.key.toLowerCase() : (e.key === "'" || e.key === '’') && keys.includes('’') ? '’' : null;
-    if (!ch) return;
+    if (!ch || ch === '⇧') return;
+    if (G.ex && G.ex.shift && /^[A-Z]$/.test(e.key)) G.shift = true;   // Shift or Caps Lock on a real keyboard
     e.preventDefault();
     if (G.isBonus && G.cursor == null) G.cursor = G.typed.findIndex((x, k) => x == null && !G.locked[k]);
     typeKey(ch); render();
@@ -1049,7 +1053,7 @@
     let paws = '';
     for (let i = 0; i < n; i++) { const a = pts[i], b = pts[i + 1]; [0.36, 0.64].forEach((k) => { paws += `<span class="mpaw" style="left:${a.x + (b.x - a.x) * k - 11}px;top:${a.y + (b.y - a.y) * k - 11}px;opacity:${curIdx === -1 || i < curIdx ? 1 : 0.4}">${PAW('#7FBF8C')}</span>`; }); }
     const stages = lv.stages.map((sg, s) => { const p = pts[lessonBase(lv, s)]; const cls = s < st.stage || curIdx === -1 ? 'done' : s === st.stage ? 'cur' : 'lock';
-      return `<span class="stg ${cls}" style="left:${Math.max(20, Math.min(980, p.x - 40))}px;top:${p.y < 400 ? 150 : 662}px">${esc(t.stage)} ${s + 1} · ${esc(sg.label)}</span>`; }).join('');
+      return `<span class="stg ${cls}" style="left:${Math.max(20, Math.min(980, 1240 - 11 * `${t.stage} ${s + 1} · ${sg.label}`.length, p.x - 40))}px;top:${p.y < 400 ? 150 : 662}px">${esc(t.stage)} ${s + 1} · ${esc(sg.label)}</span>`; }).join('');
     let card = '';
     if (curIdx >= 0) { const p = pts[curIdx], fin = curIdx === n;
       const li = lessonInfo(lv, st.stage, st.lesson), title = fin ? lv.finalName || x.finalTitle : li.name, desc = fin ? lv.finalDesc : li.desc;
@@ -1123,7 +1127,9 @@
       hint: ex.start && G.cur.idx === 0 ? { mood: 'curious', say: ex.start } : ex.read ? { mood: 'curious', say: 'Read it twice. What happens to the number?' } : null });
     const kb = $('keyboard'); kb.innerHTML = ''; kb.className = 'keyboard' + (G.col ? ' digits' : ex.numeric ? ' digits numpad' : '');
     if (ex.kind === 'free') G.typed = [];
+    G.shift = false; clearTimeout(lookT); $('lcw').hidden = true;
     if (ex.numeric) buildDigits(true); else if (ex.kind === 'write' || ex.kind === 'free') buildKeyboard(); else if (G.col) buildDigits();
+    if (ex.look) return showWord();                                // «Tricky words», lesson 1: the word first
     render();
   }
   function tRender() {
@@ -1169,6 +1175,7 @@
       full = G.typed.join('').trim().length > 0;
       const btn = $('btnCheck'); btn.textContent = t.check; btn.disabled = !full || G.bad.length > 0 || G.done;
     }
+    $('keyboard').classList.toggle('caps', !!G.shift);
     renderAyuda();
     if (showChoices) {
       const c = $('choices');
@@ -1467,18 +1474,30 @@
     return L.map((c, i) => (c === ' ' ? '<span class="sp"> </span>' : m[i] ? `<b class="hd">${esc(c)}</b>` : esc(c))).join('');
   }
   function lookCover() {
-    if (!ayudaOn() || G.lcw || G.nfail !== 2 || G.lives <= 0 || G.done) return false;
-    const ex = G.ex, a = AYUDA[G.lang], el = $('lcw'), word = ex.answerText || ex.answer;
-    G.lcw = true; G.helped = true; G.phase = 'look'; G.cursor = null;
+    const en = G.ex && G.ex.lookHelp && !G.cur.final && !G.ex.again;   // «Tricky words», lesson 2: the same free help (a word that comes back has none)
+    if (!(ayudaOn() || en) || G.lcw || G.nfail !== 2 || G.lives <= 0 || G.done) return false;
+    G.lcw = true; G.helped = true; G.cursor = null;
     if (!G.free) G.letters.forEach((c, i) => { if (!G.locked[i]) G.typed[i] = null; });   // what he had right stays; the rest is empty
-    el.innerHTML = `<div class="lwcard"><span class="lword${word.length > 16 ? ' long' : ''}">${markHard(word, G.lang)}</span></div>`; el.className = 'hint lcw'; el.hidden = false;
+    showWord(); return true;
+  }
+  // the whole word 3 s with the tricky part marked, then it is covered. It is also the exercise of «Tricky words», lesson 1
+  let lookT = null;
+  const LOOK_EN = { look: 'Look carefully!', cover: 'Your turn! Write it.' };
+  function showWord() {
+    const ex = G.ex, g = G, a = AYUDA[G.lang] || LOOK_EN, el = $('lcw'), word = ex.answerText || ex.answer, base = 'hint lcw' + (ex.look ? ' big' : '');
+    clearTimeout(lookT); G.phase = 'look';
+    el.innerHTML = `<div class="lwcard"><span class="lword${word.length > 16 ? ' long' : ''}">${ex.mark || markHard(word, G.lang)}</span>${ex.look ? `<span class="lwes">${esc(ex.es)}</span>` : ''}</div>`; el.className = base; el.hidden = false;
     G.hint = { mood: 'curious', say: a.look }; render();
-    setTimeout(() => {
-      if (G.ex !== ex) { el.hidden = true; return; }
-      el.className = 'hint lcw cover';
-      setTimeout(() => { el.hidden = true; el.className = 'hint lcw'; if (G.ex !== ex) return; G.phase = 'play'; G.hint = { mood: 'curious', say: a.cover }; render(); }, 450);
+    const here = () => G === g && G.ex === ex && $('lcw') === el && !G.done;   // left the lesson or skipped it: nothing to do
+    lookT = setTimeout(() => {
+      if (!here()) return;
+      el.className = base + ' cover';
+      lookT = setTimeout(() => { if (!here()) return; el.hidden = true; el.className = base; G.phase = 'play'; G.hint = { mood: 'curious', say: a.cover }; render(); }, 450);
     }, 3000);
-    return true;
+  }
+  function lookAgain() {                                         // «Tricky words», lesson 1: see it once more; the word is not perfect
+    if (!G || !G.ex.look || G.done || G.phase !== 'play' || G.bad.length) return;
+    G.helped = true; showWord();
   }
   // what the letter button would write: [index or chars, remaining letters]
   function ayudaNext() {
@@ -1497,6 +1516,8 @@
   }
   function renderAyuda() {
     const b = $('btnAyuda'); if (!b) return;
+    b.classList.toggle('again', !!G.ex.look);
+    if (G.ex.look) { b.hidden = G.done || G.phase === 'look'; b.disabled = G.phase !== 'play' || G.bad.length > 0; b.textContent = 'Look again'; b.setAttribute('aria-label', 'Look again'); b.onclick = lookAgain; return; }
     const show = ayudaOn() && !G.ex.noBuy && !G.done;
     b.hidden = !show; if (!show) return;
     const nx = ayudaNext(), have = RO.sweets(LE.db).n;
@@ -1558,12 +1579,15 @@
     setTimeout(() => { bad.forEach((i) => { G.typed[i] = null; }); G.bad = []; if (out) { G.phase = 'reset'; render(); tOut(); } else if (!lookCover()) render(); }, 750);
   }
   function tCheckFree() {                                         // the whole line: the right start stays, the rest goes red and is rubbed out
-    const s = G.typed.join('').toLowerCase().replace(/'/g, '’').replace(/\s+/g, ' ').trim(), want = G.ex.answer;   // ' and ’ both count; capital letters too
+    const raw = G.typed.join('').replace(/'/g, '’').replace(/\s+/g, ' ').trim(), want = G.ex.answer;   // ' and ’ both count; capital letters too
+    const s = (G.ex.caps ? raw.charAt(0) : '') + raw.slice(G.ex.caps ? 1 : 0).toLowerCase();   // caps: only the first letter has to be right (February)
     G.typed = Array.from(s);
     if (s === want || (G.ex.alts && G.ex.alts.includes(s))) return tComplete();   // alts: other right forms (Catalan vint-i-un)
     // soft: another right form that is not the one taught («Quina hora és?»: les tres i quart): no bone lost, not perfect,
     // and the exercise comes back at the end of the lesson; Atlas says why (ex.soft[typed] = what he says)
     if (G.ex.soft && G.ex.soft[s]) { G.softSay = G.ex.soft[s]; G.helped = true; return tComplete(); }
+    // near: a right word that is not the one of the lesson (hard for difficult): no bone lost, still perfect, and he writes the other one
+    if (G.ex.near && G.ex.near[s]) { G.typed = []; G.hint = { mood: 'curious', say: G.ex.near[s] }; return render(); }
     let k = 0; while (k < s.length && s[k] === want[k]) k++;
     if (G.ex.wipe && G.ex.wipe.includes(s)) k = 0;               // a wrong start that must not stay (Multiply: 12 for 4 × 30, not «add a 0»)
     const tip = tipFor(G.ex, s) || G.ex.hint; G.hint = tip ? { say: tip, warn: true } : null;
@@ -1592,6 +1616,8 @@
     if (G.helped) rememberHelped();
     SG.done(G.cur, G.t0, G.helped && !G.softSay);
     if (G.softSay && !G.cur.final && !G.ex.again) G.cur.plan.push(Object.assign({}, G.ex, { again: true }));   // «Quina hora és?»: once more, with quarts
+    // «Tricky words»: a word that needed «Look, cover, write» comes back at the end of the lesson without help (2 per lesson at most, like in French)
+    if (G.ex.lookHelp && G.lcw && !G.cur.final && !G.ex.again && G.cur.plan.filter((x) => x.again).length < 2) G.cur.plan.push(Object.assign({}, G.ex, { again: true }));
     if (perfect) G.cur.perfect += 1; G.cur.idx += 1; LE.save();
     const last = G.cur.idx >= G.cur.plan.length, t = G.t;
     setTimeout(() => overlay({ side: true, title: G.ex.bonus ? t.bonusWon : t.wellDone, sub: `${perfect ? t.perfect : t.done} · ${(G.prob || G.ex).explain}`, primary: t.next, green: true,
