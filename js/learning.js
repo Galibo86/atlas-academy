@@ -40,6 +40,7 @@ window.LEARN = (function () {
     players = b.players; savePlayers(); loadPlayers(); load();
   }
   function setPin(id, pin) { const x = players.list.find((p) => p.id === id); if (!x) return; if (pin) x.pin = pin; else delete x.pin; savePlayers(); }
+  function setTrack(id, o) { const x = players.list.find((p) => p.id === id); if (!x) return; Object.assign(x, o); if (!x.alias) delete x.alias; savePlayers(); }   // «Quién juega»: random id and alias
   function peek(id) { try { return JSON.parse(localStorage.getItem(keyFor(id))) || {}; } catch (e) { return {}; } }   // another player's saved data, read-only
   const player = () => (players && players.list.find((x) => x.id === players.active)) || null;
   const LANGS = ['en', 'es', 'ca', 'fr', 'it'];
@@ -179,7 +180,7 @@ window.LEARN = (function () {
   }
   function abandonFinal(lang) { L(lang).current = null; save(); }
 
-  return { peek, setPin, backup, restore, loadPlayers, usePlayer, addPlayer, removePlayer, player, get players() { return players; },
+  return { peek, setPin, setTrack, backup, restore, loadPlayers, usePlayer, addPlayer, removePlayer, player, get players() { return players; },
     load, save, resetAll, L, word, stageNums, mastered, startCurrent, record, finishSession, abandonFinal, LANGS,
     get db() { return db; } };
 })();

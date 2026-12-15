@@ -244,7 +244,8 @@ h1{margin:0}
 .plock{position:absolute;right:16px;top:14px;font-size:24px}.pcard{position:relative}
 .devcodes{display:flex;flex-direction:column;gap:6px;border-top:1px solid #E3E8F2;padding-top:8px}
 .dcode span{flex:1;font-weight:800}.dvpin{width:120px;height:40px;border-radius:10px;border:2px solid #D4DCEB;padding:0 10px;font:800 20px/1 Nunito,sans-serif;letter-spacing:4px}
-.dvpin.err{border-color:var(--red)}
+.dcode .dvpin{width:84px;letter-spacing:2px}.dcode .dvb{flex:0 0 92px;padding:0 4px;height:40px}.dcode span{min-width:0;overflow:hidden;text-overflow:ellipsis;align-self:center}.dvalias{width:128px;height:40px;border-radius:10px;border:2px solid #D4DCEB;padding:0 10px;font:700 15px/1 Nunito,sans-serif}.dvsend{font:700 13px/1.3 Nunito,sans-serif;color:#5B6780}
+.dvpin.err,.dvalias.err{border-color:var(--red)}
 .devcard{max-height:760px;overflow-y:auto}
 
 /* Atlas with a hat */

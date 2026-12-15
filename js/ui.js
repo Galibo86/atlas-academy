@@ -1,6 +1,6 @@
 // Atlas Academy — screens and game interaction
 (function () {
-  const C = window.CONTENT, CFG = C.config, LE = window.LEARN, HT = window.HATS, RO = window.ROPA;
+  const C = window.CONTENT, CFG = C.config, LE = window.LEARN, HT = window.HATS, RO = window.ROPA, SG = window.SEGUE;
   const $ = (id) => document.getElementById(id);
   const stage = $('stage'), view = $('view');
   // Pictures are served as WebP (~15 % of the PNG weight, same look). If a .webp is missing (a new delivery not converted yet),
@@ -477,7 +477,7 @@
     const askDel = (id) => { const x = list.find((p) => p.id === id);
       if (x.locked && !DEV) return overlay({ title: `${x.name} is protected`, sub: 'Only a grown-up can delete this player.', primary: 'OK', onPrimary: () => {} });
       overlay({ title: `Delete ${x.name}?`, sub: `All of ${x.name}’s progress on this tablet will be deleted.`, primary: 'Keep', secondary: 'Delete',
-        onPrimary: () => {}, onSecondary: () => { LE.removePlayer(x.id); LE.players.list.length ? who() : welcome(); } }); };
+        onPrimary: () => {}, onSecondary: () => { SG.forget(x); LE.removePlayer(x.id); LE.players.list.length ? who() : welcome(); } }); };
     if ($('add')) $('add').onclick = () => askName(false);
   }
   function askName(first) {
@@ -649,6 +649,7 @@
   }
   function loadExercise() {
     const ex = G.cur.plan[G.cur.idx];
+    G.t0 = Date.now();
     if (ex.type === 'BONUS') {
       const BX = CFG.bonusBoxes; const rows = ex.nums.map((n) => Array.from(LE.word(G.lang, n)));
       Object.assign(G, { ex, isBonus: true, rows, letters: rows.flat(), max: CFG.bonusBones, lives: CFG.bonusBones,
@@ -869,8 +870,9 @@
     const bad = [];
     G.letters.forEach((c, i) => { if (G.locked[i]) return; if (G.typed[i] === c) G.locked[i] = true; else bad.push(i); });
     if (!bad.length) return complete();
-    G.failed = true; G.lives -= 1; G.bad = bad;
-    if (G.cur.kind === 'final') { G.cur.bonesLeft = G.lives; LE.save(); }
+    G.failed = true; G.lives -= 1; G.bad = bad; SG.bone(G.cur, G.letters.join(''), G.typed.join(''));
+    if (G.cur.kind === 'final') G.cur.bonesLeft = G.lives;
+    LE.save();
     render();
     setTimeout(() => { bad.forEach((i) => { G.typed[i] = null; }); G.bad = [];
       if (G.lives <= 0) { G.phase = 'reset'; render(); outOfBones(); } else render(); }, 750);
@@ -884,15 +886,16 @@
       if (!right) rowBad.push(r);
     });
     if (!rowBad.length) {
-      G.done = true; render(); LE.record(G.lang, G.ex, true);
+      G.done = true; render(); SG.done(G.cur, G.t0); LE.record(G.lang, G.ex, true);
       return setTimeout(() => overlay({ side: true, title: G.t.bonusWon, sub: G.t.bonusWonSub, primary: G.t.next, green: true, onPrimary: () => sessionEnd(LE.finishSession(G.lang)) }), 900);
     }
+    rowBad.forEach((r, k) => { SG.bone(G.cur, G.rows[r].join(''), G.typed.slice(r * BX, r * BX + BX).map((x) => x || '').join('')); if (k) SG.log(G.cur).bones -= 1; });   // one bone for the whole Bonus
     G.failed = true; G.lives -= 1; G.bad = bad; G.rowBad = rowBad; render();
     setTimeout(() => {
       bad.forEach((i) => { G.typed[i] = null; }); G.bad = []; G.rowBad = [];
       const r0 = rowBad[0]; let c = r0 * BX; while (G.locked[c] || G.typed[c] != null) c++; G.cursor = c;
       if (G.lives <= 0) {
-        G.phase = 'reset'; render(); LE.record(G.lang, G.ex, false);
+        G.phase = 'reset'; render(); SG.done(G.cur, G.t0); LE.record(G.lang, G.ex, false);
         overlay({ side: true, title: G.t.bonusLost, sub: G.t.bonusLostSub, primary: G.t.next, onPrimary: () => sessionEnd(LE.finishSession(G.lang)) });
       } else render();
     }, 750);
@@ -900,6 +903,7 @@
   function outOfBones() {
     const t = G.t;
     if (G.cur.kind === 'final') {
+      SG.done(G.cur, G.t0); track({ kind: 'final', total: G.cur.plan.length, perfect: G.cur.perfect, stage: 4 }, 'no superada'); LE.save();
       return overlay({ side: true, title: t.finalOutTitle, sub: t.finalOutSub, primary: t.finalRetry, onPrimary: () => { LE.abandonFinal(G.lang); game(G.lang, 'final'); } });
     }
     overlay({ side: true, title: t.resetTitle, sub: t.resetSub, primary: t.tryAgain, onPrimary: () => {
@@ -912,12 +916,22 @@
   function complete() {
     G.done = true; render();
     const perfect = !G.failed && G.resets === 0 && !G.hinted && (G.ex.type === 'A' || !G.ghost);
+    SG.done(G.cur, G.t0, G.hinted || (G.ghost && G.ex.type !== 'A'));
     LE.record(G.lang, G.ex, perfect);
     const t = G.t; const last = G.cur.idx >= G.cur.plan.length;
     setTimeout(() => overlay({ side: true, title: t.wellDone, sub: G.ex.type === 'A' ? `${G.ex.n} = ${G.letters.join('')}` : perfect ? t.perfect : t.done, primary: t.next, green: true,
       onPrimary: () => { if (!last) loadExercise(); else sessionEnd(LE.finishSession(G.lang)); } }), 900);
   }
+  // «Quién juega» (B24): one summary per finished lesson, practice or final (also a final that runs out of bones)
+  function track(res, result) {
+    const t = G.t, fin = G.topic ? G.cur.final : res.kind === 'final';
+    SG.push(LE.player(), { lang: G.lang, level: G.topic ? `${G.lv.title} (${G.id})` : `Números 1–20 (numbers)`,
+      stage: fin ? 'final' : res.kind === 'practice' ? '–' : res.stage + 1, kind: fin ? 'final' : res.kind === 'practice' ? 'práctica' : 'lección',
+      lesson: fin ? '' : G.topic ? lessonInfo(G.lv, res.stage, res.lesson).name : res.kind === 'practice' ? t.practise : res.lesson >= 4 ? t.review : t.lessons[res.lesson],
+      total: res.counted || res.total, perfect: res.perfect, result: fin ? result || `superada · huesos: ${G.cur.bonesLeft}` : '' }, G.cur, LE, KID || DEV || /^staging--/.test(location.hostname));
+  }
   function sessionEnd(res) {
+    track(res);
     const bag = res.stageCompleted || res.levelCompleted ? earnHat(res.levelCompleted) : false;
     earnScarf(G.lang, { stage: res.stageCompleted, final: res.levelCompleted, practice: res.kind === 'practice' });
     res.sweets = earnSweets({ kind: res.kind, allPerfect: res.perfect >= res.counted && res.bonus !== 'lost', stageCompleted: res.stageCompleted, bag });
@@ -1110,6 +1124,7 @@
     el.querySelector('#lread').onclick = () => { el.remove(); render(); };
   }
   function tLoad() {
+    G.t0 = Date.now();
     const item = G.cur.plan[G.cur.idx], fin = G.cur.final, prob = item.kind === 'problem' ? item : null, first = prob ? prob.steps[0] : item;
     const max = fin ? CFG.finalBones : prob ? prob.bones : first.bones ? first.bones : first.kind === 'write' || first.kind === 'free' ? CFG.livesFor(Array.from(first.answer).filter((c, i) => !FIXED.test(c) && !(first.given && first.given[i])).length) : 3;
     Object.assign(G, { prob, pstep: 0, max, lives: fin ? G.cur.bonesLeft : max, resets: 0, failed: false, hinted: false, ghost: false, isBonus: false, nfail: 0, lcw: false, bought: 0, helped: false, softSay: null, flash: null });
@@ -1239,7 +1254,7 @@
     const bad = [];
     G.ex.words.forEach((x) => { if (G.sortOk.has(x.w)) return; if (G.place[x.w] === x.bin) G.sortOk.add(x.w); else bad.push(x.w); });
     if (!bad.length) return tComplete();
-    G.sortBad = bad; const out = tLoseBone(); render();
+    G.sortBad = bad; const out = tLoseBone(G.ex.bins[G.place[bad[0]] - 1], bad[0]); render();
     setTimeout(() => { bad.forEach((w) => { G.place[w] = 0; }); G.sortBad = []; if (out) { G.phase = 'reset'; render(); tOut(); } else render(); }, 900);
   }
   // ---- Maths in columns (ficha D-20261205-columnas): a 100 | 10 | 1 grid, a digit keypad, exchanges by tapping ----
@@ -1344,7 +1359,7 @@
   }
   function colFail(bad, say) {
     const S = G.col; S.bad = bad; G.hint = { say: say || G.t.lost1, warn: true };
-    const out = tLoseBone(); render();
+    const out = tLoseBone(S.phase === 'place' ? S.pl.map((r) => r.map((x) => (x == null ? ' ' : x)).join('').trim()).join(' / ') : S.res.map((x) => (x == null ? '_' : x)).join('')); render();
     setTimeout(() => { bad.forEach((key) => { if (key[0] === 'x') { S.xc[Number(key.slice(1))] = false; if (key === 'x0' && S.P.D[0][1] === 0) S.xc[1] = false; } else if (!key.startsWith('need')) colSet(S, key, null); });
       S.bad = []; S.focus = colOrder(S).find((key) => colGet(S, key) == null) || null;
       if (out) { G.phase = 'reset'; render(); tOut(); } else render(); }, 900);
@@ -1537,15 +1552,18 @@
     G.prob = { kind: 'problem', steps: ex.helpSteps, explain: ex.explain, help: true }; G.pstep = 0; tSetup(ex.helpSteps[0]);
     G.hint = { mood: 'curious', say: ex.helpSay || 'Tens first, then ones!' }; render();
   }
-  function tLoseBone() {
-    G.failed = true; G.lives -= 1; if (G.cur.final) { G.cur.bonesLeft = G.lives; LE.save(); }
+  function tLoseBone(wrote, word) {
+    const x = G.ex, say = (G.prob || x).explain;                  // «a», «has» or «69» alone say nothing: then the whole line (an apple → a big apple)
+    SG.bone(G.cur, word || (say && (G.prob || x.numeric || x.kind !== 'write' && x.kind !== 'free') ? say.split(' · ')[0] : x.answerText || x.answer || say), wrote);
+    G.failed = true; G.lives -= 1; if (G.cur.final) G.cur.bonesLeft = G.lives;
+    LE.save();
     return G.lives <= 0;
   }
   function tChoose(o) {
     if (G.done) return;
     if (o === G.ex.answer) return tComplete();
     G.wrongOpts.push(o); const h = (G.ex.optHints && G.ex.optHints[o]) || G.ex.hint; G.hint = h ? { say: h, warn: true } : null;
-    const out = tLoseBone(); render();
+    const out = tLoseBone(o); render();
     if (out) tOut();
   }
   function tCheckWrite() {
@@ -1553,7 +1571,7 @@
     if (G.ex.tips) { const tip = tipFor(G.ex, G.letters.map((c, i) => (G.typed[i] == null ? '?' : G.typed[i])).join('').replace(/\|/g, ' ')); G.hint = tip ? { say: tip, warn: true } : null; }
     G.letters.forEach((c, i) => { if (G.locked[i]) return; if (G.typed[i] === c) G.locked[i] = true; else bad.push(i); });
     if (!bad.length) return tComplete();
-    G.bad = bad; G.nfail += 1; const out = tLoseBone(); render();
+    G.bad = bad; G.nfail += 1; const out = tLoseBone(G.typed.map((c) => (c == null ? '_' : c)).join('')); render();
     setTimeout(() => { bad.forEach((i) => { G.typed[i] = null; }); G.bad = []; if (out) { G.phase = 'reset'; render(); tOut(); } else if (!lookCover()) render(); }, 750);
   }
   function tCheckFree() {                                         // the whole line: the right start stays, the rest goes red and is rubbed out
@@ -1566,11 +1584,13 @@
     let k = 0; while (k < s.length && s[k] === want[k]) k++;
     if (G.ex.wipe && G.ex.wipe.includes(s)) k = 0;               // a wrong start that must not stay (Multiply: 12 for 4 × 30, not «add a 0»)
     const tip = tipFor(G.ex, s) || G.ex.hint; G.hint = tip ? { say: tip, warn: true } : null;
-    G.bad = Array.from({ length: s.length - k }, (_, i) => k + i); G.nfail += 1; const out = tLoseBone(); render();
+    G.bad = Array.from({ length: s.length - k }, (_, i) => k + i); G.nfail += 1; const out = tLoseBone(s); render();
     setTimeout(() => { G.typed = G.typed.slice(0, k); G.bad = []; if (out) { G.phase = 'reset'; render(); tOut(); } else if (!lookCover()) render(); }, 750);
   }
   function tOut() {
     const t = G.t;
+    if (G.cur.final || G.ex.bonus) SG.done(G.cur, G.t0, G.helped && !G.softSay);
+    if (G.cur.final) { track({ total: G.cur.plan.length, perfect: G.cur.perfect, stage: G.cur.stage }, 'no superada'); LE.save(); }
     if (G.cur.final) return overlay({ side: true, title: t.finalOutTitle, sub: t.finalOutSub, primary: t.finalRetry, onPrimary: () => tgame(G.lang, G.id, true) });
     if (G.ex.bonus) return overlay({ side: true, title: t.bonusLost, sub: `${LX[G.lang].rightAnswer}: ${G.ex.answerText}`, primary: t.next,   // the Bonus is a challenge: no retry, the lesson still counts
       onPrimary: () => { G.cur.idx += 1; LE.save(); if (G.cur.idx >= G.cur.plan.length) tFinish(); else tLoad(); } });
@@ -1587,6 +1607,7 @@
     G.done = true; render();
     const perfect = !G.failed && G.resets === 0 && !G.helped;
     if (G.helped) rememberHelped();
+    SG.done(G.cur, G.t0, G.helped && !G.softSay);
     if (G.softSay && !G.cur.final && !G.ex.again) G.cur.plan.push(Object.assign({}, G.ex, { again: true }));   // «Quina hora és?»: once more, with quarts
     if (perfect) G.cur.perfect += 1; G.cur.idx += 1; LE.save();
     const last = G.cur.idx >= G.cur.plan.length, t = G.t;
@@ -1595,6 +1616,7 @@
   }
   function tFinish() {
     const { st, lv, cur, lang, id } = G; const res = { perfect: cur.perfect, total: cur.plan.length, stage: cur.stage, lesson: cur.lesson, final: cur.final, bonesLeft: cur.bonesLeft };
+    track(res);
     st.current = null;
     if (cur.final) st.finalDone = true;
     else { st.lesson += 1; if (st.lesson >= nLessons(lv, st.stage)) { st.stage += 1; st.lesson = 0; res.stageCompleted = true; } }
@@ -1660,7 +1682,9 @@
       <input type="file" id="dvFile" accept=".json,application/json" hidden>
       <div class="devcodes"><b>Códigos</b>${LE.players.list.map((x) => `<div class="devrow dcode"><span>${esc(x.name)}</span>
         <input class="dvpin" data-id="${x.id}" inputmode="numeric" maxlength="4" pattern="[0-9]*" value="${esc(x.pin || '')}" placeholder="––––">
-        <button class="dvb dvpinok" data-id="${x.id}">Guardar</button></div>`).join('') || '<div class="devrow">Aún no hay jugadores</div>'}</div>
+        <input class="dvalias" data-id="${x.id}" maxlength="16" value="${esc(x.alias || '')}" placeholder="Alias" aria-label="Alias para los envíos">
+        <button class="dvb dvpinok" data-id="${x.id}">Guardar</button></div>`).join('') || '<div class="devrow">Aún no hay jugadores</div>'}
+        <small class="dvsend">Seguimiento: ${SG.queue().length} ${SG.queue().length === 1 ? 'lección' : 'lecciones'} por enviar · ${SG.active() ? 'formularios activados' : 'formularios sin activar en Netlify: se guardan aquí'}</small></div>
       <button id="dvClose" class="dvb">Cerrar</button></div>`;
     stage.appendChild(el);
     // changing one menu keeps what was already picked in the others whenever it still exists
@@ -1723,7 +1747,9 @@
     $('dvTold').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); const r = RO.state(LE.db); r.told = []; r.sets = []; LE.save(); after('Avisos repetidos'); };
     el.querySelectorAll('.dvpinok').forEach((b) => (b.onclick = () => { const inp = el.querySelector(`.dvpin[data-id="${b.dataset.id}"]`), v = inp.value.trim();
       if (v && !/^\d{4}$/.test(v)) { inp.classList.add('err'); return; }
-      inp.classList.remove('err'); LE.setPin(b.dataset.id, v || null); b.textContent = v ? 'Guardado ✓' : 'Quitado ✓'; setTimeout(() => (b.textContent = 'Guardar'), 1500); }));
+      const al = el.querySelector(`.dvalias[data-id="${b.dataset.id}"]`), a = al.value.trim().replace(/\s+/g, ' ');
+      if (a && LE.players.list.some((x) => x.name.toLowerCase() === a.toLowerCase())) { al.classList.add('err'); al.value = ''; al.placeholder = 'Sin el nombre real'; return; }   // the name never leaves the tablet
+      inp.classList.remove('err'); al.classList.remove('err'); LE.setPin(b.dataset.id, v || null); LE.setTrack(b.dataset.id, { alias: a }); b.textContent = v || a ? 'Guardado ✓' : 'Quitado ✓'; setTimeout(() => (b.textContent = 'Guardar'), 1500); }));
     // backup of every player on this tablet, as a file you can keep (Downloads, Drive, email…)
     $('dvSave').onclick = () => { const b = LE.backup(), d = b.when.slice(0, 10);
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(b, null, 1)], { type: 'application/json' }));

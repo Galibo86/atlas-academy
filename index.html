@@ -14,6 +14,8 @@
 </head>
 <body>
 <div id="stage"><div id="view"></div></div>
+<!-- Never shown: Netlify reads it at deploy time to accept the lesson summaries (js/seguimiento.js) -->
+<form name="atlas-progreso" method="POST" data-netlify="true" hidden aria-hidden="true"><input type="hidden" name="envio"><input type="hidden" name="jugador"><input type="hidden" name="alias"><input type="hidden" name="fecha"><input type="hidden" name="idioma"><input type="hidden" name="nivel"><input type="hidden" name="etapa"><input type="hidden" name="leccion"><input type="hidden" name="tipo"><input type="hidden" name="palabras"><input type="hidden" name="perfectas"><input type="hidden" name="con_ayuda"><input type="hidden" name="huesos"><input type="hidden" name="falladas"><input type="hidden" name="minutos"><input type="hidden" name="resultado"><input type="hidden" name="sitio"></form>
 <div class="rotate">Turn the tablet sideways · Gira la tableta</div>
 <script src="js/assets-ver.js"></script>
 <script src="js/content.js"></script>
@@ -36,6 +38,7 @@
 <script src="js/hora.js"></script>
 <script src="js/hats.js"></script>
 <script src="js/ropa.js"></script>
+<script src="js/seguimiento.js"></script>
 <script src="js/ui.js"></script>
 </body>
 </html>
