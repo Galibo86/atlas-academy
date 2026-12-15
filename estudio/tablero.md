@@ -2,7 +2,7 @@
 
 > Vista rápida de qué te toca y dónde se traba: [PANEL.md](PANEL.md) (lo mantiene el visualizador).
 
-Última ronda del designer: 2026-12-14, 20:08. **Nada que revisar** (ningún pedido en `entregado`) ni nada devuelto; ninguna respuesta nueva de Gabriel. Nota nueva del especialista en ficha `propuesta` con su contenido sin cambios: [D-20261214-ha-a-aba](diseno/D-20261214-ha-a-aba.md) («ha o a · -aba o -ía», 5.º nivel del mapa de Castellano detrás de «c, qu, z · g, gu, gü»; frase con hueco: «Elige» (ha · a) → «Escribe» en línea libre en las etapas 1–3, etapa 4 con chuleta → sin chuleta, final «Mezcla» de 10; 3 preguntas para el especialista; sin assets ni premios nuevos). «Homophones» `aprobada` sin assets: ningún pedido nuevo. Pedidos del artista sin cambios (gafas fase 2 `pendiente`; capas de orejeras y mochila cohete esperan tu dibujo).
+Última ronda del designer: 2026-12-15, 00:08. **Nada nuevo**: ningún pedido en `entregado` ni devuelto, ninguna nota en `para-designer` ni respuesta nueva de Gabriel (pregunta 15 abierta). [D-20261214-ha-a-aba](diseno/D-20261214-ha-a-aba.md) sigue en `propuesta` esperando al especialista; «Quina hora és?» otra vez `en-staging` con el arreglo de la pista (dev, 00:00). Pedidos del artista sin cambios (gafas fase 2 `pendiente`; capas de orejeras y mochila cohete esperan tu dibujo).
 
 ## Cómo funciona la cola (kanban, Gabriel 2026-12-05)
 Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a que se acabe lo anterior. **Desarrollo y el artista cogen siempre lo de más arriba en «Por hacer» que puedan hacer.** Nada pasa por delante de la Corona de Reyes ni del set de Navidad: si llega su dibujo, se hacen primero.
