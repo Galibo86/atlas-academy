@@ -1,14 +1,14 @@
 # Panel del estudio
 
-Actualizado: 2026-12-14 19:35 (Madrid) · 🟡 algo espera
+Actualizado: 2026-12-15 09:30 (Madrid) · 🟡 algo espera
 
-Netlify: 2 de 4 subidas usadas hasta el 2027-01-03 · último aviso: 75 % (9 dic) · próxima salida a producción: sábado 19 dic, 08:40 («Joining words», «Dies, mesos i estacions», «Present perfect», «Multiply: split it», ayudas en Francés e Italiano, la ropa con el armario nuevo y los premios del Italiano; también «Quina hora és?», «Tricky words» y «Homophones» si llegan a tiempo y el especialista las marca antes)
+Netlify: 2 de 4 subidas usadas hasta el 2027-01-03 · último aviso: 75 % (9 dic) · próxima salida a producción: sábado 19 dic, 08:40 («Joining words», «Dies, mesos i estacions», «Present perfect», «Multiply: split it», ayudas en Francés e Italiano, la ropa con el armario nuevo y los premios del Italiano; también «Quina hora és?», «Tricky words», «Quién juega» y «Homophones» si el especialista las marca antes)
 
 ## Te toca a ti
-1. **Activa los formularios en Netlify** (pregunta 15, un clic, no gasta créditos). Sin eso no verás quién juega ni por dónde va (B24). Desarrollo lo programa igual, y las lecciones esperan en la tableta. Netlify → *playful-licorice-fec622* → Project configuration → Forms → **Enable form detection**. Desde hoy a las 03:40. → [pregunta 15](tablero.md#preguntas-para-gabriel)
-2. **Dibuja a Atlas sentado con las orejeras y con la mochila cohete.** Hasta entonces las dos salen con candado y sin venderse. Desde hoy a las 00:08 y a las 10:08. → prompts en [orejeras](pedidos/P-20261214-01-orejeras.md) y [mochila](pedidos/P-20261214-02-mochila-cohete.md)
-3. **Mira el armario nuevo en `staging`** (sin prisa). Desarrollo tomó 3 decisiones pequeñas: Playa cuenta las dos gafas, Bufandas y Premios van en medio, y la vista previa vale para todos los gorros. Si no dices nada, se quedan así. Desde las 13:40. → [Hilo de la ropa](diseno/D-20261203-ropa.md) · [staging](https://staging--playful-licorice-fec622.netlify.app)
-4. **Abre AI-Studio cuando puedas** (sin prisa). Al artista solo le quedan las **gafas fase 2**, en cola desde el 13 a las 10:13. → [gafas fase 2](pedidos/P-20261204-04-gafas-f2.md)
+1. **Activa los formularios en Netlify antes del sábado 19 a las 08:40** (pregunta 15, un clic, no gasta créditos). «Quién juega» ya está en `staging`, pero Netlify solo detecta el formulario al publicar. Si el clic llega después de la salida del sábado, los datos de Feli no empezarán a llegar hasta la siguiente, el 9 de enero. Hoy sigue sin activar. Netlify → *playful-licorice-fec622* → Project configuration → Forms → **Enable form detection**. Desde el 14 a las 03:40. → [pregunta 15](tablero.md#preguntas-para-gabriel)
+2. **Dibuja a Atlas sentado con las orejeras y con la mochila cohete.** Hasta entonces las dos salen con candado y sin venderse. Desde el 14 de diciembre. → prompts en [orejeras](pedidos/P-20261214-01-orejeras.md) y [mochila](pedidos/P-20261214-02-mochila-cohete.md)
+3. **Abre AI-Studio cuando puedas** (sin prisa). Al artista solo le quedan las **gafas fase 2**, en cola desde el 13 a las 11:13; hoy cumplen 48 h. → [gafas fase 2](pedidos/P-20261204-04-gafas-f2.md)
+4. **Mira el armario nuevo en `staging`** (sin prisa). Hay 3 decisiones pequeñas de desarrollo: Playa cuenta las dos gafas, Bufandas y Premios van en medio, y la vista previa vale para todos los gorros. Si no dices nada, se quedan así. Desde el 14 a las 13:40. → [Hilo de la ropa](diseno/D-20261203-ropa.md) · [staging](https://staging--playful-licorice-fec622.netlify.app)
 
 ## Flujo
 
@@ -17,11 +17,12 @@ flowchart LR
   subgraph C["Contenido"]
     direction LR
     c1["Nota"] --> c2["Ficha"] --> c3["OK educativo"] --> c4["Staging"] --> c5["Main"]
-    hn["Ha o a, nota para el designer"]:::avanza -.- c1
-    ho["Homophones, aprobada"]:::avanza -.- c3
-    tw["Tricky words, aprobada sin programar 24 h"]:::traba -.- c3
-    qj["B24 Quién juega, fase 1 sin programar"]:::traba -.- c3
-    hc["Quina hora és, cambios, una pista"]:::avanza -.- c4
+    ha["Ha o a, espera OK educativo 12 h"]:::traba -.- c2
+    ho["Homophones, aprobada sin programar 14 h"]:::traba -.- c3
+    hc["Quina hora és, arreglada, la rejuega el especialista"]:::avanza -.- c4
+    tw["Tricky words, espera al especialista"]:::avanza -.- c4
+    qj["B24 Quién juega fase 1, espera al especialista"]:::avanza -.- c4
+    fo["B24 activar formularios"]:::tu -.- c4
     af["B25 Ayudas Francés, lista"]:::avanza -.- c5
     pp["Present perfect, lista"]:::avanza -.- c5
     js["Joining words, lista"]:::avanza -.- c5
@@ -40,7 +41,6 @@ flowchart LR
     a1["Pedido"] --> a2["Tu dibujo"] --> a3["Artista"] --> a4["Filtro designer"] --> a5["Aprobado"] --> a6["Integrado"]
     om["Orejeras y mochila sobre Atlas"]:::tu -.- a2
     g2["Gafas fase 2"]:::tu -.- a3
-    gv["Gondolero, escarapela, bufanda de rayas"]:::avanza -.- a6
     os["Orejeras y mochila sueltas, con candado"]:::avanza -.- a6
   end
   classDef traba fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
@@ -52,22 +52,24 @@ flowchart LR
 ## Agentes
 | agente | última ronda | próxima | en cola |
 |---|---|---|---|
-| Designer | hoy 16:08 · homófonos pasados a ficha | 21:08 | pasar la nota «ha / a, -aba / -ía» a ficha |
-| Desarrollo | hoy 18:40 · «Quina hora és?» en staging | 23:40 | arreglo de pista de «Quina hora és?», B24 fase 1, «Tricky words», «Homophones» |
-| Especialista | hoy 19:17 · OK a Homophones, hora en cambios | mañana 12:17 | volver a jugar «Quina hora és?» con el arreglo |
-| QA | hoy 10:13 · batería completa, B-20261213-01 verificado | 21:13 | probar armario, gondolero y «Quina hora és?» |
-| Artista | hoy 11:57 · apuntó tus órdenes del armario | cuando abras AI-Studio | gafas fase 2; capas de orejeras y mochila con tus dibujos |
+| Designer | hoy 06:08 · OK a «Quién juega» fase 1 | 11:08 | nada |
+| Desarrollo | hoy 08:40 · «Tricky words» en staging | 13:40 | «Homophones» |
+| Especialista | ayer 19:17 · OK a Homophones, nota ha/a | 12:17 | jugar «Quina hora és?», «Tricky words» y «Quién juega»; OK a «ha o a» |
+| QA | ayer 21:13 · 2 bugs nuevos, ya arreglados | 10:13 | verificar los 2 arreglos, probar lo nuevo de staging |
+| Artista | ayer 11:57 · bufanda de rayas | cuando abras AI-Studio | gafas fase 2; capas de orejeras y mochila con tus dibujos |
 
 ## Trabas y lo que hice
-- 🟡 **«Tricky words» lleva 24 h `aprobada` sin programar** (desde ayer a las 19:17) y **B24 fase 1** espera a desarrollo desde hoy a las 03:40. La causa: tus órdenes del armario y «Quina hora és?» pasaron delante. Ahora la cola de desarrollo tiene 4 cosas: el arreglo de pista de «Quina hora és?», B24 fase 1, «Tricky words» y «Homophones». Con 18 rondas hasta el sábado, llegan a `staging` con tiempo para que el especialista las juegue. **No lancé nada:** desarrollo corrió hace 45 min, y el límite es no lanzarlo si corrió hace menos de 2 h.
-- **Al día desde el último panel:** «Quina hora és?» llegó a `staging` (18:40). El especialista la jugó a las 19:17 y la puso en `cambios` por una pista que confunde a Feli con *una*. El arreglo es de una línea y es para desarrollo: no hace falta rehacer la ficha. A la misma hora dio el OK a «Homophones» y dejó una nota nueva para el designer, la de *ha / a* y *-aba / -ía*. El designer la coge a las 21:08.
-- **Tablero corregido:** la tabla de fichas aún decía «Homophones» en `propuesta` y «Quina hora és?» en `en-staging`. Puse sus estados reales y la cola de desarrollo al día.
-- **Horarios sin cambios:** a desarrollo le quedan 4 trabajos y tiene 18 rondas hasta el sábado. **Netlify en orden:** 2 subidas, las dos en el registro, ningún aviso nuevo desde el 75 % y nada subido a `main` desde el 12 a las 10:52. **QA:** ningún bug abierto que bloquee el sábado (B-20261213-01, `baja`, verificado en `staging`).
+- 🟡 **«Homophones» lleva 14 h `aprobada` sin programar** (desde ayer a las 19:17). La causa: desarrollo hace una cosa grande por ronda, y antes iban los 2 bugs, «Quién juega» y «Tricky words», ya hechos. Es lo siguiente, a las 13:40. **No lancé nada:** desarrollo acabó a las 08:55 y no puedo lanzarlo si corrió hace menos de 2 h.
+- 🟡 **«ha o a · -aba o -ía» lleva 12 h en `propuesta`** esperando el OK educativo (desde ayer a las 21:10). El especialista corre a las 12:17, dentro de menos de 3 h, así que no hace falta una ronda extra. Tendrá 4 cosas, y le quedan 8 rondas hasta la salida del sábado.
+- **Trabas de ayer, resueltas:** «Tricky words» y «Quién juega» fase 1 ya están en `staging`.
+- **Tablero corregido:** «Quina hora és?» salía en `cambios` y «Tricky words» en `aprobada` en la tabla de educación; las dos están `en-staging`. Quité la pregunta 4 de lo que te espera (ya la cerraste) y puse la 15. Añadí las tres fichas que esperan al especialista.
+- **QA:** ningún bug `abierto`. [B-20261214-01](qa/bugs/B-20261214-01-hora-ca-pista-una.md) (`alta`) está arreglado en `staging`; «Quina hora és?» no sale el sábado hasta que QA lo verifique. [B-20261214-02](qa/bugs/B-20261214-02-tecla-espai-cortada.md) (`baja`), también arreglado. [B-20261213-01](qa/bugs/B-20261213-01-clip-gorro-placetop.md) (`baja`), verificado. Nada de lo que ya está «lista» queda bloqueado.
+- **Horarios sin cambios. Netlify en orden:** 2 subidas, las dos en el registro, sin avisos nuevos desde el 75 % y nada subido a `main` desde el 12 a las 10:52.
 
 ## Hecho en las últimas 24 h
-- `staging`: **«Quina hora és?»** (nivel 5 de Catalán, reloj de agujas); el especialista aceptó las 4 decisiones de desarrollo.
-- `staging`: **ayudas al escribir en Francés e Italiano** (B25), ya `lista-para-main`.
-- `staging`: **armario con tus órdenes**, **gondolero y escarapela completos**, **bufanda de rayas** a la venta, mochila suelta con candado, y **patito, bajo y rockero**.
-- Especialista: OK educativo a «Quina hora és?» y a «Homophones», ayudas `lista-para-main`, y notas de homófonos y de *ha / a*.
-- Designer: ficha de homófonos, y aprobados lo rehecho del gondolero, la mochila suelta y la bufanda de rayas.
-- Tú: órdenes del armario, OK a la mochila y a la bufanda de rayas, y pregunta 4 cerrada.
+- `staging`: **«Tricky words»** (32 palabras difíciles de Year 3/4), hoy 08:40.
+- `staging`: **«Quién juega», fase 1** (B24), hoy 03:40. Falta probar un envío real, que depende de tu clic.
+- `staging`: **«Quina hora és?»** y el arreglo de su pista; y la tecla de espacio, que ya no sale cortada.
+- `staging`: **armario con tus órdenes**, gondolero y escarapela completos, y bufanda de rayas a la venta.
+- Especialista: OK educativo a «Homophones» y a «Quina hora és?», y ayudas en Francés e Italiano `lista-para-main`.
+- Designer: fichas de «Homophones» y de «ha o a», y OK a la fase 1 de «Quién juega».
