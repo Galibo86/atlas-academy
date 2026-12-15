@@ -1,0 +1,45 @@
+---
+id: B-20261215-01
+estado: abierto
+severidad: media
+entorno: ambos
+firma: "bug|B-20261215-01"
+ficha: ""
+bloquea: ""
+para: desarrollo
+abierto: 2026-12-15 10:50
+commit-probado: "staging ae82d57 / main b99cfb3"
+---
+
+# Al quedarse sin huesos en la final de un nivel de palabras, la tarjeta habla de «10 números nuevos»
+
+## Pasos para reproducirlo
+1. Prod o staging, `?dev`, cualquier jugador.
+2. Català → «L’apòstrof» → etapa final. Escribir `zz` y «Comprova» 5 veces (los 5 huesos compartidos).
+3. Igual en Inglés («a or an?», «Tricky words») y en Castellano («¿C, QU o Z?…», `cqz`).
+
+## Qué se esperaba
+Un texto que valga para lo que está jugando. En Francés y en Italiano ya dice «10 nouveaux mots» / «10 parole nuove».
+
+## Qué pasa
+Siempre, en los niveles por tema de los tres idiomas:
+- en: «Don’t worry — try again with 10 new **numbers**.»
+- es: «Tranquilo: vuelve a intentarlo con 10 **números** nuevos.»
+- ca: «Tranquil: torna-hi amb 10 **nombres** nous.»
+
+El nivel es de palabras o frases, no de números. Se puede seguir jugando; solo engaña el texto.
+
+## Evidencia
+- captura: `estudio/qa/evidencia/B-20261215-01-nombres-prod.jpg` (prod, «L’apòstrof», final).
+
+## Causa probable
+`js/ui.js` `tOut()` (staging l. 1618, main l. 1398) usa `t.finalOutSub`, el mismo texto de la final de Números 1–20 (`js/content.js` l. 100 en, 119 es, 138 ca).
+
+## Arreglo sugerido
+Un texto neutro que valga para todo, p. ej. «…try again with 10 new questions.» / «…con 10 preguntas nuevas.» / «…amb 10 preguntes noves.», o uno aparte para los niveles por tema. Ojo: en varias finales (p. ej. «Tricky words») las 10 frases son siempre las mismas en otro orden, así que «Don’t worry — try again!» sin el «10 new» sería lo más exacto. Si hay dudas con las palabras, que las mire el especialista.
+
+## Prueba de regresión
+`BUG_TESTS['B-20261215-01']` en `estudio/qa/run_qa.py`: pierde la final de `en/aan`, `es/cqz` y `ca/ca-apostrof` y comprueba que la tarjeta no diga *numbers / números / nombres*. Comprobada: falla en staging y prod, y pasa en una copia con el texto cambiado.
+
+## Hilo
+- 2026-12-15 QA: abierto (ronda de las 10:13, probando la final de «Tricky words»). Está en prod desde antes. No bloquea ninguna ficha.

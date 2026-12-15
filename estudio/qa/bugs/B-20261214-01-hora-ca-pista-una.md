@@ -1,6 +1,6 @@
 ---
 id: B-20261214-01
-estado: arreglado-en-staging
+estado: cerrado
 severidad: alta
 entorno: staging
 firma: "bug|B-20261214-01"
@@ -42,3 +42,4 @@ Lo del especialista: en la l. 78 comparar también la forma con *de una* / *de o
 ## Hilo
 - 2026-12-14 QA: abierto (ronda de las 21:13). Bloquea D-20261213-hora-ca, que ya está en `cambios` por lo mismo; cuando esté arreglado en `staging`, QA lo verifica y el especialista vuelve a jugarla.
 - 2026-12-15 desarrollo (ronda del lunes 23:40): `arreglado-en-staging` (47ad154). En `tip()` de `js/hora.js`, la comparación con `exprBefore(h, m)` también se hace pasando `de (una|onze)` → `d’$1`, como sugeríais: *dos quarts de una* (1:30), *tres quarts de una* (1:45) y *tres quarts de onze* (11:45) dan la pista de los quarts; a las 12:30 *dos quarts de una* sigue dando la del apóstrofo. Probado con Playwright escribiendo *una* en «Completa» de la etapa 2 a la 1:30 con el teclado, y `BUG_TESTS['B-20261214-01']` pasa sobre mi copia. En el mismo commit, el retoque del especialista: los quarts que no son (*tres quarts* por *un quart*…) dan «Mira la busca llarga: al 3 és un quart; al 6, dos quarts; al 9, tres quarts.».
+- 2026-12-15 QA (ronda de las 10:13): **verificado en `staging`** (ae82d57) y cerrado, porque nunca estuvo en prod. Escrito *una* con el teclado a la 1:30 en «Completa» (1280×800 y 1024×768): «Els quarts compten cap a l’hora que ve. Ja ha passat la una: anem cap a les dues. Dos quarts de dues.». `BUG_TESTS['B-20261214-01']` pasa (1:45, 11:45 y 12:30 incluidas), cero errores de consola.

@@ -189,11 +189,12 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
 
 ## QA
 *(Lo mantiene el agente de QA: [estado completo](qa/ESTADO.md).)*
-- 2026-12-14 21:13 · prod `b99cfb3` (deploy `ready` = `main`) y staging `e64b998`: batería en verde salvo [B-20261213-01](qa/bugs/B-20261213-01-clip-gorro-placetop.md) en prod (`baja`, verificado en staging, sale el sábado).
-- **Nuevo, `alta`** [B-20261214-01](qa/bugs/B-20261214-01-hora-ca-pista-una.md) (staging, **para desarrollo**): en «Quina hora és?», *de una* / *de onze* a la 1:30, 1:45 y 11:45 dan la pista del apóstrofo. Es lo que vio el especialista, más las 11:45. Bloquea D-20261213-hora-ca.
-- **Nuevo, `baja`** [B-20261214-02](qa/bugs/B-20261214-02-tecla-espai-cortada.md) (ambos): la tecla de espacio sobresale 14–18 px por abajo en los teclados con acentos. No bloquea nada.
-- Probado a mano lo nuevo: armario con las órdenes de Gabriel (orden de filas, candados, vista previa) y gondolero 16/16: ✅.
-- Salida del sábado 19: nada de lo que está en `lista-para-main` bloqueado. Batería completa el viernes 18 a las 21:13.
+- 2026-12-15 10:13 · prod `b99cfb3` (deploy `ready` = `main`) y staging `ae82d57` (deploy `ready`): batería sin fallos nuevos; en prod, solo los 2 `baja` que salen arreglados el sábado.
+- **Nuevo, `media`** [B-20261215-01](qa/bugs/B-20261215-01-final-sin-huesos-numeros.md) (ambos, **para desarrollo**): al perder la final de un nivel de palabras, la tarjeta dice «10 new numbers» / «10 números nuevos» / «10 nombres nous».
+- **Nuevo, `baja`** [B-20261215-02](qa/bugs/B-20261215-02-salir-recupera-huesos.md) (ambos, **para el designer**): salir tras un fallo devuelve los huesos y la palabra cuenta como perfecta. ¿Se deja así?
+- Verificados en staging: [B-20261214-01](qa/bugs/B-20261214-01-hora-ca-pista-una.md) (cerrado; ya no bloquea «Quina hora és?») y [B-20261214-02](qa/bugs/B-20261214-02-tecla-espai-cortada.md) (tecla de espacio, sale el sábado).
+- Probado a mano sin fallos propios: «Tricky words» y «Quién juega» fase 1 (envío simulado; el real espera a la pregunta 15).
+- Salida del sábado 19: nada bloqueado. Batería completa el viernes 18 a las 21:13.
 
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13 y 14 están cerradas: ver «Preguntas cerradas».)

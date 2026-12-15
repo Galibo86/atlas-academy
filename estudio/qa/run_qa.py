@@ -511,6 +511,16 @@ def click_overlay(page, action):
     return True
 
 
+def wait_overlay(page, action, tries=40):
+    """Espera de verdad (el archivo se lee fuera del reloj falso de la página) a que salga la tarjeta con ese botón."""
+    for _ in range(tries):
+        if page.locator(f'#stage .overlay [data-a="{action}"]').count():
+            return True
+        time.sleep(0.1)
+        page.clock.run_for(100)
+    return False
+
+
 def suite_buy(env, browser, base, outdir):
     """Comprar una prenda de principio a fin desde el armario, como Feli: probar → cambiar → confirmar → ponérsela."""
     ctx, page, log = new_page(browser, base, storage=QA_PLAYER)
@@ -754,7 +764,7 @@ def suite_backup(env, browser, base, outdir):
     junk = path.with_name('no-es-copia.json'); junk.write_text('{"hola": 1}')
     page.evaluate('() => window.__atlas.welcome()'); page.clock.run_for(300)
     open_panel(page)
-    page.set_input_files('#dvFile', str(junk)); page.clock.run_for(800)
+    page.set_input_files('#dvFile', str(junk)); time.sleep(0.5); page.clock.run_for(800)
     if page.evaluate(snap) != before:
         finding(env, 'F', 'bloqueante', 'Copia de seguridad: cargar un archivo que no es copia cambia los datos de la tableta', donde='copia-basura')
     dismiss(page)
@@ -762,7 +772,7 @@ def suite_backup(env, browser, base, outdir):
     page.evaluate("() => { Object.keys(localStorage).forEach((k) => localStorage.removeItem(k)); }")
     go(page, base, '?dev')
     open_panel(page)
-    page.set_input_files('#dvFile', str(path)); page.clock.run_for(800)
+    page.set_input_files('#dvFile', str(path)); wait_overlay(page, 's')
     if not click_overlay(page, 's'):                          # «Cargar» (el «No» es el botón principal, para que no se cargue sin querer)
         finding(env, 'F', 'bloqueante', 'Copia de seguridad: al elegir la copia no sale «Cargar»', [shot(page, outdir, 'copia-cargar')], donde='copia-cargar'); ctx.close(); return
     after = page.evaluate(snap)
@@ -970,7 +980,28 @@ def bug_B_20261214_02(env, page, base):
     return out and 'La tecla «espai» se sale de la pantalla: ' + ', '.join(out)
 
 
-BUG_TESTS = {'B-20261213-01': bug_B_20261213_01, 'B-20261214-01': bug_B_20261214_01, 'B-20261214-02': bug_B_20261214_02}
+def bug_B_20261215_01(env, page, base):
+    """Sin huesos en la final de un nivel por tema: la tarjeta no puede decir «10 new numbers» / «10 números nuevos» / «10 nombres nous»."""
+    out = []
+    for lang, lid in (('en', 'aan'), ('es', 'cqz'), ('ca', 'ca-apostrof')):
+        if not page.evaluate('([l, i]) => (window.LEVELS[l] || []).some((x) => x.id === i)', [lang, lid]):
+            return f'no se pudo preparar (no existe {lang}/{lid})'
+        page.evaluate("""([l, i]) => { const A = window.__atlas, db = A.LE.db; db.topics = db.topics || {}; db.topics[l] = db.topics[l] || {};
+          db.topics[l][i] = { stage: window.LEVELS[l].find((x) => x.id === i).stages.length, lesson: 0, finalDone: false, current: null }; A.LE.save();
+          document.querySelectorAll('.overlay').forEach((o) => o.remove()); A.tgame(l, i, true); }""", [lang, lid])
+        page.clock.run_for(600); dismiss(page)
+        for _ in range(5):
+            page.keyboard.press('z'); page.keyboard.press('z'); page.keyboard.press('Enter'); page.clock.run_for(1200)
+        txt = page.evaluate("() => [...document.querySelectorAll('#stage .overlay')].map((o) => o.innerText).join(' ')").replace('\n', ' ')
+        if not txt:
+            return f'no se pudo preparar (no sale la tarjeta de «sin huesos» en {lang}/{lid})'
+        if re.search(r'\bnumbers\b|\bnúmeros\b|\bnombres\b', txt, re.I):
+            out.append(f'{lang}/{lid}: «{txt}»')
+    return out and 'La final de un nivel de palabras habla de números: ' + '; '.join(out)
+
+
+BUG_TESTS = {'B-20261213-01': bug_B_20261213_01, 'B-20261214-01': bug_B_20261214_01, 'B-20261214-02': bug_B_20261214_02,
+             'B-20261215-01': bug_B_20261215_01}
 
 
 def suite_bugs(env, browser, base):
