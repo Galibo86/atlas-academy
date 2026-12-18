@@ -35,6 +35,8 @@
     ['meet', 'meat'], ['piece', 'peace'], ['brake', 'break'], ['plane', 'plain'], ['knot', 'not'],
     ['weather', 'whether'], ['mane', 'main'], ['missed', 'mist'], ['great', 'grate'], ['grown', 'groan'], ['heel', 'heal']];
   const setOf = (w) => SETS.find((s) => s.includes(w));
+  // the same bones for every word of a set, those of the longest (missed and mist: 4): the bones must not tell which one it is
+  const BONES = (w) => Math.max(...setOf(w).map((x) => window.CONTENT.config.livesFor(x.replace('’', '').length)));
 
   // Atlas's hints: answer → [[what Feli wrote], what he says]
   const TIPS = {
@@ -82,7 +84,7 @@
       donePrompt: `<div class="tsent">${esc(s).replace('___', `<b class="vp">${esc(w)}</b>`)}</div>` };
     if (lesson === 0) return Object.assign(base, { kind: 'choice', options: shuffle([w].concat(others)), optHints: hints });
     // wipe: the other word is rubbed out whole (too → «to» left on the line would be the answer, there → «the» almost)
-    return Object.assign(base, { kind: 'free', answerText: w, tips: 'homophones', typeApos: true, wipe: others });
+    return Object.assign(base, { kind: 'free', answerText: w, tips: 'homophones', typeApos: true, wipe: others, bones: BONES(w) });
   }
   // «Write it», not the final: after 2 failed Checks the buttons of the pair (ex.pick); the sentence comes back at the end
   const write = (x) => { const e = make(x, 1, CHIP[1]); return Object.assign(e, { pick: shuffle(setOf(x[1])) }); };
