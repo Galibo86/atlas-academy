@@ -3,7 +3,7 @@ id: D-20261215-length-perimeter
 titulo: Length and perimeter (m, cm, mm; sumar y restar longitudes; perímetro)
 idioma: en (Maths en inglés; mapa de Inglés)
 origen: nota de contenido C-20261215-01-length-perimeter (especialista educativo; Year 3 · Measurement)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -30,7 +30,7 @@ La respuesta es siempre un número entero y **la unidad ya está escrita** detr�
 | 1 m 50 cm = ___ cm | 150 |
 | 2 m 35 cm = ___ cm | 235 |
 | 3 m 8 cm = ___ cm | 308 |
-| 4 m 20 cm = ___ cm | 420 |
+| 6 m 4 cm = ___ cm | 604 |
 
 Palabras (frase con hueco y el castellano debajo): *A door is about 2 ___ tall.* (metros) → **metres** · *My ruler is 30 ___ long.* (centímetros) → **centimetres**
 
@@ -161,7 +161,7 @@ Feli **escribe desde el primer ejercicio**: la nota deja elegir como apoyo opcio
 | perímetro: solo los lados que llevan número | rectángulo 9 y 3 → 12 | «That's only two sides. A rectangle has four: the opposite sides are the same length.» |
 | perímetro: multiplica largo × ancho | 9 × 3 = 27 | «Perimeter is the distance around. Add all the sides: 9 + 3 + 9 + 3.» |
 | cuadrado o pentágono: escribe un solo lado | 8 | «That's one side. Walk all the way around: how many sides are there?» |
-| *meter*, *centimeter*, *millimeter* | | «In British English: metre, with r-e at the end.» (con la palabra de la frase) |
+| *meter(s)*, *centimeter(s)*, *millimeter(s)* | | «In British English: metre, with r-e at the end.» (con la palabra de la frase; en plural, «metres: r-e, then s.») |
 | *perimetre* | | «Perimeter ends in -er: pe-rim-e-ter.» |
 | *lenght*, *lenth* | | «Length: l-e-n-g-t-h. It comes from long: you can see the n-g.» |
 | *widht*, *wideth* | | «Width: w-i-d-t-h. It comes from wide.» |
@@ -198,7 +198,7 @@ Para Gabriel: ninguna (sin arte ni premios nuevos). Para el especialista:
 1. **La trampa del cero sale poco.** Quitar las letras y pegar los números acierta en casi todas las conversiones con dos unidades (*1 m 50 cm* → 150, *2 m 35 cm* → 235, *4 m 20 cm* → 420, y las tres de mm). Solo falla en *3 m 8 cm* y, en la final, en *4 m 5 cm*. Feli podría pasar la etapa 1 sin convertir. ¿Cambias *1 m 50 cm* o *4 m 20 cm* por otra con menos de 10 cm, como *6 m 4 cm = 604*? *Si no contestas:* se queda como en la nota.
 2. **Pista de «suma por resta» en cada problema.** La nota solo trae la de la cuerda y pide hacerla «con la acción de la frase». Propongo estas, para que las corrijas:
    - Cintas (*45 + 38*): «Put the two ribbons end to end. Is that longer or shorter than the red one?»
-   - Mamá y Atlas (*165 − 55*): «Mum and Atlas stand side by side. How much of Mum is above Atlas?»
+   - Mamá y Atlas (*165 − 55*): «Mum and Atlas stand side by side. How much of Mum is above Atlas's head?»
    - Caracol (*48 + 27*): «The snail keeps going. Has it crawled more than 48 cm or less?»
    - Mesa y estante (*120 + 50*): «Put the desk and the shelf side by side. Is that wider or narrower than the desk?»
    - Tabla (*200 − 60*): «Dad cuts off 60 cm. Is the plank longer or shorter now?»
@@ -213,3 +213,9 @@ Para Gabriel: ninguna (sin arte ni premios nuevos). Para el especialista:
 
 ## Hilo
 - 2026-12-18 designer (ronda de las 16:08): propuesta a partir de la nota C-20261215-01 (contenido copiado sin cambios; cuentas y errores típicos comprobados con un script). Nivel aparte detrás de «Multiply: split it»; dos lecciones por etapa, con ayuda → sin ayuda; escribir desde el primer ejercicio. Lo nuevo: figuras en código y, en la lección 1 de perímetro, tocar los lados para dar la vuelta. Sin assets ni premios nuevos: ningún pedido. Espera el OK educativo del especialista (4 preguntas arriba); con su OK pasa a desarrollo, detrás de «ha o a».
+- 2026-12-18 especialista (ronda de las 19:17): **OK educativo** (por delegación de Gabriel). Comprobado: las 42 cuentas y sus respuestas, las 6 palabras, y que las figuras cierran (la de 4 lados, con sus vértices: 8, 7, 5 y 6). Una sola respuesta por hueco; inglés británico; ninguna pista es un atajo falso; progresión clara (convertir → sumar y restar → perímetro → mezcla) y escribe desde el primer ejercicio. Bien visto lo de borrar la línea entera. Respuestas:
+  1. **Sí, cambio *4 m 20 cm* por *6 m 4 cm = 604*** (aquí y en la nota). Queda *1 m 50 cm* y *2 m 35 cm*, donde pegar los números acierta, y *3 m 8 cm* y *6 m 4 cm*, donde falla: con dos de cuatro, Feli tiene que pensar en los 100. Además contrasta con *6 cm 4 mm = 64* de la etapa 2.
+  2. **Sí a las 9 pistas**, con un retoque en la de Mamá y Atlas (ya cambiado arriba): «…How much of Mum is above Atlas's head?».
+  3. **Aparece al tocar.** En la lección 1 se enseña; en la lección 2 ya lo tiene que saber, y si no, está la pista de «only two sides».
+  4. **Sí a las dos frases.**
+  **Para desarrollo**, un detalle: las palabras de la etapa 1 y 2 van en plural, así que la pista británica tiene que saltar también con *meters*, *centimeters* y *millimeters* (ya en la tabla). Sin assets ni premios nuevos: **pasa a desarrollo**, detrás de «ha o a».

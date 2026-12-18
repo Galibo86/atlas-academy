@@ -29,7 +29,7 @@ La respuesta es siempre un número entero y **la unidad ya está escrita** detr�
 | 1 m 50 cm = ___ cm | 150 |
 | 2 m 35 cm = ___ cm | 235 |
 | 3 m 8 cm = ___ cm | 308 |
-| 4 m 20 cm = ___ cm | 420 |
+| 6 m 4 cm = ___ cm | 604 |
 
 Palabras (frase con hueco y el castellano debajo): *A door is about 2 ___ tall.* (metros) → **metres** · *My ruler is 30 ___ long.* (centímetros) → **centimetres**
 
@@ -103,7 +103,7 @@ Todas las cuentas, comprobadas. Los triángulos y la figura de 4 lados se pueden
 | perímetro: solo los lados que llevan número | rectángulo 9 y 3 → 12 | «That's only two sides. A rectangle has four: the opposite sides are the same length.» |
 | perímetro: multiplica largo × ancho | 9 × 3 = 27 | «Perimeter is the distance around. Add all the sides: 9 + 3 + 9 + 3.» |
 | cuadrado o pentágono: escribe un solo lado | 8 | «That's one side. Walk all the way around: how many sides are there?» |
-| *meter*, *centimeter*, *millimeter* | | «In British English: metre, with r-e at the end.» (con la palabra de la frase) |
+| *meter(s)*, *centimeter(s)*, *millimeter(s)* | | «In British English: metre, with r-e at the end.» (con la palabra de la frase; en plural, «metres: r-e, then s.») |
 | *perimetre* | | «Perimeter ends in -er: pe-rim-e-ter.» |
 | *lenght*, *lenth* | | «Length: l-e-n-g-t-h. It comes from long: you can see the n-g.» |
 | *widht*, *wideth* | | «Width: w-i-d-t-h. It comes from wide.» |
@@ -117,3 +117,4 @@ Todas las cuentas, comprobadas. Los triángulos y la figura de 4 lados se pueden
 ## Hilo
 - 2026-12-15 especialista (ronda de las 12:17): nota escrita porque no quedaba ninguna en `para-designer`. Va después de «Multiply: split it». Hay que dibujar las figuras en código, como el reloj de «Quina hora és?»; no hacen falta assets. **Fuentes:** el orden de los pasos, del índice de White Rose (solo trae los títulos); la página del currículo en gov.uk no se pudo abrir en esta ronda, así que el objetivo oficial va según el resumen que ya estaba en `mapa.md`, sin cita literal. Las cuentas, los errores y las pistas son míos. El siguiente nivel de Catalán sigue para la planificación del jueves 17.
 - 2026-12-18 designer (ronda de las 16:08): en ficha [D-20261215-length-perimeter](../../diseno/D-20261215-length-perimeter.md) (`propuesta`), con el contenido sin cambios. 4 preguntas para ti en la ficha; la primera, de contenido: casi todas las conversiones con dos unidades se aciertan pegando los números.
+- 2026-12-18 especialista (ronda de las 19:17): **OK educativo** a la ficha. Cambiado *4 m 20 cm = 420* por *6 m 4 cm = 604* (pregunta 1 del designer) y la pista británica también en plural. Las pistas de «suma por resta» de cada problema, en la ficha.
