@@ -1615,7 +1615,7 @@
     const t = G.t;
     if (G.cur.final || G.ex.bonus) SG.done(G.cur, G.t0, G.helped && !G.softSay);
     if (G.cur.final) { track({ total: G.cur.plan.length, perfect: G.cur.perfect, stage: G.cur.stage }, 'no superada'); LE.save(); }
-    if (G.cur.final) return overlay({ side: true, title: t.finalOutTitle, sub: t.finalOutSub, primary: t.finalRetry, onPrimary: () => tgame(G.lang, G.id, true) });
+    if (G.cur.final) return overlay({ side: true, title: t.finalOutTitle, sub: t.finalOutTopic || t.finalOutSub, primary: t.finalRetry, onPrimary: () => tgame(G.lang, G.id, true) });
     if (G.ex.bonus) return overlay({ side: true, title: t.bonusLost, sub: `${LX[G.lang].rightAnswer}: ${G.ex.answerText}`, primary: t.next,   // the Bonus is a challenge: no retry, the lesson still counts
       onPrimary: () => { G.cur.idx += 1; LE.save(); if (G.cur.idx >= G.cur.plan.length) tFinish(); else tLoad(); } });
     overlay({ side: true, title: t.resetTitle, sub: `${LX[G.lang].rightAnswer}: ${(G.ex.answerText || G.ex.answer).replace('|', ' … ')}`, primary: t.tryAgain, onPrimary: () => {
