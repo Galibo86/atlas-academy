@@ -648,6 +648,10 @@
     kb.querySelectorAll('.key[data-ch="’"]').forEach((k) => { k.classList.add('hyph'); k.setAttribute('aria-label', 'Apostrophe'); });
     kb.querySelectorAll('.key').forEach((k) => k.addEventListener('pointerdown', (e) => startDrag(e, { ch: k.dataset.ch, from: 'key' })));
   }
+  // B-20261215-02: leaving a lesson and coming back gives the bones back, but a word that already failed or had help is not
+  // perfect. The note lives in the saved lesson, with the number of the exercise, and is forgotten with the next one.
+  function markTry() { G.cur.tried = { i: G.cur.idx, failed: !!G.failed, helped: !!G.helped, help: !!(G.lcw || G.hadHelp) }; LE.save(); }
+  const triedNow = () => (G.cur.tried && G.cur.tried.i === G.cur.idx ? G.cur.tried : {});
   function loadExercise() {
     const ex = G.cur.plan[G.cur.idx];
     G.t0 = Date.now();
@@ -661,7 +665,7 @@
     const letters = Array.from(LE.word(G.lang, ex.n));
     const max = G.cur.kind === 'final' ? CFG.finalBones : CFG.livesFor(letters.length);
     Object.assign(G, { ex, letters, max, lives: G.cur.kind === 'final' ? G.cur.bonesLeft : max, typed: letters.map(() => null), locked: letters.map(() => false), bad: [],
-      resets: 0, failed: false, hinted: false, ghost: ex.type === 'A', cursor: null, done: false, phase: 'play' });
+      resets: 0, failed: !!triedNow().failed, hinted: false, ghost: ex.type === 'A', cursor: null, done: false, phase: 'play' });
     render();
   }
   function render() {
@@ -876,7 +880,7 @@
     if (!bad.length) return complete();
     G.failed = true; G.lives -= 1; G.bad = bad; SG.bone(G.cur, G.letters.join(''), G.typed.join(''));
     if (G.cur.kind === 'final') G.cur.bonesLeft = G.lives;
-    LE.save();
+    G.helped = false; markTry();
     render();
     setTimeout(() => { bad.forEach((i) => { G.typed[i] = null; }); G.bad = [];
       if (G.lives <= 0) { G.phase = 'reset'; render(); outOfBones(); } else render(); }, 750);
@@ -1131,7 +1135,7 @@
     G.t0 = Date.now();
     const item = G.cur.plan[G.cur.idx], fin = G.cur.final, prob = item.kind === 'problem' ? item : null, first = prob ? prob.steps[0] : item;
     const max = fin ? CFG.finalBones : prob ? prob.bones : first.bones ? first.bones : first.kind === 'write' || first.kind === 'free' ? CFG.livesFor(Array.from(first.answer).filter((c, i) => !FIXED.test(c) && !(first.given && first.given[i])).length) : 3;
-    Object.assign(G, { prob, pstep: 0, max, lives: fin ? G.cur.bonesLeft : max, resets: 0, failed: false, hinted: false, ghost: false, isBonus: false, nfail: 0, lcw: false, bought: 0, helped: false, softSay: null, flash: null });
+    Object.assign(G, { prob, pstep: 0, max, lives: fin ? G.cur.bonesLeft : max, resets: 0, failed: !!triedNow().failed, hinted: false, ghost: false, isBonus: false, nfail: 0, lcw: false, bought: 0, helped: !!triedNow().helped, hadHelp: !!triedNow().help, softSay: null, flash: null });
     tSetup(first);
   }
   function tSetup(ex) {                                           // one exercise, or one step of a word problem (the bones carry on)
@@ -1493,7 +1497,7 @@
   function lookCover() {
     const en = G.ex && G.ex.lookHelp && !G.cur.final && !G.ex.again;   // «Tricky words», lesson 2: the same free help (a word that comes back has none)
     if (!(ayudaOn() || en) || G.lcw || G.nfail !== 2 || G.lives <= 0 || G.done) return false;
-    G.lcw = true; G.helped = true; G.cursor = null;
+    G.lcw = true; G.helped = true; G.cursor = null; markTry();
     if (!G.free) G.letters.forEach((c, i) => { if (!G.locked[i]) G.typed[i] = null; });   // what he had right stays; the rest is empty
     showWord(); return true;
   }
@@ -1514,7 +1518,7 @@
   }
   function lookAgain() {                                         // «Tricky words», lesson 1: see it once more; the word is not perfect
     if (!G || !G.ex.look || G.done || G.phase !== 'play' || G.bad.length) return;
-    G.helped = true; showWord();
+    G.helped = true; markTry(); showWord();
   }
   // what the letter button would write: [index or chars, remaining letters]
   function ayudaNext() {
@@ -1552,7 +1556,7 @@
     G.bought += 1; G.helped = true; G.cursor = null;
     if (G.free) { G.typed = Array.from(G.ex.answer.slice(0, nx.k) + nx.add); G.flash = G.typed.length - 1; }
     else { G.typed[nx.i] = G.letters[nx.i]; G.locked[nx.i] = true; G.flash = nx.i; }
-    LE.save(); render();
+    markTry(); render();
     const f = G.flash, ex = G.ex; setTimeout(() => { if (G.ex === ex && G.flash === f) { G.flash = null; render(); } }, 900);
   }
   function rememberHelped() {
@@ -1577,7 +1581,7 @@
     const x = G.ex, say = (G.prob || x).explain;                  // «a», «has» or «69» alone say nothing: then the whole line (an apple → a big apple)
     SG.bone(G.cur, word || (say && (G.prob || x.numeric || x.kind !== 'write' && x.kind !== 'free') ? say.split(' · ')[0] : x.answerText || x.answer || say), wrote);
     G.failed = true; G.lives -= 1; if (G.cur.final) G.cur.bonesLeft = G.lives;
-    LE.save();
+    markTry();
     return G.lives <= 0;
   }
   function tChoose(o) {
@@ -1634,7 +1638,7 @@
     SG.done(G.cur, G.t0, G.helped && !G.softSay);
     if (G.softSay && !G.cur.final && !G.ex.again) G.cur.plan.push(Object.assign({}, G.ex, { again: true }));   // «Quina hora és?»: once more, with quarts
     // «Tricky words»: a word that needed «Look, cover, write» comes back at the end of the lesson without help (2 per lesson at most, like in French)
-    if (G.ex.lookHelp && G.lcw && !G.cur.final && !G.ex.again && G.cur.plan.filter((x) => x.again).length < 2) G.cur.plan.push(Object.assign({}, G.ex, { again: true }));
+    if (G.ex.lookHelp && (G.lcw || G.hadHelp) && !G.cur.final && !G.ex.again && G.cur.plan.filter((x) => x.again).length < 2) G.cur.plan.push(Object.assign({}, G.ex, { again: true }));
     if (perfect) G.cur.perfect += 1; G.cur.idx += 1; LE.save();
     const last = G.cur.idx >= G.cur.plan.length, t = G.t;
     setTimeout(() => overlay({ side: true, title: G.ex.bonus ? t.bonusWon : t.wellDone, sub: `${perfect ? t.perfect : t.done} · ${(G.prob || G.ex).explain}`, primary: t.next, green: true,
