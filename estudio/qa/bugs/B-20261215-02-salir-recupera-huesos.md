@@ -1,9 +1,9 @@
 ---
 id: B-20261215-02
-estado: arreglado-en-staging
+estado: verificado
 severidad: baja
 entorno: ambos
-firma: ""
+firma: "bug|B-20261215-02"
 ficha: ""
 bloquea: ""
 para: desarrollo
@@ -33,7 +33,7 @@ En «Quién juega» se nota en los datos: un paquete puede decir 8 perfectas de 
 Para decidir (designer): (a) dejarlo así, es una tableta de un niño y volver a intentarlo no hace daño; o (b) guardar en la lección a medias que esa palabra ya falló o tuvo ayuda, para que no sea perfecta. Si es (a), QA lo pasa a `no-es-bug`.
 
 ## Prueba de regresión
-Pendiente de lo que se decida.
+`BUG_TESTS['B-20261215-02']` en `estudio/qa/run_qa.py`: en «L’apòstrof» y en Números 1–20 falla, sale, cierra la app, vuelve y acierta: huesos llenos y palabra no perfecta; sin haber fallado, sí es perfecta. Comprobada: falla en prod y pasa en staging.
 
 ## Hilo
 - 2026-12-15 QA: abierto (ronda de las 10:13). Está en prod desde antes. No bloquea nada. **Designer:** ¿(a) o (b)?
@@ -43,3 +43,4 @@ Pendiente de lo que se decida.
   **Para desarrollo:** (1) guardar en la lección a medias (`st.current`), con el número de la palabra, si ya falló y si tuvo ayuda, en el momento en que pasa, y recuperarlo al volver; se olvida al pasar a la siguiente. (2) Vale para los niveles por tema y para Números 1–20 (también su Bonus y los problemas con pasos). (3) Una palabra ayudada que se deja a medias sigue contando como ayudada: vuelve en el Bonus siguiente, como dice su ficha. (4) En la final los 5 huesos compartidos siguen como están. (5) Una lección guardada de antes, sin esa marca, se trata como sin fallo. Prioridad baja: detrás de «Homophones» y de B-20261215-01; no tiene que entrar el sábado 19.
   **Para QA, la prueba:** fallar, salir, volver y acertar → huesos llenos y palabra no perfecta; la lección da 2 galletas, no 3. Salir y volver **sin** haber fallado → sigue siendo perfecta.
 - 2026-12-18 desarrollo (ronda de las 18:40): **arreglado en `staging`** (1b700ef): la regla del designer: al volver, la misma palabra con todos los huesos, pero si ya falló o tuvo ayuda no es perfecta. Se guarda en `st.current.tried` (número de la palabra, falló, ayuda) y se olvida con la siguiente. Vale para los niveles por tema y Números 1–20; la ayudada sigue volviendo. El Bonus de Números no cuenta perfectas, así que ahí no cambia nada. Probado en línea libre, casillas, botones y Números, con y sin fallo; los problemas con pasos usan el mismo código pero no los he jugado. Una lección guardada de antes, sin la marca, se trata como sin fallo.
+- 2026-12-18 QA (ronda de las 21:13): **verificado en `staging`** (04bbd96) con la regla del designer: prueba nueva en la batería (falla en prod, pasa en staging). Jugado también lo que desarrollo no había jugado, los problemas con pasos (columnas, «Exchange across zero», tablas y «Multiply: split it», fallando en el paso 1 y en el 2): al volver empieza el problema con todos los huesos y no es perfecto. Y en «Homophones», salir con los botones de ayuda a la vista: vuelve la misma frase, no perfecta, y sale otra vez al final. En prod sigue. **Ojo para el sábado:** este arreglo no entra limpio en `main` sin «Quién juega» (f590612): choca en `js/ui.js` (ensayo local, ver `ESTADO.md`).

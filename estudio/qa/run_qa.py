@@ -1000,8 +1000,46 @@ def bug_B_20261215_01(env, page, base):
     return out and 'La final de un nivel de palabras habla de números: ' + '; '.join(out)
 
 
+def bug_B_20261215_02(env, page, base):
+    """Fallar, salir y volver (cerrando la app): huesos llenos, pero la palabra no es perfecta. Sin haber fallado, sí lo es."""
+    out = []
+    for lang, lid in (('ca', 'ca-apostrof'), ('en', 'numbers')):
+        for fail in (True, False):
+            if lid == 'numbers':
+                page.evaluate("l => { const A = window.__atlas, st = A.LE.L(l); st.stagesDone = 0; st.lesson = 1; st.current = null; A.LE.save(); A.game(l); }", lang)
+            else:
+                if not page.evaluate('([l, i]) => (window.LEVELS[l] || []).some((x) => x.id === i)', [lang, lid]):
+                    return f'no se pudo preparar (no existe {lang}/{lid})'
+                page.evaluate("""([l, i]) => { const A = window.__atlas, db = A.LE.db; db.topics = db.topics || {}; db.topics[l] = db.topics[l] || {};
+                  db.topics[l][i] = { stage: 0, lesson: window.LEVELS[l].find((x) => x.id === i).lessons.length - 1, finalDone: false, current: null }; A.LE.save(); A.tgame(l, i, true); }""", [lang, lid])
+            page.clock.run_for(800); dismiss(page)
+            get = "() => { const G = window.__atlas.G; return { idx: G.cur.idx, lives: G.lives, max: G.max, perfect: G.cur.perfect, n: (G.letters || []).length }; }"
+            g0 = page.evaluate(get)
+            if fail:
+                for _ in range(1 if lid != 'numbers' else g0['n']):
+                    page.keyboard.press('z')
+                page.keyboard.press('Enter'); page.clock.run_for(1200)
+                if page.evaluate(get)['lives'] != g0['max'] - 1:
+                    return f'no se pudo preparar (el fallo no gasta hueso en {lang}/{lid})'
+            page.click('#btnClose'); page.clock.run_for(400)
+            if not click_overlay(page, 's'):
+                return f'no se pudo preparar (el ✕ no ofrece salir en {lang}/{lid})'
+            go(page, base)
+            page.evaluate("([l, i]) => { const A = window.__atlas; i === 'numbers' ? A.game(l) : A.tgame(l, i); }", [lang, lid]); page.clock.run_for(800); dismiss(page)
+            g1 = page.evaluate(get)
+            page.evaluate('() => window.__atlas.devSkip()'); page.clock.run_for(1600)
+            g2 = page.evaluate(get)
+            if g1['idx'] != g0['idx'] or g1['lives'] != g1['max']:
+                out.append(f"{lang}/{lid}: al volver, ejercicio {g1['idx'] + 1} con {g1['lives']}/{g1['max']} huesos")
+            won = g2['perfect'] - g1['perfect']
+            if won != (0 if fail else 1):
+                out.append(f"{lang}/{lid}: {'tras fallar' if fail else 'sin fallar'}, salir y volver, la palabra {'sí' if won else 'no'} cuenta como perfecta")
+            page.evaluate("() => document.querySelectorAll('#stage .overlay').forEach((o) => o.remove())")
+    return '; '.join(out)
+
+
 BUG_TESTS = {'B-20261213-01': bug_B_20261213_01, 'B-20261214-01': bug_B_20261214_01, 'B-20261214-02': bug_B_20261214_02,
-             'B-20261215-01': bug_B_20261215_01}
+             'B-20261215-01': bug_B_20261215_01, 'B-20261215-02': bug_B_20261215_02}
 
 
 def suite_bugs(env, browser, base):

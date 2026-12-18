@@ -1,0 +1,109 @@
+{
+ "meta": {
+  "fecha": "2026-12-18-2113",
+  "full": true,
+  "semilla": 24836,
+  "entornos": {
+   "staging": {
+    "commit": "04bbd96",
+    "ejercicios": 11524,
+    "partidas": 406,
+    "niveles": 28
+   },
+   "prod": {
+    "commit": "b99cfb3",
+    "ejercicios": 8920,
+    "partidas": 327,
+    "niveles": 21
+   }
+  },
+  "capturas": [
+   "/tmp/atlas-qa-capturas-p6cgp9lk/staging/tableta-01-portada.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/staging/tableta-02-idiomas.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/staging/tableta-03-niveles-en.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/staging/tableta-04-mapa-tema.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/staging/tableta-03-niveles-ca.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/staging/tableta-03-niveles-es.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/staging/tableta-03-niveles-fr.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/staging/tableta-03-niveles-it.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/staging/tableta-05-armario-gorros.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/staging/tableta-06-armario-ropa.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/staging/tableta-07-probar-prenda.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/staging/ipad-01-portada.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/staging/ipad-02-idiomas.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/staging/ipad-03-niveles-en.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/staging/ipad-03-niveles-ca.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/staging/ipad-03-niveles-es.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/staging/ipad-03-niveles-fr.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/staging/ipad-03-niveles-it.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/staging/ipad-05-armario-gorros.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/staging/ipad-06-armario-ropa.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/staging/ipad-07-probar-prenda.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/prod/tableta-01-portada.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/prod/tableta-02-idiomas.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/prod/tableta-03-niveles-en.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/prod/tableta-04-mapa-tema.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/prod/tableta-03-niveles-ca.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/prod/tableta-03-niveles-es.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/prod/tableta-03-niveles-fr.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/prod/tableta-03-niveles-it.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/prod/tableta-05-armario-gorros.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/prod/tableta-06-armario-ropa.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/prod/tableta-07-probar-prenda.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/prod/ipad-01-portada.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/prod/ipad-02-idiomas.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/prod/ipad-03-niveles-en.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/prod/ipad-03-niveles-ca.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/prod/ipad-03-niveles-es.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/prod/ipad-03-niveles-fr.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/prod/ipad-03-niveles-it.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/prod/ipad-05-armario-gorros.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/prod/ipad-06-armario-ropa.png",
+   "/tmp/atlas-qa-capturas-p6cgp9lk/prod/ipad-07-probar-prenda.png"
+  ],
+  "carpeta_capturas": "/tmp/atlas-qa-capturas-p6cgp9lk",
+  "segundos": 870
+ },
+ "hallazgos": [
+  {
+   "firma": "7a826ece5f",
+   "entorno": "prod",
+   "suite": "B",
+   "severidad": "alta",
+   "titulo": "B-20261213-01 sigue fallando",
+   "detalle": "Al salir del ejercicio, el clip con gorro sigue y lanza: TypeError: Cannot read properties of null (reading 'style')",
+   "evidencia": [],
+   "donde": "bug|B-20261213-01"
+  },
+  {
+   "firma": "f17591f336",
+   "entorno": "prod",
+   "suite": "B",
+   "severidad": "alta",
+   "titulo": "B-20261214-02 sigue fallando",
+   "detalle": "La tecla «espai» se sale de la pantalla: 1280×800: 18 px por debajo, 1024×768: 14 px por debajo",
+   "evidencia": [],
+   "donde": "bug|B-20261214-02"
+  },
+  {
+   "firma": "3742399999",
+   "entorno": "prod",
+   "suite": "B",
+   "severidad": "alta",
+   "titulo": "B-20261215-01 sigue fallando",
+   "detalle": "La final de un nivel de palabras habla de números: en/aan: «Out of bones! Don’t worry — try again with 10 new numbers. Try again»; es/cqz: «¡Sin huesos! Tranquilo: vuelve a intentarlo con 10 números nuevos. Otra vez»; ca/ca-apostrof: «Sense ossos! Tranquil: torna-hi amb 10 nombres nous. Torna-hi»",
+   "evidencia": [],
+   "donde": "bug|B-20261215-01"
+  },
+  {
+   "firma": "7fb1e59d90",
+   "entorno": "prod",
+   "suite": "F",
+   "severidad": "alta",
+   "titulo": "Error de JavaScript: TypeError: Cannot read properties of null (reading 'style')",
+   "detalle": "(durante: premios)\nTypeError: Cannot read properties of null (reading 'style')\n    at placeTop (/js/ui.js:690:57)\n    at vid.onplaying (/js/ui.js:707:11)",
+   "evidencia": [],
+   "donde": "TypeError: Cannot read properties of null (reading 'style')|at placeTop (/js/ui.js)|at vid.onplaying (/js/ui.js)"
+  }
+ ]
+}

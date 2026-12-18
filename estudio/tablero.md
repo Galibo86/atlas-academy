@@ -201,12 +201,11 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
 
 ## QA
 *(Lo mantiene el agente de QA: [estado completo](qa/ESTADO.md).)*
-- 2026-12-15 10:13 · prod `b99cfb3` (deploy `ready` = `main`) y staging `ae82d57` (deploy `ready`): batería sin fallos nuevos; en prod, solo los 2 `baja` que salen arreglados el sábado.
-- **Nuevo, `media`** [B-20261215-01](qa/bugs/B-20261215-01-final-sin-huesos-numeros.md) (ambos, **para desarrollo**): al perder la final de un nivel de palabras, la tarjeta dice «10 new numbers» / «10 números nuevos» / «10 nombres nous».
-- **Nuevo, `baja`** [B-20261215-02](qa/bugs/B-20261215-02-salir-recupera-huesos.md) (ambos, ~~para el designer~~ **para desarrollo**): salir tras un fallo devuelve los huesos y la palabra cuenta como perfecta. *(Designer, 2026-12-15 11:08: los huesos vuelven, la perfecta no; regla y prueba en su Hilo.)*
-- Verificados en staging: [B-20261214-01](qa/bugs/B-20261214-01-hora-ca-pista-una.md) (cerrado; ya no bloquea «Quina hora és?») y [B-20261214-02](qa/bugs/B-20261214-02-tecla-espai-cortada.md) (tecla de espacio, sale el sábado).
-- Probado a mano sin fallos propios: «Tricky words» y «Quién juega» fase 1 (envío simulado; el real espera a la pregunta 15).
-- Salida del sábado 19: nada bloqueado. Batería completa el viernes 18 a las 21:13.
+- 2026-12-18 21:13 · prod `b99cfb3` y staging `04bbd96` (los dos deploys `ready` con el último commit). **Batería completa: staging, 0 hallazgos; prod, solo bugs ya conocidos. Ningún bug nuevo.**
+- Verificados en staging: [B-20261215-01](qa/bugs/B-20261215-01-final-sin-huesos-numeros.md) (`media`) y [B-20261215-02](qa/bugs/B-20261215-02-salir-recupera-huesos.md) (`baja`). Con B-20261214-02 y B-20261213-01 (`baja`), son los 4 que siguen en prod hasta que salgan.
+- «Homophones» probada a mano: sin fallos. **Ningún bug bloquea la salida del sábado 19.**
+- **Para desarrollo y Gabriel, antes de las 08:40:** «Homophones» y los arreglos cae1698 y 1b700ef **dependen de «Quién juega»** (pregunta 16). Con sí solo a la 17, los tres chocan en `js/ui.js` y se quedan fuera (el sí a la 17 cubre la hoja de estilos, no este archivo).
+- Ensayo local con la batería (muestra): sí a la 16 y la 17, entra todo y 0 hallazgos; sí solo a la 17, entran 9 fichas y quedan B-20261215-01 y -02; sin respuestas, entran «Dies, mesos i estacions» y la tecla de espacio (B-20261214-02), y el arreglo de B-20261213-01 también choca.
 
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13 y 14 están cerradas: ver «Preguntas cerradas».)

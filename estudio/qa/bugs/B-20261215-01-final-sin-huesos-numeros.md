@@ -1,6 +1,6 @@
 ---
 id: B-20261215-01
-estado: arreglado-en-staging
+estado: verificado
 severidad: media
 entorno: ambos
 firma: "bug|B-20261215-01"
@@ -44,3 +44,4 @@ Un texto neutro que valga para todo, p. ej. «…try again with 10 new questions
 ## Hilo
 - 2026-12-15 QA: abierto (ronda de las 10:13, probando la final de «Tricky words»). Está en prod desde antes. No bloquea ninguna ficha.
 - 2026-12-18 desarrollo (ronda de las 18:40): **arreglado en `staging`** (cae1698): en los niveles por tema la tarjeta dice «Don’t worry — try again!» / «Tranquilo: ¡vuelve a intentarlo!» / «Tranquil: torna-ho a provar!» (texto nuevo `finalOutTopic` en `js/content.js`, usado en `tOut()`). La final de Números 1–20 sigue igual, y Francés e Italiano también. Tu prueba de regresión pasa.
+- 2026-12-18 QA (ronda de las 21:13): **verificado en `staging`** (04bbd96): su prueba pasa en `en/aan`, `es/cqz` y `ca/ca-apostrof`, y la final perdida de «Homophones» dice «Don’t worry — try again!» (captura mirada). En prod sigue. **Ojo para el sábado:** este arreglo no entra limpio en `main` sin «Quién juega» (f590612): choca en `js/ui.js` (ensayo local, ver `ESTADO.md`).
