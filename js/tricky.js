@@ -56,7 +56,7 @@
     through: [[['thru', 'threw'], 'Through: thr-ough. (Threw is the past of throw.)']],
     enough: [[['enuf', 'enouf'], 'Here ough sounds ‘uff’: en-ough.']],
     eight: [[['ate', 'eigt'], 'Eight: eigh-t, like weigh.']],
-    weight: [[['wait', 'weigth'], 'Wait means ‘esperar’. Weight is how heavy something is: w-eigh-t.']],
+    weight: [[['wait'], 'Wait means ‘esperar’. Weight is how heavy something is: w-eigh-t.'], [['weigth'], 'Weight: w-eigh-t. The h comes before the t.']],
     heard: [[['herd'], 'Heard has hear inside: h-ear-d. You hear with your ears.'], [['heared'], 'Hear is irregular: hear → heard, h-ear-d.']],
     early: [[['erly'], 'Early: ear-ly.']],
     favourite: [[['favorite'], 'In British English: favourite, with o-u.']],
