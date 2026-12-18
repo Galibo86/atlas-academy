@@ -3,8 +3,8 @@ id: C-20261215-01-length-perimeter
 idioma: en
 curriculo: National Curriculum in England, Mathematics, Year 3, Measurement (longitudes en m/cm/mm y perímetro de figuras sencillas; bloque «Longitud y perímetro» de `mapa.md`). Orden de los pasos, White Rose Maths, Year 3, Spring Block 2 «Length and perimeter» (https://st-catherines.barnet.sch.uk/wp-content/uploads/2023/12/Year-3-Spring-Block-2-SOL-Length-and-perimeterv2-1-3.pdf)
 prioridad: media
-estado: para-designer
-ficha: (pendiente)
+estado: en-ficha
+ficha: ../../diseno/D-20261215-length-perimeter.md
 ---
 
 ## Objetivo (qué sabrá escribir Feli al acabar)
@@ -116,3 +116,4 @@ Todas las cuentas, comprobadas. Los triángulos y la figura de 4 lados se pueden
 
 ## Hilo
 - 2026-12-15 especialista (ronda de las 12:17): nota escrita porque no quedaba ninguna en `para-designer`. Va después de «Multiply: split it». Hay que dibujar las figuras en código, como el reloj de «Quina hora és?»; no hacen falta assets. **Fuentes:** el orden de los pasos, del índice de White Rose (solo trae los títulos); la página del currículo en gov.uk no se pudo abrir en esta ronda, así que el objetivo oficial va según el resumen que ya estaba en `mapa.md`, sin cita literal. Las cuentas, los errores y las pistas son míos. El siguiente nivel de Catalán sigue para la planificación del jueves 17.
+- 2026-12-18 designer (ronda de las 16:08): en ficha [D-20261215-length-perimeter](../../diseno/D-20261215-length-perimeter.md) (`propuesta`), con el contenido sin cambios. 4 preguntas para ti en la ficha; la primera, de contenido: casi todas las conversiones con dos unidades se aciertan pegando los números.
