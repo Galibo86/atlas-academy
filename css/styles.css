@@ -539,3 +539,5 @@ table.chul{background:#fff;border-radius:18px;box-shadow:var(--card);border-coll
 .ayuda.again{font-size:22px;top:-42px}
 .key.shift{background:#EEF3FF;border-color:#B8C9F2;box-shadow:0 6px 0 #9DB3E8;color:var(--blue)}
 .keyboard.caps .key:not(.space){text-transform:uppercase}.keyboard.caps .key.shift{background:var(--blue);border-color:var(--blue-d);box-shadow:0 6px 0 var(--blue-d);color:#fff}
+/* «ha o a · -aba o -ía» (D-20261214-ha-a-aba): the infinitive after the gap and the small cheat sheet under the sentence */
+.tsent .inf{color:var(--muted);font-size:.72em}.tadj.chul1{font-size:24px;margin-top:10px}.tadj.chul1 b{color:var(--blue-d)}
