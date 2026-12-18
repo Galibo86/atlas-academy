@@ -1149,8 +1149,9 @@
     if (ex.helpSteps && !G.prob && !G.done) { q.insertAdjacentHTML('beforeend', `<button class="bigbtn sm mhelp" id="btnHelp">${esc(ex.helpLabel || 'Help')}</button>`); $('btnHelp').onclick = tUseHelp; }
     view.querySelector('.screen.game').classList.toggle('lt', !!ex.tall);     // a piece of the letter in the question: more room above
     if ($('btnLetter')) $('btnLetter').classList.toggle('blink', ex.kind === 'choice' && G.wrongOpts.length > 0 && !G.done);
-    const showChoices = ex.kind === 'choice' || (split && G.splitDone && ex.decide);
-    document.querySelector('.game .row').hidden = !(write || free); $('keyboard').hidden = !(write || col || free); $('choices').hidden = !showChoices; $('bonus').hidden = true;
+    const picking = G.phase === 'pick';                            // «Homophones»: the buttons of the pair, in the place of the keyboard
+    const showChoices = ex.kind === 'choice' || (split && G.splitDone && ex.decide) || picking;
+    document.querySelector('.game .row').hidden = !(write || free); $('keyboard').hidden = !(write || col || free) || picking; $('choices').hidden = !showChoices; $('bonus').hidden = true;
     $('choices').classList.toggle('low', split); $('tool').hidden = !(split || sort || col || tab || side); $('tool').className = 'tool' + (split ? ' split' + (ex.decide ? ' decide' : '') : sort ? ' sort' + (ex.small ? ' small' : '') : col ? ' col' : tab ? ' ttab' : side ? ' ttab cheat' : '');
     if (side) $('tool').innerHTML = ex.side;                       // c/qu/z: the cheat sheet on the left (lesson Elige)
     if (tab) $('tool').innerHTML = `<div class="ttl">${ex.table.map((l) => `<div>${esc(l)}</div>`).join('')}</div>`;   // times tables: the ones already done / the table to help
@@ -1182,10 +1183,10 @@
     $('keyboard').classList.toggle('caps', !!G.shift);
     renderAyuda();
     if (showChoices) {
-      const c = $('choices');
-      c.innerHTML = ex.options.map((o, i) => { const cls = G.done && o === ex.answer ? ' right' : G.wrongOpts.includes(o) ? ' wrong' : '';
+      const c = $('choices'), opts = picking ? ex.pick : ex.options;
+      c.innerHTML = opts.map((o, i) => { const cls = G.done && o === ex.answer ? ' right' : G.wrongOpts.includes(o) ? ' wrong' : '';
         return `<button class="opt${cls}" data-o="${i}" ${G.done || G.wrongOpts.includes(o) ? 'disabled' : ''}>${esc(o)}</button>`; }).join('');
-      c.querySelectorAll('.opt').forEach((b) => (b.onclick = () => tChoose(ex.options[Number(b.dataset.o)])));
+      c.querySelectorAll('.opt').forEach((b) => (b.onclick = () => (picking ? tPick : tChoose)(opts[Number(b.dataset.o)])));
     }
     $('lives').innerHTML = Array.from({ length: G.max }, (_, i) => BONE(i >= G.lives ? 'lost' : '')).join('');
     $('lives').setAttribute('aria-label', t.bonesLeft(G.lives, G.max));
@@ -1484,6 +1485,18 @@
     if (!G.free) G.letters.forEach((c, i) => { if (!G.locked[i]) G.typed[i] = null; });   // what he had right stays; the rest is empty
     showWord(); return true;
   }
+  // «Homophones», «Write it»: what is hard is which word, not its letters, so after 2 failed Checks the buttons of the pair
+  // come up (ex.pick). Feli picks the word and then writes it; a wrong button gives its hint and takes no bone. Not perfect.
+  function pickHelp() {
+    if (!G.ex || !G.ex.pick || G.cur.final || G.ex.again || G.lcw || G.nfail < 2 || G.lives <= 0 || G.done) return false;
+    G.lcw = true; G.helped = true; G.typed = []; G.wrongOpts = []; G.phase = 'pick'; markTry();
+    G.hint = { mood: 'curious', say: 'Which word is it? Choose, then write it!' }; render(); return true;
+  }
+  function tPick(o) {
+    if (G.done || G.phase !== 'pick') return;
+    if (o !== G.ex.answer) { G.wrongOpts.push(o); const h = tipFor(G.ex, o); G.hint = { say: h || LX[G.lang].notThat, warn: true }; return render(); }
+    G.wrongOpts = []; G.phase = 'play'; G.hint = { mood: 'curious', say: 'Yes, that one! Now write it.' }; render();
+  }
   // the whole word 3 s with the tricky part marked, then it is covered. It is also the exercise of «Tricky words», lesson 1
   let lookT = null;
   const LOOK_EN = { look: 'Look carefully!', cover: 'Your turn! Write it.' };
@@ -1580,7 +1593,7 @@
     G.letters.forEach((c, i) => { if (G.locked[i]) return; if (G.typed[i] === c) G.locked[i] = true; else bad.push(i); });
     if (!bad.length) return tComplete();
     G.bad = bad; G.nfail += 1; const out = tLoseBone(G.typed.map((c) => (c == null ? '_' : c)).join('')); render();
-    setTimeout(() => { bad.forEach((i) => { G.typed[i] = null; }); G.bad = []; if (out) { G.phase = 'reset'; render(); tOut(); } else if (!lookCover()) render(); }, 750);
+    setTimeout(() => { bad.forEach((i) => { G.typed[i] = null; }); G.bad = []; if (out) { G.phase = 'reset'; render(); tOut(); } else if (!lookCover() && !pickHelp()) render(); }, 750);
   }
   function tCheckFree() {                                         // the whole line: the right start stays, the rest goes red and is rubbed out
     const raw = G.typed.join('').replace(/'/g, '’').replace(/\s+/g, ' ').trim(), want = G.ex.answer;   // ' and ’ both count; capital letters too
@@ -1596,7 +1609,7 @@
     if (G.ex.wipe && G.ex.wipe.includes(s)) k = 0;               // a wrong start that must not stay (Multiply: 12 for 4 × 30, not «add a 0»)
     const tip = tipFor(G.ex, s) || G.ex.hint; G.hint = tip ? { say: tip, warn: true } : null;
     G.bad = Array.from({ length: s.length - k }, (_, i) => k + i); G.nfail += 1; const out = tLoseBone(s); render();
-    setTimeout(() => { G.typed = G.typed.slice(0, k); G.bad = []; if (out) { G.phase = 'reset'; render(); tOut(); } else if (!lookCover()) render(); }, 750);
+    setTimeout(() => { G.typed = G.typed.slice(0, k); G.bad = []; if (out) { G.phase = 'reset'; render(); tOut(); } else if (!lookCover() && !pickHelp()) render(); }, 750);
   }
   function tOut() {
     const t = G.t;
@@ -1621,7 +1634,8 @@
     SG.done(G.cur, G.t0, G.helped && !G.softSay);
     if (G.softSay && !G.cur.final && !G.ex.again) G.cur.plan.push(Object.assign({}, G.ex, { again: true }));   // «Quina hora és?»: once more, with quarts
     // «Tricky words»: a word that needed «Look, cover, write» comes back at the end of the lesson without help (2 per lesson at most, like in French)
-    if (G.ex.lookHelp && (G.lcw || G.hadHelp) && !G.cur.final && !G.ex.again && G.cur.plan.filter((x) => x.again).length < 2) G.cur.plan.push(Object.assign({}, G.ex, { again: true }));
+    // and so does a sentence of «Homophones» that needed the buttons
+    if ((G.ex.lookHelp || G.ex.pick) && (G.lcw || G.hadHelp) && !G.cur.final && !G.ex.again && G.cur.plan.filter((x) => x.again).length < 2) G.cur.plan.push(Object.assign({}, G.ex, { again: true }));
     if (perfect) G.cur.perfect += 1; G.cur.idx += 1; LE.save();
     const last = G.cur.idx >= G.cur.plan.length, t = G.t;
     setTimeout(() => overlay({ side: true, title: G.ex.bonus ? t.bonusWon : t.wellDone, sub: `${perfect ? t.perfect : t.done} · ${(G.prob || G.ex).explain}`, primary: t.next, green: true,
@@ -1781,7 +1795,7 @@
     if (G.topic && G.ex.kind === 'column') return tComplete();
     if (G.topic && G.ex.kind === 'choice') return tChoose(G.ex.answer);
     if (G.topic && G.ex.kind === 'split') { if (!G.splitDone) { G.cuts = new Set(G.ex.cuts); checkSplit(); } if (G.ex.decide && !G.done) tChoose(G.ex.answer); return; }
-    if (G.topic && G.ex.kind === 'free') { G.typed = Array.from(G.ex.answer); return check(); }
+    if (G.topic && G.ex.kind === 'free') { if (G.phase === 'pick') tPick(G.ex.answer); G.typed = Array.from(G.ex.answer); return check(); }
     if (G.topic && G.ex.kind === 'sort') { G.ex.words.forEach((x) => { G.place[x.w] = x.bin; }); return checkSort(); }
     if (G.isBonus) { G.rows.forEach((w, r) => w.forEach((c, i) => { G.typed[r * CFG.bonusBoxes + i] = c; })); return check(); }
     G.typed = G.letters.slice(); check();
