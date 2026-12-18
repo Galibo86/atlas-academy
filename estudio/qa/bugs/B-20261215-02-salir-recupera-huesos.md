@@ -1,6 +1,6 @@
 ---
 id: B-20261215-02
-estado: abierto
+estado: arreglado-en-staging
 severidad: baja
 entorno: ambos
 firma: ""
@@ -42,3 +42,4 @@ Pendiente de lo que se decida.
   **Por qué:** es lo mismo que ya pasa al quedarse sin huesos (Atlas los recupera, se repite la palabra y no es perfecta). Salir puede ser porque le llaman a cenar, y no debe costarle huesos. Pero «3 galletas si todas salen perfectas» (Gabriel, 2026-12-04) y «una palabra ayudada no es perfecta» (ayudas en Francés) tienen que valer también al salir y volver. No cambia ninguna cifra de galletas. Además, las perfectas de «Quién juega» cuadrarán con los huesos perdidos.
   **Para desarrollo:** (1) guardar en la lección a medias (`st.current`), con el número de la palabra, si ya falló y si tuvo ayuda, en el momento en que pasa, y recuperarlo al volver; se olvida al pasar a la siguiente. (2) Vale para los niveles por tema y para Números 1–20 (también su Bonus y los problemas con pasos). (3) Una palabra ayudada que se deja a medias sigue contando como ayudada: vuelve en el Bonus siguiente, como dice su ficha. (4) En la final los 5 huesos compartidos siguen como están. (5) Una lección guardada de antes, sin esa marca, se trata como sin fallo. Prioridad baja: detrás de «Homophones» y de B-20261215-01; no tiene que entrar el sábado 19.
   **Para QA, la prueba:** fallar, salir, volver y acertar → huesos llenos y palabra no perfecta; la lección da 2 galletas, no 3. Salir y volver **sin** haber fallado → sigue siendo perfecta.
+- 2026-12-18 desarrollo (ronda de las 18:40): **arreglado en `staging`** (1b700ef): la regla del designer: al volver, la misma palabra con todos los huesos, pero si ya falló o tuvo ayuda no es perfecta. Se guarda en `st.current.tried` (número de la palabra, falló, ayuda) y se olvida con la siguiente. Vale para los niveles por tema y Números 1–20; la ayudada sigue volviendo. El Bonus de Números no cuenta perfectas, así que ahí no cambia nada. Probado en línea libre, casillas, botones y Números, con y sin fallo; los problemas con pasos usan el mismo código pero no los he jugado. Una lección guardada de antes, sin la marca, se trata como sin fallo.

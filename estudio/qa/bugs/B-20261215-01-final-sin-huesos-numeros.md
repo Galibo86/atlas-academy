@@ -1,6 +1,6 @@
 ---
 id: B-20261215-01
-estado: abierto
+estado: arreglado-en-staging
 severidad: media
 entorno: ambos
 firma: "bug|B-20261215-01"
@@ -43,3 +43,4 @@ Un texto neutro que valga para todo, p. ej. «…try again with 10 new questions
 
 ## Hilo
 - 2026-12-15 QA: abierto (ronda de las 10:13, probando la final de «Tricky words»). Está en prod desde antes. No bloquea ninguna ficha.
+- 2026-12-18 desarrollo (ronda de las 18:40): **arreglado en `staging`** (cae1698): en los niveles por tema la tarjeta dice «Don’t worry — try again!» / «Tranquilo: ¡vuelve a intentarlo!» / «Tranquil: torna-ho a provar!» (texto nuevo `finalOutTopic` en `js/content.js`, usado en `tOut()`). La final de Números 1–20 sigue igual, y Francés e Italiano también. Tu prueba de regresión pasa.

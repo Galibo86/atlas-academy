@@ -3,7 +3,7 @@ id: D-20261214-homophones
 titulo: Homophones (homófonos de la lista oficial de Years 3/4 y repaso de Year 2: *meet/meat, piece, break/brake, plain/plane, weather/whether…*; *there/their/they're, to/too/two, here/hear*) (inglés)
 idioma: en (mapa de Inglés)
 origen: nota de contenido C-20261214-01-homophones (especialista educativo; National Curriculum in England, English Appendix 1, «Homophones and near-homophones», Years 3/4 y repaso de Year 2; punto 21 de la cola de `curriculo/mapa.md`)
-estado: aprobada
+estado: en-staging
 ---
 
 ## Objetivo de aprendizaje
@@ -184,3 +184,4 @@ Ninguno.
   2. **Nunca seguidas**, en las dos lecciones: aquí la segunda frase de la pareja saldría por descarte. (En «a or an?» iban seguidas porque allí se comparaba el sonido inicial de dos palabras distintas; aquí se compara el significado de la frase, y eso ya lo da cada frase sola.)
   3. **Sí, con repaso** en «Write it» de las etapas 2–4: 2 frases de las etapas anteriores al final de la lección (10 en total), como «Tricky words». Son frases nuevas, ya escritas en la nota ([C-20261214-01](../curriculo/contenido/C-20261214-01-homophones.md), «Repaso en Write it»): etapa 2 *hear*, *to*; etapa 3 *their*, *too*; etapa 4 *knot*, *plane*. En «Choose» no hay repaso.
   Sin assets ni premios nuevos: **pasa a desarrollo**.
+- 2026-12-18 desarrollo (ronda del viernes 18:40): **en `staging`** (04bbd96), con todo el alcance, las 3 respuestas del especialista y las 6 frases de repaso. Última tarjeta del mapa de Inglés, detrás de «Tricky words». Probado con Playwright en 1280×800 y 1024×768: las 48 frases y las 30 pistas comparadas con la nota; las 8 lecciones enteras, la final ganada y perdida; todas las frases de «Choose» falladas una vez con su pista; ayuda tras 2 fallos; *they're* con la tecla ’ y con ' del teclado físico; sin huesos; salir con los botones a la vista y volver. Batería de QA: 0 hallazgos; cero errores de consola. Usa código de «Ayudas en Francés» y «Tricky words»: no puede ir a `main` antes. **Decisiones de desarrollo, para el especialista:** (1) al escribir el homófono se borra **entero**, no solo desde la primera letra mala: de *too* quedaría *to*, que es la respuesta; (2) en la ayuda los botones ocupan el sitio del teclado; al tocar el bueno desaparecen y Feli escribe la palabra; el malo da su pista y **no gasta hueso**, porque ya gastó dos; (3) como en Inglés no hay Repaso dentro del nivel, la frase ayudada vuelve **al final de la misma lección**, sin ayuda, 2 como mucho (igual que en «Tricky words»); (4) en la etapa 2, donde todo es *there / their / they're*, lo que no sale seguido es la **misma palabra**; (5) las 2 frases de repaso van siempre las últimas; (6) la tecla ’ está en todo el nivel, para no dar la pista.
