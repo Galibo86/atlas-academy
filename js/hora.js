@@ -90,6 +90,8 @@
       if (/^(dos|tres) quarts/.test(rest)) return `${cap(rest.split(' ')[0])} quarts són més d’un: són ${rest}.`;
       if (/^les /.test(rest)) return `${cap(rest.replace(/ en punt$/, ''))}: són ${rest.replace(/ en punt$/, '')}.`;
     }
+    // the right verb without its accent (retoque del especialista, 2026-12-15)
+    if (withVerb && tv === 'son' && 'són ' + tr === A) return 'Són, del verb ser, porta accent: són.';
     // the wrong number of quarts (retoque del especialista, 2026-12-14): reading the clock, not the trap of the level
     const qn = tr.match(/^(un quart|dos quarts|tres quarts)\b/);
     if (m && qn && qn[1] !== Q[m]) return 'Mira la busca llarga: al 3 és un quart; al 6, dos quarts; al 9, tres quarts.';
