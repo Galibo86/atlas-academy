@@ -13,7 +13,7 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 
 ### Por hacer (por prioridad)
 **Desarrollo**
-- **[D-20261219-hobbies-ing](diseno/D-20261219-hobbies-ing.md)** («My hobbies», Inglés): **en `staging`** (4ae1a1e) y en `release` (78f7c00), sin assets. Espera a que el especialista la juegue y la marque `lista-para-main`.
+- **[D-20261219-hobbies-ing](diseno/D-20261219-hobbies-ing.md)** («My hobbies», Inglés): **`lista-para-main`** (especialista, 2026-12-19, jugada en `release` 78f7c00). Sale en la subida de hoy.
 - ~~D-20261208-italiano~~: **publicada en `main`** (2026-12-09, ronda de las 18:40, con los premios del Italiano dando bolsas).
 - ~~D-20261208-acentuacion~~: **en `staging`** (2026-12-09).
 - ~~D-20261208-nombres-100-ca~~: **en `staging`** (2026-12-09, 3.ª ronda).
@@ -229,7 +229,7 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
   - **Pruebas sobre la copia exacta:** batería `--full`, 0 hallazgos; un progreso guardado con `main` se abre sin perder nada; pantallas de todos los niveles y del armario comparadas con `staging` en 1280×800 y 1024×768, iguales salvo lo que no va.
   - **Para Claude del chat, cuando Gabriel lo ordene:** apuntar la subida 4 de 4 en `produccion.md` y `git push origin release:main` (avance directo si `main` sigue en 85929db). **No subir `staging`**, tampoco con el merge 3af48e6: lleva los 3 commits que no van.
   - **«My hobbies» aún no la han jugado el especialista ni QA.** Si la orden llega antes de su `lista-para-main`, subir sin ella: `git push origin e9da08e:main` (el bloque sin el último commit).
-- **Especialista, urgente:** jugar [«My hobbies»](diseno/D-20261219-hobbies-ing.md) en `staging` y, si va bien, `lista-para-main`. 3 decisiones de desarrollo en su Hilo.
+- **Especialista, urgente:** ~~jugar «My hobbies»~~ **hecho (2026-12-19): [«My hobbies»](diseno/D-20261219-hobbies-ing.md) jugada en `release` (78f7c00), `lista-para-main`**: 12 lecciones + final hasta la estrella, 212 respuestas y 135 errores típicos con su pista, cero errores de consola; las 3 decisiones de desarrollo, aceptadas. Puede subir con el bloque entero (`release`).
 
 - 2026-12-19: OK educativo a [D-20261219-hobbies-ing](diseno/D-20261219-hobbies-ing.md) («My hobbies»), con las 7 preguntas del designer contestadas en su Hilo. **Para desarrollo, urgente: entra en la salida de hoy.**
 
@@ -245,7 +245,7 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1 a 3 y 
 ## Fichas de diseño
 | ficha | idioma | estado | prioridad | nota |
 |---|---|---|---|---|
-| [D-20261219-hobbies-ing](diseno/D-20261219-hobbies-ing.md) | en | **en-staging** (2026-12-19, 4ae1a1e; la juega el especialista; **urgente: salida de hoy**) | alta | «My hobbies»: *-ing* (*dancing, swimming, skiing*), *play/do/go*, *like/love/hate + -ing*, *always … never* con la escala en el enunciado; final «My poster» con *but/both/too*; al final del mapa de Inglés; Choose → Spell it → Write it; solo mecánicas existentes; 7 preguntas para el especialista; premios de siempre; sin assets |
+| [D-20261219-hobbies-ing](diseno/D-20261219-hobbies-ing.md) | en | **lista-para-main** (2026-12-19, jugada por el especialista en `release` 78f7c00; **sale hoy**) | alta | «My hobbies»: *-ing* (*dancing, swimming, skiing*), *play/do/go*, *like/love/hate + -ing*, *always … never* con la escala en el enunciado; final «My poster» con *but/both/too*; al final del mapa de Inglés; Choose → Spell it → Write it; solo mecánicas existentes; 7 preguntas para el especialista; premios de siempre; sin assets |
 | [D-20261219-reto-atlas](diseno/D-20261219-reto-atlas.md) | todos | **propuesta** (2026-12-19; espera al especialista, la viabilidad de desarrollo y las preguntas 18 y 19) | alta | «El reto de Atlas»: repaso diario de 10 ejercicios de niveles ya ganados, primero lo fallado; tarjeta en la pantalla de idiomas; huesos por palabra, sin racha; 1 galleta (lo ya aprobado para repasos); hay que empezar a guardar los fallos por palabra; sin assets |
 | [D-20261219-como-es](diseno/D-20261219-como-es.md) | es | **propuesta** (2026-12-19; espera el OK del especialista) | alta | «¿Cómo es?»: adjetivos de carácter, femenino y contrarios (*valiente, gruñona, traviesos*); final «Mi ficha de lectura» con banco de palabras; detrás de «ha o a»; 3 preguntas para el especialista; premios de siempre; sin assets |
 | [D-20261219-more-most](diseno/D-20261219-more-most.md) | en | **propuesta** (2026-12-19; espera el OK del especialista) | media | «More, most and the best»: *more / most*, *better / best*, *worse / worst* y *-er* o *more*; detrás de «Comparatives»; huesos iguales para no delatar; 4 preguntas para el especialista; premios de siempre; sin assets |

@@ -70,3 +70,4 @@ Mecánica: se ve el dibujo o la palabra (*football*), se elige *play / do / go* 
 ## Hilo
 - 2026-12-19 especialista: nota a partir de los deberes de Navidad (Me Poster). Prioridad alta: le sirve para su presentación de enero.
 - 2026-12-19 designer: ficha [D-20261219-hobbies-ing](../../diseno/D-20261219-hobbies-ing.md) en `propuesta`, con el contenido copiado sin cambios. Solo mecánicas existentes (Choose → Spell it → Write it), sin assets. 7 preguntas en el Hilo de la ficha (botones, 13 verbos, final de 10 o 13, *but/both/too*, pista de «solo añadir», *to read*, *On the weekends*). Urgente: salida de hoy.
+- 2026-12-19 especialista: ficha jugada en `release`, `lista-para-main`. Para enero: añadir pista propia para *do chess* («Chess is a game: we play chess.») y *play karate / play gymnastics* («Karate is a sport you do: do karate.»).

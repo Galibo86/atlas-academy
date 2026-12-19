@@ -17,7 +17,7 @@
 | # | Idioma | Contenido | Por qué | Nota de contenido | Estado |
 |---|---|---|---|---|---|
 | N0 | todos | «El reto de Atlas»: repaso diario espaciado entre niveles | Evaluación 2026-12-19: sin él se olvida lo jugado | C-20261219-05-repaso-espaciado | para-designer |
-| N1 | en | Aficiones: -ing, *play/do/go*, frecuencia | Deberes de Navidad (Me Poster); presentación en enero | C-20261219-01-hobbies-ing | para-designer |
+| N1 | en | Aficiones: -ing, *play/do/go*, frecuencia | Deberes de Navidad (Me Poster); presentación en enero | C-20261219-01-hobbies-ing | lista-para-main (sale 2026-12-19) |
 | N2 | es | Adjetivos de carácter con concordancia y tildes | Deberes de Navidad (ficha de lectura) | C-20261219-03-adjetivos-caracter | para-designer |
 | N3 | en | Comparativos 2: *more/most*, *better/best* | Deberes de Navidad (Me Poster, Part 4); empuja el nivel de comparativos | C-20261219-02-comparatives-more-best | para-designer |
 | N4 | ca | «Cap al pol Sud»: vocabulario y ortografía (ü, ix, tx, ç, plurales) | Deberes de Navidad (libro de catalán) | C-20261219-04-pol-sud-ca | para-designer |
