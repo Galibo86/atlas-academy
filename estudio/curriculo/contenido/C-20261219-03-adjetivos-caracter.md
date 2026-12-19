@@ -3,8 +3,8 @@ id: C-20261219-03-adjetivos-caracter
 idioma: es
 curriculo: Deberes de Navidad (Lengua castellana PY3, ficha de lectura: «dinos cómo son en una palabra: valiente, divertido, gruñón, despistado») · *Superletras 3*, 2.º trimestre: el adjetivo; concordancia · enlaza con acentuación (C-20261208-01)
 prioridad: alta
-estado: para-designer
-ficha:
+estado: en-ficha
+ficha: ../../diseno/D-20261219-como-es.md
 ---
 
 ## Objetivo
@@ -59,3 +59,4 @@ valiente ↔ miedoso · alegre ↔ triste · simpático ↔ antipático · gener
 
 ## Hilo
 - 2026-12-19 especialista: nota a partir de la ficha de lectura de Navidad. Repasa de paso tres tildes del nivel de acentuación (aguda, llana, esdrújula) y el hiato (*egoísta*).
+- 2026-12-19 designer: pasada a ficha [D-20261219-como-es](../../diseno/D-20261219-como-es.md) (`propuesta`), contenido sin cambios. Preguntas para ti en la ficha, ninguna bloquea.

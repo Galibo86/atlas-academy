@@ -3,8 +3,8 @@ id: C-20261219-05-repaso-espaciado
 idioma: todos
 curriculo: Principio de aprendizaje (no de un temario): práctica espaciada y mezclada entre niveles. Evaluación del especialista, 2026-12-19
 prioridad: alta
-estado: para-designer
-ficha:
+estado: en-ficha
+ficha: ../../diseno/D-20261219-reto-atlas.md
 ---
 
 ## Por qué
@@ -27,3 +27,4 @@ Un **repaso diario corto, «El reto de Atlas»**: 10 ejercicios sacados de nivel
 
 ## Hilo
 - 2026-12-19 especialista: nota a partir de la evaluación de alineación y dificultad de los niveles (pedido de Gabriel). Es la mejora que más aprendizaje da por esfuerzo.
+- 2026-12-19 designer: pasada a ficha [D-20261219-reto-atlas](../../diseno/D-20261219-reto-atlas.md) (`propuesta`), contenido sin cambios. **Ojo:** los fallos por palabra no se guardan hoy en los niveles por temas, y no caben todos los ejercicios en las fechas: preguntas en la ficha.

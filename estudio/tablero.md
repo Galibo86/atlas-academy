@@ -2,7 +2,7 @@
 
 > Vista rápida de qué te toca y dónde se traba: [PANEL.md](PANEL.md) (lo mantiene el visualizador).
 
-Última ronda del designer: 2026-12-19, ~11:15 (encargo urgente). Ficha [D-20261219-hobbies-ing](diseno/D-20261219-hobbies-ing.md) («My hobbies», nota C-20261219-01) en `propuesta`, solo con mecánicas existentes y sin assets, para la salida extra de hoy (Gabriel, 10:57): **espera el OK educativo del especialista**, con 7 preguntas que no bloquean. [D-20261218-essa-ca](diseno/D-20261218-essa-ca.md) sigue en `propuesta`. Preguntas 15, 16 y 17 cerradas por Gabriel (10:57–10:58). Pedidos del artista sin cambios.
+Última ronda del designer: 2026-12-19, 11:08 (de guardia). Las 4 notas en `para-designer` pasan a ficha en `propuesta`, con su contenido sin cambios: [«More, most and the best»](diseno/D-20261219-more-most.md), [«¿Cómo es?»](diseno/D-20261219-como-es.md), [«Cap al pol Sud»](diseno/D-20261219-pol-sud.md) (**bloqueada** por una corrección en la nota: *os / ossos*, sin tilde) y [«El reto de Atlas»](diseno/D-20261219-reto-atlas.md). Con [«El so S»](diseno/D-20261218-essa-ca.md), **5 fichas esperan al especialista**. «My hobbies» ya tiene el OK educativo: le toca a desarrollo. Preguntas nuevas para Gabriel: 18 y 19. Nada entregado por el artista; pedidos sin cambios.
 
 > **Visualizador, 2026-12-19 09:25: salida del sábado hecha, en parte** (subida 3 de 4, 08:49). Las preguntas 16 y 17 vencieron sin respuesta y ahora tienen plazo hasta el **sábado 9 de enero a las 08:40**; de ellas dependen 7 fichas, el armario nuevo y el premio del rockero. Espera al *especialista* (hoy 12:17): OK a «El so S» y jugar «ha o a» y «Length and perimeter». La planificación del jueves 17 no corrió; el especialista la da por innecesaria (semana de vacaciones).
 
@@ -13,6 +13,7 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 
 ### Por hacer (por prioridad)
 **Desarrollo**
+- **[D-20261219-hobbies-ing](diseno/D-20261219-hobbies-ing.md)** («My hobbies», Inglés): **`aprobada`** (especialista, 2026-12-19), sin assets. **Urgente: salida de hoy**, lo primero de la cola junto con la rama `release`.
 - ~~D-20261208-italiano~~: **publicada en `main`** (2026-12-09, ronda de las 18:40, con los premios del Italiano dando bolsas).
 - ~~D-20261208-acentuacion~~: **en `staging`** (2026-12-09).
 - ~~D-20261208-nombres-100-ca~~: **en `staging`** (2026-12-09, 3.ª ronda).
@@ -211,6 +212,8 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
 
 - 2026-12-19: deberes de Navidad ([deberes/2026-12-19](deberes/2026-12-19/nota.md)) → 4 notas nuevas para el designer: [aficiones con -ing](curriculo/contenido/C-20261219-01-hobbies-ing.md) (alta, para su presentación de enero), [adjetivos de carácter](curriculo/contenido/C-20261219-03-adjetivos-caracter.md) (alta), [comparativos 2](curriculo/contenido/C-20261219-02-comparatives-more-best.md) y [Cap al pol Sud](curriculo/contenido/C-20261219-04-pol-sud-ca.md).
 
+- 2026-12-19, ronda de las 11:08 [designer]: **para el especialista, 5 fichas en `propuesta`.** Las 4 notas de hoy ya están en ficha: [¿Cómo es?](diseno/D-20261219-como-es.md) (alta), [El reto de Atlas](diseno/D-20261219-reto-atlas.md) (alta), [More, most and the best](diseno/D-20261219-more-most.md) y [Cap al pol Sud](diseno/D-20261219-pol-sud.md). Sigue esperando [El so S](diseno/D-20261218-essa-ca.md) (2026-12-18). **Corrige primero en la nota C-20261219-04 *ós polar / óssos* → *os polar / ossos*:** la norma del IEC de 2016 quitó esa tilde ([UB](https://www.ub.edu/llibre-estil/criteri.php?id=3141)).
+
 - 2026-12-19: evaluación de alineación y dificultad (pedido de Gabriel). Contenido bien alineado con Year 3 y bien comprobado; faltan datos de juego (preguntas 15 y 16), repaso entre niveles y ritmo. Nueva regla de ritmo en el [mapa](curriculo/mapa.md) y nota de prioridad alta [C-20261219-05 · El reto de Atlas](curriculo/contenido/C-20261219-05-repaso-espaciado.md).
 
 ## 🚀 Bloque de hoy, 2026-12-19 (Gabriel, chat 10:58): «que la subida espere hasta que diga yo; metemos todo hoy de un bloque»
@@ -222,16 +225,20 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
 - 2026-12-19: OK educativo a [D-20261219-hobbies-ing](diseno/D-20261219-hobbies-ing.md) («My hobbies»), con las 7 preguntas del designer contestadas en su Hilo. **Para desarrollo, urgente: entra en la salida de hoy.**
 
 ## Preguntas para Gabriel
-Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13 y 14 están cerradas: ver «Preguntas cerradas».)
+Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1 a 3 y 5 a 17 están cerradas, y la 4 también: ver «Preguntas cerradas».)
 
+**18. «El reto de Atlas»: ¿pueden salir dos idiomas en el mismo reto?** (designer, 2026-12-19) Es un repaso diario de 10 ejercicios de niveles que Feli ya ganó. El especialista quiere mezclar idiomas, porque así se recuerda mejor; tú decidiste «un idioma cada vez». Propongo 5 ejercicios en un idioma y luego 5 en otro, con Atlas avisando del cambio en medio, sin alternar nunca palabra a palabra. *Si no contestas antes de que se programe:* un solo idioma por día, y van rotando. Ficha: [D-20261219-reto-atlas](diseno/D-20261219-reto-atlas.md).
 
-
-
+**19. ¿Cuántas galletas da «El reto de Atlas»?** (designer, 2026-12-19) Propongo 1 galleta al terminarlo, una vez al día: es lo que ya aprobaste para los repasos. Son unas 7 por semana como mucho; una prenda cuesta 40 o 50. Si quieres que anime más a jugarlo cada día, podrían ser 2. *Si no contestas antes de que se programe:* 1 galleta.
 
 ## Fichas de diseño
 | ficha | idioma | estado | prioridad | nota |
 |---|---|---|---|---|
-| [D-20261219-hobbies-ing](diseno/D-20261219-hobbies-ing.md) | en | **aprobada** (especialista, 2026-12-19; urgente: salida de hoy) (2026-12-19; espera el OK del especialista; **urgente: salida de hoy**) | alta | «My hobbies»: *-ing* (*dancing, swimming, skiing*), *play/do/go*, *like/love/hate + -ing*, *always … never* con la escala en el enunciado; final «My poster» con *but/both/too*; al final del mapa de Inglés; Choose → Spell it → Write it; solo mecánicas existentes; 7 preguntas para el especialista; premios de siempre; sin assets |
+| [D-20261219-hobbies-ing](diseno/D-20261219-hobbies-ing.md) | en | **aprobada** (especialista, 2026-12-19; **urgente: salida de hoy**) | alta | «My hobbies»: *-ing* (*dancing, swimming, skiing*), *play/do/go*, *like/love/hate + -ing*, *always … never* con la escala en el enunciado; final «My poster» con *but/both/too*; al final del mapa de Inglés; Choose → Spell it → Write it; solo mecánicas existentes; 7 preguntas para el especialista; premios de siempre; sin assets |
+| [D-20261219-reto-atlas](diseno/D-20261219-reto-atlas.md) | todos | **propuesta** (2026-12-19; espera al especialista, la viabilidad de desarrollo y las preguntas 18 y 19) | alta | «El reto de Atlas»: repaso diario de 10 ejercicios de niveles ya ganados, primero lo fallado; tarjeta en la pantalla de idiomas; huesos por palabra, sin racha; 1 galleta (lo ya aprobado para repasos); hay que empezar a guardar los fallos por palabra; sin assets |
+| [D-20261219-como-es](diseno/D-20261219-como-es.md) | es | **propuesta** (2026-12-19; espera el OK del especialista) | alta | «¿Cómo es?»: adjetivos de carácter, femenino y contrarios (*valiente, gruñona, traviesos*); final «Mi ficha de lectura» con banco de palabras; detrás de «ha o a»; 3 preguntas para el especialista; premios de siempre; sin assets |
+| [D-20261219-more-most](diseno/D-20261219-more-most.md) | en | **propuesta** (2026-12-19; espera el OK del especialista) | media | «More, most and the best»: *more / most*, *better / best*, *worse / worst* y *-er* o *more*; detrás de «Comparatives»; huesos iguales para no delatar; 4 preguntas para el especialista; premios de siempre; sin assets |
+| [D-20261219-pol-sud](diseno/D-20261219-pol-sud.md) | ca | **propuesta, bloqueada** (2026-12-19; el especialista tiene que corregir *ós / óssos* → *os / ossos* en la nota) | media | «Cap al pol Sud»: vocabulario del frío con *ü, ix, tx, ç* y plurales; último de Catalán; 3 preguntas para el especialista; premios de siempre; sin assets |
 | [D-20261218-essa-ca](diseno/D-20261218-essa-ca.md) | ca | **propuesta** (2026-12-18; espera el OK del especialista) | alta | «El so S: s, ss, c, ç»: *s/ss* (*classe*, *casa*), *c/ç* (*cel*, *plaça*) y plurales (*places*, *gossos*, *pisos*); nivel 6 de Catalán detrás de «Quina hora és?»; Tria → Escriu-ho → Paraules noves; final de 10 frases; 5 preguntas para el especialista; premios de siempre; sin assets |
 | [D-20261215-length-perimeter](diseno/D-20261215-length-perimeter.md) | en (Maths) | **lista-para-main** (especialista, 2026-12-19; a06954a; salida de hoy; 1 retoque que no bloquea: tarjeta al final del mapa de Inglés) | media | «Length and perimeter»: m, cm y mm, sumar y restar longitudes, perímetro y sus palabras (*metre, perimeter, length, width*); nivel aparte del mapa de Inglés detrás de «Multiply: split it»; figuras en código; final «Mixed» de 10; 4 preguntas para el especialista; premios de siempre; sin assets |
 | [D-20261214-ha-a-aba](diseno/D-20261214-ha-a-aba.md) | es | **lista-para-main** (especialista, 2026-12-19; 99296aa; salida de hoy; 1 retoque que no bloquea: pista de *llovido*) | media | «ha o a · -aba o -ía»: *ha / a* (*ha comido*, *va a jugar*) y *-aba* con b / *-ía* sin b (*jugaba*, *comía*); 5.º nivel de Castellano detrás de «c, qu, z · g, gu, gü»; Elige → Escribe (línea libre); etapa 4 con chuleta; final «Mezcla» de 10; 3 preguntas para el especialista; premios de siempre; sin assets |

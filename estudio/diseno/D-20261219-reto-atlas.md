@@ -1,0 +1,90 @@
+---
+id: D-20261219-reto-atlas
+titulo: El reto de Atlas (repaso diario entre niveles)
+idioma: todos
+origen: nota de contenido C-20261219-05-repaso-espaciado (especialista educativo; evaluación de niveles, 2026-12-19)
+estado: propuesta
+---
+
+## Objetivo de aprendizaje
+*(De la nota, sin cambios.)* Un **repaso diario corto, «El reto de Atlas»**: 10 ejercicios sacados de niveles **ya terminados**, con prioridad para lo que Feli falló, mezclando idiomas y temas. Sin contenido nuevo: solo vuelve lo que ya sabe o casi sabe.
+
+Por qué (de la nota): Cada nivel tiene su Repaso, pero **solo dentro del nivel**. Cuando Feli termina un nivel con su estrella, esas palabras no vuelven nunca. A los 8 años, lo que no se repasa a los pocos días se olvida en gran parte. En dos semanas hemos publicado o preparado unos 25 niveles, así que sin un repaso entre niveles mucho de lo jugado se perderá.
+
+## Contenido
+Sin palabras nuevas. Reglas copiadas tal cual de [C-20261219-05](../curriculo/contenido/C-20261219-05-repaso-espaciado.md):
+
+1. **De dónde salen los ítems**: niveles con la final ganada. Nunca de un nivel sin terminar.
+2. **Cuándo vuelve cada ítem** (espaciado): al día siguiente de aprenderlo, a los 3 días, a la semana y a las 2 semanas. Si lo falla, vuelve a empezar por «al día siguiente».
+3. **Prioridad**: primero los ítems fallados (los huesos perdidos ya se guardan por palabra), después los que tocan por fecha y, si faltan, al azar.
+4. **Mezcla**: como mucho 4 ítems del mismo nivel y, si hay más de un idioma terminado, al menos 2 idiomas.
+5. **Formato**: siempre en el modo más difícil del nivel de origen (escribir sin ayuda), con la pista de error de ese nivel.
+6. **Duración**: 10 ítems, unos 5 minutos. Una vez al día.
+
+### Lo que NO es (de la nota)
+- No es una final: no hay estrella ni se pierde nada si sale mal.
+- No mete palabras de niveles que no ha jugado.
+
+## Mecánica y progresión
+### Dónde vive
+Una **tarjeta ancha encima de los idiomas**, en la pantalla «Which language today?»: Atlas curioso, **«Atlas's challenge»**, «10 questions · 5 minutes» y un botón. La portada y los mapas no cambian.
+- **Aparece** cuando hay al menos un nivel con la final ganada. Antes, no se ve.
+- **Hecho el de hoy**: la tarjeta sigue ahí, en verde, con «Done! See you tomorrow.», sin botón. Cambia con el día de la tableta.
+- **No hay racha ni aviso si un día no se juega.** Faltar no se castiga: lo que tocaba sale el próximo día.
+- Al salir a medias se guarda por dónde iba, como en las lecciones. Si se deja para otro día, se prepara uno nuevo.
+
+### Cómo se juega
+- 10 ejercicios con el motor de siempre, uno tras otro. Arriba, «Atlas's challenge · 🐾 3 / 10»; en la etiqueta, el nivel de donde viene («L’apòstrof»).
+- Cada ejercicio usa el teclado, los botones, la pista y el idioma de **su** nivel.
+- **Huesos por palabra**, como en una lección, no compartidos. Si se acaban, Atlas enseña la respuesta, Feli la escribe y sigue. No se puede perder el reto.
+- Sin ayudas compradas. «Look, cover, write» sigue saliendo donde ya existe, gratis; esa palabra cuenta como fallada.
+- **Pantalla final**: cuántas a la primera y hasta 3 palabras que volverán mañana («These come back tomorrow»). Sin nota ni estrella.
+
+### De un idioma a otro
+La regla 4 pide mezclar idiomas y Gabriel decidió «un idioma cada vez» (`decisiones.md` §6). Propuesta para cumplir las dos: **dos bloques de 5**, cada uno entero en un idioma, con una tarjeta de Atlas en medio («Ara, en català!»). Nunca se alterna palabra a palabra. Lo decide Gabriel (pregunta 18 del tablero); **sin su sí, cada día es de un solo idioma**, y van rotando.
+
+### Qué ejercicios entran
+El modo más difícil de cada nivel: los de la última lección de cada etapa y los de la final. Mirado en el código de `staging` (30 niveles por temas, unos 1.370 ejercicios distintos):
+- **Entran tal cual**: todos los de escribir, en casillas o en línea libre.
+- **No entran**: ordenar en cestas («¿Hiato o diptongo?» final) y los de la carta («A letter to the zoo»), que necesitan la carta delante. Del hiato sí entra «Corta y decide».
+- **Maths**: columnas y problemas, **como mucho 2 por reto**; son los más largos y el reto tiene que caber en 5 minutos.
+- «Números 1–20» queda fuera: es de Year 1 y ya tiene su propia Practica.
+
+### Cuándo vuelve cada ejercicio
+Cada ejercicio de un nivel ganado tiene una **fecha** y un **escalón**: 1 día → 3 días → 1 semana → 2 semanas → aprendido.
+- **Entra** el día que se gana la final, para el día siguiente.
+- **A la primera** en el reto: sube un escalón. **Con fallo o ayuda**: vuelve al primero.
+- **Aprendido** (pasadas las 2 semanas): solo sale si faltan ejercicios.
+- **Orden al elegir los 10**: fallados → los que llevan más días esperando → al azar. Con los topes de la regla 4.
+
+### Dos cosas que la nota da por hechas y no son así
+1. **Los huesos perdidos no se guardan por palabra en los niveles por temas**, solo en Números 1–20. En los demás se borran al acabar la lección (salvo las palabras con ayuda de Francés e Italiano). Hay que empezar a guardarlos; de los niveles ya ganados no hay historial, así que entran sin prioridad.
+2. **No cabe todo en las fechas de la regla 2.** Un nivel tiene unos 45 ejercicios; con 4 vueltas son unas 180 respuestas, 18 retos enteros para un solo nivel. Las fechas son «como pronto». Para que lo importante no se pierda, propongo una **muestra por nivel** (pregunta 1 del especialista).
+
+### Para desarrollo
+- Guardar en el progreso del perfil, por ejercicio: nivel, identificador, escalón, fecha y si falló. Solo los de la muestra y los fallados, no los 1.370.
+- El `id` del ejercicio tiene que ser estable; los que se generan al azar (Maths) se guardan como «tipo» y salen con otros números.
+- El reto cambia de idioma y de nivel a mitad de partida: teclado, textos, pistas y gorro (bicornio en Francés, gondolero en Italiano) tienen que cambiar con cada bloque.
+- «Quién juega» manda un envío por reto, con tipo `reto`.
+- **Niveles futuros**: entran solos al ganar su final, sin lista aparte.
+- Viabilidad y tamaño: que desarrollo lo diga en el Hilo antes de empezar. Si es grande, fase 1 = fallados + al azar; fase 2 = fechas.
+
+## Reacciones de Atlas
+Sin assets nuevos: `curious` en la tarjeta y entre bloques; acierto `happy`; a la primera `celebrate`; error `worried` con la pista; pantalla final `bone`.
+
+## Premios
+**1 galleta al terminar, una vez al día.** Es lo ya aprobado para «práctica o repaso de un nivel ya terminado» (`decisiones.md` §9, 2026-12-04). Ni gorro, ni estrella, ni extra por hacerlo perfecto. Si Gabriel quiere otra cifra: pregunta 19 del tablero.
+
+## Assets que necesita
+Ninguno.
+
+## Preguntas
+**Para Gabriel** (copiadas en el [tablero](../tablero.md#preguntas-para-gabriel)): 18 (dos idiomas en el mismo reto) y 19 (galletas del reto).
+
+**Para el especialista** (cada una con lo que se hace si no contestas):
+1. **Muestra por nivel**: propongo **12 ejercicios** por nivel (los que falló; el resto, repartidos entre todas sus etapas). Con 4 vueltas son unos 5 retos por nivel, en vez de 18. *Si no contestas:* 12.
+2. **Niveles ya ganados antes de que salga el reto**: ¿entran todos a la vez o poco a poco? Propongo **2 niveles por día**, empezando por el más antiguo. *Si no contestas:* así.
+3. **Un solo idioma por día** si Gabriel no acepta los bloques: la regla 4 quedaría en «idiomas distintos cada día» y el tope de 4 por nivel se salta si solo hay 1 o 2 niveles ganados en ese idioma. ¿Te vale? *Si no contestas:* sí.
+
+## Hilo
+- 2026-12-19 designer: propuesta a partir de la nota C-20261219-05 (reglas sin cambios). Tarjeta en la pantalla de idiomas, 10 ejercicios, huesos por palabra, sin racha. Avisos para el especialista: los fallos por palabra no se guardan hoy en los niveles por temas, y con 10 al día no caben todos los ejercicios. Espera el OK del especialista, la viabilidad de desarrollo y las preguntas 18 y 19 de Gabriel (con salida si no contesta).

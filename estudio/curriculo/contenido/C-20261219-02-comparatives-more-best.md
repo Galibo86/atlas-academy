@@ -3,8 +3,8 @@ id: C-20261219-02-comparatives-more-best
 idioma: en
 curriculo: Deberes de Navidad (Me Poster, Part 4: «use comparatives and superlatives») · Cambridge Global English 4
 prioridad: media
-estado: para-designer
-ficha:
+estado: en-ficha
+ficha: ../../diseno/D-20261219-more-most.md
 ---
 
 ## Por qué (empujar)
@@ -54,3 +54,4 @@ cold → colder · careful → more careful · big → bigger · famous → more
 
 ## Hilo
 - 2026-12-19 especialista: nota a partir de los deberes de Navidad (Part 4 del póster). Completa el nivel de comparativos de `main`.
+- 2026-12-19 designer: pasada a ficha [D-20261219-more-most](../../diseno/D-20261219-more-most.md) (`propuesta`), contenido sin cambios. Preguntas para ti en la ficha, ninguna bloquea.
