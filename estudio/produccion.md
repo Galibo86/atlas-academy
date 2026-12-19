@@ -7,7 +7,7 @@ Cada `git push origin main` es una subida a producción en Netlify y gasta **15 
 - **Excepción**: lo que Gabriel pida en el chat. También cuenta para el tope.
 - **Tope del ciclo actual (hasta 2027-01-03): 4 subidas** desde el 2026-12-10 (Gabriel, 2026-12-13: bajado de 5 a 4 para dejar margen; con 5 se llegaba justo a 300 y se pararía también brickandclick.biz). Queda 1 (la 4.ª, de reserva), desde el 2026-12-19:
   - **Subida 3 = la salida del sábado 19** (la última normal del ciclo): **usada** el 2026-12-19.
-  - **Subida 4 = reserva solo para arreglar un fallo** en producción, y solo si Gabriel lo pide en el chat. Nadie la usa para niveles o ropa nuevos.
+  - **Subida 4 = la salida extra del sábado 19 por la tarde**, pedida por Gabriel en el chat (2026-12-19 10:57: «todo hoy»): todo lo `lista-para-main` + «Quién juega» + armario nuevo y rockero + el nivel de aficiones si llega, en **un solo push**. Es la última del ciclo: después, nada a `main` hasta el 2027-01-04, ni arreglos, salvo que Gabriel lo pida sabiendo que la 5.ª llega a 300 y para también brickandclick.biz.
   - **Los sábados 26 de diciembre y 2 de enero no hay salida.** La siguiente salida normal es el **sábado 9 de enero** (ciclo nuevo desde el 4). Con el tope gastado no se sube nada, ni los sábados: se apunta en el tablero y espera al ciclo nuevo (2027-01-04), salvo que Gabriel diga lo contrario en el chat.
 - Ciclos de facturación: del día 4 al día 3 del mes siguiente.
 - Quien hace un `git push origin main` añade una línea abajo **antes** de subir y comprueba que no pasa del tope.
