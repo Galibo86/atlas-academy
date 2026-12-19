@@ -403,7 +403,7 @@
       stage.appendChild(f); setTimeout(() => { f.style.left = tx + 'px'; f.style.top = ty + 'px'; f.style.opacity = '0.2'; }, 30 + i * 70); setTimeout(() => f.remove(), 900 + i * 70); }
     const t0 = performance.now();
     const tick = (t) => { const p = Math.min(1, (t - t0) / 800), v = Math.round(from + (to - from) * p);
-      const el = $('sweets'); if (!el) return; if (p < 1) { $('swn').textContent = v; requestAnimationFrame(tick); } else { el.outerHTML = sweetsPill(to); $('sweets').classList.add('bump'); $('sweets').onclick = () => wardrobe(backHome, 'ropa'); } };
+      const el = $('sweets'); if (!el) return; if (p < 1) { $('swn').textContent = v; requestAnimationFrame(tick); } else { const keep = ['lsweets', 'wsweets'].filter((c) => el.classList.contains(c)); el.outerHTML = sweetsPill(to); $('sweets').classList.add('bump', ...keep); $('sweets').onclick = () => wardrobe(backHome, 'ropa'); } };
     requestAnimationFrame(tick);
   }
 
