@@ -809,6 +809,7 @@
     if (G.col) return colType(ch);
     if (ch === '⇧') { G.shift = !G.shift; return; }                // capital letter for the next letter only
     if (G.shift) { G.shift = false; if (/^[a-z]$/.test(ch)) ch = ch.toUpperCase(); }
+    if (walking()) return;                                         // «All the way around»: first all the sides, then the keypad
     if (G.free) { if (ch === '⌫') G.typed.pop(); else if (G.typed.length < (G.ex.numeric ? 3 : 40) && !(ch === ' ' && (!G.typed.length || G.typed[G.typed.length - 1] === ' '))) G.typed.push(ch); return; }
     if (G.isBonus) {                                               // Bonus: type at the cursor and move right along the same word
       const BX = CFG.bonusBoxes; let i = G.cursor;
@@ -1127,6 +1128,7 @@
     Object.assign(G, { ex, letters, free: ex.kind === 'free', typed: letters.map((c, i) => (fixed(c, i) ? c : null)), locked: letters.map(fixed),
       bad: [], wrongOpts: [], cursor: null, done: false, phase: 'play',
       cuts: new Set(), cutsOk: new Set(), cutsBad: [], miss: false, splitDone: false, place: {}, sel: null, sortOk: new Set(), sortBad: [],
+      walk: ex.walk ? [] : null,                                   // «Length and perimeter»: the sides already touched
       col: ex.kind === 'column' ? colInit(ex) : null,
       hint: ex.start && G.cur.idx === 0 ? { mood: 'curious', say: ex.start } : ex.read ? { mood: 'curious', say: 'Read it twice. What happens to the number?' } : null });
     const kb = $('keyboard'); kb.innerHTML = ''; kb.className = 'keyboard' + (G.col ? ' digits' : ex.numeric ? ' digits numpad' : '');
@@ -1136,23 +1138,34 @@
     if (ex.look) return showWord();                                // «Tricky words», lesson 1: the word first
     render();
   }
+  // «Length and perimeter», «All the way around»: Feli touches every side and the sum is built; then the keypad wakes up
+  const walking = () => !!(G && G.walk && G.walk.length < G.ex.fig.s.length);
+  function walkSide(i) {
+    if (!G || !G.walk || G.done || G.phase !== 'play' || G.walk.includes(i)) return;
+    G.walk.push(i); G.hint = null; render();
+  }
   function tRender() {
     const t = G.t, ex = G.ex, lv = G.lv, cur = G.cur;
     $('progress').innerHTML = cur.final && ex.kind === 'sort' ? `${esc(LX[G.lang].finalTitle)} · <b>${ex.words.filter((x) => G.place[x.w]).length} / ${ex.words.length}</b>`
       : cur.final ? `${esc(LX[G.lang].finalTitle)} · <b>${cur.idx + 1} / ${cur.plan.length}</b>` : ex.bonus ? `${esc(t.stage)} ${cur.stage + 1} · <b>★ ${esc(t.bonus)}</b>`
       : `${esc(t.stage)} ${cur.stage + 1} · <b>${esc(t.paw)} ${cur.idx + 1}</b>`;
     $('chip').textContent = ex.chip || lessonInfo(lv, cur.stage, cur.lesson).chip || ''; $('chip').classList.remove('new');
-    const q = $('question'); q.className = 'question topic'; q.innerHTML = (G.done && ex.donePrompt ? ex.donePrompt : ex.prompt).replace(/Feli/g, esc(NAME()));   // donePrompt: the whole word once it's right (c/qu/z)
+    const q = $('question'); q.className = 'question topic'; q.innerHTML = (G.walk ? window.FIGS.walkSum(ex.fig, G.walk, G.done) : G.done && ex.donePrompt ? ex.donePrompt : ex.prompt).replace(/Feli/g, esc(NAME()));   // donePrompt: the whole word once it's right (c/qu/z)
     const write = ex.kind === 'write', free = ex.kind === 'free', split = ex.kind === 'split', sort = ex.kind === 'sort', col = ex.kind === 'column', tab = !!(ex.table && ex.table.length), side = !!ex.side;
     q.classList.toggle('prob', /tprob/.test(ex.prompt));
     // «Multiply: split it», stage 4 lesson 1: an optional help button that shows the steps (no bones, no biscuits lost)
     if (ex.helpSteps && !G.prob && !G.done) { q.insertAdjacentHTML('beforeend', `<button class="bigbtn sm mhelp" id="btnHelp">${esc(ex.helpLabel || 'Help')}</button>`); $('btnHelp').onclick = tUseHelp; }
+    view.querySelector('.screen.game').classList.toggle('figs', !!ex.fig);    // a figure on the left, the sum and the keypad on the right
     view.querySelector('.screen.game').classList.toggle('lt', !!ex.tall);     // a piece of the letter in the question: more room above
     if ($('btnLetter')) $('btnLetter').classList.toggle('blink', ex.kind === 'choice' && G.wrongOpts.length > 0 && !G.done);
     const picking = G.phase === 'pick';                            // «Homophones»: the buttons of the pair, in the place of the keyboard
     const showChoices = ex.kind === 'choice' || (split && G.splitDone && ex.decide) || picking;
     document.querySelector('.game .row').hidden = !(write || free); $('keyboard').hidden = !(write || col || free) || picking; $('choices').hidden = !showChoices; $('bonus').hidden = true;
-    $('choices').classList.toggle('low', split); $('tool').hidden = !(split || sort || col || tab || side); $('tool').className = 'tool' + (split ? ' split' + (ex.decide ? ' decide' : '') : sort ? ' sort' + (ex.small ? ' small' : '') : col ? ' col' : tab ? ' ttab' : side ? ' ttab cheat' : '');
+    $('choices').classList.toggle('low', split); $('tool').hidden = !(split || sort || col || tab || side || ex.fig); $('tool').className = 'tool' + (split ? ' split' + (ex.decide ? ' decide' : '') : sort ? ' sort' + (ex.small ? ' small' : '') : col ? ' col' : tab ? ' ttab' : side ? ' ttab cheat' : ex.fig ? ' figt' : '');
+    if (ex.fig) {
+      $('tool').innerHTML = window.FIGS.svg(ex.fig, G.walk, G.done);
+      $('tool').querySelectorAll('.fside').forEach((l) => { l.onclick = () => walkSide(Number(l.dataset.side)); });
+    }
     if (side) $('tool').innerHTML = ex.side;                       // c/qu/z: the cheat sheet on the left (lesson Elige)
     if (tab) $('tool').innerHTML = `<div class="ttl">${ex.table.map((l) => `<div>${esc(l)}</div>`).join('')}</div>`;   // times tables: the ones already done / the table to help
     let full = false;
@@ -1177,7 +1190,8 @@
       // «L’apòstrof», «Escriu l’article»: the words before and after the article are already written in the line (ex.before / ex.after)
       const glue = /’$/.test(G.typed.join('')) ? ' glue' : '', nm = (w) => esc(w).replace(/Feli/g, esc(NAME()));
       slots.innerHTML = `<div class="freeline${ex.numeric ? ' num' : ''}${ex.after != null ? ' art' : ''}${G.done ? ' ok' : ''}">${ex.before ? `<span class="fgiven pre">${nm(ex.before)}</span>` : ''}${G.typed.map((c, i) => `<span class="${G.bad.includes(i) ? 'fbad' : G.flash === i ? 'fglow' : ''}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}${G.done ? '' : '<span class="caret"></span>'}${ex.after != null ? `<span class="fgiven${glue}">${nm(ex.after)}</span>` : ''}</div>`;
-      full = G.typed.join('').trim().length > 0;
+      full = G.typed.join('').trim().length > 0 || walking();      // walking: «Check» answers «Walk all the way around!»
+      $('keyboard').classList.toggle('asleep', walking()); $('btnCheck').classList.toggle('dim', walking());
       const btn = $('btnCheck'); btn.textContent = t.check; btn.disabled = !full || G.bad.length > 0 || G.done;
     }
     $('keyboard').classList.toggle('caps', !!G.shift);
@@ -1195,6 +1209,7 @@
     else if (G.phase === 'reset') { mood = 'verysad'; say = t.resetTitle; warn = true; }
     else if (drag && drag.moved) { mood = 'curious'; say = t.drag; }
     else if (G.hint) { mood = G.hint.warn && G.lives === 1 ? 'sad' : G.hint.mood || 'worried'; say = swapName(G.hint.say); warn = !!G.hint.warn; }
+    else if (walking()) { mood = 'curious'; say = 'Walk all the way around!'; }
     else if (G.lives === 1 && G.max > 1) { mood = 'sad'; say = t.last; warn = true; }
     else if (split && G.splitDone && !G.wrongOpts.length) { mood = 'curious'; say = LX[G.lang].nowDecide; }
     else if (G.lives < G.max) { mood = 'worried'; say = G.miss ? LX[G.lang].missCut : write || free || sort || (split && !G.splitDone) ? t.lost1 : LX[G.lang].notThat; warn = true; }
@@ -1595,7 +1610,9 @@
     G.bad = bad; G.nfail += 1; const out = tLoseBone(G.typed.map((c) => (c == null ? '_' : c)).join('')); render();
     setTimeout(() => { bad.forEach((i) => { G.typed[i] = null; }); G.bad = []; if (out) { G.phase = 'reset'; render(); tOut(); } else if (!lookCover() && !pickHelp()) render(); }, 750);
   }
-  function tCheckFree() {                                         // the whole line: the right start stays, the rest goes red and is rubbed out
+  function tCheckFree() {
+    if (walking()) { G.hint = { mood: 'curious', say: 'Walk all the way around!' }; return render(); }   // no bone lost
+    // the whole line: the right start stays, the rest goes red and is rubbed out
     const raw = G.typed.join('').replace(/'/g, '’').replace(/\s+/g, ' ').trim(), want = G.ex.answer;   // ' and ’ both count; capital letters too
     const s = (G.ex.caps ? raw.charAt(0) : '') + raw.slice(G.ex.caps ? 1 : 0).toLowerCase();   // caps: only the first letter has to be right (February)
     G.typed = Array.from(s);
@@ -1621,6 +1638,7 @@
     overlay({ side: true, title: t.resetTitle, sub: `${LX[G.lang].rightAnswer}: ${(G.ex.answerText || G.ex.answer).replace('|', ' … ')}`, primary: t.tryAgain, onPrimary: () => {
       G.resets += 1; G.typed = G.free ? [] : G.letters.map((c, i) => (preset(G.ex, c, i) ? c : null)); G.locked = G.letters.map((c, i) => preset(G.ex, c, i));
       Object.assign(G, { cuts: new Set(), cutsOk: new Set(), cutsBad: [], miss: false, splitDone: false, place: {}, sel: null, sortOk: new Set(), sortBad: [] });
+      if (G.walk) G.walk = [];
       G.wrongOpts = []; G.lives = G.max; G.phase = 'play'; G.hint = null; if (G.col) G.col = colInit(G.ex); render(); } });
   }
   function tComplete() {
@@ -1795,6 +1813,7 @@
     if (G.topic && G.ex.kind === 'column') return tComplete();
     if (G.topic && G.ex.kind === 'choice') return tChoose(G.ex.answer);
     if (G.topic && G.ex.kind === 'split') { if (!G.splitDone) { G.cuts = new Set(G.ex.cuts); checkSplit(); } if (G.ex.decide && !G.done) tChoose(G.ex.answer); return; }
+    if (G.topic && G.walk) G.walk = G.ex.fig.s.map((_, i) => i);
     if (G.topic && G.ex.kind === 'free') { if (G.phase === 'pick') tPick(G.ex.answer); G.typed = Array.from(G.ex.answer); return check(); }
     if (G.topic && G.ex.kind === 'sort') { G.ex.words.forEach((x) => { G.place[x.w] = x.bin; }); return checkSort(); }
     if (G.isBonus) { G.rows.forEach((w, r) => w.forEach((c, i) => { G.typed[r * CFG.bonusBoxes + i] = c; })); return check(); }
