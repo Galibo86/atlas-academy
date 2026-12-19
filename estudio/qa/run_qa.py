@@ -1038,8 +1038,26 @@ def bug_B_20261215_02(env, page, base):
     return '; '.join(out)
 
 
+def bug_B_20261219_01(env, page, base):
+    """Al sumarse galletas en la pantalla de niveles, el contador se queda en su sitio (arriba a la derecha) en 1280×800 y 1024×768."""
+    out = []
+    pos = """() => { const e = document.getElementById('sweets'); if (!e) return null; const r = e.getBoundingClientRect(), s = document.getElementById('stage').getBoundingClientRect();
+      return [Math.round(r.left - s.left), Math.round(r.top - s.top)]; }"""
+    for vp in VIEWPORTS.values():
+        page.set_viewport_size({'width': vp[0], 'height': vp[1]}); page.wait_for_timeout(300); page.clock.run_for(500)   # que la pantalla se reescale antes de medir
+        page.evaluate("() => { const A = window.__atlas; document.querySelectorAll('.overlay').forEach((o) => o.remove()); A.RO.add(A.LE.db, 7); A.LE.save(); A.levels('en'); }")
+        page.clock.run_for(60); a = page.evaluate(pos); page.clock.run_for(3000); z = page.evaluate(pos)
+        n = page.evaluate("() => { const c = window.__atlas.RO.sweets(window.__atlas.LE.db); return [c.shown, c.n]; }")
+        if not a or not z or n[0] != n[1]:
+            return f'no se pudo preparar (contador {a} → {z}, galletas enseñadas {n})'
+        if abs(a[1] - z[1]) > 3 or z[0] < a[0] - 60:
+            out.append(f'{vp[0]}×{vp[1]}: de {a} a {z}')
+    return out and 'El contador de galletas cambia de sitio al sumar: ' + '; '.join(out)
+
+
 BUG_TESTS = {'B-20261213-01': bug_B_20261213_01, 'B-20261214-01': bug_B_20261214_01, 'B-20261214-02': bug_B_20261214_02,
-             'B-20261215-01': bug_B_20261215_01, 'B-20261215-02': bug_B_20261215_02}
+             'B-20261215-01': bug_B_20261215_01, 'B-20261215-02': bug_B_20261215_02,
+             'B-20261219-01': bug_B_20261219_01}
 
 
 def suite_bugs(env, browser, base):

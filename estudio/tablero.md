@@ -202,11 +202,11 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
 
 ## QA
 *(Lo mantiene el agente de QA: [estado completo](qa/ESTADO.md).)*
-- 2026-12-18 21:13 · prod `b99cfb3` y staging `04bbd96` (los dos deploys `ready` con el último commit). **Batería completa: staging, 0 hallazgos; prod, solo bugs ya conocidos. Ningún bug nuevo.**
-- Verificados en staging: [B-20261215-01](qa/bugs/B-20261215-01-final-sin-huesos-numeros.md) (`media`) y [B-20261215-02](qa/bugs/B-20261215-02-salir-recupera-huesos.md) (`baja`). Con B-20261214-02 y B-20261213-01 (`baja`), son los 4 que siguen en prod hasta que salgan.
-- «Homophones» probada a mano: sin fallos. **Ningún bug bloquea la salida del sábado 19.**
-- **Para desarrollo y Gabriel, antes de las 08:40:** «Homophones» y los arreglos cae1698 y 1b700ef **dependen de «Quién juega»** (pregunta 16). Con sí solo a la 17, los tres chocan en `js/ui.js` y se quedan fuera (el sí a la 17 cubre la hoja de estilos, no este archivo).
-- Ensayo local con la batería (muestra): sí a la 16 y la 17, entra todo y 0 hallazgos; sí solo a la 17, entran 9 fichas y quedan B-20261215-01 y -02; sin respuestas, entran «Dies, mesos i estacions» y la tecla de espacio (B-20261214-02), y el arreglo de B-20261213-01 también choca.
+- 2026-12-19 10:13 · prod `85929db` y staging `aa0828e` (los dos deploys `ready` con el último commit). **Batería completa: staging, 0 hallazgos; prod, solo bugs ya conocidos.** La salida de esta mañana funciona.
+- **Cerrados** (ya bien en prod): B-20261213-01 y B-20261214-02 (`baja`).
+- **Nuevo:** [B-20261219-01](qa/bugs/B-20261219-01-contador-galletas-se-mueve.md) (`baja`, prod): el contador de galletas salta abajo a la izquierda. Ya arreglado y verificado en `staging` (aa0828e), con su prueba.
+- Siguen en prod hasta el 9 de enero: B-20261215-01 (`media`), B-20261215-02 y B-20261219-01 (`baja`); los tres verificados en `staging`.
+- «ha o a» y «Length and perimeter», probadas a mano en `staging`: sin fallos. **Ningún bug bloquea la salida del 9 de enero.**
 
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13 y 14 están cerradas: ver «Preguntas cerradas».)
