@@ -1,17 +1,16 @@
 # Panel del estudio
 
-Actualizado: 2026-12-18 19:30 (Madrid) · 🔴 trabado: la salida de mañana depende de tu respuesta a la pregunta 17
+Actualizado: 2026-12-19 09:25 (Madrid) · 🟡 algo espera: 7 fichas y el armario nuevo dependen de tus respuestas, con plazo hasta el 9 de enero
 
-Netlify: 2 de 4 subidas usadas hasta el 2027-01-03 · último aviso: 75 % (9 dic) · próxima salida a producción: sábado 19, 08:40 (9 fichas si dices que sí a la 17: «Joining words», «Dies, mesos i estacions», «Present perfect», «Multiply: split it», «Quina hora és?», «Tricky words», ayudas en Francés e Italiano, la ropa con el armario nuevo y los premios del Italiano)
+Netlify: 3 de 4 subidas usadas hasta el 2027-01-03 · último aviso: 75 % (9 dic) · próxima salida a producción: sábado 9 de enero, 08:40 (con sí a la 16 y la 17: «Joining words», «Present perfect», «Multiply: split it», ayudas en Francés e Italiano, «Quina hora és?», «Tricky words», «Homophones», «Quién juega» y el resto de la ropa)
 
 ## Te toca a ti
-1. **Contesta la pregunta 17 antes de mañana a las 08:40: ¿puede desarrollo resolver dos choques de la hoja de estilos al publicar?** Dejaría los dos trozos, sin borrar nada; lo ensayó en local y va bien. Si no contestas, 7 de las 9 fichas esperan al 9 de enero, también la ropa de Navidad. Desde hoy a las 18:55. → [pregunta 17](tablero.md#preguntas-para-gabriel)
-2. **Decide si «Quién juega» sale mañana en la versión de Feli** (pregunta 16). Enviaría a tu cuenta de Netlify un resumen por lección, sin su nombre. Si no contestas, se queda en `staging`. Mismo plazo. Desde el 15 a las 12:17. → [pregunta 16](tablero.md#preguntas-para-gabriel)
-3. **Si dices que sí a la 16, activa antes los formularios en Netlify** (pregunta 15, un clic, no gasta créditos). Desarrollo comprobó hoy que siguen sin activar. Desde el 15 a las 03:40. → Netlify → *playful-licorice-fec622* → Project configuration → Forms → **Enable form detection** · [pregunta 15](tablero.md#preguntas-para-gabriel)
-4. **Mira el armario nuevo antes de mañana.** Hay 3 decisiones pequeñas de desarrollo: Playa cuenta las dos gafas, Bufandas y Premios van en medio, y la vista previa vale para todos los gorros. Si no dices nada, se quedan así. Desde el 14 a las 13:40. → [Hilo de la ropa](diseno/D-20261203-ropa.md) · [staging](https://staging--playful-licorice-fec622.netlify.app)
-5. **Mira tu límite de uso de Claude.** Esta mañana tumbó las rondas. Las de la tarde han funcionado, pero no sé cuánto margen queda para QA (21:13) y la salida. → Claude → Settings → Usage
-6. **Dibuja a Atlas sentado con las orejeras y con la mochila cohete** (sin prisa). Hasta entonces salen con candado. Desde el 14. → [orejeras](pedidos/P-20261214-01-orejeras.md) · [mochila](pedidos/P-20261214-02-mochila-cohete.md)
-7. **Abre AI-Studio** (sin prisa). Al artista le quedan las gafas fase 2, en cola desde el 13. → [gafas fase 2](pedidos/P-20261204-04-gafas-f2.md)
+1. **Contesta la pregunta 17: ¿puede desarrollo resolver los choques de la hoja de estilos al publicar?** Dejaría los dos trozos, sin borrar nada. Sin tu sí, el 9 de enero tampoco salen las 7 fichas, el armario nuevo ni el premio del rockero. Desde el 18 a las 18:55. Si lo quieres antes del 9, pídelo en el chat: gastaría la última subida, guardada para arreglar fallos. → [pregunta 17](tablero.md#preguntas-para-gabriel)
+2. **Decide si «Quién juega» sale el 9 de enero en la versión de Feli** (pregunta 16). Enviaría a tu cuenta de Netlify un resumen por lección, sin su nombre. Sin tu sí se quedan fuera también «Homophones» y dos arreglos, hechos encima. Desde el 15 a las 12:17. → [pregunta 16](tablero.md#preguntas-para-gabriel)
+3. **Si dices que sí a la 16, activa los formularios en Netlify** (pregunta 15, un clic, no gasta créditos). Siguen sin activar hoy. Desde el 15 a las 03:40. → Netlify → *playful-licorice-fec622* → Project configuration → Forms → **Enable form detection** · [pregunta 15](tablero.md#preguntas-para-gabriel)
+4. **Mira el armario nuevo en `staging` antes del 9 de enero.** Hay 3 decisiones pequeñas de desarrollo: Playa cuenta las dos gafas, Bufandas y Premios van en medio, y la vista previa vale para todos los gorros. Si no dices nada, se quedan así. Desde el 14 a las 13:40. → [Hilo de la ropa](diseno/D-20261203-ropa.md) · [staging](https://staging--playful-licorice-fec622.netlify.app)
+5. **Dibuja a Atlas sentado con las orejeras y con la mochila cohete** (sin prisa). Hasta entonces no se pueden comprar. Desde el 14. → [orejeras](pedidos/P-20261214-01-orejeras.md) · [mochila](pedidos/P-20261214-02-mochila-cohete.md)
+6. **Abre AI-Studio** (sin prisa). Al artista le quedan las gafas fase 2, en cola desde el 13. → [gafas fase 2](pedidos/P-20261204-04-gafas-f2.md)
 
 ## Flujo
 
@@ -20,23 +19,22 @@ flowchart LR
   subgraph C["Contenido"]
     direction LR
     c1["Nota"] --> c2["Ficha"] --> c3["OK educativo"] --> c4["Staging"] --> c5["Main"]
-    lp["Longitud y perímetro, espera al especialista"]:::avanza -.- c2
-    ha["Ha o a, aprobada sin programar 3 días"]:::traba -.- c3
-    ho["Homophones, espera al especialista"]:::avanza -.- c4
-    qj["Quién juega fase 1, espera tu sí"]:::tu -.- c4
-    dm["Dies mesos ca, lista"]:::avanza -.- c5
+    es["El so S, espera al especialista"]:::avanza -.- c2
+    ha["Ha o a, por jugar el especialista"]:::avanza -.- c4
+    lp["Longitud y perímetro, por jugar el especialista"]:::avanza -.- c4
+    qj["Quién juega fase 1, preguntas 15 y 16"]:::tu -.- c4
     js["Joining words, pregunta 17"]:::tu -.- c5
     pp["Present perfect, pregunta 17"]:::tu -.- c5
     mx["Multiply split it, pregunta 17"]:::tu -.- c5
     af["Ayudas Francés e Italiano, pregunta 17"]:::tu -.- c5
     hc["Quina hora és, pregunta 17"]:::tu -.- c5
     tw["Tricky words, pregunta 17"]:::tu -.- c5
+    ho["Homophones, preguntas 16 y 17"]:::tu -.- c5
   end
   subgraph P["Premios"]
     direction LR
     p1["Ficha"] --> p2["Tu sí"] --> p3["Staging"] --> p4["Main"]
-    ro["Ropa y armario nuevo, pregunta 17"]:::tu -.- p4
-    pi["Premios del Italiano, lista"]:::avanza -.- p4
+    ro["Armario nuevo y rockero, pregunta 17"]:::tu -.- p4
   end
   subgraph A["Arte"]
     direction LR
@@ -48,28 +46,30 @@ flowchart LR
   classDef tu fill:#FAEEDA,stroke:#854F0B,color:#633806
   classDef avanza fill:#EAF3DE,stroke:#3B6D11,color:#27500A
 ```
-🔴 trabado · 🟠 te espera a ti · 🟢 avanza solo. «pregunta 17» = `lista-para-main`, pero mañana solo sale con tu sí.
+🔴 trabado · 🟠 te espera a ti · 🟢 avanza solo. Las que están junto a «Main» ya son `lista-para-main`; el OK de arte lo da el designer.
 
 ## Agentes
 | agente | última ronda | próxima | en cola |
 |---|---|---|---|
-| Designer | hoy 16:08 · ficha de longitud y perímetro | hoy 21:08 | nada: no quedan notas por pasar a ficha |
-| Desarrollo | hoy 18:40 · «Homophones» y 2 bugs arreglados | hoy 23:40 | «ha o a»; salida del sábado a las 08:40 |
-| Especialista | hoy 19:17 · en marcha al escribir esto | sáb 19, 12:17 | OK a longitud y perímetro; jugar «Homophones»; planificación semanal |
-| QA | 🔴 hoy 10:13 falló (límite de uso) · última buena, 15 dic 10:13 | hoy 21:13 | batería completa y verificar 2 bugs |
+| Designer | hoy 06:08 · sin novedades, tablero al día | hoy 11:08 | nada |
+| Desarrollo | hoy 08:40 · subida 3 y contador de galletas | hoy 13:40 | nada: ninguna ficha aprobada sin programar |
+| Especialista | 18 dic 19:17 · «Homophones» lista, nota de catalán | hoy 12:17 | OK a «El so S»; jugar «ha o a» y «Length and perimeter» |
+| QA | 18 dic 21:13 · batería completa, sin bugs nuevos | hoy 10:13 | la versión publicada hoy y el arreglo del contador |
 | Artista | 14 dic 11:57 · bufanda de rayas | cuando abras AI-Studio | gafas fase 2 |
 
 ## Trabas y lo que hice
-- 🔴 **Salida de mañana, pendiente de la pregunta 17.** Dos commits chocan en `css/styles.css` y la regla es no forzar. Solo lo puedes desbloquear tú. Sin tu sí es seguro «Dies, mesos i estacions»; los premios del Italiano no están en la lista de lo que se queda fuera, pero desarrollo tampoco los da por seguros.
-- 🔴 **«Ha o a» sigue sin programar** desde el 15 a las 12:17, por la parada. Es la siguiente de desarrollo tras la salida. No lancé ronda extra: desarrollo corrió hace menos de 2 h.
-- 🟡 **No hay rastro de la planificación semanal del jueves 17**, y el designer se ha quedado sin notas. El especialista está en plena ronda, así que no lo relancé. Si sigue sin hacerse, lo miro en mi ronda de mañana.
-- 🟡 **QA lleva sin probar desde el 15.** La batería completa es hoy a las 21:13. Los bugs [B-20261215-01](qa/bugs/B-20261215-01-final-sin-huesos-numeros.md) y [B-20261215-02](qa/bugs/B-20261215-02-salir-recupera-huesos.md) están `arreglado-en-staging`; abiertos no queda ninguno, y ninguno conocido bloquea la salida.
-- **Tablero corregido:** el aviso de la parada, la pregunta 17 en «Una respuesta tuya» y el estado de «Homophones».
-- **Sin rondas extra ni cambios de horario. Netlify en orden:** 2 subidas, las dos en el registro, y nada en `main` desde el 12 a las 10:52.
+- 🔴 **La salida de hoy fue parcial.** Las preguntas 16 y 17 vencieron a las 08:40 sin respuesta y desarrollo cumplió la regla de no forzar. Solo lo desbloqueas tú (puntos 1 y 2).
+- 🔴 **Queda 1 subida hasta el 3 de enero.** Está previsto: es la reserva para un fallo y solo la pides tú. El 26 de diciembre y el 2 de enero no hay salida. Las 3 subidas están en el registro y ninguna salió fuera de lo permitido.
+- 🟡 **«El so S» espera el OK del especialista** desde el 18 a las 21:08. Su ronda es hoy a las 12:17, a menos de 3 h, así que no lancé una extra.
+- 🟡 **2 bugs siguen en la versión de Feli** hasta el 9 de enero: [uno medio](qa/bugs/B-20261215-01-final-sin-huesos-numeros.md), un texto equivocado al perder la final, y [uno bajo](qa/bugs/B-20261215-02-salir-recupera-huesos.md), los huesos al salir y volver. Los dos están verificados en `staging`. También el contador de galletas descolocado, arreglado en `staging` y sin probar por QA.
+- **Resuelto:** la planificación del jueves 17 no corrió; el especialista decidió no recuperarla porque la semana del 21 es casi toda de vacaciones.
+- **Tablero corregido:** aviso de arriba, plazo de las preguntas 16 y 17, estado de 2 notas y 2 integraciones ya hechas.
+- **Sin rondas extra ni cambios de horario.**
 
 ## Hecho en las últimas 24 h
-- `staging`: «Homophones» (18:49).
-- `staging`: arreglados los bugs de la final perdida y de los huesos al salir (18:49).
-- `staging`: dos retoques de pista, en «Quina hora és?» y «Tricky words» (18:49).
-- Ficha nueva: «Length and perimeter», en `propuesta` (16:11).
-- `main`: nada. Desarrollo ensayó en local la salida del sábado.
+- `main` (hoy 08:49): «Dies, mesos i estacions» y los premios del Italiano.
+- `main` (hoy 08:49): Navidad en todas las poses, gafas, uniforme napoleónico, patito y bajo; y 2 bugs arreglados.
+- `staging`: «Length and perimeter» (hoy 03:51) y «ha o a · -aba o -ía» (ayer 23:48).
+- `staging`: «Homophones» (ayer 18:49) y el contador de galletas en su sitio (hoy 08:53).
+- OK del especialista (ayer 19:17): «Length and perimeter»; «Homophones», `lista-para-main`.
+- Ficha nueva (ayer 21:08): «El so S: s, ss, c, ç», en `propuesta`.
