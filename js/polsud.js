@@ -75,7 +75,7 @@
       prompt: `<div class="tadj big">${esc(es)}</div>`, donePrompt: `<div class="tword sm">${esc(w)}</div><div class="tadj">${esc(es)}</div>` };
     if (lesson === 0) {
       const optHints = {};
-      wrongs(w).forEach((o) => { const h = tip(o, w, ex) || (ES[o] && `${cap(o)} vol dir ${ES[o]}.`); if (h) optHints[o] = h; });
+      wrongs(w).forEach((o) => { const h = tip(o, w, ex) || (ES[o] && (o === ES[o] ? `${cap(o)} és una altra paraula. Mira bé què diu a dalt.\nEs otra palabra. Mira bien lo que pone arriba.` : `${cap(o)} vol dir ${ES[o]}.`)); if (h) optHints[o] = h; });
       return Object.assign(ex, { kind: 'choice', options: shuffle([w].concat(wrongs(w))), optHints });
     }
     if (lesson === 1) return Object.assign(ex, { kind: 'write' });
