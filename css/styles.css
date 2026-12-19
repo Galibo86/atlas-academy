@@ -550,3 +550,5 @@ table.chul{background:#fff;border-radius:18px;box-shadow:var(--card);border-coll
 .game.figs .freeline.num.art{width:232px;padding:10px 12px}
 .tsent.lsum{font-size:42px;white-space:nowrap}
 .keyboard.asleep{opacity:.4}.check.dim:not([disabled]){background:var(--line);color:#8FA3C7;box-shadow:0 6px 0 #C2CFE6;outline:none}
+/* «My hobbies» (D-20261219-hobbies-ing): the word on its own, bigger, and the scale always … never above the sentence */
+.tsent.hob{font-size:54px}.tadj.hscale{margin:0 0 8px;color:var(--blue-d)}
