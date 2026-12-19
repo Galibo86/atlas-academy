@@ -197,8 +197,7 @@
   };
 
   window.LEVEL_TIPS = Object.assign(window.LEVEL_TIPS || {}, { len: tip });
-  // on the English map, right after «Multiply: split it»
-  const en = window.LEVELS.en, at = en.findIndex((l) => l.id === 'multiply');
-  en.splice(at >= 0 ? at + 1 : en.length, 0, LENGTH);
+  // last on the English map: it goes ahead of what the class is doing (rule of pace of the especialista, 2026-12-19)
+  window.LEVELS.en.push(LENGTH);
   window.LENGTH_TEST = { S1, S2, PROBS, FIGURES, WORDS, FCONV, FPROBS, FFIGS, GARDEN, tip, plan: LENGTH.plan, final: LENGTH.final };   // for automated tests
 })();
