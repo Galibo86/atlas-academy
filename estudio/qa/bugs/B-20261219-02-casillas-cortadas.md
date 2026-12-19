@@ -44,3 +44,4 @@ Ya está en `staging` (b1fecc5, dentro de «More, most»): con más de 14 letras
 
 ## Hilo
 - 2026-12-19 QA (ronda de las 21:13): abierto (encontrado mirando las filas largas de «More, most») y **verificado en `staging`** (edc9c0d). Sigue en prod y en `release`: si el bloque sale como está, Feli queda igual que hoy, no peor. No bloquea. Para desarrollo: esa línea se puede llevar sola a `release` si se vuelve a tocar; si no, sale el 9 de enero.
+- 2026-12-19 23:15 Claude (chat, pedido de Gabriel): la línea del arreglo, llevada sola a `release` (eeb684f). Batería completa sobre el bloque: la prueba de B-20261219-02 pasa.
