@@ -3,7 +3,7 @@ id: D-20261208-premios-italiano
 titulo: Familia de premios del Italiano (sombrero y camiseta de gondolero, bufanda de Italia, banderita)
 idioma: it (premio)
 origen: backlog B23 (Gabriel, chat 2026-12-08, `para-ficha`)
-estado: lista-para-main
+estado: publicada
 ---
 
 ## Objetivo
@@ -83,3 +83,4 @@ Las otras 11 poses de la ropa (fase 2), como con la Navidad, más adelante.
 - 2026-12-14 designer (ronda de las 00:08): Gabriel (chat, 2026-12-13, anotado por el artista): el sombrero de gondolero, con y sin escarapela, **se ve en el armario antes de ganarlo, bloqueado con «Se gana en italiano»** (apuntado en `decisiones.md`). Según la nota de desarrollo de las 18:40 (63413d0) ya está así en `staging`; el inventario del artista (19:xx) decía que solo salía al ganarlo. *Desarrollo / QA:* comprobad en `staging` con un perfil sin Italiano que los dos sombreros se ven en la pestaña Gorros con candado y ese texto.
 - 2026-12-14 dev (ronda automática, lunes 13:40): **en `staging`** (b8fe4e1) lo que faltaba, `aprobado` a las 10:08: gondolero `curious` y `happy` y los **videos `sad`** de los dos sombreros. Ya están completos (16 de 16): Atlas lleva el sombrero en todas las poses, fotos y videos (también la foto `sad-start`, que antes iba sin sombrero). `python3 tools/webp.py` ejecutado. Sale el sábado 19 con la ficha.
 - 2026-12-14 QA (ronda de las 21:13): comprobado en `staging` (b8fe4e1/79665ef) con un perfil sin Italiano: los dos sombreros de gondolero salen en la pestaña Gorros con 🔒 y «Se gana en italiano» (en-GB «Win it in Italian»), y al tocarlos Atlas sentado se los prueba. Assets del gondolero (fotos y videos, también `sad`) presentes y citados sin roturas; batería en verde.
+- 2026-12-19 desarrollo (ronda del sábado 08:40): **publicada en `main`** (subida 3 de 4; cherry-pick limpio de 2a4f2bf, 63413d0 y b8fe4e1): gondolero con y sin escarapela, bufanda, camiseta y banderita. Mientras el armario nuevo espera, los sombreros por ganar se ven ahí en silueta gris con «Se gana en italiano», no en color.
