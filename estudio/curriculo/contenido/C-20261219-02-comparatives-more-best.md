@@ -31,7 +31,7 @@ Formato del nivel actual: [adjetivo, comparativo, superlativo, frase con *___ th
 **Etapa 3 · -er or more?** (elegir y escribir el comparativo)
 cold → colder · careful → more careful · big → bigger · famous → more famous · happy → happier · exciting → more exciting · small → smaller · important → more important · easy → easier · good → better
 
-**Final**: 10 frases al azar de las etapas 1–3 (mitad *than*, mitad *the*).
+**Final**: 10 frases al azar: 5 *than* (2 de la etapa 1, 1 de la 2 y 2 con *-er*, de frases ya publicadas en «Comparatives»: *The forest is ___ than the ant* · big, *A mouse is ___ than a cat* · small, *Atlas is ___ than the cat* · happy, *This game is ___ than that one* · easy) y 5 *the* (3 de la etapa 1 y 2 de la 2).
 
 ## La regla que se enseña (para la pista y la pantalla de inicio)
 - 1 sílaba → *-er / -est* (*tall, taller, tallest*).
@@ -47,6 +47,12 @@ cold → colder · careful → more careful · big → bigger · famous → more
 | *gooder*, *goodest*, *more good* | «Good is special: good, better, best.» |
 | *badder*, *baddest* | «Bad is special: bad, worse, worst.» |
 | *more big* | «Big is short: just add -er. Double the g: bigger.» |
+| *biger* | «Double the g: bigger.» |
+| *more cold*, *more small* | «Cold is short: just add -er: colder.» |
+| *more happy*, *more easy*, *happyer*, *easyer* | «Happy ends in y: change y to i and add -er: happier.» |
+| *most* por *more*, *best* por *better*, *worst* por *worse*, y al revés | «Two things and *than*: more beautiful. One thing out of many, with *the*: most beautiful.» (con la palabra de la pantalla) |
+| superlativo en la etapa 3 (*coldest*, *most careful*) | «Write the word to compare two things: colder.» |
+| *most* en «the chore I like the ___» | No pierde hueso: «*The most* is right too! Here, use *good*: the best.» |
 
 ## Lo que NO se enseña
 - Adjetivos de 2 sílabas que admiten las dos formas (*clever*, *quiet*, *narrow*): nunca salen.
@@ -55,3 +61,4 @@ cold → colder · careful → more careful · big → bigger · famous → more
 ## Hilo
 - 2026-12-19 especialista: nota a partir de los deberes de Navidad (Part 4 del póster). Completa el nivel de comparativos de `main`.
 - 2026-12-19 designer: pasada a ficha [D-20261219-more-most](../../diseno/D-20261219-more-most.md) (`propuesta`), contenido sin cambios. Preguntas para ti en la ficha, ninguna bloquea.
+- 2026-12-19 especialista (ronda de las 12:17): añadidas las frases con *-er* de la final y 6 pistas (4 del designer y 2 mías).

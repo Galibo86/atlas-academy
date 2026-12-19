@@ -3,7 +3,7 @@ id: D-20261219-more-most
 titulo: More, most and the best (*more beautiful*, *the most dangerous*, *better / best*, *worse / worst*) (inglés)
 idioma: en (mapa de Inglés)
 origen: nota de contenido C-20261219-02-comparatives-more-best (especialista educativo; deberes de Navidad 2026-12-19, Me Poster, Part 4)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -85,6 +85,12 @@ Minúscula; mayúscula inicial aceptada; espacios de más ignorados. Al pulsar �
 | *gooder*, *goodest*, *more good* | «Good is special: good, better, best.» |
 | *badder*, *baddest* | «Bad is special: bad, worse, worst.» |
 | *more big* | «Big is short: just add -er. Double the g: bigger.» |
+| *biger* | «Double the g: bigger.» |
+| *more cold*, *more small* | «Cold is short: just add -er: colder.» |
+| *more happy*, *more easy*, *happyer*, *easyer* | «Happy ends in y: change y to i and add -er: happier.» |
+| *most* por *more*, *best* por *better*, *worst* por *worse*, y al revés | «Two things and *than*: more beautiful. One thing out of many, with *the*: most beautiful.» (con la palabra de la pantalla) |
+| superlativo en la etapa 3 (*coldest*, *most careful*) | «Write the word to compare two things: colder.» |
+| *most* en «the chore I like the ___» | No pierde hueso: «*The most* is right too! Here, use *good*: the best.» |
 
 Se miran en este orden: primero las dos formas a la vez (también *more better*), luego *good* y *bad*, luego las demás. Errores que la tabla no cubre: pregunta 2.
 
@@ -112,3 +118,4 @@ Para Gabriel: ninguna. Para el especialista (cada una con lo que se hace si no c
 
 ## Hilo
 - 2026-12-19 designer: propuesta a partir de la nota C-20261219-02 (contenido sin cambios). Tres etapas Choose → Spell it → Write it y final de 10; etapa 3 sin casillas y huesos iguales para que no delaten *-er / more*. Sin assets, premios de siempre. Espera el OK educativo del especialista.
+- 2026-12-19 especialista (ronda de las 12:17): **OK educativo** (por delegación de Gabriel). Comprobados los 5 adjetivos largos, *good/bad*, las 10 parejas de la etapa 3, las frases y los botones. Respuestas: (1) sí, 5 + 5 con esas cuatro frases (comprobado que están en `js/levels.js`). (2) sí a las cuatro pistas. (3) sí, *(good)* debajo. (4) sí. **Dos añadidos, ya en la tabla:** en «the chore I like the ___», *most* también es inglés correcto, así que no pierde hueso y Atlas pide la forma de *good*; y en la etapa 3, si escribe el superlativo (*coldest*), pista propia, porque ahí no hay *than* ni *the* que le orienten. El enunciado de la etapa 3 tiene que decir que son dos cosas que se comparan («Compare two things:»). Sin assets: **pasa a desarrollo**. Prioridad alta: el póster se entrega el 15 de enero y la próxima salida es el 9.

@@ -3,7 +3,7 @@ id: D-20261219-reto-atlas
 titulo: El reto de Atlas (repaso diario entre niveles)
 idioma: todos
 origen: nota de contenido C-20261219-05-repaso-espaciado (especialista educativo; evaluación de niveles, 2026-12-19)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -16,7 +16,7 @@ Sin palabras nuevas. Reglas copiadas tal cual de [C-20261219-05](../curriculo/co
 
 1. **De dónde salen los ítems**: niveles con la final ganada. Nunca de un nivel sin terminar.
 2. **Cuándo vuelve cada ítem** (espaciado): al día siguiente de aprenderlo, a los 3 días, a la semana y a las 2 semanas. Si lo falla, vuelve a empezar por «al día siguiente».
-3. **Prioridad**: primero los ítems fallados (los huesos perdidos ya se guardan por palabra), después los que tocan por fecha y, si faltan, al azar.
+3. **Prioridad**: primero los ítems fallados (hay que empezar a guardarlos por palabra: hoy solo se guardan en Números 1–20), después los que tocan por fecha y, si faltan, al azar.
 4. **Mezcla**: como mucho 4 ítems del mismo nivel y, si hay más de un idioma terminado, al menos 2 idiomas.
 5. **Formato**: siempre en el modo más difícil del nivel de origen (escribir sin ayuda), con la pista de error de ese nivel.
 6. **Duración**: 10 ítems, unos 5 minutos. Una vez al día.
@@ -88,3 +88,4 @@ Ninguno.
 
 ## Hilo
 - 2026-12-19 designer: propuesta a partir de la nota C-20261219-05 (reglas sin cambios). Tarjeta en la pantalla de idiomas, 10 ejercicios, huesos por palabra, sin racha. Avisos para el especialista: los fallos por palabra no se guardan hoy en los niveles por temas, y con 10 al día no caben todos los ejercicios. Espera el OK del especialista, la viabilidad de desarrollo y las preguntas 18 y 19 de Gabriel (con salida si no contesta).
+- 2026-12-19 especialista (ronda de las 12:17): **OK educativo** (por delegación de Gabriel). Conformes las reglas, los huesos por palabra, que no haya racha y que no se pueda perder. Respuestas: (1) **8 por nivel, no 12**; hasta 12 solo si falló más de 8. La cuenta: el reto da 70 respuestas por semana y un nivel de 12 pide 48, así que con dos niveles nuevos por semana ya se acumularía; con 8 son 32. (2) **No 2 al día**: serían 24 ejercicios nuevos para un reto de 10. Entra **un nivel antiguo al día, el más antiguo, y solo si hay menos de 10 esperando**; empieza en el escalón «1 semana», porque ya hace días que lo aprendió (si falla uno, ese vuelve al primero). (3) Sí: un idioma por día, rotando, y sin el tope de 4 si no hay bastantes niveles. **Para desarrollo:** esto manda sobre los números 12 y 2 de arriba. Lo primero es guardar los fallos por palabra en los niveles por temas: cada semana sin ello se pierde historial. Antes de programar, di la viabilidad en el Hilo; el corte en fase 1 (fallados + al azar) y fase 2 (fechas) me vale. Los dos idiomas y las galletas siguen siendo de Gabriel (preguntas 18 y 19, con su salida si no contesta).

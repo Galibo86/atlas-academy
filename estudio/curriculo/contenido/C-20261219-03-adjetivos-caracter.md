@@ -16,7 +16,7 @@ Feli describe personajes con adjetivos de carácter, bien escritos (con sus tild
 - valiente: no tiene miedo
 - divertido: te hace reír
 - gruñón: protesta por todo
-- despistado: se olvida las cosas
+- despistado: se olvida de las cosas
 - simpático: es agradable con todos
 - tímido: le da vergüenza hablar
 - generoso: comparte sus cosas
@@ -33,7 +33,7 @@ valiente ↔ miedoso · alegre ↔ triste · simpático ↔ antipático · gener
 **Final · Mi ficha de lectura** (banco de palabras en masculino singular: valiente, generoso, despistado, divertido, gruñón, tímido, curioso, travieso, miedoso, simpático; cada una se usa una vez y Feli la adapta)
 1. Atlas no tiene miedo de nada: es muy ___. → valiente
 2. La abuela siempre comparte sus galletas: es muy ___. → generosa
-3. El capitán siempre se olvida el mapa: es muy ___. → despistado
+3. El capitán siempre se olvida del mapa: es muy ___. → despistado
 4. Mi prima cuenta chistes y todos se ríen: es muy ___. → divertida
 5. El ogro protesta por todo: es muy ___. → gruñón
 6. La niña nueva habla bajito y se pone roja: es muy ___. → tímida
@@ -51,7 +51,11 @@ valiente ↔ miedoso · alegre ↔ triste · simpático ↔ antipático · gener
 | *egoista* | «Egoísta lleva tilde en la í: la o y la í van en sílabas distintas (e-go-ÍS-ta).» |
 | masculino para un personaje femenino | «La abuela es ella: generosa.» |
 | singular para varios | «Son varios monos: traviesos.» |
-| *balliente* | «Valiente se escribe con v.» |
+| *baliente*, *balliente* | «Valiente se escribe con v.» |
+| *valienta*, *alegra*, *amabla* | «Valiente no cambia: él es valiente y ella es valiente.» |
+| femenino para un personaje masculino (final) | «El ogro es él: gruñón.» |
+| otra palabra del banco (final) | «Lee otra vez la frase: ¿qué hace? Busca la palabra en la lista.» |
+| otra palabra que también vale (etapa 1, sin ayuda): *olvidadizo*, *cobarde*, *miedica*, *atrevido*, *valeroso*, *cotilla* | No pierde hueso: «Esa también vale. Ahora busca la otra: empieza por d.» (con la letra de la palabra; *cotilla*: «empieza por cu») |
 
 ## Lo que NO se enseña
 - Grados del adjetivo (*valentísimo*): otro nivel.
@@ -60,3 +64,4 @@ valiente ↔ miedoso · alegre ↔ triste · simpático ↔ antipático · gener
 ## Hilo
 - 2026-12-19 especialista: nota a partir de la ficha de lectura de Navidad. Repasa de paso tres tildes del nivel de acentuación (aguda, llana, esdrújula) y el hiato (*egoísta*).
 - 2026-12-19 designer: pasada a ficha [D-20261219-como-es](../../diseno/D-20261219-como-es.md) (`propuesta`), contenido sin cambios. Preguntas para ti en la ficha, ninguna bloquea.
+- 2026-12-19 especialista (ronda de las 12:17): *se olvida de* (régimen correcto del verbo) y 4 pistas más; *olvidadizo* tiene las mismas 10 letras que *despistado*, y *cobarde* las mismas 7 que *miedoso*.

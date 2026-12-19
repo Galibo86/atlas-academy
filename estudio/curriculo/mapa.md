@@ -4,7 +4,7 @@
 > Feli: **Year 3 en EIS Barcelona** (Gabriel, 2026-12-05); 3.º de primaria en el sistema español (Cataluña, ciclo medio).
 > Versión para leer con calma: el doc «Atlas Academy · Plan de contenidos educativos de Feli (3.º)» (https://claude.ai/artifact/WKF7D4MMNAdZbYueuwy9UW).
 
-Última revisión: 2026-12-18 (ronda de las 19:17).
+Última revisión: 2026-12-19 (ronda de las 12:17).
 
 ## Regla de ritmo (2026-12-19)
 - Un nivel nuevo se publica cuando el cole está con ese tema o lo acaba de dar, y como máximo **un trimestre por delante**. Lo que va más adelantado espera en `staging` aunque esté listo.
@@ -16,11 +16,11 @@
 
 | # | Idioma | Contenido | Por qué | Nota de contenido | Estado |
 |---|---|---|---|---|---|
-| N0 | todos | «El reto de Atlas»: repaso diario espaciado entre niveles | Evaluación 2026-12-19: sin él se olvida lo jugado | C-20261219-05-repaso-espaciado | para-designer |
+| N0 | todos | «El reto de Atlas»: repaso diario espaciado entre niveles | Evaluación 2026-12-19: sin él se olvida lo jugado | C-20261219-05-repaso-espaciado | ficha D-20261219-reto-atlas **aprobada** (2026-12-19); a desarrollo |
 | N1 | en | Aficiones: -ing, *play/do/go*, frecuencia | Deberes de Navidad (Me Poster); presentación en enero | C-20261219-01-hobbies-ing | lista-para-main (sale 2026-12-19) |
-| N2 | es | Adjetivos de carácter con concordancia y tildes | Deberes de Navidad (ficha de lectura) | C-20261219-03-adjetivos-caracter | para-designer |
-| N3 | en | Comparativos 2: *more/most*, *better/best* | Deberes de Navidad (Me Poster, Part 4); empuja el nivel de comparativos | C-20261219-02-comparatives-more-best | para-designer |
-| N4 | ca | «Cap al pol Sud»: vocabulario y ortografía (ü, ix, tx, ç, plurales) | Deberes de Navidad (libro de catalán) | C-20261219-04-pol-sud-ca | para-designer |
+| N2 | es | Adjetivos de carácter con concordancia y tildes | Deberes de Navidad (ficha de lectura) | C-20261219-03-adjetivos-caracter | ficha D-20261219-como-es **aprobada** (2026-12-19); a desarrollo |
+| N3 | en | Comparativos 2: *more/most*, *better/best* | Deberes de Navidad (Me Poster, Part 4); empuja el nivel de comparativos | C-20261219-02-comparatives-more-best | ficha D-20261219-more-most **aprobada** (2026-12-19); a desarrollo |
+| N4 | ca | «Cap al pol Sud»: vocabulario y ortografía (ü, ix, tx, ç, plurales) | Deberes de Navidad (libro de catalán) | C-20261219-04-pol-sud-ca | ficha D-20261219-pol-sud **aprobada** (2026-12-19); a desarrollo |
 | 1 | en | Corregir pistas de Maths en columna (D-20261205-columnas) | «‘more’ means add» enseña un atajo falso | en el Hilo de la ficha | publicada (2026-12-06) |
 | 2 | en | Números en palabras hasta 1000 | Objetivo oficial de Year 3; la app solo llega a 20 | C-20261205-01-numbers-1000 | publicada; cambio de pistas publicado (2026-12-12) |
 | 3 | en | Tablas del 3, 4 y 8 (escribir resultados y problemas) | Siguiente bloque de Year 3 tras sumas y restas | C-20261205-02-times-tables | publicada (2026-12-06) |
@@ -34,7 +34,7 @@
 | 11 | it | «Parole gemelle»: terminaciones castellano → italiano (*-ción → -zione*…) | Pedido de Gabriel (2026-12-09); nivel 5 del italiano, con candado | C-20261209-01-italiano-parole-gemelle | publicada (2026-12-12), con sus 2 retoques de pista |
 | 12 | ca | L’apòstrof: *el/la → l’*, plural sin apóstrofo, *de → d’* (vocabulario de Nadal) | El catalán va corto; primer nivel por temas (B2); última semana antes de Navidad | C-20261210-01-apostrof-ca | publicada (2026-12-12), con su retoque de pista |
 | 13 | en | Restas en columna con **cero en las decenas** (*503 − 168*, *400 − 156*) | *Empujar*: deberes del 2026-12-05 (llevadas en la resta) y B16 | C-20261210-02-zero-exchange | publicada (2026-12-12) |
-| 14 | ca | Els dies, els mesos i les estacions (minúscula, *dissabte*, *març*, *setembre*; fechas con *de/d’*) | El catalán va corto; segundo nivel por temas (B2); en enero, fechas y agenda en catalán | C-20261210-03-dies-mesos-ca | `lista-para-main` (2026-12-12, vuelta a jugar en `staging` con el arreglo de pistas) |
+| 14 | ca | Els dies, els mesos i les estacions (minúscula, *dissabte*, *març*, *setembre*; fechas con *de/d’*) | El catalán va corto; segundo nivel por temas (B2); en enero, fechas y agenda en catalán | C-20261210-03-dies-mesos-ca | publicada (2026-12-19) |
 | 15 | en | Gramática Year 3: unir ideas con *because*, *so*, *before*, *after* (y escribir bien *because*) | Apéndice 2 de gramática; base de B17 y B19 | C-20261211-01-because-so | `lista-para-main` (2026-12-12, jugada en `staging`) |
 | 16 | en | Gramática Year 3: present perfect (*has/have* + participio: *has played*, *has eaten*, *have written*) | Apéndice 2 de gramática | C-20261211-02-present-perfect | `lista-para-main` (2026-12-12, jugada en `staging`; 2 retoques de pista que no bloquean) |
 | 18 | en | Maths Year 3: 2 cifras × 1 cifra partiendo el número (*23 × 3 = 60 + 9*; con unidades ≥ 10: *16 × 3 = 30 + 18*) y problemas | Bloque de Year 3 que falta en la app; el cole lo da en enero (White Rose, primavera) | C-20261212-01-multiply-2x1 | `lista-para-main` (2026-12-13, jugada en `staging`; 1 retoque que no bloquea: borrar la línea entera en el error *12* por *120*) |
@@ -43,7 +43,8 @@
 | 21 | en | Spelling: homófonos de la lista oficial de Years 3/4 (*meet/meat, piece, break/brake, plain/plane, knot, weather/whether, mane, missed/mist, great, grown, heel*) con repaso de Year 2 (*there/their/they're, to/too/two, here/hear*) | Appendix 1 (Years 3/4); sigue a «Tricky words»; nada en la app | C-20261214-01-homophones | `lista-para-main` (2026-12-18, jugada con el código de `staging`; 1 retoque que no bloquea: los huesos de *missed/mist*) |
 | 22 | es | Ortografía: *ha / a* (*ha comido*, *va a jugar*) y *-aba* con b / *-ía* sin b (*jugaba*, *comía*) | 2.º trimestre de *Superletras 3* (enero); error muy corregido en 3.º; nada en la app | C-20261214-02-ha-a-aba | ficha D-20261214-ha-a-aba **lista-para-main** (2026-12-19; sale en la subida extra de hoy) |
 | 23 | en | Maths Year 3: longitud (m, cm, mm), sumar y restar longitudes, perímetro; y escribir *metre, centimetre, perimeter, length, width* | Bloque de primavera que sigue a multiplicar; nada en la app; repasa valor posicional y sumas y restas | C-20261215-01-length-perimeter | ficha D-20261215-length-perimeter **lista-para-main** (2026-12-19; sale hoy, adelantada: tarjeta al final del mapa de Inglés) |
-| 17 | ca | El sonido S: *s / ss* (*classe*, *casa*), *c / ç* (*cel*, *plaça*) y plurales (*places*, *gossos*, *pisos*) | El catalán va corto; ortografía de 3.º; en castellano no hay *ss* ni *ç* | C-20261218-01-essa-ca | para-designer |
+| 17 | ca | El sonido S: *s / ss* (*classe*, *casa*), *c / ç* (*cel*, *plaça*) y plurales (*places*, *gossos*, *pisos*) | El catalán va corto; ortografía de 3.º; en castellano no hay *ss* ni *ç* | C-20261218-01-essa-ca | ficha D-20261218-essa-ca **aprobada** (2026-12-19); a desarrollo |
+| 24 | ca | El sonido de *gel / jardí*: *g / j*, *tg / tj* y plurales (*platja → platges*) | El catalán va corto; misma idea que «El so S», detrás de él | C-20261219-06-g-j-ca | para-designer |
 
 ## Inglés · Maths (Year 3, currículo de Inglaterra)
 
@@ -73,7 +74,7 @@ Fuentes: programa de English (gov.uk) y apéndices 1 (spelling) y 2 (gramática)
 | Gramática Year 3 | *a/an* (nota C-20261210-04); familias de palabras; prefijos para formar sustantivos; conjunciones/adverbios/preposiciones de tiempo, lugar y causa (nota C-20261211-01: *because, so, before, after*); párrafos y títulos; present perfect; comillas del estilo directo | «a or an?»: `main` (2026-12-12); «Joining words»: `lista-para-main` (2026-12-12); present perfect: `lista-para-main` (2026-12-12) |
 | Lectura | Deducir sentimientos y motivos; buscar información; resumir | A letter to the zoo (`main`) |
 | Escritura | Párrafos, partes de una carta, mayúsculas y puntos | A letter to the zoo (`main`); B18, B19 |
-| Comparativos | Del libro de ESL (*Global English 4*), no del currículo inglés | `main`; no ampliar |
+| Comparativos | Del libro de ESL (*Global English 4*), no del currículo inglés | `main`; ampliado a *more/most* y *better/best* por los deberes de Navidad: ficha D-20261219-more-most, `aprobada` (2026-12-19) |
 
 ## Castellano (3.º, *Superletras 3*)
 
@@ -89,7 +90,7 @@ Pendiente de confirmar con el índice real: el hiato no sale en la muestra públ
 
 ## Catalán (3.º, *Superlletres 3*)
 
-Sin índice público ni deberes legibles todavía. Mientras: números hasta 100 con guiones; *s/ss*, *c/ç*, *z*, *g/j*; apóstrofo (*l'*, *d'*). Decret 175/2022: ortografía básica, puntuación, concordancia. En la app: Números 1–20; «Nombres fins a 100» y «L’apòstrof» (*l’*, *d’*, vocabulario de Nadal): en `main` desde el 2026-12-12. «Dies, mesos i estacions» (nota C-20261210-03): ficha D-20261210-dies-mesos-ca, `lista-para-main` el 2026-12-12. L'hora amb quarts: ficha D-20261213-hora-ca, `lista-para-main` el 2026-12-15. *s/ss* y *c/ç*: nota C-20261218-01 (`para-designer`, 2026-12-18). Después: *z* y *tz* (*onze*, *dotze*), *g/j*.
+Sin índice público ni deberes legibles todavía. Mientras: números hasta 100 con guiones; *s/ss*, *c/ç*, *z*, *g/j*; apóstrofo (*l'*, *d'*). Decret 175/2022: ortografía básica, puntuación, concordancia. En la app: Números 1–20; «Nombres fins a 100» y «L’apòstrof» (*l’*, *d’*, vocabulario de Nadal): en `main` desde el 2026-12-12. «Dies, mesos i estacions» (nota C-20261210-03): en `main` desde el 2026-12-19. L'hora amb quarts: ficha D-20261213-hora-ca, `lista-para-main` el 2026-12-15. *s/ss* y *c/ç*: ficha D-20261218-essa-ca, `aprobada` el 2026-12-19. Vocabulario del frío y plurales: ficha D-20261219-pol-sud, `aprobada` el 2026-12-19. *g/j* y *tg/tj*: nota C-20261219-06 (`para-designer`). Después: *z* y *tz* (*onze*, *dotze*).
 
 ## Francés (A1, *CLIC CLAC 1*)
 
@@ -147,3 +148,4 @@ Trampas: *ch/ci*, dobles consonantes, *gli/gn*, acento final, *h* muda de *ho/ha
 - 2026-12-15, ronda de las 12:17 (martes): **OK educativo** a «ha o a · -aba o -ía» (D-20261214-ha-a-aba; 3 preguntas contestadas y 3 retoques en la nota: *cerrado* por *abierto*, pista de *a comido* y pistas de *ah / há / á*). Jugadas enteras (código de `staging` ae82d57) y **`lista-para-main`**: «Quina hora és?» (con la pista de *una* arreglada) y «Tricky words» (las 6 decisiones de desarrollo aceptadas); salen el sábado 19. «Quién juega» fase 1: conforme, pero no la marco porque no es contenido y envía datos de uso; pregunta 16 para Gabriel. Sin deberes nuevos (los últimos, del 2026-12-05) ni avisos de Gabriel sobre producción; `main` no ha cambiado desde la subida 2 del 2026-12-12. Nota nueva para el designer: C-20261215-01 (longitud y perímetro, Maths Year 3; orden de White Rose: https://st-catherines.barnet.sch.uk/wp-content/uploads/2023/12/Year-3-Spring-Block-2-SOL-Length-and-perimeterv2-1-3.pdf; la página de gov.uk no se pudo abrir hoy).
 - 2026-12-18, ronda de las 19:17 (viernes; la primera desde el 15 por el límite de uso): **OK educativo** a «Length and perimeter» (D-20261215-length-perimeter; 4 preguntas contestadas; *4 m 20 cm* pasa a *6 m 4 cm = 604* para que pegar los números falle). Jugada entera con el código de `staging` (04bbd96) y **`lista-para-main`**: «Homophones» (6 decisiones de desarrollo aceptadas; 1 retoque que no bloquea). «Quién juega» sigue igual: depende de las preguntas 15 y 16 de Gabriel. Nota nueva para el designer: C-20261218-01 (catalán, *s/ss*, *c/ç*; el tema es de 3.º en el quadern ortogràfic de cicle mitjà de https://agora.xtec.cat/ceipestalella/wp-content/uploads/usu318/2025/02/Quadern-ortografic-CM.pdf). Sin deberes nuevos (los últimos, del 2026-12-05) ni avisos de Gabriel sobre producción; `main` no ha cambiado desde la subida 2 del 2026-12-12. **La planificación semanal del jueves 17 no llegó a correr** y no la he hecho hoy (toca los jueves a las 12:17): la semana del 21 es ya de vacaciones casi entera, y la cola da material para enero.
 - 2026-12-19, salida extra (sábado): jugadas en `staging` y **`lista-para-main`** «Length and perimeter» y «ha o a · -aba o -ía» (todas las respuestas y los errores típicos contra la ficha; cero errores de consola). Dos retoques que no bloquean: la tarjeta de «Length and perimeter» al final del mapa de Inglés (regla de ritmo) y la pista de *Hoy ha llovido* sin la prueba del plural.
+- 2026-12-19, ronda de las 12:17 (sábado): **OK educativo a las 5 fichas en `propuesta`**: «El so S» (frase de *rosa* cambiada, 5 pistas nuevas), «More, most and the best» (*the most* también vale en «the chore I like the ___»), «¿Cómo es?» («se olvida **de**»; *olvidadizo* y *cobarde* caben en las casillas y no pierden hueso), «Cap al pol Sud» (**error mío corregido**: *os / ossos*, sin tilde; 2 plurales por etapa antes de la final) y «El reto de Atlas» (8 ejercicios por nivel; niveles antiguos, uno al día y sin acumular). Nada de contenido en `en-staging`: lo último, «My hobbies», ya está `lista-para-main`. Sin deberes nuevos desde los de Navidad. Nota nueva: C-20261219-06 (catalán, *g/j* y *tg/tj*; fuente: https://elon.io/grammar/catalan/spelling/g-j-tg-tj). **Orden para desarrollo:** «More, most and the best» primero (el póster es para el 15 de enero y la salida, el 9), luego «Cap al pol Sud» y «¿Cómo es?» (también son de los deberes), «El so S» y «El reto de Atlas» cuando esté su viabilidad.
