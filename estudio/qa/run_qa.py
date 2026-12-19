@@ -1055,9 +1055,54 @@ def bug_B_20261219_01(env, page, base):
     return out and 'El contador de galletas cambia de sitio al sumar: ' + '; '.join(out)
 
 
+JS_WIDE = """(n) => { const o = []; for (const [l, v] of Object.entries(window.LEVELS)) for (const x of v) { const by = {};
+  for (let r = 0; r < 12; r++) x.stages.forEach((_, s) => { const m = ((x.stageLessons && x.stageLessons[s]) || x).lessons.length;
+    for (let k = 0; k < m; k++) x.plan(s, k).forEach((e) => { if (e.kind === 'write' && !e.answer.includes('|') && e.answer.length >= n && !by[e.answer.length]) by[e.answer.length] = { l, id: x.id, s, k, e }; }); });
+  o.push(...Object.values(by)); } return o; }"""
+JS_WIDE_OPEN = """(c) => { const A = window.__atlas, db = A.LE.db; document.querySelectorAll('#stage .overlay').forEach((o) => o.remove());
+  db.topics = db.topics || {}; db.topics[c.l] = db.topics[c.l] || {};
+  db.topics[c.l][c.id] = { stage: c.s, lesson: c.k, finalDone: false, current: { final: false, stage: c.s, lesson: c.k, plan: [c.e, c.e], idx: 0, perfect: 0, bonesLeft: 5 } };
+  A.tgame(c.l, c.id); document.querySelectorAll('#stage .overlay').forEach((o) => o.remove()); }"""
+
+
+def wide_words(page, n, vp, measure):
+    """Abre en cada nivel una palabra con casillas de cada largo (de n casillas en adelante) y la mide; devuelve lo que falla."""
+    out, cases = [], page.evaluate(JS_WIDE, n)
+    if not cases:
+        return 'no se pudo preparar (ninguna palabra larga con casillas)'
+    page.set_viewport_size({'width': vp[0], 'height': vp[1]}); page.wait_for_timeout(300); page.clock.run_for(500)
+    for c in cases:
+        page.evaluate(JS_WIDE_OPEN, c); page.clock.run_for(600)
+        if page.evaluate("() => !document.getElementById('btnCheck')"):
+            return f"no se pudo preparar ({c['l']}/{c['id']} «{c['e']['answer']}» no abre)"
+        r = measure(c)
+        if r:
+            out.append(f"{c['l']}/{c['id']} «{c['e']['answer']}» {r}")
+    return '; '.join(out)
+
+
+def bug_B_20261219_02(env, page, base):
+    """La fila de casillas de las palabras más largas cabe en la pantalla (la primera casilla no se corta por la izquierda)."""
+    def measure(c):
+        x = page.evaluate("""() => { const s = document.getElementById('stage').getBoundingClientRect(); let l = 1e9;
+          document.getElementById('btnCheck').parentElement.querySelectorAll('*').forEach((e) => { const r = e.getBoundingClientRect(); if (r.width) l = Math.min(l, r.left - s.left); }); return Math.round(l); }""")
+        return x < -1 and f'se sale {-x} px por la izquierda'
+    return wide_words(page, 13, VIEWPORTS['tableta'], measure)
+
+
+def bug_B_20261219_03(env, page, base):
+    """Al fallar una palabra larga, el globo con la pista no tapa el botón «Check» (se admiten 8 px de roce)."""
+    def measure(c):
+        x = page.evaluate("""() => { const a = document.getElementById('btnCheck').getBoundingClientRect(), s = document.getElementById('stage').getBoundingClientRect();
+          return Math.round(a.right - s.left); }""")
+        return x > 926 + 8 and f'«Check» llega a {x} px y el globo empieza en 926'   # 926: borde izquierdo del globo a todo su ancho
+    return wide_words(page, 13, VIEWPORTS['tableta'], measure)
+
+
 BUG_TESTS = {'B-20261213-01': bug_B_20261213_01, 'B-20261214-01': bug_B_20261214_01, 'B-20261214-02': bug_B_20261214_02,
              'B-20261215-01': bug_B_20261215_01, 'B-20261215-02': bug_B_20261215_02,
-             'B-20261219-01': bug_B_20261219_01}
+             'B-20261219-01': bug_B_20261219_01,
+             'B-20261219-02': bug_B_20261219_02, 'B-20261219-03': bug_B_20261219_03}
 
 
 def suite_bugs(env, browser, base):

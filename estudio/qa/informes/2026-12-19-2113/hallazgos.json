@@ -1,0 +1,99 @@
+{
+ "meta": {
+  "fecha": "2026-12-19-2113",
+  "full": true,
+  "semilla": 11239,
+  "entornos": {
+   "staging": {
+    "commit": "edc9c0d",
+    "ejercicios": 13204,
+    "partidas": 457,
+    "niveles": 33
+   },
+   "prod": {
+    "commit": "85929db",
+    "ejercicios": 9324,
+    "partidas": 340,
+    "niveles": 22
+   }
+  },
+  "capturas": [
+   "/tmp/atlas-qa-capturas-vzh7pzia/staging/tableta-01-portada.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/staging/tableta-02-idiomas.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/staging/tableta-03-niveles-en.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/staging/tableta-04-mapa-tema.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/staging/tableta-03-niveles-ca.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/staging/tableta-03-niveles-es.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/staging/tableta-03-niveles-fr.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/staging/tableta-03-niveles-it.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/staging/tableta-05-armario-gorros.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/staging/tableta-06-armario-ropa.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/staging/tableta-07-probar-prenda.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/staging/ipad-01-portada.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/staging/ipad-02-idiomas.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/staging/ipad-03-niveles-en.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/staging/ipad-03-niveles-ca.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/staging/ipad-03-niveles-es.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/staging/ipad-03-niveles-fr.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/staging/ipad-03-niveles-it.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/staging/ipad-05-armario-gorros.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/staging/ipad-06-armario-ropa.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/staging/ipad-07-probar-prenda.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/prod/tableta-01-portada.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/prod/tableta-02-idiomas.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/prod/tableta-03-niveles-en.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/prod/tableta-04-mapa-tema.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/prod/tableta-03-niveles-ca.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/prod/tableta-03-niveles-es.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/prod/tableta-03-niveles-fr.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/prod/tableta-03-niveles-it.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/prod/tableta-05-armario-gorros.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/prod/tableta-06-armario-ropa.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/prod/tableta-07-probar-prenda.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/prod/ipad-01-portada.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/prod/ipad-02-idiomas.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/prod/ipad-03-niveles-en.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/prod/ipad-03-niveles-ca.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/prod/ipad-03-niveles-es.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/prod/ipad-03-niveles-fr.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/prod/ipad-03-niveles-it.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/prod/ipad-05-armario-gorros.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/prod/ipad-06-armario-ropa.png",
+   "/tmp/atlas-qa-capturas-vzh7pzia/prod/ipad-07-probar-prenda.png"
+  ],
+  "carpeta_capturas": "/tmp/atlas-qa-capturas-vzh7pzia",
+  "segundos": 868
+ },
+ "hallazgos": [
+  {
+   "firma": "3742399999",
+   "entorno": "prod",
+   "suite": "B",
+   "severidad": "alta",
+   "titulo": "B-20261215-01 sigue fallando",
+   "detalle": "La final de un nivel de palabras habla de números: en/aan: «Out of bones! Don’t worry — try again with 10 new numbers. Try again»; es/cqz: «¡Sin huesos! Tranquilo: vuelve a intentarlo con 10 números nuevos. Otra vez»; ca/ca-apostrof: «Sense ossos! Tranquil: torna-hi amb 10 nombres nous. Torna-hi»",
+   "evidencia": [],
+   "donde": "bug|B-20261215-01"
+  },
+  {
+   "firma": "d8e05201e5",
+   "entorno": "prod",
+   "suite": "B",
+   "severidad": "alta",
+   "titulo": "B-20261215-02 sigue fallando",
+   "detalle": "ca/ca-apostrof: tras fallar, salir y volver, la palabra sí cuenta como perfecta; en/numbers: tras fallar, salir y volver, la palabra sí cuenta como perfecta",
+   "evidencia": [],
+   "donde": "bug|B-20261215-02"
+  },
+  {
+   "firma": "83656cc1eb",
+   "entorno": "prod",
+   "suite": "B",
+   "severidad": "alta",
+   "titulo": "B-20261219-01 sigue fallando",
+   "detalle": "El contador de galletas cambia de sitio al sumar: 1280×800: de [956, 48] a [80, 583]; 1024×768: de [765, 38] a [64, 466]",
+   "evidencia": [],
+   "donde": "bug|B-20261219-01"
+  }
+ ]
+}

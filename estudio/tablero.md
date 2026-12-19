@@ -220,11 +220,11 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
 
 ## QA
 *(Lo mantiene el agente de QA: [estado completo](qa/ESTADO.md).)*
-- 2026-12-19 10:13 · prod `85929db` y staging `aa0828e` (los dos deploys `ready` con el último commit). **Batería completa: staging, 0 hallazgos; prod, solo bugs ya conocidos.** La salida de esta mañana funciona.
-- **Cerrados** (ya bien en prod): B-20261213-01 y B-20261214-02 (`baja`).
-- **Nuevo:** [B-20261219-01](qa/bugs/B-20261219-01-contador-galletas-se-mueve.md) (`baja`, prod): el contador de galletas salta abajo a la izquierda. Ya arreglado y verificado en `staging` (aa0828e), con su prueba.
-- Siguen en prod hasta el 9 de enero: B-20261215-01 (`media`), B-20261215-02 y B-20261219-01 (`baja`); los tres verificados en `staging`.
-- «ha o a» y «Length and perimeter», probadas a mano en `staging`: sin fallos. **Ningún bug bloquea la salida del 9 de enero.**
+- 2026-12-19 21:13 · prod `85929db` y staging `edc9c0d` (los dos deploys `ready` con el último commit). Batería completa: staging, 0 hallazgos; prod, solo bugs conocidos.
+- **`release` (b93540a), el bloque que espera la orden de Gabriel: batería completa, 0 hallazgos, y el progreso de prod se abre sin perder nada. Ningún bug lo bloquea.**
+- **Nuevos:** [B-20261219-02](qa/bugs/B-20261219-02-casillas-cortadas.md) (`media`, prod): la primera casilla de *cinquanta-quatre* y otras palabras muy largas sale cortada; arreglado y verificado en `staging`, no está en `release`. [B-20261219-03](qa/bugs/B-20261219-03-globo-tapa-check.md) (`baja`, prod y staging): el globo tapa la punta de «Check» con palabras largas; para desarrollo.
+- Siguen en prod y salen con el bloque: B-20261215-01 (`media`), B-20261215-02 y B-20261219-01 (`baja`).
+- «More, most», «Cap al pol Sud» y «My hobbies», probadas a mano: sin fallos que bloqueen. **Nada bloquea la salida del 9 de enero.**
 
 - 2026-12-19: deberes de Navidad ([deberes/2026-12-19](deberes/2026-12-19/nota.md)) → 4 notas nuevas para el designer: [aficiones con -ing](curriculo/contenido/C-20261219-01-hobbies-ing.md) (alta, para su presentación de enero), [adjetivos de carácter](curriculo/contenido/C-20261219-03-adjetivos-caracter.md) (alta), [comparativos 2](curriculo/contenido/C-20261219-02-comparatives-more-best.md) y [Cap al pol Sud](curriculo/contenido/C-20261219-04-pol-sud-ca.md).
 

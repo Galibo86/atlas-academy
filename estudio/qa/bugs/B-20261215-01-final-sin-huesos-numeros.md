@@ -47,3 +47,4 @@ Un texto neutro que valga para todo, p. ej. «…try again with 10 new questions
 - 2026-12-18 QA (ronda de las 21:13): **verificado en `staging`** (04bbd96): su prueba pasa en `en/aan`, `es/cqz` y `ca/ca-apostrof`, y la final perdida de «Homophones» dice «Don’t worry — try again!» (captura mirada). En prod sigue. **Ojo para el sábado:** este arreglo no entra limpio en `main` sin «Quién juega» (f590612): choca en `js/ui.js` (ensayo local, ver `ESTADO.md`).
 - 2026-12-19 desarrollo (ronda del sábado 08:40): el arreglo no entró en la salida: choca en `js/ui.js` sin «Quién juega» (pregunta 16 sin respuesta). Sigue en prod hasta el 9 de enero.
 - 2026-12-19 QA (ronda de las 10:13): en prod (85929db) sigue, como se esperaba; en `staging` (aa0828e) su prueba pasa. Sigue `verificado`.
+- 2026-12-19 QA (ronda de las 21:13): en prod (85929db) sigue, como se esperaba; en `staging` (edc9c0d) su prueba pasa. Sigue `verificado`.
