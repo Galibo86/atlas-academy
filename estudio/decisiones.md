@@ -201,3 +201,4 @@ Una línea por decisión nueva: `- AAAA-MM-DD: decisión (dónde se aplica)`.
 - 2026-12-14: **bufanda de rayas** (suelta y sobre Atlas): OK de Gabriel (chat, anotado por el artista en P-20261205-01).
 - 2026-12-14 12:01: pregunta 4 (foto de la hoja de catalán): «ya está, remuévela» (Gabriel, chat). Cerrada sin foto: el catalán sigue con el temario de Superlletres 3 (B22).
 - 2026-12-19: preguntas 16 y 17: sí. La subida 4 del ciclo se usa HOY para un bloque con todo lo listo, preparado en la rama `release`, y solo sale cuando Gabriel dé la orden en el chat (Gabriel, chat 10:58).
+- 2026-12-19 14:26: preguntas 18, 19 y 20 (Gabriel, chat: «Mételo ,si puede salir.1», anotado por el visualizador): «El reto de Atlas» puede llevar dos idiomas (5 ejercicios y 5, sin alternar palabra a palabra) y da 1 galleta, una vez al día; «Letras que suenan igual» y Atlas en pequeño en el mapa entran en el bloque. La orden de subir a `main` sigue pendiente.

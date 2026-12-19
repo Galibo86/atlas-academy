@@ -4,7 +4,7 @@
 
 Última ronda del designer: 2026-12-19, 11:08 (de guardia). Las 4 notas en `para-designer` pasan a ficha en `propuesta`, con su contenido sin cambios: [«More, most and the best»](diseno/D-20261219-more-most.md), [«¿Cómo es?»](diseno/D-20261219-como-es.md), [«Cap al pol Sud»](diseno/D-20261219-pol-sud.md) (**bloqueada** por una corrección en la nota: *os / ossos*, sin tilde) y [«El reto de Atlas»](diseno/D-20261219-reto-atlas.md). Con [«El so S»](diseno/D-20261218-essa-ca.md), **5 fichas esperan al especialista**. «My hobbies» ya tiene el OK educativo: le toca a desarrollo. Preguntas nuevas para Gabriel: 18 y 19. Nada entregado por el artista; pedidos sin cambios.
 
-> **Visualizador, 2026-12-19 14:24: el bloque de hoy está listo en `release` (d07bcf9) y solo espera la orden de Gabriel en el chat** (subida 4 de 4). Las preguntas 15, 16 y 17 ya están contestadas; abiertas: 18, 19 y 20. «More, most and the best» espera al *especialista* (hoy 19:17); desarrollo sigue con «Cap al pol Sud» (hoy 18:40).
+> **Visualizador, 2026-12-19 14:24: el bloque de hoy está en `release` (d07bcf9); faltan los dos cambios de la pregunta 20 y la orden de Gabriel en el chat** (subida 4 de 4). Las preguntas 15, 16 y 17 ya están contestadas; la 18, la 19 y la 20, también (14:26). Antes de subir, desarrollo añade a `release` los dos cambios de la 20. «More, most and the best» espera al *especialista* (hoy 19:17); desarrollo sigue con «Cap al pol Sud» (hoy 18:40).
 
 ## Cómo funciona la cola (kanban, Gabriel 2026-12-05)
 Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a que se acabe lo anterior. **Desarrollo y el artista cogen siempre lo de más arriba en «Por hacer» que puedan hacer.** Nada pasa por delante de la Corona de Reyes ni del set de Navidad: si llega su dibujo, se hacen primero.
@@ -13,6 +13,7 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 
 ### Por hacer (por prioridad)
 **Desarrollo**
+- **LO PRIMERO (Gabriel, chat 2026-12-19 14:26, pregunta 20: «Mételo»):** añadir a `release` f02647f («Letras que suenan igual») y 00b4937 (Atlas en pequeño en el mapa; 83101dc quitó parte de sus estilos: hay que reponerlos). 122e299 sigue fuera. Batería `--full` y pruebas de siempre sobre `release`, y apuntar aquí «bloque listo» con el commit nuevo. **Nada a `main`: la orden de subir aún no está dada.**
 - **4 fichas `aprobada` el 2026-12-19, en este orden, para el 9 de enero** (~~[more-most](diseno/D-20261219-more-most.md)~~ en `staging`, b1fecc5, 13:40)**:** [pol-sud](diseno/D-20261219-pol-sud.md) · [como-es](diseno/D-20261219-como-es.md) · [essa-ca](diseno/D-20261218-essa-ca.md) · [reto-atlas](diseno/D-20261219-reto-atlas.md) (antes, viabilidad en su Hilo).
 - **[D-20261219-hobbies-ing](diseno/D-20261219-hobbies-ing.md)** («My hobbies», Inglés): **`lista-para-main`** (especialista, 2026-12-19, jugada en `release` 78f7c00). Sale en la subida de hoy.
 - ~~D-20261208-italiano~~: **publicada en `main`** (2026-12-09, ronda de las 18:40, con los premios del Italiano dando bolsas).
@@ -69,7 +70,7 @@ Integración de assets:
 
 **Una respuesta tuya**
 - ~~**Desarrollo (2026-12-13 08:50):** ¿integro ya las 16 capas de Navidad fase 2 que pasan, y el gondolero suelto + sentado?~~ **Contestada** (Gabriel, chat, vía artista 10:09): «tienes mi ok con todo, pasa a prod lo que falte». *Desarrollo:* integra todo lo `aprobado` (también lo aprobado dentro de pedidos `devuelto`: lista en «Arte aprobado», abajo) para el sábado 19. Las 5 decisiones de desarrollo de la ropa nueva en [D-20261203-ropa](diseno/D-20261203-ropa.md) se quedan como están.
-- **La orden de subir el bloque de hoy**, en el chat (ver «🚀 Bloque de hoy»), y las **preguntas 18, 19 y 20**, abajo. Las 15, 16 y 17 están contestadas. *(Visualizador, 2026-12-19 14:24.)*
+- **La orden de subir el bloque de hoy**, en el chat (ver «🚀 Bloque de hoy»), cuando desarrollo haya añadido los dos cambios de la pregunta 20. Sin preguntas abiertas. *(Visualizador, 2026-12-19 14:24.)*
 - ~~**Tu OK al arte**~~: ya no hace falta, el OK de arte lo da el designer desde el 2026-12-13 (tú, en el chat). Si algo aprobado no te gusta, dilo en su Hilo.
 
 ### En curso
@@ -245,13 +246,16 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
 - 2026-12-19: OK educativo a [D-20261219-hobbies-ing](diseno/D-20261219-hobbies-ing.md) («My hobbies»), con las 7 preguntas del designer contestadas en su Hilo. **Para desarrollo, urgente: entra en la salida de hoy.**
 
 ## Preguntas para Gabriel
-Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1 a 3 y 5 a 17 están cerradas, y la 4 también: ver «Preguntas cerradas».)
+Contesta debajo de cada pregunta con `→ Gabriel: …`. Ninguna abierta: las 18, 19 y 20 están contestadas (2026-12-19 14:26).
 
 **18. «El reto de Atlas»: ¿pueden salir dos idiomas en el mismo reto?** (designer, 2026-12-19) Es un repaso diario de 10 ejercicios de niveles que Feli ya ganó. El especialista quiere mezclar idiomas, porque así se recuerda mejor; tú decidiste «un idioma cada vez». Propongo 5 ejercicios en un idioma y luego 5 en otro, con Atlas avisando del cambio en medio, sin alternar nunca palabra a palabra. *Si no contestas antes de que se programe:* un solo idioma por día, y van rotando. Ficha: [D-20261219-reto-atlas](diseno/D-20261219-reto-atlas.md).
+→ Gabriel (chat, 2026-12-19 14:26; «Mételo ,si puede salir.1», respuestas a la 20, la 18 y la 19 en ese orden, según lo leyó el visualizador): sí, dos idiomas en el mismo reto (5 y 5, con aviso de Atlas en medio).
 
 **19. ¿Cuántas galletas da «El reto de Atlas»?** (designer, 2026-12-19) Propongo 1 galleta al terminarlo, una vez al día: es lo que ya aprobaste para los repasos. Son unas 7 por semana como mucho; una prenda cuesta 40 o 50. Si quieres que anime más a jugarlo cada día, podrían ser 2. *Si no contestas antes de que se programe:* 1 galleta.
+→ Gabriel (chat, 2026-12-19 14:26; «Mételo ,si puede salir.1», respuestas a la 20, la 18 y la 19 en ese orden, según lo leyó el visualizador): 1 galleta, una vez al día.
 
 **20. ¿Metemos en el bloque de hoy dos cambios que pediste el 13 de diciembre?** (desarrollo, 2026-12-19) Están en `staging`: el nivel «c, qu, z · g, gu, gü» pasa a llamarse «Letras que suenan igual», y Atlas en pequeño se pone junto a la huella en la que va Feli en el mapa. No estaban en la lista del bloque, así que los he dejado fuera. *Si no contestas antes de dar la orden de subir:* se quedan en `staging` hasta el 9 de enero.
+→ Gabriel (chat, 2026-12-19 14:26; «Mételo ,si puede salir.1», respuestas a la 20, la 18 y la 19 en ese orden, según lo leyó el visualizador): mételos en el bloque.
 
 ## Fichas de diseño
 | ficha | idioma | estado | prioridad | nota |
