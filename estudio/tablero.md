@@ -210,6 +210,8 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
 
 - 2026-12-19: deberes de Navidad ([deberes/2026-12-19](deberes/2026-12-19/nota.md)) → 4 notas nuevas para el designer: [aficiones con -ing](curriculo/contenido/C-20261219-01-hobbies-ing.md) (alta, para su presentación de enero), [adjetivos de carácter](curriculo/contenido/C-20261219-03-adjetivos-caracter.md) (alta), [comparativos 2](curriculo/contenido/C-20261219-02-comparatives-more-best.md) y [Cap al pol Sud](curriculo/contenido/C-20261219-04-pol-sud-ca.md).
 
+- 2026-12-19: evaluación de alineación y dificultad (pedido de Gabriel). Contenido bien alineado con Year 3 y bien comprobado; faltan datos de juego (preguntas 15 y 16), repaso entre niveles y ritmo. Nueva regla de ritmo en el [mapa](curriculo/mapa.md) y nota de prioridad alta [C-20261219-05 · El reto de Atlas](curriculo/contenido/C-20261219-05-repaso-espaciado.md).
+
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13 y 14 están cerradas: ver «Preguntas cerradas».)
 

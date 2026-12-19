@@ -6,10 +6,17 @@
 
 Última revisión: 2026-12-18 (ronda de las 19:17).
 
+## Regla de ritmo (2026-12-19)
+- Un nivel nuevo se publica cuando el cole está con ese tema o lo acaba de dar, y como máximo **un trimestre por delante**. Lo que va más adelantado espera en `staging` aunque esté listo.
+- Ahora mismo se adelantan a la clase (2.º–3.er trimestre): «Length and perimeter», «Multiply: split it», la parte de llanas y esdrújulas de «¿Lleva tilde?» y «Present perfect». Son correctos y pueden salir, pero se colocan en el mapa **detrás** de lo que la clase está dando y se acompañan de su pantalla de explicación.
+- Cada nivel de contenido que salga debe tener sus ítems en el reto diario de repaso (C-20261219-05) una vez ganada la final.
+- «Números 1–20» (en, es, ca) es de Year 1: se queda como calentamiento y no cuenta como contenido de 3.º.
+
 ## Cola de prioridades (lo siguiente que entra)
 
 | # | Idioma | Contenido | Por qué | Nota de contenido | Estado |
 |---|---|---|---|---|---|
+| N0 | todos | «El reto de Atlas»: repaso diario espaciado entre niveles | Evaluación 2026-12-19: sin él se olvida lo jugado | C-20261219-05-repaso-espaciado | para-designer |
 | N1 | en | Aficiones: -ing, *play/do/go*, frecuencia | Deberes de Navidad (Me Poster); presentación en enero | C-20261219-01-hobbies-ing | para-designer |
 | N2 | es | Adjetivos de carácter con concordancia y tildes | Deberes de Navidad (ficha de lectura) | C-20261219-03-adjetivos-caracter | para-designer |
 | N3 | en | Comparativos 2: *more/most*, *better/best* | Deberes de Navidad (Me Poster, Part 4); empuja el nivel de comparativos | C-20261219-02-comparatives-more-best | para-designer |
