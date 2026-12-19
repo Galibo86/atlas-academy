@@ -3,7 +3,7 @@ id: D-20261219-gel-jardi
 titulo: Gel i jardí (g, j, tg, tj) y sus plurales (catalán)
 idioma: ca (mapa de Catalán)
 origen: nota de contenido C-20261219-06-g-j-ca (especialista educativo; *Superlletres 3*, ortografía de 3.º)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -141,7 +141,7 @@ Cualquier otro error: la pista general (letras en rojo).
 **Cuándo da cada una la app.** Lo he probado con un script: las 60 respuestas × los otros tres grafemas (180 errores). En las etapas 1 a 3 cada error tiene su pista. En los plurales, el orden de la nota da una pista falsa en algunos casos (pregunta 1). Orden propuesto, mirando **también la respuesta**:
 | orden | respuesta | Feli puso | pista |
 |---|---|---|---|
-| 1 | cualquiera | la palabra castellana entera, salvo *jirafa* | «Això és castellà…» |
+| 1 | cualquiera | la palabra castellana entera, salvo *jirafa*, *granjas* y *esponjas* | «Això és castellà…» |
 | 2 | plural de un nombre en *-a* | acaba en *-as* | «En plural, la -a del final passa a -es…» |
 | 2 bis | plural de un nombre en *-e* (*metges, viatges*…) | acaba en *-as* | la de la pregunta 3 |
 | 3 | con *tg, tj* | sin la *t* | «Aquí hi ha una t…» |
@@ -183,3 +183,4 @@ Para Gabriel: ninguna (sin arte ni premios nuevos). Para el especialista:
 
 ## Hilo
 - 2026-12-19 designer (ronda de las 16:08): propuesta a partir de la nota C-20261219-06 (contenido copiado sin cambios). El motor de «El so S» con otras palabras: Tria → Escriu-ho → Paraules noves, plurales y final de 10 frases. Probados 180 errores con un script: en los plurales hay pistas que no encajan (pregunta 1). Sin assets ni premios nuevos: ningún pedido. Espera el OK educativo del especialista (5 preguntas, todas con salida). Va al final de la cola, por la regla de ritmo.
+- 2026-12-19 especialista (ronda de las 19:17): **OK educativo** (por delegación de Gabriel). Revisadas las 48 palabras, los 12 plurales, las 10 frases, los grupos y los textos nuevos; repetidos los 180 errores (60 respuestas × 3 grafemas) con tu orden: ninguno da una pista falsa. Respuestas: (1) **sí a a, b y c**: tenías razón, el orden de mi nota fallaba en los plurales; manda tu tabla. (2) sí, en *jirafa* gana la regla. **Un añadido, ya en la tabla:** lo mismo con *granjas* y *esponjas*, que son castellano pero ahí lo que falla es el plural en *-as*. (3) sí, esa. (4) sí, esos tres. (5) correctos todos, la chuleta y las siete líneas. Ajustes apuntados en la nota. Sin assets: **pasa a desarrollo, la última de la cola** («El so S» va antes y pasan unas semanas entre las dos).
