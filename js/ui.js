@@ -1123,6 +1123,9 @@
       b.onclick = showLetter; view.querySelector('.game .topbar').appendChild(b);
       if (G.cur.idx === 0) showLetter();
     }
+    // «More, most and the best»: the rule on a card before the first exercise (lv.rule gives it, or '' when the lesson has none)
+    const rule = lv.rule && !G.cur.final && G.cur.idx === 0 ? lv.rule(G.cur.stage, G.cur.lesson) : '';
+    if (rule) showRule(rule);
   }
   function showLetter() {
     if (stage.querySelector('.overlay')) return;
@@ -1131,6 +1134,13 @@
     stage.appendChild(el);
     setAtlas('curious', swapName('A letter! Let’s read it together, Feli.'));
     el.querySelector('#lread').onclick = () => { el.remove(); render(); };
+  }
+  function showRule(html) {
+    const el = document.createElement('div'); el.className = 'overlay letterov';
+    el.innerHTML = `<div class="lpanel">${html}<button class="bigbtn blue" id="lread">${esc(G.t.start)}</button></div>`;
+    stage.appendChild(el);
+    setAtlas('curious', 'Look at the rule first!');
+    el.querySelector('#lread').onclick = () => { el.remove(); G.t0 = Date.now(); render(); };
   }
   function tLoad() {
     G.t0 = Date.now();
@@ -1190,7 +1200,7 @@
     if (sort) full = renderSort();
     if (col) full = renderCol();
     if (write) {
-      const rows = G.letters.join('').split('|'), n = Math.max(...rows.map((r) => r.length)), size = ex.bonus ? [34, 3, 28] : rows.length > 1 ? [42, 4, 32] : n <= 7 ? [76, 10, 52] : n <= 10 ? [60, 7, 42] : [50, 5, 36];
+      const rows = G.letters.join('').split('|'), n = Math.max(...rows.map((r) => r.length)), size = ex.bonus ? [34, 3, 28] : rows.length > 1 ? [42, 4, 32] : n <= 7 ? [76, 10, 52] : n <= 10 ? [60, 7, 42] : n <= 14 ? [50, 5, 36] : [42, 4, 32];
       const slots = $('slots'); slots.style.gap = size[1] + 'px'; slots.classList.toggle('two', rows.length > 1); slots.classList.toggle('wide', !!ex.bonus);
       let row = 1; const tag = () => (rows.length > 1 && /gapn/.test(G.ex.prompt) ? `<span class="gapn">${row}</span>` : '');
       slots.innerHTML = tag() + G.letters.map((c, i) => { if (c === '|') { row++; return `<div class="brk"></div>${tag()}`; } if (c === ' ') return `<div class="slot gap" style="width:${Math.round(size[0] / 2)}px"></div>`;
@@ -1621,6 +1631,8 @@
   }
   function tCheckWrite() {
     if (G.done) return; if (G.free) return tCheckFree(); const bad = [];
+    const near = G.ex.near && G.ex.near[G.typed.join('')];          // the same in boxes («the chore I like the most»): no bone lost
+    if (near) { G.typed = G.letters.map((c, i) => (G.locked[i] ? c : null)); G.hint = { mood: 'curious', say: near }; return render(); }
     if (G.ex.tips) { const tip = tipFor(G.ex, G.letters.map((c, i) => (G.typed[i] == null ? '?' : G.typed[i])).join('').replace(/\|/g, ' ')); G.hint = tip ? { say: tip, warn: true } : null; }
     G.letters.forEach((c, i) => { if (G.locked[i]) return; if (G.typed[i] === c) G.locked[i] = true; else bad.push(i); });
     if (!bad.length) return tComplete();
@@ -1637,6 +1649,9 @@
     // soft: another right form that is not the one taught («Quina hora és?»: les tres i quart): no bone lost, not perfect,
     // and the exercise comes back at the end of the lesson; Atlas says why (ex.soft[typed] = what he says)
     if (G.ex.soft && G.ex.soft[s]) { G.softSay = G.ex.soft[s]; G.helped = true; return tComplete(); }
+    // extra: than / the, already in the sentence, written again in the gap: it is rubbed out and no bone is lost
+    if (G.ex.extra) { const e = G.ex.extra, cut = s.endsWith(' ' + e) ? s.slice(0, -e.length - 1) : s.startsWith(e + ' ') ? s.slice(e.length + 1) : null;
+      if (cut) { G.typed = Array.from(cut); G.hint = { mood: 'curious', say: `‘${e.charAt(0).toUpperCase() + e.slice(1)}’ is already there.` }; return render(); } }
     // near: a right word that is not the one of the lesson (hard for difficult): no bone lost, still perfect, and he writes the other one
     if (G.ex.near && G.ex.near[s]) { G.typed = []; G.hint = { mood: 'curious', say: G.ex.near[s] }; return render(); }
     let k = 0; while (k < s.length && s[k] === want[k]) k++;

@@ -559,3 +559,8 @@ table.chul{background:#fff;border-radius:18px;box-shadow:var(--card);border-coll
 .keyboard.asleep{opacity:.4}.check.dim:not([disabled]){background:var(--line);color:#8FA3C7;box-shadow:0 6px 0 #C2CFE6;outline:none}
 /* «My hobbies» (D-20261219-hobbies-ing): the word on its own, bigger, and the scale always … never above the sentence */
 .tsent.hob{font-size:54px}.tadj.hscale{margin:0 0 8px;color:var(--blue-d)}
+/* «More, most and the best» (D-20261219-more-most): the rule card before lesson 1, and the line above the adjective */
+.mmrule{display:flex;flex-direction:column;gap:12px;width:780px}
+.mmrule div{background:#fff;border-radius:18px;box-shadow:var(--card);padding:12px 24px;font:700 24px/1.25 Nunito,sans-serif;color:var(--ink)}
+.mmrule b{color:var(--blue-d)}.mmrule span{display:block;font:800 28px/1.25 'Baloo 2',sans-serif}
+.tadj.mmtop{margin:0 0 8px;font-size:26px}
