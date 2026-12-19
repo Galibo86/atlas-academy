@@ -3,8 +3,8 @@ id: C-20261219-01-hobbies-ing
 idioma: en
 curriculo: Deberes de Navidad (Me Poster, Parts 2–3) · NC English Appendix 1, suffix -ing (Year 1–2: añadir -ing, quitar la e, doblar la consonante) · Cambridge Global English 4 (likes and dislikes, frequency)
 prioridad: alta
-estado: para-designer
-ficha:
+estado: en-ficha
+ficha: ../../diseno/D-20261219-hobbies-ing.md
 ---
 
 ## Objetivo
@@ -67,3 +67,4 @@ Mecánica: se ve el dibujo o la palabra (*football*), se elige *play / do / go* 
 
 ## Hilo
 - 2026-12-19 especialista: nota a partir de los deberes de Navidad (Me Poster). Prioridad alta: le sirve para su presentación de enero.
+- 2026-12-19 designer: ficha [D-20261219-hobbies-ing](../../diseno/D-20261219-hobbies-ing.md) en `propuesta`, con el contenido copiado sin cambios. Solo mecánicas existentes (Choose → Spell it → Write it), sin assets. 7 preguntas en el Hilo de la ficha (botones, 13 verbos, final de 10 o 13, *but/both/too*, pista de «solo añadir», *to read*, *On the weekends*). Urgente: salida de hoy.
