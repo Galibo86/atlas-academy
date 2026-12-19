@@ -543,3 +543,12 @@ table.chul{background:#fff;border-radius:18px;box-shadow:var(--card);border-coll
 .keyboard.caps .key:not(.space){text-transform:uppercase}.keyboard.caps .key.shift{background:var(--blue);border-color:var(--blue-d);box-shadow:0 6px 0 var(--blue-d);color:#fff}
 /* «ha o a · -aba o -ía» (D-20261214-ha-a-aba): the infinitive after the gap and the small cheat sheet under the sentence */
 .tsent .inf{color:var(--muted);font-size:.72em}.tadj.chul1{font-size:24px;margin-top:10px}.tadj.chul1 b{color:var(--blue-d)}
+/* «Length and perimeter» (D-20261215-length-perimeter): the figure on the left; the sum, the answer line and the keypad on the right */
+.lfact{margin:0 0 2px}.lsame.ok{color:#16794C}
+.tool.figt{left:40px;top:185px;width:410px;gap:0}.lfig{display:block;overflow:visible}.fside{cursor:pointer}
+.lsign{font:800 28px/1.15 'Baloo 2',sans-serif;color:var(--ink);text-align:center;margin-top:4px}
+.game.figs .prompt,.game.figs .row{left:466px;width:434px}.game.figs .row{gap:16px}
+.game.figs .keyboard.digits.numpad{left:543px}
+.game.figs .freeline.num.art{width:232px;padding:10px 12px}
+.tsent.lsum{font-size:42px;white-space:nowrap}
+.keyboard.asleep{opacity:.4}.check.dim:not([disabled]){background:var(--line);color:#8FA3C7;box-shadow:0 6px 0 #C2CFE6;outline:none}
