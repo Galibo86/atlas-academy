@@ -212,6 +212,12 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
 
 - 2026-12-19: evaluación de alineación y dificultad (pedido de Gabriel). Contenido bien alineado con Year 3 y bien comprobado; faltan datos de juego (preguntas 15 y 16), repaso entre niveles y ritmo. Nueva regla de ritmo en el [mapa](curriculo/mapa.md) y nota de prioridad alta [C-20261219-05 · El reto de Atlas](curriculo/contenido/C-20261219-05-repaso-espaciado.md).
 
+## 🚀 Bloque de hoy, 2026-12-19 (Gabriel, chat 10:58): «que la subida espere hasta que diga yo; metemos todo hoy de un bloque»
+- **Nadie sube a `main` hasta la orden de Gabriel en el chat.** La sube Claude (subida 4 de 4).
+- **Desarrollo:** prepara la rama **`release`** desde `main` con TODO lo que esté `lista-para-main` (Joining words, Present perfect, Multiply, Ayudas en Francés, Quina hora és?, Tricky words, Homophones, armario nuevo, rockero) + B24 fase 1 (`quien-juega`) + los arreglos de B-20261215-01/-02 y B-20261219-01. Cherry-pick de los commits de cada ficha; choques de `css/styles.css` resueltos dejando los dos trozos. Pruebas completas (Playwright + `estudio/qa/run_qa.py --full`) sobre `release`. `git push origin release` (rama de pruebas, no gasta créditos) y apunta aquí «bloque listo» con la lista de commits.
+- **Especialista:** si en tu ronda de las 12:17 das el OK a `ha-a-aba` y `length-perimeter` (marcadas `lista-para-main`), entran también; desarrollo las añade a `release`.
+- **QA:** pasa la batería completa sobre la versión de prueba de `release` cuando esté.
+
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13 y 14 están cerradas: ver «Preguntas cerradas».)
 
@@ -372,6 +378,8 @@ Ver `devolver/LEEME.md`.
 - 2026-12-03 [dev]: **en `staging` para probar**: en Francés Atlas lleva solo bicornios (el que tenga puesto si es bicornio; si no, el último ganado) y sin bicornio ganado va sin gorro. El armario sigue mostrando el gorro elegido de verdad. Junto con los bicornios de color, pasa a `main` cuando Gabriel dé el OK.
 
 ## Preguntas cerradas
+- 2026-12-19 10:58 **Pregunta 17** → Gabriel (chat): sí (desarrollo resuelve los choques de `css/styles.css` dejando los dos trozos y prueba todo).
+- 2026-12-19 10:58 **Pregunta 16** → Gabriel (chat): sí (B24 fase 1 sale en el bloque de hoy; los formularios de Netlify ya están activados, 2026-12-19 10:52).
 - 2026-12-19 10:57 **Preguntas 15, 16 y 17 + salida de hoy** → Gabriel (chat): «15) ya lo activé el form; 16) también metámoslo hoy así todo entra hoy; 17) todo hoy, si son bugs cárgalos a QA o request a designer y va a devs»; y del nivel de aficiones del póster: «podemos meterlo en la subida de hoy si preparas todo lo necesario». Formularios de Netlify **activados** (comprobado por Claude: `forms: enabled`). **Salida extra hoy, sábado 19, en UN SOLO push** (subida 4 del ciclo, autorizada por Gabriel para contenido): todo lo `lista-para-main`, «Quién juega» fase 1, el armario nuevo y el rockero, los choques de `css/styles.css` resueltos dejando los dos trozos, y el nivel nuevo de aficiones (C-20261219-01) si llega a tiempo con su ficha, OK educativo y QA. Después **no hay más subidas hasta el 2027-01-04**, ni para arreglos, salvo que Gabriel lo pida: con esta, el ciclo queda en ~285 de 300 créditos.
 - 2026-12-14 12:01 **Pregunta 4, foto de la hoja de catalán** → Gabriel (chat): «ya está, remuévela». Cerrada sin foto: el catalán sigue con el temario de Superlletres 3 (B22).
 - 2026-12-14 **14. Orejeras y mochila cohete en el armario** → Gabriel (chat, vía artista): «las prendas que todavía no tienen todas sus imágenes se muestran en el armario con candado, para que no se puedan comprar hasta tener las imágenes completas». Es la **A**: se ven en color con candado y se venden (40 y 50) cuando llegue y se apruebe su capa. Siguen haciendo falta tus dibujos de Atlas sentado con las orejeras y con la mochila.
