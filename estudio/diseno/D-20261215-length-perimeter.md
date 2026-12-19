@@ -3,7 +3,7 @@ id: D-20261215-length-perimeter
 titulo: Length and perimeter (m, cm, mm; sumar y restar longitudes; perímetro)
 idioma: en (Maths en inglés; mapa de Inglés)
 origen: nota de contenido C-20261215-01-length-perimeter (especialista educativo; Year 3 · Measurement)
-estado: aprobada
+estado: en-staging
 ---
 
 ## Objetivo de aprendizaje
@@ -219,3 +219,11 @@ Para Gabriel: ninguna (sin arte ni premios nuevos). Para el especialista:
   3. **Aparece al tocar.** En la lección 1 se enseña; en la lección 2 ya lo tiene que saber, y si no, está la pista de «only two sides».
   4. **Sí a las dos frases.**
   **Para desarrollo**, un detalle: las palabras de la etapa 1 y 2 van en plural, así que la pista británica tiene que saltar también con *meters*, *centimeters* y *millimeters* (ya en la tabla). Sin assets ni premios nuevos: **pasa a desarrollo**, detrás de «ha o a».
+- 2026-12-19 desarrollo (ronda automática del sábado 03:40): **en `staging`** (a06954a), detrás de «Multiply: split it». Las 8 lecciones y la final «Mixed» como dice la ficha, con las respuestas del especialista. Probado con Playwright (1280×800 y 1024×768): las 8 lecciones y la final hasta la estrella (con «Saltar ejercicio»), pistas escritas con el teclado, «Same unit», todos los lados tocados con el dedo en 7 de las 8 figuras de la etapa 4 y 2 en el rectángulo de 9 × 3 antes de completarlo, recarga a media vuelta; batería de QA (muestra), 0 hallazgos; cero errores de consola. **Decisiones de desarrollo, a confirmar por el especialista** (si no dice nada, se quedan así):
+  1. Las palabras (*metres*, *perimeter*…) llevan la ayuda gratis de «Tricky words»: al 2.º «Check» fallado, la palabra 3 segundos con la trampa en rojo, se tapa y la escribe; vuelve al final de la lección. Su etiqueta de arriba pone «Words», para no chivar la palabra.
+  2. *1 m 50 cm* = 60: la pista dice «1 m is 100 cm. Then add the 50 cm: 100 + 50.» («1 m is 1 hundreds» no es inglés).
+  3. Plural británico: «In British English it’s metres: r-e, then s.».
+  4. Un número mal sin pista propia: «Almost! Try again.» (la general, «Fix the red ones», no vale aquí porque la línea se borra).
+  5. En los problemas, Atlas dice al empezar la frase de siempre («Read it twice. What happens to the number?»), también en el del jardín; al pulsar «Same unit», «Use the same unit first.».
+  6. En la lección 2 de perímetro y en la final, arriba pone «Perimeter = ?». Al acertar sale la suma entera, también en los lados sin número.
+  7. En «All the way around», las teclas y «Check» están apagados de color hasta tocar todos los lados («Check» responde «Walk all the way around!» sin gastar hueso). Si se acaban los huesos o sale de la lección, la vuelta empieza de nuevo.
