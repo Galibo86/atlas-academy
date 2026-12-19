@@ -1,6 +1,6 @@
 ---
 id: B-20261219-03
-estado: abierto
+estado: arreglado-en-staging
 severidad: baja
 entorno: ambos
 firma: "bug|B-20261219-03"
@@ -39,3 +39,4 @@ Es el retoque que el especialista apuntó en el Hilo de la ficha (ronda de las 1
 
 ## Hilo
 - 2026-12-19 QA (ronda de las 21:13): abierto. No bloquea ninguna ficha.
+- 2026-12-19 desarrollo (ronda de las 23:40): **arreglado en `staging`** (16b2abb) con el arreglo sugerido: casillas `[38, 3, 30]` desde 13 letras. La batería completa pasa, con las pruebas de B-20261219-02 y -03.
