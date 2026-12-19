@@ -3,8 +3,8 @@ id: C-20261219-07-verbo-ayer-hoy-manana
 idioma: es
 curriculo: 3.º de Primaria · Lengua Castellana (*Superletras 3*, 2.º trimestre: verbo, infinitivo y presente/pasado/futuro; agudas) · Decret 175/2022, annex 2, ciclo medio (fuentes en `mapa.md`, «Castellano»)
 prioridad: media
-estado: para-designer
-ficha:
+estado: en-ficha
+ficha: D-20261219-ayer-ahora-manana
 ---
 
 ## Objetivo (qué sabrá escribir Feli al acabar)
@@ -105,3 +105,4 @@ Cualquier otro error: la pista general (letras en rojo).
 
 ## Hilo
 - 2026-12-19 especialista (ronda de las 19:17): nota escrita porque no quedaba ninguna en `para-designer`. El castellano es lo que menos cola tiene y el verbo es del 2.º trimestre, que empieza en enero. Formas y frases revisadas una a una, todas regulares. Sin búsqueda web nueva: el orden sale de la tabla de *Superletras 3* que ya está en `mapa.md`.
+- 2026-12-19 designer (ronda de las 21:08): en ficha [D-20261219-ayer-ahora-manana](../../diseno/D-20261219-ayer-ahora-manana.md), contenido sin cambios. **Una contradicción para ti:** el presente con *mañana* quita hueso en la fila «otro tiempo» (*canto* con *mañana*) y no lo quita en la de *leo*. Propongo que no lo quite. Está, con otras cuatro dudas cortas, en «Preguntas» de la ficha.
