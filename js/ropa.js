@@ -22,13 +22,13 @@ window.ROPA = (function () {
     'scarf-argentina': ['loose', 'sitting'],  // P-20261205-01 (premio de castellano)
     'scarf-catalonia': ['loose', 'sitting'],  // P-20261205-01 (premio de catalán)
     'scarf-france': ['loose', 'sitting'],     // P-20261205-01 (premio de francés)
-    'sunglasses': ['loose', 'sitting'],       // P-20261203-05 (gafas fase 1), revisado 2026-12-12: montura blanca
-    'readglasses': ['loose', 'sitting'],      // P-20261203-05 (gafas fase 1), revisado 2026-12-12
-    'starglasses': ['loose', 'sitting'],      // P-20261203-05 (gafas fase 1), revisado 2026-12-12: estrella rosa
+    'sunglasses': ['loose', 'sitting', 'bone', 'celebrate', 'curious', 'happy', 'sad', 'verysad', 'worried', 'restStart', 'restEnd', 'celebStart', 'sadStart'],   // P-20261203-05 (gafas fase 1), revisado 2026-12-12: montura blanca; fase 2 completa (11 poses, P-20261204-04, OK de Gabriel 2026-12-19)
+    'readglasses': ['loose', 'sitting', 'bone', 'celebrate', 'curious', 'happy', 'sad', 'verysad', 'worried', 'restStart', 'restEnd', 'celebStart', 'sadStart'],   // P-20261203-05 (gafas fase 1), revisado 2026-12-12; fase 2 completa (11 poses, P-20261204-04, OK de Gabriel 2026-12-19)
+    'starglasses': ['loose', 'sitting', 'bone', 'celebrate', 'curious', 'happy', 'sad', 'verysad', 'worried', 'restStart', 'restEnd', 'celebStart', 'sadStart'],   // P-20261203-05 (gafas fase 1), revisado 2026-12-12: estrella rosa; fase 2 completa (11 poses, P-20261204-04, OK de Gabriel 2026-12-19)
     'scarf-italy': ['loose', 'sitting'],      // P-20261208-02 (premio del Italiano), revisado 2026-12-13
     'shirt-gondolier': ['loose', 'sitting'],  // P-20261208-02 (premio del Italiano), revisado 2026-12-13
     'flag-italy': ['loose'],                  // P-20261208-02 (premio del Italiano), revisado 2026-12-13: sin capa, Atlas no la lleva (Gabriel)
-    'sunglasses-yellow': ['loose', 'sitting'], // P-20261212-04, revisado 2026-12-13 (tienda, 40)
+    'sunglasses-yellow': ['loose', 'sitting', 'bone', 'celebrate', 'curious', 'happy', 'sad', 'verysad', 'worried', 'restStart', 'restEnd', 'celebStart', 'sadStart'],   // P-20261212-04, revisado 2026-12-13 (tienda, 40); fase 2 completa (11 poses, P-20261204-04, OK de Gabriel 2026-12-19)
     'rockoutfit': ['loose', 'sitting'],       // P-20261212-02, revisado 2026-12-13 (premio del inglés, no se vende)
     'uniform-fr': ['loose', 'sitting'],       // P-20261212-03, revisado 2026-12-13 (premio de la final del nivel 4 de Francés)
     'duckring': ['loose', 'sitting'],         // P-20261212-05, aprobado 2026-12-13 (tienda, 50)
