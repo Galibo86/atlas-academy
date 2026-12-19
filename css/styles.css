@@ -356,6 +356,7 @@ h1{margin:0}
 .devsw{align-items:center}.devsw span{flex:1;font:800 16px/1 Nunito,sans-serif}.dvsel{flex:1.3;font:700 15px Nunito,sans-serif;padding:8px;border-radius:10px;border:2px solid var(--line)}
 .hatdog{isolation:isolate}
 /* shop (Gabriel, 2026-12-05): drawings, "New!", seasonal item on top, set progress, Atlas tries it on */
+.rslot.lock .rpic.sil img{filter:brightness(0);opacity:.22}
 .rslot.lock .rpic.sil img{filter:none;opacity:1}   /* locked = in colour with a lock, never grey (Gabriel, chat 2026-12-14) */
 .rslot .lk{position:absolute;top:8px;right:10px;font-size:20px;line-height:1}
 .rslot.lock.prize .rpic img{filter:none;opacity:1}   /* prizes to win: in colour, with the lock (Gabriel, 2026-12-08) */
@@ -490,6 +491,10 @@ table.chul{background:#fff;border-radius:18px;box-shadow:var(--card);border-coll
 .chul th{white-space:nowrap;font:800 12px/1.2 Nunito,sans-serif;text-transform:uppercase;letter-spacing:.3px;padding:2px 6px 6px;text-align:left}
 .chul td{padding:5px 6px;white-space:nowrap}.chul td:first-child{font:800 18px/1 'Baloo 2',sans-serif}
 .chul tr.on td{background:#FFF0E0;color:var(--ink)}.chul tr.on td:first-child{border-radius:10px 0 0 10px;color:#E8590C}.chul tr.on td:last-child{border-radius:0 10px 10px 0}
+/* levels screen: with more than 4 levels the cards no longer fitted (English: «Prefixes» half out and «A letter to the zoo»
+   out of the screen). Fixed width and a sideways swipe; the next card peeks in at the edge so it is clear there is more. */
+.cards.lvls{overflow-x:auto;overflow-y:hidden;margin-top:26px;padding:18px 4px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cards.lvls::-webkit-scrollbar{display:none}.cards.lvls .lcard{flex:0 0 236px}
 /* Joining words (D-20261211-because-so): the order 1 → 2 under the sentence, always on the screen */
 .jorder{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:12px;font:800 24px/1 Nunito,sans-serif}
 .jorder>span:not(.jarr){display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 6px;border-radius:999px;background:#E7F0FB;color:var(--ink)}
