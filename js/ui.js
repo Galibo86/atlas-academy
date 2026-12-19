@@ -1184,12 +1184,13 @@
     // «Multiply: split it», stage 4 lesson 1: an optional help button that shows the steps (no bones, no biscuits lost)
     if (ex.helpSteps && !G.prob && !G.done) { q.insertAdjacentHTML('beforeend', `<button class="bigbtn sm mhelp" id="btnHelp">${esc(ex.helpLabel || 'Help')}</button>`); $('btnHelp').onclick = tUseHelp; }
     view.querySelector('.screen.game').classList.toggle('figs', !!ex.fig);    // a figure on the left, the sum and the keypad on the right
+    view.querySelector('.screen.game').classList.toggle('banked', ex.sideCls === 'bank');   // «¿Cómo es?», final: the bank of words on the left
     view.querySelector('.screen.game').classList.toggle('lt', !!ex.tall);     // a piece of the letter in the question: more room above
     if ($('btnLetter')) $('btnLetter').classList.toggle('blink', ex.kind === 'choice' && G.wrongOpts.length > 0 && !G.done);
     const picking = G.phase === 'pick';                            // «Homophones»: the buttons of the pair, in the place of the keyboard
     const showChoices = ex.kind === 'choice' || (split && G.splitDone && ex.decide) || picking;
     document.querySelector('.game .row').hidden = !(write || free); $('keyboard').hidden = !(write || col || free) || picking; $('choices').hidden = !showChoices; $('bonus').hidden = true;
-    $('choices').classList.toggle('low', split); $('tool').hidden = !(split || sort || col || tab || side || ex.fig); $('tool').className = 'tool' + (split ? ' split' + (ex.decide ? ' decide' : '') : sort ? ' sort' + (ex.small ? ' small' : '') : col ? ' col' : tab ? ' ttab' : side ? ' ttab cheat' : ex.fig ? ' figt' : '');
+    $('choices').classList.toggle('low', split); $('tool').hidden = !(split || sort || col || tab || side || ex.fig); $('tool').className = 'tool' + (split ? ' split' + (ex.decide ? ' decide' : '') : sort ? ' sort' + (ex.small ? ' small' : '') : col ? ' col' : tab ? ' ttab' : side ? ' ttab ' + (ex.sideCls || 'cheat') : ex.fig ? ' figt' : '');
     if (ex.fig) {
       $('tool').innerHTML = window.FIGS.svg(ex.fig, G.walk, G.done);
       $('tool').querySelectorAll('.fside').forEach((l) => { l.onclick = () => walkSide(Number(l.dataset.side)); });
