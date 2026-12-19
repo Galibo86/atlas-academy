@@ -39,7 +39,7 @@ Mecánica: se ve el dibujo o la palabra (*football*), se elige *play / do / go* 
 2. Atlas ___ eats broccoli. (0 %) → never
 3. We ___ go skiing at Christmas. (90 %) → usually
 4. I ___ play football in the playground. (70 %) → often
-5. On the weekends I ___ play a match. (50 %) → sometimes
+5. At the weekend I ___ play a match. (50 %) → sometimes
 6. My cat ___ swims. (0 %) → never
 7. Dad ___ reads before bed. (90 %) → usually
 8. I ___ brush my teeth at night. (100 %) → always
@@ -56,6 +56,8 @@ Mecánica: se ve el dibujo o la palabra (*football*), se elige *play / do / go* 
 | *swiming*, *runing* | «Short word, one vowel, one consonant: double it! swim → swimming.» |
 | *sking* | «Ski + ing = skiing, with two i's.» |
 | *readding* | «Two vowels together: just add -ing: reading.» |
+| *playying*, *singging*, *drawwing*, *listenning* | «No double letter here: just add -ing: playing.» (con la palabra de la pantalla) |
+| *but/both/too* equivocado (final) | «Too goes at the end. Both goes before the verb with two people. But joins two different ideas.» |
 | *go football*, *play skiing* | «Ball games use play. Words with -ing use go: go skiing.» |
 | *do swimming* | «Swimming ends in -ing, so we say go swimming.» |
 | adverbio equivocado | «Look at the number: 90 % is usually.» |

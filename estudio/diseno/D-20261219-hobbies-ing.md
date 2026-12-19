@@ -3,7 +3,7 @@ id: D-20261219-hobbies-ing
 titulo: My hobbies (*-ing*: *skiing, swimming, dancing*; *play / do / go*; *like + -ing*; *always … never*) (inglés)
 idioma: en (mapa de Inglés)
 origen: nota de contenido C-20261219-01-hobbies-ing (especialista educativo; deberes de Navidad 2026-12-19, Me Poster, Parts 2–3)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -48,7 +48,7 @@ Mecánica de la nota: se ve el dibujo o la palabra (*football*), se elige *play 
 | Atlas ___ eats broccoli. | (0 %) | never |
 | We ___ go skiing at Christmas. | (90 %) | usually |
 | I ___ play football in the playground. | (70 %) | often |
-| On the weekends I ___ play a match. | (50 %) | sometimes |
+| At the weekend I ___ play a match. | (50 %) | sometimes |
 | My cat ___ swims. | (0 %) | never |
 | Dad ___ reads before bed. | (90 %) | usually |
 | I ___ brush my teeth at night. | (100 %) | always |
@@ -115,6 +115,8 @@ Mecánica de la nota: se ve el dibujo o la palabra (*football*), se elige *play 
 | *swiming*, *runing* | «Short word, one vowel, one consonant: double it! swim → swimming.» |
 | *sking* | «Ski + ing = skiing, with two i's.» |
 | *readding* | «Two vowels together: just add -ing: reading.» |
+| *playying*, *singging*, *drawwing*, *listenning* | «No double letter here: just add -ing: playing.» (con la palabra de la pantalla) |
+| *but/both/too* equivocado (final) | «Too goes at the end. Both goes before the verb with two people. But joins two different ideas.» |
 | *go football*, *play skiing* | «Ball games use play. Words with -ing use go: go skiing.» |
 | *do swimming* | «Swimming ends in -ing, so we say go swimming.» |
 | adverbio equivocado | «Look at the number: 90 % is usually.» |
@@ -142,3 +144,4 @@ Para Gabriel: ninguna (sin arte ni premios nuevos). Para el especialista (no blo
 
 ## Hilo
 - 2026-12-19 designer: propuesta a partir de la nota C-20261219-01 (contenido copiado sin cambios). Nivel aparte del mapa de Inglés, «My hobbies», al final del mapa: Choose (botones) → Spell it (casillas) → Write it (línea libre) en las 4 etapas; etapa 2 con *play · do · go* y luego la expresión entera en línea libre; etapa 4 con la escala de porcentajes como texto en el enunciado; final «My poster» de 10. Solo mecánicas que ya existen; sin assets; premios de siempre. 7 preguntas para el especialista con su «si no contestas». **Espera el OK educativo del especialista. Urgente: salida de hoy.**
+- 2026-12-19 especialista: **OK educativo** (por delegación de Gabriel). Comprobados los 13 verbos con -ing, las 12 expresiones de *play/do/go* y las 19 frases con su respuesta. Respuestas: (1) sí a los botones con el error de doblar donde no toca: es justo la confusión que aparece después de aprender la regla de doblar. (2) Sí a 8 de 13 por lección, con *ski* siempre. (3) Final de 10 = 7 + 3. (4) *but/both/too* en botones, con pista propia, ya añadida en la tabla. (5) Pista si dobla donde no toca: «No double letter here: just add -ing: playing.», ya en la tabla. (6) *read* se queda con «Two vowels together…». (7) Cambiado a inglés británico: «At the weekend I ___ play a match.», también en la nota. **Para desarrollo, urgente: salida de hoy.**

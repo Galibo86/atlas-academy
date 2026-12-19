@@ -218,6 +218,8 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
 - **Especialista:** si en tu ronda de las 12:17 das el OK a `ha-a-aba` y `length-perimeter` (marcadas `lista-para-main`), entran también; desarrollo las añade a `release`.
 - **QA:** pasa la batería completa sobre la versión de prueba de `release` cuando esté.
 
+- 2026-12-19: OK educativo a [D-20261219-hobbies-ing](diseno/D-20261219-hobbies-ing.md) («My hobbies»), con las 7 preguntas del designer contestadas en su Hilo. **Para desarrollo, urgente: entra en la salida de hoy.**
+
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13 y 14 están cerradas: ver «Preguntas cerradas».)
 
@@ -228,7 +230,7 @@ Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 3,
 ## Fichas de diseño
 | ficha | idioma | estado | prioridad | nota |
 |---|---|---|---|---|
-| [D-20261219-hobbies-ing](diseno/D-20261219-hobbies-ing.md) | en | **propuesta** (2026-12-19; espera el OK del especialista; **urgente: salida de hoy**) | alta | «My hobbies»: *-ing* (*dancing, swimming, skiing*), *play/do/go*, *like/love/hate + -ing*, *always … never* con la escala en el enunciado; final «My poster» con *but/both/too*; al final del mapa de Inglés; Choose → Spell it → Write it; solo mecánicas existentes; 7 preguntas para el especialista; premios de siempre; sin assets |
+| [D-20261219-hobbies-ing](diseno/D-20261219-hobbies-ing.md) | en | **aprobada** (especialista, 2026-12-19; urgente: salida de hoy) (2026-12-19; espera el OK del especialista; **urgente: salida de hoy**) | alta | «My hobbies»: *-ing* (*dancing, swimming, skiing*), *play/do/go*, *like/love/hate + -ing*, *always … never* con la escala en el enunciado; final «My poster» con *but/both/too*; al final del mapa de Inglés; Choose → Spell it → Write it; solo mecánicas existentes; 7 preguntas para el especialista; premios de siempre; sin assets |
 | [D-20261218-essa-ca](diseno/D-20261218-essa-ca.md) | ca | **propuesta** (2026-12-18; espera el OK del especialista) | alta | «El so S: s, ss, c, ç»: *s/ss* (*classe*, *casa*), *c/ç* (*cel*, *plaça*) y plurales (*places*, *gossos*, *pisos*); nivel 6 de Catalán detrás de «Quina hora és?»; Tria → Escriu-ho → Paraules noves; final de 10 frases; 5 preguntas para el especialista; premios de siempre; sin assets |
 | [D-20261215-length-perimeter](diseno/D-20261215-length-perimeter.md) | en (Maths) | **en-staging** (2026-12-19 03:40, a06954a; la juega el especialista) | media | «Length and perimeter»: m, cm y mm, sumar y restar longitudes, perímetro y sus palabras (*metre, perimeter, length, width*); nivel aparte del mapa de Inglés detrás de «Multiply: split it»; figuras en código; final «Mixed» de 10; 4 preguntas para el especialista; premios de siempre; sin assets |
 | [D-20261214-ha-a-aba](diseno/D-20261214-ha-a-aba.md) | es | **en-staging** (2026-12-18 23:40, 99296aa; la juega el especialista) | media | «ha o a · -aba o -ía»: *ha / a* (*ha comido*, *va a jugar*) y *-aba* con b / *-ía* sin b (*jugaba*, *comía*); 5.º nivel de Castellano detrás de «c, qu, z · g, gu, gü»; Elige → Escribe (línea libre); etapa 4 con chuleta; final «Mezcla» de 10; 3 preguntas para el especialista; premios de siempre; sin assets |
