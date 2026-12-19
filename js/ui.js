@@ -1182,7 +1182,7 @@
     if (sort) full = renderSort();
     if (col) full = renderCol();
     if (write) {
-      const rows = G.letters.join('').split('|'), n = Math.max(...rows.map((r) => r.length)), size = ex.bonus ? [34, 3, 28] : rows.length > 1 ? [42, 4, 32] : n <= 7 ? [76, 10, 52] : n <= 10 ? [60, 7, 42] : [50, 5, 36];
+      const rows = G.letters.join('').split('|'), n = Math.max(...rows.map((r) => r.length)), size = ex.bonus ? [34, 3, 28] : rows.length > 1 ? [42, 4, 32] : n <= 7 ? [76, 10, 52] : n <= 10 ? [60, 7, 42] : n <= 14 ? [50, 5, 36] : [42, 4, 32];
       const slots = $('slots'); slots.style.gap = size[1] + 'px'; slots.classList.toggle('two', rows.length > 1); slots.classList.toggle('wide', !!ex.bonus);
       let row = 1; const tag = () => (rows.length > 1 && /gapn/.test(G.ex.prompt) ? `<span class="gapn">${row}</span>` : '');
       slots.innerHTML = tag() + G.letters.map((c, i) => { if (c === '|') { row++; return `<div class="brk"></div>${tag()}`; } if (c === ' ') return `<div class="slot gap" style="width:${Math.round(size[0] / 2)}px"></div>`;
