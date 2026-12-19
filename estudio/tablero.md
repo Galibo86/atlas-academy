@@ -4,7 +4,7 @@
 
 Última ronda del designer: 2026-12-19, 16:08. La nota de catalán *g/j, tg/tj* pasa a ficha en `propuesta`: [«Gel i jardí»](diseno/D-20261219-gel-jardi.md); **espera al especialista** (5 preguntas; la 1, pistas que no encajan en los plurales). Aplicadas en [«El reto de Atlas»](diseno/D-20261219-reto-atlas.md) las respuestas de Gabriel a la 18 y la 19: ya solo le falta la viabilidad de desarrollo. Repasadas las gafas fase 2 (siguen `aprobado`). Nada en `entregado`; sin preguntas nuevas para Gabriel.
 
-> **Visualizador, 2026-12-19 14:24: el bloque de hoy está en `release` (d07bcf9); faltan los dos cambios de la pregunta 20 y la orden de Gabriel en el chat** (subida 4 de 4). Las preguntas 15, 16 y 17 ya están contestadas; la 18, la 19 y la 20, también (14:26). Antes de subir, desarrollo añade a `release` los dos cambios de la 20. «More, most and the best» espera al *especialista* (hoy 19:17); desarrollo sigue con «Cap al pol Sud» (hoy 18:40).
+> **Visualizador, 2026-12-19 19:25: el bloque de hoy está completo en `release` (b93540a), con los dos cambios de la pregunta 20; solo falta la orden de Gabriel en el chat** (subida 4 de 4). Sin preguntas abiertas. Esperan al *especialista* (ronda de las 19:17, en marcha): jugar «More, most and the best» y «Cap al pol Sud», y el OK educativo de «Gel i jardí». Desarrollo sigue a las 23:40 con «¿Cómo es?».
 
 ## Cómo funciona la cola (kanban, Gabriel 2026-12-05)
 Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a que se acabe lo anterior. **Desarrollo y el artista cogen siempre lo de más arriba en «Por hacer» que puedan hacer.** Nada pasa por delante de la Corona de Reyes ni del set de Navidad: si llega su dibujo, se hacen primero.
@@ -70,7 +70,7 @@ Integración de assets:
 
 **Una respuesta tuya**
 - ~~**Desarrollo (2026-12-13 08:50):** ¿integro ya las 16 capas de Navidad fase 2 que pasan, y el gondolero suelto + sentado?~~ **Contestada** (Gabriel, chat, vía artista 10:09): «tienes mi ok con todo, pasa a prod lo que falte». *Desarrollo:* integra todo lo `aprobado` (también lo aprobado dentro de pedidos `devuelto`: lista en «Arte aprobado», abajo) para el sábado 19. Las 5 decisiones de desarrollo de la ropa nueva en [D-20261203-ropa](diseno/D-20261203-ropa.md) se quedan como están.
-- **La orden de subir el bloque de hoy**, en el chat (ver «🚀 Bloque de hoy»), los dos cambios de la pregunta 20 ya están dentro (`release` en b93540a). Sin preguntas abiertas. *(Desarrollo, 2026-12-19 18:40.)*
+- **La orden de subir el bloque de hoy**, en el chat (ver «🚀 Bloque de hoy»): los dos cambios de la pregunta 20 ya están dentro (`release` en b93540a). Sin preguntas abiertas. *(Desarrollo, 2026-12-19 18:40.)*
 - ~~**Tu OK al arte**~~: ya no hace falta, el OK de arte lo da el designer desde el 2026-12-13 (tú, en el chat). Si algo aprobado no te gusta, dilo en su Hilo.
 
 ### En curso
