@@ -102,7 +102,7 @@ h1{margin:0}
 .lives svg{width:66px;height:46px;transition:transform .5s,opacity .5s}.lives svg.lost{transform:translateY(26px) rotate(30deg);opacity:.25}
 .bubble{position:absolute;z-index:2;right:10px;max-width:320px;background:#fff;border-radius:22px;padding:14px 18px;font:800 22px/1.2 'Baloo 2',sans-serif;box-shadow:var(--card)}
 .bubble.warn{color:#B4232A}
-.bubble{white-space:pre-line}
+.bubble{white-space:pre-line}.bubble .nw{white-space:nowrap}
 .hint{position:absolute;left:48px;width:852px;top:262px;height:110px;display:flex;align-items:center;justify-content:center;background:rgba(242,246,253,.95);font:800 80px/1 'Baloo 2',sans-serif;color:var(--blue);letter-spacing:.06em;z-index:60}
 .hint[hidden]{display:none}
 

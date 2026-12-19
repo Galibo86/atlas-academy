@@ -759,7 +759,8 @@
     l.style.bottom = ATLAS_H + 40 + lift + 'px'; b.style.bottom = ATLAS_H + 40 + 64 + lift + 'px'; }
   function setAtlas(mood, say, warn) {
     const img = $('atlasImg'), vid = $('atlasVid');
-    const b = $('bubble'); b.textContent = say; b.classList.toggle('warn', !!warn);
+    const b = $('bubble'); b.innerHTML = esc(say == null ? '' : say).replace(/[a-zà-ÿ]*(?:-[a-zà-ÿ]+)+/gi, '<span class="nw">$&</span>');   // «-ing», «TÍ-mi-da»: never split at the hyphen
+    b.classList.toggle('warn', !!warn);
     const v = VID[mood];
     const key = v && v.perSession ? mood : mood + ':' + G.ex.n + ':' + G.cur.idx + ':' + G.resets;
     if (v && G.clipKey === key) return placeTop(atlasLift);   // this clip is running or resting on its last frame: same height as before

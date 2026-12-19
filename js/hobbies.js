@@ -45,7 +45,9 @@
     if (a !== x.use && ['play', 'do', 'go'].includes(a)) {
       if (x.use === 'go') return a === 'do' ? `${cap(x.what)} ends in -ing, so we say go ${x.what}.` : `Ball games use play. Words with -ing use go: go ${x.what}.`;
       if (a === 'go' && BALL.includes(x.what)) return 'Ball games use play. Words with -ing use go: go skiing.';
-      return null;                                                    // chess, karate…: no tip in the note, the usual red letters
+      if (x.what === 'chess') return 'Chess is a game: we play chess.';
+      if (x.what === 'karate' || x.what === 'gymnastics') return `${cap(x.what)} is a sport you do: do ${x.what}.`;
+      return null;                                                    // exercises: no tip in the note, the usual red letters
     }
     return a === x.use && VERB[x.what] ? ingTip(w, VERB[x.what]) : null;
   }
