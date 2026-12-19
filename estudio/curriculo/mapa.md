@@ -10,6 +10,10 @@
 
 | # | Idioma | Contenido | Por qué | Nota de contenido | Estado |
 |---|---|---|---|---|---|
+| N1 | en | Aficiones: -ing, *play/do/go*, frecuencia | Deberes de Navidad (Me Poster); presentación en enero | C-20261219-01-hobbies-ing | para-designer |
+| N2 | es | Adjetivos de carácter con concordancia y tildes | Deberes de Navidad (ficha de lectura) | C-20261219-03-adjetivos-caracter | para-designer |
+| N3 | en | Comparativos 2: *more/most*, *better/best* | Deberes de Navidad (Me Poster, Part 4); empuja el nivel de comparativos | C-20261219-02-comparatives-more-best | para-designer |
+| N4 | ca | «Cap al pol Sud»: vocabulario y ortografía (ü, ix, tx, ç, plurales) | Deberes de Navidad (libro de catalán) | C-20261219-04-pol-sud-ca | para-designer |
 | 1 | en | Corregir pistas de Maths en columna (D-20261205-columnas) | «‘more’ means add» enseña un atajo falso | en el Hilo de la ficha | publicada (2026-12-06) |
 | 2 | en | Números en palabras hasta 1000 | Objetivo oficial de Year 3; la app solo llega a 20 | C-20261205-01-numbers-1000 | publicada; cambio de pistas publicado (2026-12-12) |
 | 3 | en | Tablas del 3, 4 y 8 (escribir resultados y problemas) | Siguiente bloque de Year 3 tras sumas y restas | C-20261205-02-times-tables | publicada (2026-12-06) |

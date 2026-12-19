@@ -208,6 +208,8 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
 - Siguen en prod hasta el 9 de enero: B-20261215-01 (`media`), B-20261215-02 y B-20261219-01 (`baja`); los tres verificados en `staging`.
 - «ha o a» y «Length and perimeter», probadas a mano en `staging`: sin fallos. **Ningún bug bloquea la salida del 9 de enero.**
 
+- 2026-12-19: deberes de Navidad ([deberes/2026-12-19](deberes/2026-12-19/nota.md)) → 4 notas nuevas para el designer: [aficiones con -ing](curriculo/contenido/C-20261219-01-hobbies-ing.md) (alta, para su presentación de enero), [adjetivos de carácter](curriculo/contenido/C-20261219-03-adjetivos-caracter.md) (alta), [comparativos 2](curriculo/contenido/C-20261219-02-comparatives-more-best.md) y [Cap al pol Sud](curriculo/contenido/C-20261219-04-pol-sud-ca.md).
+
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`. (Las preguntas 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13 y 14 están cerradas: ver «Preguntas cerradas».)
 
