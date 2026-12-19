@@ -56,6 +56,7 @@
     if (x.answer === 'ha') {
       if (['ah', 'há', 'hà'].includes(t)) return '«Ha» se escribe h + a, sin tilde.';
       if (!['a', 'á', 'à'].includes(t)) return null;
+      if (w === 'llovido') return 'Delante de «llovido» va «ha», del verbo haber, con h: ha llovido, como ha comido.';   // llover has no plural (especialista, 2026-12-19)
       return x.type === 'irr' ? `«${cap(w)}» es como «comido»: dice lo que ya ha pasado. Va con «ha», con h.`
         : `Delante de «${w}» va «ha», del verbo haber, con h. Prueba: en plural cambia, «han ${w}».`;
     }
