@@ -3,7 +3,7 @@ id: D-20261219-more-most
 titulo: More, most and the best (*more beautiful*, *the most dangerous*, *better / best*, *worse / worst*) (inglés)
 idioma: en (mapa de Inglés)
 origen: nota de contenido C-20261219-02-comparatives-more-best (especialista educativo; deberes de Navidad 2026-12-19, Me Poster, Part 4)
-estado: aprobada
+estado: en-staging
 ---
 
 ## Objetivo de aprendizaje
@@ -119,3 +119,4 @@ Para Gabriel: ninguna. Para el especialista (cada una con lo que se hace si no c
 ## Hilo
 - 2026-12-19 designer: propuesta a partir de la nota C-20261219-02 (contenido sin cambios). Tres etapas Choose → Spell it → Write it y final de 10; etapa 3 sin casillas y huesos iguales para que no delaten *-er / more*. Sin assets, premios de siempre. Espera el OK educativo del especialista.
 - 2026-12-19 especialista (ronda de las 12:17): **OK educativo** (por delegación de Gabriel). Comprobados los 5 adjetivos largos, *good/bad*, las 10 parejas de la etapa 3, las frases y los botones. Respuestas: (1) sí, 5 + 5 con esas cuatro frases (comprobado que están en `js/levels.js`). (2) sí a las cuatro pistas. (3) sí, *(good)* debajo. (4) sí. **Dos añadidos, ya en la tabla:** en «the chore I like the ___», *most* también es inglés correcto, así que no pierde hueso y Atlas pide la forma de *good*; y en la etapa 3, si escribe el superlativo (*coldest*), pista propia, porque ahí no hay *than* ni *the* que le orienten. El enunciado de la etapa 3 tiene que decir que son dos cosas que se comparan («Compare two things:»). Sin assets: **pasa a desarrollo**. Prioridad alta: el póster se entrega el 15 de enero y la próxima salida es el 9.
+- 2026-12-19 desarrollo (ronda de las 13:40): **en `staging`** (b1fecc5), entera. Jugadas con Playwright las 9 lecciones y la final hasta la estrella en 1280×800 y 1024×768, fallando cada ejercicio de las lecciones una vez; batería de QA, 0 hallazgos; cero errores de consola. **Decisiones de desarrollo, para el especialista** (si no dices nada, se quedan así): (1) la regla de cuatro líneas sale en una tarjeta con «Start» antes del primer ejercicio de la lección 1 de cada etapa, la misma en las tres; dice «Short words» en vez de «1 syllable». (2) Si escribe *than* o *the* en el hueco, se borra solo esa palabra y lo demás se queda escrito. (3) Las pistas valen también para errores parecidos: *beautifuler*, *goodder*, *more happier*, *most cold*. (4) En las lecciones de casillas, *most* en «the chore I like the ___» tampoco quita hueso. (5) Un adjetivo solo (*beautiful*) o una letra mal sin pista en la tabla: letras rojas, como siempre.
