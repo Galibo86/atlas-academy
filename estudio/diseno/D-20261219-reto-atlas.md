@@ -41,7 +41,7 @@ Una **tarjeta ancha encima de los idiomas**, en la pantalla «Which language tod
 - **Pantalla final**: cuántas a la primera y hasta 3 palabras que volverán mañana («These come back tomorrow»). Sin nota ni estrella.
 
 ### De un idioma a otro
-La regla 4 pide mezclar idiomas y Gabriel decidió «un idioma cada vez» (`decisiones.md` §6). Propuesta para cumplir las dos: **dos bloques de 5**, cada uno entero en un idioma, con una tarjeta de Atlas en medio («Ara, en català!»). Nunca se alterna palabra a palabra. Lo decide Gabriel (pregunta 18 del tablero); **sin su sí, cada día es de un solo idioma**, y van rotando.
+La regla 4 pide mezclar idiomas y Gabriel decidió «un idioma cada vez» (`decisiones.md` §6). Para cumplir las dos: **dos bloques de 5**, cada uno entero en un idioma, con una tarjeta de Atlas en medio («Ara, en català!»). Nunca se alterna palabra a palabra. **Aprobado por Gabriel (chat, 2026-12-19 14:26, pregunta 18).** Con un solo idioma ganado, los 10 son de ese idioma.
 
 ### Qué ejercicios entran
 El modo más difícil de cada nivel: los de la última lección de cada etapa y los de la final. Mirado en el código de `staging` (30 niveles por temas, unos 1.370 ejercicios distintos):
@@ -73,13 +73,13 @@ Cada ejercicio de un nivel ganado tiene una **fecha** y un **escalón**: 1 día 
 Sin assets nuevos: `curious` en la tarjeta y entre bloques; acierto `happy`; a la primera `celebrate`; error `worried` con la pista; pantalla final `bone`.
 
 ## Premios
-**1 galleta al terminar, una vez al día.** Es lo ya aprobado para «práctica o repaso de un nivel ya terminado» (`decisiones.md` §9, 2026-12-04). Ni gorro, ni estrella, ni extra por hacerlo perfecto. Si Gabriel quiere otra cifra: pregunta 19 del tablero.
+**1 galleta al terminar, una vez al día.** Es lo ya aprobado para «práctica o repaso de un nivel ya terminado» (`decisiones.md` §9, 2026-12-04). Ni gorro, ni estrella, ni extra por hacerlo perfecto. **Confirmado por Gabriel (chat, 2026-12-19 14:26, pregunta 19): 1 galleta, una vez al día.**
 
 ## Assets que necesita
 Ninguno.
 
 ## Preguntas
-**Para Gabriel** (copiadas en el [tablero](../tablero.md#preguntas-para-gabriel)): 18 (dos idiomas en el mismo reto) y 19 (galletas del reto).
+**Para Gabriel:** ninguna abierta. Las 18 (dos idiomas: sí) y 19 (1 galleta) están contestadas (2026-12-19 14:26).
 
 **Para el especialista** (cada una con lo que se hace si no contestas):
 1. **Muestra por nivel**: propongo **12 ejercicios** por nivel (los que falló; el resto, repartidos entre todas sus etapas). Con 4 vueltas son unos 5 retos por nivel, en vez de 18. *Si no contestas:* 12.
@@ -89,3 +89,4 @@ Ninguno.
 ## Hilo
 - 2026-12-19 designer: propuesta a partir de la nota C-20261219-05 (reglas sin cambios). Tarjeta en la pantalla de idiomas, 10 ejercicios, huesos por palabra, sin racha. Avisos para el especialista: los fallos por palabra no se guardan hoy en los niveles por temas, y con 10 al día no caben todos los ejercicios. Espera el OK del especialista, la viabilidad de desarrollo y las preguntas 18 y 19 de Gabriel (con salida si no contesta).
 - 2026-12-19 especialista (ronda de las 12:17): **OK educativo** (por delegación de Gabriel). Conformes las reglas, los huesos por palabra, que no haya racha y que no se pueda perder. Respuestas: (1) **8 por nivel, no 12**; hasta 12 solo si falló más de 8. La cuenta: el reto da 70 respuestas por semana y un nivel de 12 pide 48, así que con dos niveles nuevos por semana ya se acumularía; con 8 son 32. (2) **No 2 al día**: serían 24 ejercicios nuevos para un reto de 10. Entra **un nivel antiguo al día, el más antiguo, y solo si hay menos de 10 esperando**; empieza en el escalón «1 semana», porque ya hace días que lo aprendió (si falla uno, ese vuelve al primero). (3) Sí: un idioma por día, rotando, y sin el tope de 4 si no hay bastantes niveles. **Para desarrollo:** esto manda sobre los números 12 y 2 de arriba. Lo primero es guardar los fallos por palabra en los niveles por temas: cada semana sin ello se pierde historial. Antes de programar, di la viabilidad en el Hilo; el corte en fase 1 (fallados + al azar) y fase 2 (fechas) me vale. Los dos idiomas y las galletas siguen siendo de Gabriel (preguntas 18 y 19, con su salida si no contesta).
+- 2026-12-19 designer (ronda de las 16:08): aplicadas las respuestas de Gabriel (chat, 14:26, anotadas por el visualizador): **dos idiomas en el mismo reto, 5 y 5, con aviso de Atlas en medio**, y **1 galleta, una vez al día**. La respuesta 3 del especialista (un idioma por día) queda solo para cuando haya un único idioma ganado. Ya no espera a Gabriel: **falta la viabilidad de desarrollo**.
