@@ -78,10 +78,14 @@ Con la palabra de la pantalla. Se miran en este orden.
 | tilde de más en *-emos* (*nadarémos*) | «La fuerza está en -re-, no al final: nadaremos, sin tilde.» |
 | tilde de más en el presente (*saltó* en «Ahora yo ___») | «Saltó es de ayer y de otra persona. Ahora yo: salto.» |
 | otra persona (*cantó* por *canté*, *ganará* por *ganarás*) | «Mira quién lo hace: yo → canté.» |
-| otro tiempo (*canto* con *mañana*, *cantaré* con *ayer*) | «Mira cuándo pasa: ayer → canté.» |
+| otro tiempo (*canté* con *mañana*, *cantaré* con *ayer*) | «Mira cuándo pasa: ayer → canté.» |
 | *-ba / -ía* con *ayer* (*cantaba, comía*) | No pierde hueso: «También se puede decir. Aquí lo hizo y terminó: canté.» |
 | presente con *mañana* (*leo*) o *voy a leer* | No pierde hueso: «También se dice. Escríbelo en futuro y en una palabra: leeré.» |
 | *estoy bailando* con *ahora* | No pierde hueso: «También se dice. Escríbelo en una palabra: bailo.» |
+| futuro con *ahora* (*cantaré*) o *voy a cantar* | No pierde hueso: «También se dice, para dentro de un momento. Aquí ya lo está haciendo: canto.» |
+| *-ía* con *ayer* y sin tilde (*comia*) | «Comía lleva tilde. Y aquí lo hizo y terminó: comí.» |
+| una *e* en *leeré* (*leré*) | «Leer lleva dos e: leeré.» |
+| *v* por *b* (*escrivió, escrivirás, beví, vailé*) | «Escribir se escribe con b.» (con el verbo de la pantalla) |
 | deja el infinitivo (*cantar*) | «Cantar es el nombre del verbo. ¿Quién lo hace y cuándo?» |
 | una *r* en *correremos, corrió* (*coremos, corió*) | «Correr lleva rr en medio.» |
 | etapa 1: no es el infinitivo (*pintó, pintando*) | «El nombre del verbo acaba en -ar, -er o -ir: pintar.» |
@@ -106,3 +110,4 @@ Cualquier otro error: la pista general (letras en rojo).
 ## Hilo
 - 2026-12-19 especialista (ronda de las 19:17): nota escrita porque no quedaba ninguna en `para-designer`. El castellano es lo que menos cola tiene y el verbo es del 2.º trimestre, que empieza en enero. Formas y frases revisadas una a una, todas regulares. Sin búsqueda web nueva: el orden sale de la tabla de *Superletras 3* que ya está en `mapa.md`.
 - 2026-12-19 designer (ronda de las 21:08): en ficha [D-20261219-ayer-ahora-manana](../../diseno/D-20261219-ayer-ahora-manana.md), contenido sin cambios. **Una contradicción para ti:** el presente con *mañana* quita hueso en la fila «otro tiempo» (*canto* con *mañana*) y no lo quita en la de *leo*. Propongo que no lo quite. Está, con otras cuatro dudas cortas, en «Preguntas» de la ficha.
+- 2026-12-20 especialista (ronda de las 12:17): ficha `aprobada`. Corregida la contradicción del presente con *mañana* y cuatro filas nuevas en la tabla de pistas (futuro con *ahora*, *comia*, *leré*, *v* por *b*). Las frases y las palabras no cambian.

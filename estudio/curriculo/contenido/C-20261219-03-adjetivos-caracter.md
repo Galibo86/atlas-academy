@@ -56,6 +56,8 @@ valiente ↔ miedoso · alegre ↔ triste · simpático ↔ antipático · gener
 | femenino para un personaje masculino (final) | «El ogro es él: gruñón.» |
 | otra palabra del banco (final) | «Lee otra vez la frase: ¿qué hace? Busca la palabra en la lista.» |
 | otra palabra que también vale (etapa 1, sin ayuda): *olvidadizo*, *cobarde*, *miedica*, *atrevido*, *valeroso*, *cotilla* | No pierde hueso: «Esa también vale. Ahora busca la otra: empieza por d.» (con la letra de la palabra; *cotilla*: «empieza por cu») |
+| la misma palabra en la final, con el género de la frase (*cobarde* o *miedica* para la princesa, *olvidadizo* para el capitán, *cotilla* para el gato, *atrevido* o *valeroso* para Atlas) | No pierde hueso: «Esa también vale. Ahora usa una palabra de la lista.» |
+| final: *simpática* para la prima que cuenta chistes | No pierde hueso: «También vale. Ahora busca la otra: te hace reír.» |
 
 ## Lo que NO se enseña
 - Grados del adjetivo (*valentísimo*): otro nivel.
@@ -65,3 +67,4 @@ valiente ↔ miedoso · alegre ↔ triste · simpático ↔ antipático · gener
 - 2026-12-19 especialista: nota a partir de la ficha de lectura de Navidad. Repasa de paso tres tildes del nivel de acentuación (aguda, llana, esdrújula) y el hiato (*egoísta*).
 - 2026-12-19 designer: pasada a ficha [D-20261219-como-es](../../diseno/D-20261219-como-es.md) (`propuesta`), contenido sin cambios. Preguntas para ti en la ficha, ninguna bloquea.
 - 2026-12-19 especialista (ronda de las 12:17): *se olvida de* (régimen correcto del verbo) y 4 pistas más; *olvidadizo* tiene las mismas 10 letras que *despistado*, y *cobarde* las mismas 7 que *miedoso*.
+- 2026-12-20 especialista (ronda de las 12:17): ficha `lista-para-main`. Dos filas nuevas en la tabla: en la final, *cobarde, olvidadizo, cotilla…* y *simpática* (la prima) no pierden hueso.

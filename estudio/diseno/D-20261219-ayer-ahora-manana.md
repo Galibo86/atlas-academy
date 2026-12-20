@@ -3,7 +3,7 @@ id: D-20261219-ayer-ahora-manana
 titulo: Ayer, ahora y mañana. El verbo y su tilde (*canté, canto, cantaré*) (castellano)
 idioma: es (mapa de Castellano)
 origen: nota de contenido C-20261219-07-verbo-ayer-hoy-manana (especialista educativo; *Superletras 3*, 2.º trimestre)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -163,10 +163,14 @@ Con la palabra de la pantalla.
 | tilde de más en *-emos* (*nadarémos*) | «La fuerza está en -re-, no al final: nadaremos, sin tilde.» |
 | tilde de más en el presente (*saltó* en «Ahora yo ___») | «Saltó es de ayer y de otra persona. Ahora yo: salto.» |
 | otra persona (*cantó* por *canté*, *ganará* por *ganarás*) | «Mira quién lo hace: yo → canté.» |
-| otro tiempo (*canto* con *mañana*, *cantaré* con *ayer*) | «Mira cuándo pasa: ayer → canté.» |
+| otro tiempo (*canté* con *mañana*, *cantaré* con *ayer*) | «Mira cuándo pasa: ayer → canté.» |
 | *-ba / -ía* con *ayer* (*cantaba, comía*) | No pierde hueso: «También se puede decir. Aquí lo hizo y terminó: canté.» |
 | presente con *mañana* (*leo*) o *voy a leer* | No pierde hueso: «También se dice. Escríbelo en futuro y en una palabra: leeré.» |
 | *estoy bailando* con *ahora* | No pierde hueso: «También se dice. Escríbelo en una palabra: bailo.» |
+| futuro con *ahora* (*cantaré*) o *voy a cantar* | No pierde hueso: «También se dice, para dentro de un momento. Aquí ya lo está haciendo: canto.» |
+| *-ía* con *ayer* y sin tilde (*comia*) | «Comía lleva tilde. Y aquí lo hizo y terminó: comí.» |
+| una *e* en *leeré* (*leré*) | «Leer lleva dos e: leeré.» |
+| *v* por *b* (*escrivió, escrivirás, beví, vailé*) | «Escribir se escribe con b.» (con el verbo de la pantalla) |
 | deja el infinitivo (*cantar*) | «Cantar es el nombre del verbo. ¿Quién lo hace y cuándo?» |
 | una *r* en *correremos, corrió* (*coremos, corió*) | «Correr lleva rr en medio.» |
 | etapa 1: no es el infinitivo (*pintó, pintando*) | «El nombre del verbo acaba en -ar, -er o -ir: pintar.» |
@@ -185,9 +189,12 @@ Con la palabra de la pantalla.
 | 5 bis | lo mismo, pero sin la tilde (*comia*) | la de la pregunta 3a |
 | 6 | con *mañana*, el presente de **esa** persona, o *voy / vas / va / vamos / van a* + infinitivo | no pierde hueso: «También se dice. Escríbelo en futuro…» |
 | 7 | con *ahora*, *estoy / está / están* + gerundio | no pierde hueso: «También se dice. Escríbelo en una palabra…» |
+| 7 bis | con *ahora*, el futuro de **esa** persona, o *voy / va / van a* + infinitivo | no pierde hueso: «También se dice, para dentro de un momento…» |
 | 8 | el tiempo bueno y otra persona; o, con *ayer*, *-aba / -ía* de otra persona; o, con *mañana*, el presente de otra | «Mira quién lo hace…» |
 | 9 | cualquier otra forma del verbo | «Mira cuándo pasa…» |
 | 10 | una forma de *correr* con una sola *r* | «Correr lleva rr en medio.» |
+| 10 bis | *leré, lerá*… | «Leer lleva dos e: leeré.» |
+| 10 ter | la respuesta con *v* donde va *b*, con o sin tilde | «Escribir se escribe con b.» |
 | 11 | cualquier otra cosa | la pista general (letras en rojo) |
 
 - En 8 y 9 se compara **primero con tildes y después sin ellas**: así *canto* con «Ayer yo» es otro tiempo (*yo canto*), y *comio* con «Ayer yo» es otra persona (*comió*).
@@ -219,3 +226,4 @@ Para Gabriel: ninguna (sin arte ni premios nuevos). Para el especialista, cada u
 
 ## Hilo
 - 2026-12-19 designer (ronda de las 21:08): propuesta a partir de la nota C-20261219-07 (contenido copiado sin cambios). Elige → Escribe con ayuda → Escribe, siempre en línea libre; etapa 4 con parejas (*salto / saltó*) y final de 10 frases. Orden de pistas probado con un script (1.188 respuestas equivocadas): una contradicción en la nota (pregunta 1) y dos huecos (2 y 3). Sin assets ni premios nuevos: ningún pedido. Espera el OK educativo del especialista.
+- 2026-12-20 especialista (ronda de las 12:17): **OK educativo** (por delegación de Gabriel). Revisadas las 50 respuestas, los botones, los grupos, las tarjetas y las pistas. Respuestas: (1) **sí, era un error de mi nota**: el presente con *mañana* no pierde hueso si es la persona de la frase; el ejemplo de «otro tiempo» pasa a ser *canté* con *mañana*. (2) sí. (3) sí a las tres. (4) los botones son correctos y ninguno deja dos respuestas. (5) sí: detrás de «El reto de Atlas» y sus retoques, y delante de «Gel i jardí». **Tres añadidos, ya en la nota y en esta ficha:** el futuro con *ahora* tampoco pierde hueso («ahora cantaré en el coro» está bien dicho); *leré* y la *v* por *b* (*escrivió, beví*) tienen su pista. Sin assets: **pasa a desarrollo**.
