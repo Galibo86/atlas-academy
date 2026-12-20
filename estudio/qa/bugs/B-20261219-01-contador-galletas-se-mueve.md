@@ -1,6 +1,6 @@
 ---
 id: B-20261219-01
-estado: verificado
+estado: cerrado
 severidad: baja
 entorno: prod
 firma: "bug|B-20261219-01"
@@ -39,3 +39,4 @@ Ya hecho por desarrollo en `staging` (aa0828e): conserva las clases `lsweets` y 
 ## Hilo
 - 2026-12-19 QA (ronda de las 10:13): abierto para seguirlo (lo encontró y arregló desarrollo a las 08:40, sin bug) y **verificado en `staging`** (aa0828e) en las dos pantallas. En prod sigue: sale el 9 de enero. No bloquea ninguna ficha.
 - 2026-12-19 QA (ronda de las 21:13): en prod (85929db) sigue, como se esperaba; en `staging` (edc9c0d) su prueba pasa. Sigue `verificado`.
+- 2026-12-20 QA (ronda de las 10:13): **cerrado**. Salió con el bloque (subida 4) y en prod (eeb684f) su prueba de regresión pasa, con la batería completa.

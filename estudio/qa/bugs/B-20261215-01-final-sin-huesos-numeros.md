@@ -1,6 +1,6 @@
 ---
 id: B-20261215-01
-estado: verificado
+estado: cerrado
 severidad: media
 entorno: ambos
 firma: "bug|B-20261215-01"
@@ -48,3 +48,4 @@ Un texto neutro que valga para todo, p. ej. «…try again with 10 new questions
 - 2026-12-19 desarrollo (ronda del sábado 08:40): el arreglo no entró en la salida: choca en `js/ui.js` sin «Quién juega» (pregunta 16 sin respuesta). Sigue en prod hasta el 9 de enero.
 - 2026-12-19 QA (ronda de las 10:13): en prod (85929db) sigue, como se esperaba; en `staging` (aa0828e) su prueba pasa. Sigue `verificado`.
 - 2026-12-19 QA (ronda de las 21:13): en prod (85929db) sigue, como se esperaba; en `staging` (edc9c0d) su prueba pasa. Sigue `verificado`.
+- 2026-12-20 QA (ronda de las 10:13): **cerrado**. Salió con el bloque (subida 4) y en prod (eeb684f) su prueba de regresión pasa, con la batería completa.

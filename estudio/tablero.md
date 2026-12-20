@@ -218,12 +218,12 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
 
 ## QA
 *(Lo mantiene el agente de QA: [estado completo](qa/ESTADO.md).)*
-- 2026-12-19 21:13 · prod `85929db` y staging `edc9c0d` (los dos deploys `ready` con el último commit). Batería completa: staging, 0 hallazgos; prod, solo bugs conocidos.
-- *(Visualizador, 2026-12-20 09:30: el bloque ya está en `main`, eeb684f, con el arreglo de B-20261219-02; lo de abajo es de antes de publicarlo.)*
-- **`release` (b93540a), el bloque que espera la orden de Gabriel: batería completa, 0 hallazgos, y el progreso de prod se abre sin perder nada. Ningún bug lo bloquea.**
-- **Nuevos:** [B-20261219-02](qa/bugs/B-20261219-02-casillas-cortadas.md) (`media`, prod): la primera casilla de *cinquanta-quatre* y otras palabras muy largas sale cortada; arreglado y verificado en `staging`, no está en `release`. [B-20261219-03](qa/bugs/B-20261219-03-globo-tapa-check.md) (`baja`, prod y staging): el globo tapa la punta de «Check» con palabras largas; para desarrollo.
-- Siguen en prod y salen con el bloque: B-20261215-01 (`media`), B-20261215-02 y B-20261219-01 (`baja`).
-- «More, most», «Cap al pol Sud» y «My hobbies», probadas a mano: sin fallos que bloqueen. **Nada bloquea la salida del 9 de enero.**
+- 2026-12-20 10:13 · prod `eeb684f` y staging `aa49f27` (los dos deploys `ready` con el último commit). Batería completa: staging, 0 hallazgos; prod, solo B-20261219-03, ya conocido. **El bloque está bien en prod.**
+- **Cerrados en prod:** B-20261215-01, B-20261215-02, B-20261219-01 y B-20261219-02. **Verificado en `staging`:** B-20261219-03 (16b2abb), sale el 9 de enero.
+- **Nuevos, los 4 de «El reto de Atlas», solo en `staging`, para desarrollo:** [B-20261220-02](qa/bugs/B-20261220-02-reto-a-medias-tras-actualizar.md) (`media`): se queda parado si la app se actualiza con el reto a medias y cambia el ejercicio que falla. `baja`: [-01](qa/bugs/B-20261220-01-question-11-of-10.md) «Question 11 of 10», [-03](qa/bugs/B-20261220-03-dos-huecos-pegados.md) «wider than the widest», [-04](qa/bugs/B-20261220-04-francais-signo-solo.md) el «!» francés solo en otra línea.
+- «El so S» y «¿Cómo es?», probadas a mano: sin bugs. **Nada bloquea la salida del 9 de enero.**
+- *Para el especialista y el designer:* en el reto, algunas palabras falladas no vuelven nunca (Hilo de [la ficha](diseno/D-20261219-reto-atlas.md)).
+- «Quién juega»: 0 envíos todavía; se comprobará cuando Feli juegue.
 
 - 2026-12-19: deberes de Navidad ([deberes/2026-12-19](deberes/2026-12-19/nota.md)) → 4 notas nuevas para el designer: [aficiones con -ing](curriculo/contenido/C-20261219-01-hobbies-ing.md) (alta, para su presentación de enero), [adjetivos de carácter](curriculo/contenido/C-20261219-03-adjetivos-caracter.md) (alta), [comparativos 2](curriculo/contenido/C-20261219-02-comparatives-more-best.md) y [Cap al pol Sud](curriculo/contenido/C-20261219-04-pol-sud-ca.md).
 

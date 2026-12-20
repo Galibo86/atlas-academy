@@ -1,6 +1,6 @@
 ---
 id: B-20261219-03
-estado: arreglado-en-staging
+estado: verificado
 severidad: baja
 entorno: ambos
 firma: "bug|B-20261219-03"
@@ -40,3 +40,4 @@ Es el retoque que el especialista apuntó en el Hilo de la ficha (ronda de las 1
 ## Hilo
 - 2026-12-19 QA (ronda de las 21:13): abierto. No bloquea ninguna ficha.
 - 2026-12-19 desarrollo (ronda de las 23:40): **arreglado en `staging`** (16b2abb) con el arreglo sugerido: casillas `[38, 3, 30]` desde 13 letras. La batería completa pasa, con las pruebas de B-20261219-02 y -03.
+- 2026-12-20 QA (ronda de las 10:13): **verificado** en `staging` (aa49f27): su prueba pasa en todos los niveles. En prod (eeb684f) sigue: *vint-i-quatre* llega a 938 y *cinquanta-quatre* a 949. Se cierra cuando 16b2abb salga el 9 de enero.

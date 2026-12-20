@@ -1099,10 +1099,176 @@ def bug_B_20261219_03(env, page, base):
     return wide_words(page, 13, VIEWPORTS['tableta'], measure)
 
 
+# ---- «El reto de Atlas» (D-20261219-reto-atlas) ----
+def reto_open(page, stars, day=None):
+    """Da la estrella a los niveles `stars` y abre el reto de hoy. Devuelve False si esta versión aún no tiene el reto (prod hasta que salga)."""
+    if not page.evaluate('() => !!window.RETO'):
+        return False
+    page.evaluate("""(l) => { const A = window.__atlas, db = A.LE.db; db.topics = {}; delete db.reto; document.querySelectorAll('#stage .overlay').forEach((o) => o.remove());
+      l.forEach(([g, i]) => { db.topics[g] = db.topics[g] || {}; db.topics[g][i] = { stage: window.LEVELS[g].find((x) => x.id === i).stages.length, lesson: 0, finalDone: true, current: null }; });
+      A.LE.save(); A.reto(); }""", stars)
+    page.clock.run_for(800)
+    return True
+
+
+def reto_fail(page):
+    """Falla una vez el ejercicio abierto (casillas o línea libre). Devuelve si ha gastado hueso."""
+    n = page.evaluate("() => { const G = window.__atlas.G; return G.ex.kind === 'free' ? 3 : G.ex.kind === 'write' ? G.typed.filter((c, i) => c == null && !G.locked[i]).length : 0; }")
+    a = page.evaluate('() => window.__atlas.G.lives')
+    for _ in range(n):
+        page.keyboard.press('z')
+    page.keyboard.press('Enter'); page.clock.run_for(1400)
+    return page.evaluate('() => window.__atlas.G.lives') == a - 1
+
+
+def reto_next(page):
+    if not click_overlay(page, 'p'):
+        page.evaluate('() => window.__atlas.devSkip()')
+    page.clock.run_for(1700)
+
+
+RETO_CA_ES = [['ca', 'ca-essa'], ['es', 'comoes']]
+
+
+def bug_B_20261220_01(env, page, base):
+    """Cerrar la app con la tarjeta del último acierto del reto delante: la tarjeta de idiomas no dice «Question 11 of 10»."""
+    if not reto_open(page, RETO_CA_ES):
+        return ''
+    for _ in range(60):
+        if page.evaluate('() => window.__atlas.G.cur.idx >= window.__atlas.G.cur.plan.length'):
+            break
+        reto_next(page)
+    else:
+        return 'no se pudo preparar (el reto no llega al último ejercicio)'
+    go(page, base); page.evaluate('() => window.__atlas.language()'); page.clock.run_for(500)
+    t = page.locator('.reto').inner_text()
+    m = re.search(r'(\d+) of (\d+)', t)
+    return m and int(m[1]) > int(m[2]) and f'la tarjeta dice «{m[0]}»'
+
+
+def bug_B_20261220_02(env, page, base):
+    """Un reto a medias con un ejercicio que la versión nueva ya no tiene: fallarlo y acertarlo no deja la partida parada."""
+    if not reto_open(page, RETO_CA_ES):
+        return ''
+    page.evaluate("() => { const r = window.__atlas.G.cur.plan[0].reto; delete window.RETO.pool(r.lang, r.id)[r.key]; }")   # como si la versión nueva no lo tuviera
+    if not reto_fail(page):
+        return 'no se pudo preparar (el fallo no gasta hueso)'
+    err = page.evaluate("() => { try { window.__atlas.devSkip(); return ''; } catch (e) { return String(e); } }"); page.clock.run_for(1700)
+    idx = page.evaluate('() => window.__atlas.G.cur.idx')
+    return (err or idx != 1) and f'al acertar, el reto no avanza (ejercicio {idx + 1}): {err}'
+
+
+def bug_B_20261220_03(env, page, base):
+    """Pantalla final del reto: una respuesta de dos huecos no sale pegada («wider than the widest»)."""
+    if not reto_open(page, [['en', 'compare']]):
+        return ''
+    page.evaluate("""() => { const A = window.__atlas, c = A.G.cur, p = window.RETO.pool('en', 'compare'), e = Object.values(p).find((x) => String(x.ex.answer).includes('|'));
+      c.plan = [Object.assign({}, e.ex, { noBuy: true, reto: { lang: 'en', id: 'compare', key: e.key, stage: e.stage } })]; c.idx = 0; A.LE.save(); A.reto(); }"""); page.clock.run_for(800)
+    ans = page.evaluate('() => window.__atlas.G.ex.answer')
+    if not reto_fail(page):
+        return 'no se pudo preparar (el fallo no gasta hueso)'
+    for _ in range(4):
+        if page.locator('.rback').count():
+            break
+        reto_next(page)
+    got = page.locator('.rback').inner_text() if page.locator('.rback').count() else None
+    if got is None:
+        return 'no se pudo preparar (no sale la pantalla final con lo fallado)'
+    return ans.replace('|', ' ') in got and f'«These come back tomorrow» dice «{got.strip()}»'
+
+
+def bug_B_20261220_04(env, page, base):
+    """Tarjeta de cambio de idioma del reto en francés: el «!» no se queda solo en la segunda línea (espacio que no se parte, ancho real de la tarjeta)."""
+    if not reto_open(page, [['en', 'compare'], ['fr', 'fr-greet']]):
+        return ''
+    for _ in range(40):
+        if page.locator('.retoturn').count():
+            break
+        reto_next(page)
+    else:
+        return 'no se pudo preparar (no sale la tarjeta de cambio de idioma)'
+    # sin las fuentes reales la línea puede caber: se mira que no haya un espacio normal delante del signo
+    if page.evaluate("() => window.__atlas.G.lang") != 'fr':          # ha tocado primero francés: se abre la otra
+        page.evaluate("""() => { const c = window.__atlas.LE.db.reto.cur, f = c.plan.filter((x) => x.reto.lang === 'fr'), o = c.plan.filter((x) => x.reto.lang !== 'fr');
+          c.plan = [...o, ...f]; c.idx = o.length - 1; window.__atlas.LE.save(); document.querySelectorAll('#stage .overlay').forEach((x) => x.remove()); window.__atlas.reto(); }"""); page.clock.run_for(800)
+        for _ in range(4):
+            if page.locator('.retoturn').count():
+                break
+            reto_next(page)
+    if not page.locator('.retoturn').count() or page.evaluate("() => window.__atlas.G.lang") != 'fr':
+        return 'no se pudo preparar (no sale la tarjeta en francés)'
+    t = page.evaluate("() => document.querySelector('.retoturn .ovtitle').textContent")
+    nowrap = page.evaluate("() => /nowrap/.test(getComputedStyle(document.querySelector('.retoturn .ovtitle')).whiteSpace) || !!document.querySelector('.retoturn .ovtitle .nw')")
+    return ' !' in t and not nowrap and f'«{t}»: el signo puede quedarse solo en otra línea'
+
+
+JS_RETO_SIM = r"""() => { const R = window.RETO, errs = new Set(), db = { topics: {} }; let max = 0;
+  for (const [l, v] of Object.entries(window.LEVELS)) { db.topics[l] = {}; for (const x of v) db.topics[l][x.id] = { finalDone: true }; }
+  for (let d = 1; d <= 40; d++) {
+    const c = R.open(db); if (!c) { errs.add(`día ${d}: no hay reto`); break; }
+    const P = c.plan, L = P.map((x) => x.reto.lang), by = {}; P.forEach((x) => { const k = x.reto.lang + '/' + x.reto.id; by[k] = (by[k] || 0) + 1; });
+    if (P.length !== 10) errs.add(`${P.length} ejercicios en vez de 10`);
+    if (new Set(L).size !== 2 || L.slice(0, 5).some((x) => x !== L[0]) || L.slice(5).some((x) => x !== L[5])) errs.add('no son 5 de un idioma y 5 de otro');
+    if (P.filter(R.isLong).length > 2) errs.add('más de 2 cuentas largas');
+    if (new Set(P.map((x) => x.reto.lang + x.reto.id + x.reto.key)).size !== P.length) errs.add('un ejercicio repetido');
+    if (Math.max(...Object.values(by)) > 4 && window.LEVELS[L[0]].length > 2 && window.LEVELS[L[5]].length > 2) errs.add('más de 4 del mismo nivel');
+    if (P.some((x) => x.reto.id === 'letter' || !['write', 'free', 'column', 'problem', 'split'].includes(x.kind))) errs.add('un ejercicio que no puede entrar');
+    const bad = P[(d * 3) % 10], k = `${bad.reto.lang}/${bad.reto.id}/${bad.reto.key}`;
+    P.forEach((x) => R.result(db, x, x !== bad)); R.finish(db);
+    if (R.open(db)) errs.add('se puede repetir el mismo día');
+    const t = db.reto.it[k]; if (!t || t.s !== 0 || t.d !== R.plus(R.today(), 1) || !t.f) errs.add('lo fallado no queda para mañana');
+    R.nextDay(db); if (R.waiting(db)[0] === undefined) errs.add('al día siguiente no espera nada');
+    max = Math.max(max, R.waiting(db).length);
+  }
+  return [...errs]; }"""
+
+
+def suite_reto(env, browser, base, outdir):
+    """«El reto de Atlas»: 40 días simulados con todos los niveles ganados (reglas de la ficha) y un reto jugado entero:
+    tarjeta, cambio de idioma, fallar, salir y volver, 1 galleta una sola vez y tarjeta en verde."""
+    ctx, page, log = new_page(browser, base, storage=QA_PLAYER)
+    go(page, base)
+    if page.evaluate('() => !!window.RETO'):
+        bad = lambda t, d='': finding(env, 'F', 'alta', f'El reto de Atlas: {t}', d, [shot(page, outdir, 'reto')], donde='reto|' + t[:60])
+        page.evaluate('() => window.__atlas.language()'); page.clock.run_for(400)
+        if page.locator('.reto').count():
+            bad('la tarjeta sale sin ningún nivel ganado')
+        for e in page.evaluate(JS_RETO_SIM):
+            bad(e, '40 días simulados')
+        sweets = '() => window.__atlas.RO.sweets(window.__atlas.LE.db).n'
+        reto_open(page, RETO_CA_ES); n0 = page.evaluate(sweets)
+        if not reto_fail(page):
+            bad('fallar no gasta un hueso')
+        page.click('#btnClose'); page.clock.run_for(400); click_overlay(page, 's'); page.clock.run_for(400)
+        go(page, base); page.evaluate('() => window.__atlas.reto()'); page.clock.run_for(800)
+        turns = 0
+        for _ in range(80):
+            if 'game' not in page.evaluate(JS_STATE)['screen']:
+                break
+            turns += page.locator('.retoturn').count(); reto_next(page)
+        if not page.locator('.rend').count():
+            bad('no llega a la pantalla final')
+        else:
+            txt = page.locator('#view').inner_text()
+            if '9 / 10' not in txt:
+                bad('fallar uno, salir y volver no deja 9 de 10 a la primera', txt)
+            if turns != 1:
+                bad(f'la tarjeta de cambio de idioma sale {turns} veces')
+            page.click('#go'); page.clock.run_for(2500)
+            page.evaluate('() => window.__atlas.reto()'); page.clock.run_for(800)
+            if page.evaluate(sweets) != n0 + 1:
+                bad('no da exactamente 1 galleta', f'{n0} → {page.evaluate(sweets)}')
+            if not page.locator('.reto.done').count():
+                bad('terminado, la tarjeta no sale hecha o se puede repetir hoy')
+    flush_log(env, log, 'reto')
+    ctx.close()
+
+
 BUG_TESTS = {'B-20261213-01': bug_B_20261213_01, 'B-20261214-01': bug_B_20261214_01, 'B-20261214-02': bug_B_20261214_02,
              'B-20261215-01': bug_B_20261215_01, 'B-20261215-02': bug_B_20261215_02,
              'B-20261219-01': bug_B_20261219_01,
-             'B-20261219-02': bug_B_20261219_02, 'B-20261219-03': bug_B_20261219_03}
+             'B-20261219-02': bug_B_20261219_02, 'B-20261219-03': bug_B_20261219_03,
+             'B-20261220-01': bug_B_20261220_01, 'B-20261220-02': bug_B_20261220_02, 'B-20261220-03': bug_B_20261220_03, 'B-20261220-04': bug_B_20261220_04}
 
 
 def suite_bugs(env, browser, base):
@@ -1302,6 +1468,7 @@ def main():
                 guarded(env, 'copia de seguridad', suite_backup, env, browser, bases[env], ce)
                 guarded(env, 'pistas', suite_hints, env, browser, bases[env], ce)
                 guarded(env, 'regalos de temporada', suite_seasons, env, browser, bases[env], ce)
+                guarded(env, 'reto de Atlas', suite_reto, env, browser, bases[env], ce)
                 guarded(env, 'bugs', suite_bugs, env, browser, bases[env])
                 print(f'· {env}: partidas', flush=True)
                 played, nlv = guarded(env, 'partidas', suite_play, env, browser, bases[env], ce, a.full, seed) or (0, 0)
