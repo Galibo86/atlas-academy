@@ -1757,12 +1757,12 @@
     en: { name: 'Atlas’s challenge', turn: 'Now, in English!', leave: 'Leave the challenge?', sub: (p) => `You can carry on later today, at question ${p}.`, out: 'Leave' },
     es: { name: 'El reto de Atlas', turn: '¡Ahora, en castellano!', leave: '¿Salir del reto?', sub: (p) => `Puedes seguir hoy más tarde, en la pregunta ${p}.`, out: 'Salir' },
     ca: { name: 'El repte de l’Atlas', turn: 'Ara, en català!', leave: 'Sortir del repte?', sub: (p) => `Pots continuar avui més tard, a la pregunta ${p}.`, out: 'Sortir' },
-    fr: { name: 'Le défi d’Atlas', turn: 'Maintenant, en français !', leave: 'Quitter le défi ?', sub: (p) => `Tu peux continuer plus tard aujourd’hui, à la question ${p}.`, out: 'Quitter' },
+    fr: { name: 'Le défi d’Atlas', turn: 'Maintenant, en français\u00a0!', leave: 'Quitter le défi\u00a0?', sub: (p) => `Tu peux continuer plus tard aujourd’hui, à la question ${p}.`, out: 'Quitter' },
     it: { name: 'La sfida di Atlas', turn: 'Adesso, in italiano!', leave: 'Vuoi uscire dalla sfida?', sub: (p) => `Puoi continuare più tardi oggi, dalla domanda ${p}.`, out: 'Esci' }
   };
   function retoCard() {
     const s = LE.player() ? RT.status(LE.db) : null; if (!s) return '';
-    const sub = s.done ? 'Done! See you tomorrow.' : s.idx ? `Question ${s.idx + 1} of ${s.total}` : `${s.total} questions · 5 minutes`;
+    const sub = s.done ? 'Done! See you tomorrow.' : s.idx ? `Question ${Math.min(s.idx + 1, s.total)} of ${s.total}` : `${s.total} questions · 5 minutes`;
     return `<div class="reto${s.done ? ' done' : ''}">${atlasHTML('curious', 'rdog', '')}<div class="rtxt"><b>Atlas’s challenge</b><span>${s.done ? '✓ ' : ''}${esc(sub)}</span></div>${s.done ? '' : `<button class="bigbtn orange" id="reto">${s.idx ? 'Keep going' : 'Let’s go!'}</button>`}</div>`;
   }
   function reto() {
@@ -1795,8 +1795,9 @@
   function retoNote(perfect) {
     const x = G.cur.plan[G.cur.idx]; RT.result(LE.db, x, perfect); if (perfect) return;
     // the word; «a», «ha» or «69» alone say nothing: then the whole line
-    const w = x.kind === 'problem' || x.numeric ? '' : RT.pool(x.reto.lang, x.reto.id)[x.reto.key].word;
-    G.cur.again.push(w || String(x.explain || x.id).split(' · ')[0].replace(/\|/g, ' '));
+    const w = x.kind === 'problem' || x.numeric ? '' : (RT.pool(x.reto.lang, x.reto.id)[x.reto.key] || {}).word;   // an update may have taken the exercise away
+    const two = !x.answerText && /\|/.test(x.answer || '') ? x.answer.replace('|', ' … ') : '';   // two gaps: wider than … the widest
+    G.cur.again.push(two || w || String(x.explain || x.id).split(' · ')[0].replace(/\|/g, ' '));
   }
   function retoDone() {
     const c = RT.finish(LE.db);
