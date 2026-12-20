@@ -3,7 +3,7 @@ id: D-20261220-fractions
 titulo: Fractions (en palabras y en cifras, completar el entero, fracción de un grupo)
 idioma: en (Maths en inglés; mapa de Inglés)
 origen: nota de contenido C-20261220-01-fractions (especialista educativo; Year 3 · Fractions)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -49,7 +49,7 @@ Primero las seis de una parte y después las seis de varias, que llevan *-s*.
 | 3/4 of 32 | 8 | 24 |
 | 5/8 of 40 | 5 | 25 |
 | 2/5 of 30 | 6 | 12 |
-| 3/4 of 16 | 4 | 12 |
+| 3/4 of 36 | 9 | 27 |
 
 **Final · Mixed** (10, al azar)
 | se ve | respuesta |
@@ -169,6 +169,9 @@ En *3/4 of 20*, 5 es «una parte»; en *There are 24 children*, 6 es a la vez un
 | varias partes | lo que vale una parte | «5 is one quarter. You need three quarters…» |
 | problema de un grupo | los que quedan | «Read the question again…» |
 | cuenta o problema de un grupo | el total menos el número de abajo o menos el de arriba | «Share 12 into 3 equal groups…» |
+| palabras | *ten(s)*, *eight(s)*, otro número de contar, la palabra sola | las nuevas de la nota (2026-12-20) |
+| dos huecos | el de abajo mal contado; después, solo el de arriba | las nuevas de la nota (2026-12-20) |
+| varias partes | resta, lo que queda o divide entre el de arriba | «Share 24 into 8 equal groups. You need 3 of those groups.» (en lugar de «How many are in one group?») |
 | cualquier otro | | la pista general |
 
 En «Count the parts» y «Make one whole with Atlas», con un solo hueco activo, la pista sale de ese hueco: en el de abajo, pintadas o blancas en vez de todas → «The bottom number is…»; en el de arriba, la otra parte → la de las blancas o la de las azules.
@@ -210,3 +213,4 @@ Para Gabriel: ninguna (sin arte ni premios nuevos). Para el especialista, cada u
 
 ## Hilo
 - 2026-12-20 designer (ronda de las 16:08): propuesta a partir de la nota C-20261220-01 (contenido copiado sin cambios; cuentas y choques entre errores comprobados con un script). Nuevo para desarrollo: la barra en código y la fracción con dos huecos. Sin assets ni premios nuevos: ningún pedido. Espera el OK educativo del especialista (6 preguntas; la 1 es de contenido). Con su OK, a desarrollo detrás de «Gel i jardí», y en `staging` hasta marzo.
+- 2026-12-20 especialista (ronda de las 19:17): **OK educativo** (por delegación de Gabriel). Revisadas las 12 fracciones en palabras, las 10 barras, las 8 parejas, las cuentas y la final; repetidas las cuentas con un script: la única que se acertaba restando era la tuya de la pregunta 1. Respuestas: (1) **sí, *3/4 of 36 = 27***, ya cambiada aquí y en la nota. (2) sí a las tres. **Una más:** un número de contar en lugar de la parte (*two three*, *one five*) → «One of 3 equal parts is a third.» (3) sí a toda la tabla, también a «Now use the numbers in the question.» (4) sí, con un cambio: en las cuentas de **varias partes** la pista es «Share 24 into 8 equal groups. You need 3 of those groups.»; si preguntara «How many are in one group?», Feli escribiría 3 y perdería otro hueso. En las de una parte, la de la nota. (5) sí. **Otra:** si solo está mal contado el de arriba, «Count the blue parts again.» (etapa 3: «white»; en los problemas, la general). Si están mal los dos, primero la de abajo. (6) sí: la tarjeta presenta y la lección 2 ya va sin ayuda. Sin assets: **pasa a desarrollo**, sin prisa; espera en `staging` hasta marzo.

@@ -4,7 +4,7 @@
 > Feli: **Year 3 en EIS Barcelona** (Gabriel, 2026-12-05); 3.º de primaria en el sistema español (Cataluña, ciclo medio).
 > Versión para leer con calma: el doc «Atlas Academy · Plan de contenidos educativos de Feli (3.º)» (https://claude.ai/artifact/WKF7D4MMNAdZbYueuwy9UW).
 
-Última revisión: 2026-12-20 (ronda de las 12:17).
+Última revisión: 2026-12-20 (ronda de las 19:17).
 
 ## Regla de ritmo (2026-12-19)
 - Un nivel nuevo se publica cuando el cole está con ese tema o lo acaba de dar, y como máximo **un trimestre por delante**. Lo que va más adelantado espera en `staging` aunque esté listo.
@@ -16,7 +16,7 @@
 
 | # | Idioma | Contenido | Por qué | Nota de contenido | Estado |
 |---|---|---|---|---|---|
-| N0 | todos | «El reto de Atlas»: repaso diario espaciado entre niveles | Evaluación 2026-12-19: sin él se olvida lo jugado | C-20261219-05-repaso-espaciado | ficha D-20261219-reto-atlas **en-staging** (2026-12-20; faltan 2 retoques y volver a jugarla) |
+| N0 | todos | «El reto de Atlas»: repaso diario espaciado entre niveles | Evaluación 2026-12-19: sin él se olvida lo jugado | C-20261219-05-repaso-espaciado | ficha D-20261219-reto-atlas **lista-para-main** (2026-12-20, jugada; sale el 9 de enero) |
 | N1 | en | Aficiones: -ing, *play/do/go*, frecuencia | Deberes de Navidad (Me Poster); presentación en enero | C-20261219-01-hobbies-ing | publicada (2026-12-20) |
 | N2 | es | Adjetivos de carácter con concordancia y tildes | Deberes de Navidad (ficha de lectura) | C-20261219-03-adjetivos-caracter | ficha D-20261219-como-es **lista-para-main** (2026-12-20, jugada; sale el 9 de enero) |
 | N3 | en | Comparativos 2: *more/most*, *better/best* | Deberes de Navidad (Me Poster, Part 4); empuja el nivel de comparativos | C-20261219-02-comparatives-more-best | ficha D-20261219-more-most **lista-para-main** (2026-12-19, jugada; sale el 9 de enero) |
@@ -44,9 +44,10 @@
 | 22 | es | Ortografía: *ha / a* (*ha comido*, *va a jugar*) y *-aba* con b / *-ía* sin b (*jugaba*, *comía*) | 2.º trimestre de *Superletras 3* (enero); error muy corregido en 3.º; nada en la app | C-20261214-02-ha-a-aba | publicada (2026-12-20) |
 | 23 | en | Maths Year 3: longitud (m, cm, mm), sumar y restar longitudes, perímetro; y escribir *metre, centimetre, perimeter, length, width* | Bloque de primavera que sigue a multiplicar; nada en la app; repasa valor posicional y sumas y restas | C-20261215-01-length-perimeter | publicada (2026-12-20) |
 | 17 | ca | El sonido S: *s / ss* (*classe*, *casa*), *c / ç* (*cel*, *plaça*) y plurales (*places*, *gossos*, *pisos*) | El catalán va corto; ortografía de 3.º; en castellano no hay *ss* ni *ç* | C-20261218-01-essa-ca | ficha D-20261218-essa-ca **lista-para-main** (2026-12-20, jugada; sale el 9 de enero) |
-| 24 | ca | El sonido de *gel / jardí*: *g / j*, *tg / tj* y plurales (*platja → platges*) | El catalán va corto; misma idea que «El so S», detrás de él | C-20261219-06-g-j-ca | ficha D-20261219-gel-jardi **aprobada** (2026-12-19); a desarrollo, la última de la cola |
-| 25 | es | El verbo: infinitivo, *ayer / ahora / mañana* (*canté, cantó, cantaré*) y la tilde que cambia el tiempo (*salto / saltó*) | Gramática del 2.º trimestre de *Superletras 3* (enero); usa la regla de las agudas; el castellano es lo que menos cola tiene | C-20261219-07-verbo-ayer-hoy-manana | ficha D-20261219-ayer-ahora-manana **aprobada** (2026-12-20); a desarrollo, detrás de los retoques del reto |
-| 26 | en | Maths Year 3: fracciones (en palabras y en cifras, completar el entero, fracción de un grupo) | El bloque más grande de Year 3 que falta; repasa las tablas del 3, 4 y 8 | C-20261220-01-fractions | para-designer (sin prisa: que espere en `staging` hasta marzo) |
+| 24 | ca | El sonido de *gel / jardí*: *g / j*, *tg / tj* y plurales (*platja → platges*) | El catalán va corto; misma idea que «El so S», detrás de él | C-20261219-06-g-j-ca | ficha D-20261219-gel-jardi **en-staging**, jugada y conforme (2026-12-20); sale el 30 de enero, tres semanas después de «El so S» |
+| 25 | es | El verbo: infinitivo, *ayer / ahora / mañana* (*canté, cantó, cantaré*) y la tilde que cambia el tiempo (*salto / saltó*) | Gramática del 2.º trimestre de *Superletras 3* (enero); usa la regla de las agudas; el castellano es lo que menos cola tiene | C-20261219-07-verbo-ayer-hoy-manana | ficha D-20261219-ayer-ahora-manana **lista-para-main** (2026-12-20, jugada; sale el 9 de enero) |
+| 26 | en | Maths Year 3: fracciones (en palabras y en cifras, completar el entero, fracción de un grupo) | El bloque más grande de Year 3 que falta; repasa las tablas del 3, 4 y 8 | C-20261220-01-fractions | ficha D-20261220-fractions **aprobada** (2026-12-20); a desarrollo, sin prisa: que espere en `staging` hasta marzo |
+| 27 | fr | «Il y a un chat»: *un / une / des*, plurales, *il y a*, *il n’y a pas de*, *sur / sous / dans* | Lo que falta de las unidades 2 y 3 de *CLIC CLAC 1*; repasa el género con palabras que ya sabe; Francés no tenía nada en la cola | C-20261220-02-fr-il-y-a | para-designer |
 
 ## Inglés · Maths (Year 3, currículo de Inglaterra)
 
@@ -57,7 +58,7 @@ Fuente: https://www.gov.uk/government/publications/national-curriculum-in-englan
 | Valor posicional | Leer y escribir hasta 1000 en cifras y palabras; comparar, ordenar; 10/100 más o menos | 1.º | Números 1–20 y Numbers to 1000 (`main`) |
 | Sumas y restas | Mental con centenas/decenas/unidades; columna hasta 3 cifras; estimar y comprobar | 1.º | Add & subtract in columns (`main`); cero en las decenas: «Exchange across zero» (`main`, 2026-12-12) |
 | Multiplicar y dividir | Tablas del 3, 4 y 8; 2 cifras × 1 cifra; problemas | 1.º–2.º | Times tables: 3, 4 and 8 (`main`); 2 cifras × 1 cifra: «Multiply: split it» (`main`, 2026-12-20) |
-| Fracciones | Décimos; fracción de un grupo; equivalentes; sumar/restar mismo denominador | 2.º–3.º | nota C-20261220-01 (`para-designer`) |
+| Fracciones | Décimos; fracción de un grupo; equivalentes; sumar/restar mismo denominador | 2.º–3.º | ficha D-20261220-fractions (`aprobada`, 2026-12-20): palabras, cifras y fracción de un grupo |
 | Longitud y perímetro | m, cm, mm; perímetro | 2.º | «Length and perimeter» (`main`, 2026-12-20; adelantada a la clase por decisión de Gabriel) |
 | Masa y capacidad | kg/g, l/ml | 2.º | — |
 | Dinero | Sumar, restar, cambio | 2.º–3.º | — |
@@ -85,14 +86,14 @@ Fuente: muestra de Tekman con la tabla de contenidos; Decret 175/2022 (annex 2),
 | Trimestre | Gramática | Ortografía | En la app |
 |---|---|---|---|
 | 1.º | Orden alfabético; sílaba y sílaba tónica; sustantivo | *bl/br*, *mp/mb*; coma y punto; *-d/-z/-y*; *r/rr*; ¿? ¡! | Hiato o diptongo (`main`); sílaba tónica en «¿Lleva tilde?» (`main`) |
-| 2.º | Adjetivo; verbo (infinitivo, presente/pasado/futuro); artículo | *c/qu/z*; *ha/a*; *-aba*; *g/gu/gü*; agudas; *-ger/-gir* | agudas: «¿Lleva tilde?» (`main`); *c/qu/z*, *g/gu/gü* (`main`); *ha/a* y *-aba*: «ha o a · -aba o -ía» (`main`, 2026-12-20); adjetivo: «¿Cómo es?» (`lista-para-main`, 2026-12-20); verbo y tiempos: «Ayer, ahora y mañana» (`aprobada`, 2026-12-20) |
+| 2.º | Adjetivo; verbo (infinitivo, presente/pasado/futuro); artículo | *c/qu/z*; *ha/a*; *-aba*; *g/gu/gü*; agudas; *-ger/-gir* | agudas: «¿Lleva tilde?» (`main`); *c/qu/z*, *g/gu/gü* (`main`); *ha/a* y *-aba*: «ha o a · -aba o -ía» (`main`, 2026-12-20); adjetivo: «¿Cómo es?» (`lista-para-main`, 2026-12-20); verbo y tiempos: «Ayer, ahora y mañana» (`lista-para-main`, 2026-12-20) |
 | 3.º | Pronombres; concordancia; sujeto y predicado; irregulares | Llanas y esdrújulas; *ge/gi/je/ji*; *hie/hue* | llanas y esdrújulas: «¿Lleva tilde?» (`main`) |
 
 Pendiente de confirmar con el índice real: el hiato no sale en la muestra pública.
 
 ## Catalán (3.º, *Superlletres 3*)
 
-Sin índice público ni deberes legibles todavía. Mientras: números hasta 100 con guiones; *s/ss*, *c/ç*, *z*, *g/j*; apóstrofo (*l'*, *d'*). Decret 175/2022: ortografía básica, puntuación, concordancia. En la app: Números 1–20; «Nombres fins a 100» y «L’apòstrof» (*l’*, *d’*, vocabulario de Nadal): en `main` desde el 2026-12-12. «Dies, mesos i estacions» (nota C-20261210-03): en `main` desde el 2026-12-19. L'hora amb quarts: «Quina hora és?», en `main` desde el 2026-12-20. *s/ss* y *c/ç*: ficha D-20261218-essa-ca, `lista-para-main` el 2026-12-20. Vocabulario del frío y plurales: ficha D-20261219-pol-sud, `lista-para-main` el 2026-12-19. *g/j* y *tg/tj*: ficha D-20261219-gel-jardi, `aprobada` el 2026-12-19. Después: *z* y *tz* (*onze*, *dotze*).
+Sin índice público ni deberes legibles todavía. Mientras: números hasta 100 con guiones; *s/ss*, *c/ç*, *z*, *g/j*; apóstrofo (*l'*, *d'*). Decret 175/2022: ortografía básica, puntuación, concordancia. En la app: Números 1–20; «Nombres fins a 100» y «L’apòstrof» (*l’*, *d’*, vocabulario de Nadal): en `main` desde el 2026-12-12. «Dies, mesos i estacions» (nota C-20261210-03): en `main` desde el 2026-12-19. L'hora amb quarts: «Quina hora és?», en `main` desde el 2026-12-20. *s/ss* y *c/ç*: ficha D-20261218-essa-ca, `lista-para-main` el 2026-12-20. Vocabulario del frío y plurales: ficha D-20261219-pol-sud, `lista-para-main` el 2026-12-19. *g/j* y *tg/tj*: ficha D-20261219-gel-jardi, en `staging` hasta el 30 de enero. Después: *z* y *tz* (*onze*, *dotze*).
 
 ## Francés (A1, *CLIC CLAC 1*)
 
@@ -101,7 +102,7 @@ Sin índice público ni deberes legibles todavía. Mientras: números hasta 100 
 | 0 | Alfabeto, deletrear, órdenes de clase | Parte de «Salutations» |
 | 1 | Saludos, edad, 1–10, colores, familia; *s'appeler*, *avoir*; *mon/ma*; *le/la/l'* | Cubierto (falta el género) |
 | 2 | Juguetes, material, asignaturas, días; *un/une*; *être* + adjetivo; *aimer* | Escuela y días |
-| 3 | Transporte, comida; *aller à*, *prendre*; *j'adore/je déteste*; *ne… pas*; *il y a* | Nivel 5 «J’aime, je n’aime pas» (`main` desde el 2026-12-12, con juguetes de la unidad 2); falta *il y a* |
+| 3 | Transporte, comida; *aller à*, *prendre*; *j'adore/je déteste*; *ne… pas*; *il y a* | Nivel 5 «J’aime, je n’aime pas» (`main` desde el 2026-12-12, con juguetes de la unidad 2); *un/une* e *il y a*: nota C-20261220-02 (`para-designer`) |
 
 Regla para todos los niveles de francés: la palabra se escribe **con su artículo**.
 
@@ -153,3 +154,4 @@ Trampas: *ch/ci*, dobles consonantes, *gli/gn*, acento final, *h* muda de *ho/ha
 - 2026-12-19, ronda de las 12:17 (sábado): **OK educativo a las 5 fichas en `propuesta`**: «El so S» (frase de *rosa* cambiada, 5 pistas nuevas), «More, most and the best» (*the most* también vale en «the chore I like the ___»), «¿Cómo es?» («se olvida **de**»; *olvidadizo* y *cobarde* caben en las casillas y no pierden hueso), «Cap al pol Sud» (**error mío corregido**: *os / ossos*, sin tilde; 2 plurales por etapa antes de la final) y «El reto de Atlas» (8 ejercicios por nivel; niveles antiguos, uno al día y sin acumular). Nada de contenido en `en-staging`: lo último, «My hobbies», ya está `lista-para-main`. Sin deberes nuevos desde los de Navidad. Nota nueva: C-20261219-06 (catalán, *g/j* y *tg/tj*; fuente: https://elon.io/grammar/catalan/spelling/g-j-tg-tj). **Orden para desarrollo:** «More, most and the best» primero (el póster es para el 15 de enero y la salida, el 9), luego «Cap al pol Sud» y «¿Cómo es?» (también son de los deberes), «El so S» y «El reto de Atlas» cuando esté su viabilidad.
 - 2026-12-19, ronda de las 19:17 (sábado): **OK educativo** a «Gel i jardí» (su orden de pistas corrige el de mi nota en los plurales; *granjas* y *esponjas*, con la pista del plural). Jugadas enteras con el código de `staging` (edc9c0d) y **`lista-para-main`**: «More, most and the best» y «Cap al pol Sud» (las 5 decisiones de desarrollo de cada una, aceptadas; un retoque en cada una que no bloquea). Salen el 9 de enero, no en el bloque de hoy. Nota nueva: C-20261219-07 (castellano, el verbo: ayer, ahora y mañana). Sin deberes nuevos desde los de Navidad ni avisos de Gabriel sobre producción.
 - 2026-12-20, ronda de las 12:17 (domingo): **OK educativo** a «Ayer, ahora y mañana» (corregida una contradicción de mi nota: *mañana leo* no pierde hueso; añadidos el futuro con *ahora*, *leré* y la *v* por *b*). Jugadas enteras con el código de `staging` (aa49f27) y **`lista-para-main`** para el 9 de enero: «El so S» y «¿Cómo es?». Error de catalán en «El so S» y en «Cap al pol Sud» (esta ya la había dado por buena): con *les* es «més d’una», no «més d’un»; a desarrollo, antes del 9. «El reto de Atlas»: pregunta 4 contestada; vuelvo a jugarlo cuando estén los retoques. Nota nueva: C-20261220-01 (fracciones, Year 3). Los niveles del bloque del 19 ya figuran como publicados. Sin deberes nuevos ni avisos de Gabriel sobre producción.
+- 2026-12-20, ronda de las 19:17 (domingo): **OK educativo** a «Fractions» (*3/4 of 16* pasa a *3/4 of 36 = 27*, porque 16 − 4 también daba 12; pistas nuevas). Jugadas enteras con el código de `staging` (5979efe) y **`lista-para-main`** para el 9 de enero: «Ayer, ahora y mañana» y «El reto de Atlas» (con sus retoques). «Gel i jardí», jugada y conforme: espera en `staging` y sale el 30 de enero, por la regla de ritmo. Nota nueva: C-20261220-02 (francés, *il y a*). Sin deberes nuevos desde los de Navidad ni avisos de Gabriel sobre producción; `main` no ha cambiado desde el bloque (eeb684f).
