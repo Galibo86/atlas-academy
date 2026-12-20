@@ -549,6 +549,14 @@
     const dx = fin ? 0 : prev.x - p.x, dy = fin ? 0 : prev.y - p.y;
     return `<div class="mapwalk" style="left:${p.x + 8}px;top:${p.y - 43}px;--dx:${dx}px;--dy:${dy}px">${atlasHTML('curious', 'mini', 'Atlas')}</div>`;
   }
+  // the lesson card must not cover mini Atlas nor his paw (designer, 2026-12-20): on the bottom row it ends 10 px above him
+  // (above his hat, when he wears one); it only goes up by what it needs. Measured, so once more when the fonts arrive.
+  function placeCard(p) {
+    const el = $('mcard'); if (!el || !p || p.y < 400) return;
+    const hat = HT.posed('curious', worn()) ? 14 : 0;      // the tallest hat (tophat) sticks out 13 px above mini Atlas
+    const place = () => { if (el.isConnected && el.offsetHeight) el.style.top = `${Math.min(334, Math.floor(p.y - 43 - hat - 10 - el.offsetHeight))}px`; };
+    place(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  }
   function map(lang) {
     setTimeout(() => showNewHats(), 600);
     document.documentElement.lang = lang;
@@ -595,6 +603,7 @@
       <span class="stg final" style="left:46px;top:450px">${esc(t.finalStage)}</span>
       ${card}
       ${mapAtlas(MAP_PTS, curIdx)}</section>`;
+    placeCard(curIdx < 16 ? MAP_PTS[curIdx] : null);
     $('back').onclick = () => levels(lang); $('change').onclick = language;
     backHome = () => map(lang); redraw = backHome; if ($('ward')) $('ward').onclick = () => wardrobe(backHome); flySweets();
     view.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => game(lang)));
@@ -1092,6 +1101,7 @@
         <div class="pill star" role="img">${starSvg(st.finalDone ? 4 : 0)}<span>${esc(st.finalDone ? x.star : x.finalTitle)}</span></div></div>
       ${paws}${stages}${nodes}<span class="stg final" style="left:46px;top:450px">${esc(lv.finalName || x.finalTitle)}</span>${card}
       ${mapAtlas(pts, curIdx)}</section>`;
+    placeCard(curIdx < n ? pts[curIdx] : null);             // not in the final: the card is beside him
     $('back').onclick = () => levels(lang); $('change').onclick = language;
     backHome = () => tmap(lang, id); redraw = backHome; if ($('ward')) $('ward').onclick = () => wardrobe(backHome); flySweets();
     view.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => tgame(lang, id)));
