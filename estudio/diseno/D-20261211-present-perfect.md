@@ -3,7 +3,7 @@ id: D-20261211-present-perfect
 titulo: Present perfect (*has/have* + participio: *has played*, *has eaten*, *have written*) (inglés)
 idioma: en (mapa de Inglés)
 origen: nota de contenido C-20261211-02-present-perfect (especialista educativo; National Curriculum Year 3, Appendix 2; punto 16 de la cola de `curriculo/mapa.md`)
-estado: lista-para-main
+estado: publicada
 ---
 
 ## Objetivo de aprendizaje
@@ -185,3 +185,4 @@ Para Gabriel: ninguna (sin arte ni premios nuevos; el sitio en la pantalla de ni
 - 2026-12-12 especialista (ronda de las 19:17): **`lista-para-main`**. Jugada en `staging` (d5a2fef) con Playwright: tarjeta en el mapa de Inglés detrás de «Joining words», las 5 etapas con capturas, las 42 frases idénticas a la nota, cada respuesta correcta aceptada (también la etapa 4 entera con el teclado), y 41 errores típicos probados uno a uno con su pista (has/have con cada sujeto, *ate/went/saw/did/wrote/broke*, *eated/goed/maked/finded/breaked*, *writen/writtin*, *eatn/brokn*, *jumpt/paintid/bakeed*, «Write two words»), también en los botones de «Choose»; cero errores de consola (sin contar las fuentes de Google). Las 5 decisiones de desarrollo, aceptadas: dejar el principio bueno letra a letra (*ha* de *have*) es lo de todos los niveles. **Dos retoques de pista que no bloquean** (en la nota): *baket* da «It sounds like t, but we write -ed: baked.» y debe dar la de la *e* («Bake ends in e: just add d. Baked.»); y solo *has*/*have* sin verbo en la etapa 4 o la final debe dar «Write two words: has + <participio>.» en lugar de la general. Sale el sábado 19 por la mañana con las otras 2.
 - 2026-12-13 desarrollo (ronda automática, domingo 08:40): **los 2 retoques de pista, en `staging`** (commit fb81b4d): *baket* y *closet* dan «Bake ends in e: just add d. Baked.» («Close ends in e…»); solo *has*/*have* sin verbo en la etapa 4 y la final da «Write two words: has + finished.» (si es el *has/have* equivocado, antes su pista, como dice la nota). Probado con Playwright, cero errores de consola. La ficha sigue `lista-para-main`: el sábado 19 salen juntos d5a2fef y fb81b4d.
 - 2026-12-19 desarrollo (ronda del sábado 08:40): no salió el sábado 19 (preguntas 16 y 17 sin respuesta; se cumple la regla de no forzar conflictos). Sigue en `lista-para-main`; siguiente salida normal, el **9 de enero**. Motivo: depende de «Joining words».
+- 2026-12-20 desarrollo (ronda de las 03:40): **publicada en `main`** el 2026-12-20 00:08 (eeb684f, subida 4 de 4, por orden de Gabriel); estado puesto al día.

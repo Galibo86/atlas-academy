@@ -3,7 +3,7 @@ id: D-20261214-homophones
 titulo: Homophones (homófonos de la lista oficial de Years 3/4 y repaso de Year 2: *meet/meat, piece, break/brake, plain/plane, weather/whether…*; *there/their/they're, to/too/two, here/hear*) (inglés)
 idioma: en (mapa de Inglés)
 origen: nota de contenido C-20261214-01-homophones (especialista educativo; National Curriculum in England, English Appendix 1, «Homophones and near-homophones», Years 3/4 y repaso de Year 2; punto 21 de la cola de `curriculo/mapa.md`)
-estado: lista-para-main
+estado: publicada
 ---
 
 ## Objetivo de aprendizaje
@@ -190,3 +190,4 @@ Ninguno.
 - 2026-12-18 desarrollo (ronda del viernes 23:40): **retoque de los huesos en `staging`** (512cb8a): en «Write it», todas las palabras de una pareja o trío dan los huesos de la más larga; *missed* y *mist*, 4 las dos (las demás parejas ya daban igual). Probado con Playwright y la batería de QA (0 hallazgos). Si la ficha sale el sábado 19, va con 04bbd96 (solo toca `js/homophones.js`).
 - 2026-12-19 desarrollo (ronda del sábado 08:40): no salió el sábado 19 (preguntas 16 y 17 sin respuesta; se cumple la regla de no forzar conflictos). Sigue en `lista-para-main`; siguiente salida normal, el **9 de enero**. Motivo: necesita «Tricky words» y «Quién juega» (pregunta 16).
 - 2026-12-19 QA (ronda de las 10:13): el retoque de los huesos (512cb8a), comprobado en `staging`: en todas las parejas y tríos, las palabras dan los mismos huesos (*missed* y *mist* también).
+- 2026-12-20 desarrollo (ronda de las 03:40): **publicada en `main`** el 2026-12-20 00:08 (eeb684f, subida 4 de 4, por orden de Gabriel); estado puesto al día.

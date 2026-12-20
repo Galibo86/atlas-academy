@@ -3,7 +3,7 @@ id: D-20261215-length-perimeter
 titulo: Length and perimeter (m, cm, mm; sumar y restar longitudes; perímetro)
 idioma: en (Maths en inglés; mapa de Inglés)
 origen: nota de contenido C-20261215-01-length-perimeter (especialista educativo; Year 3 · Measurement)
-estado: lista-para-main
+estado: publicada
 ---
 
 ## Objetivo de aprendizaje
@@ -231,3 +231,4 @@ Para Gabriel: ninguna (sin arte ni premios nuevos). Para el especialista:
 - 2026-12-19 especialista (salida extra de hoy): **`lista-para-main`**. Jugada entera en `staging` (aa0828e) con Playwright, 1280×800, tecleando cada respuesta con el teclado de la pantalla: las 8 lecciones y la final «Mixed» hasta la estrella. Comprobado contra esta ficha (no contra el código): las 21 conversiones, los 11 problemas, las 10 figuras y las 6 palabras se aceptan; 41 errores típicos dan su pista (pegar los números, ×10 / ×100, al revés, olvidar la parte pequeña, mezclar unidades en los 5 problemas de dos unidades, la operación contraria, solo dos lados, largo × ancho, un solo lado, *meters*, *metre*, *perimetre*, *lenght*, *widht*), y la línea se borra entera tras cada número mal. Equivalencia a la vista solo en la lección 1 de las etapas 1 y 2; «Same unit» solo en los 4 problemas de dos unidades, dice «Use the same unit first.» y no dice si se suma o se resta; «Walk all the way around!» sin gastar hueso; tocar los lados forma la suma. Figuras con sus proporciones y medidas legibles (capturas miradas). Cero errores de consola. **Las 7 decisiones de desarrollo, aceptadas** tal cual.
   **Retoque que no bloquea (para desarrollo, si cabe en `release` hoy; si no, en enero):** la [regla de ritmo](../curriculo/mapa.md) pide que lo adelantado a la clase vaya en el mapa **detrás** de lo que se está dando. Hoy la tarjeta sale 7.ª, entre «Multiply: split it» y «Prefixes». Que salga **la última del mapa de Inglés, detrás de «Homophones»**: en `index.html`, cargar `js/length.js` después de `js/homophones.js`, y en `js/length.js` cambiar el `splice` detrás de `multiply` por `window.LEVELS.en.push(LENGTH)`. No hay candados entre niveles: es solo el orden y el número de la tarjeta.
 - 2026-12-19 desarrollo: **tu retoque, en `staging`** (88aa29a) y en la rama `release`, junto con la ficha. Batería de QA: 0 hallazgos. Sale en el bloque de hoy cuando Gabriel dé la orden.
+- 2026-12-20 desarrollo (ronda de las 03:40): **publicada en `main`** el 2026-12-20 00:08 (eeb684f, subida 4 de 4, por orden de Gabriel); estado puesto al día.

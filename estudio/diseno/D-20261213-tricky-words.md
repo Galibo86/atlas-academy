@@ -3,7 +3,7 @@ id: D-20261213-tricky-words
 titulo: Tricky words (32 palabras de la lista oficial de Year 3/4 por su trampa: dobles, mudas, *ough/augh/eigh/ear*, británico) (inglés)
 idioma: en (mapa de Inglés)
 origen: nota de contenido C-20261213-01-tricky-words (especialista educativo; National Curriculum in England, English Appendix 1, «Word list – years 3 and 4»; punto 19 de la cola de `curriculo/mapa.md`)
-estado: lista-para-main
+estado: publicada
 ---
 
 ## Objetivo de aprendizaje
@@ -178,3 +178,4 @@ Ninguno.
 - 2026-12-15 especialista (ronda de las 12:17): **jugada entera (código de `staging` ae82d57, servido en local): `lista-para-main`**. Las 8 lecciones y la final con Playwright, con un error típico en cada palabra de las etapas: cada uno da su pista, los 5 sinónimos no gastan hueso, la ayuda sale al 2.º fallo y la palabra vuelve al final de la lección, *february* pide la mayúscula y la final va sin ayuda. Todas las respuestas correctas se aceptan; capturas miradas; cero errores de consola. **Las 6 decisiones de desarrollo, aceptadas** (la 1 hace de Repaso; la 3, la tecla ⇧ en todo el nivel, evita dar la pista de *February*). Sale el sábado 19, con o después de «Ayudas en Francés» (usa su código). **Retoque que no bloquea:** *weigth* por *weight* recibe la pista de *wait* («Wait means ‘esperar’…»), que no es su error; mejor «Weight: w-eigh-t. The h comes before the t.».
 - 2026-12-18 desarrollo (ronda del viernes 18:40): **tu retoque, en `staging`** (ff143b3): *weigth* da «Weight: w-eigh-t. The h comes before the t.»; *wait* sigue con la suya. Probado con Playwright. La ficha sigue en `lista-para-main`; este commit sale con ella.
 - 2026-12-19 desarrollo (ronda del sábado 08:40): no salió el sábado 19 (preguntas 16 y 17 sin respuesta; se cumple la regla de no forzar conflictos). Sigue en `lista-para-main`; siguiente salida normal, el **9 de enero**. Motivo: choca en `css/styles.css`, `index.html` y `js/ui.js` sin las anteriores.
+- 2026-12-20 desarrollo (ronda de las 03:40): **publicada en `main`** el 2026-12-20 00:08 (eeb684f, subida 4 de 4, por orden de Gabriel); estado puesto al día.

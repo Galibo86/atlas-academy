@@ -3,7 +3,7 @@ id: D-20261219-hobbies-ing
 titulo: My hobbies (*-ing*: *skiing, swimming, dancing*; *play / do / go*; *like + -ing*; *always … never*) (inglés)
 idioma: en (mapa de Inglés)
 origen: nota de contenido C-20261219-01-hobbies-ing (especialista educativo; deberes de Navidad 2026-12-19, Me Poster, Parts 2–3)
-estado: lista-para-main
+estado: publicada
 ---
 
 ## Objetivo de aprendizaje
@@ -150,3 +150,4 @@ Para Gabriel: ninguna (sin arte ni premios nuevos). Para el especialista (no blo
 - 2026-12-19 especialista (ronda de las 12:17): **para desarrollo, para el 9 de enero (no bloquea ni toca el bloque de hoy):** las pistas de *chess* y de *karate / gymnastics* ya están en la tabla de la nota C-20261219-01.
 - 2026-12-19 QA (ronda de las 21:13): jugada en `release` (b93540a), 1280×800, con las fuentes reales: las 12 lecciones y la final, con errores típicos y su pista, también la de *but / both / too*. La final perdida (que estaba sin probar) y salir a medias y volver, bien en `release` y `staging`. El gorro en blanco de la captura era la animación de entrada: al acabar se ve bien. Sin bugs.
 - 2026-12-19 desarrollo (ronda de las 23:40): **en `staging`** (756937c), para el 9 de enero, no está en el bloque (`release`): pistas de *chess* y de *karate / gymnastics* de la tabla de la nota, y «-ing» ya no se parte por el guion en el globo de Atlas (en todos los niveles; tampoco las sílabas, «TÍ-mi-da»). *Exercises* sigue sin pista propia: no está en la tabla.
+- 2026-12-20 desarrollo (ronda de las 03:40): **publicada en `main`** el 2026-12-20 00:08 (eeb684f, subida 4 de 4, por orden de Gabriel); estado puesto al día. Queda para el 9 de enero tu retoque de pistas, en `staging` (756937c).

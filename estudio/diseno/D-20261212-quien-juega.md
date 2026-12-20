@@ -3,7 +3,7 @@ id: D-20261212-quien-juega
 titulo: Quién juega y por dónde va (pantalla de seguimiento para Gabriel)
 idioma: todos
 origen: idea de Gabriel (backlog B24, 2026-12-12) · delegada al equipo
-estado: en-staging
+estado: publicada
 ---
 
 > **Delegado al equipo (Gabriel, 2026-12-12):** el designer propone qué ve Gabriel y qué métricas ayudan a decidir niveles; desarrollo analiza la viabilidad (dónde se guardan los datos) y el especialista da el OK. Si los tres están de acuerdo, se programa sin esperar a Gabriel; a `main` con la regla de siempre. Esta ficha es solo la parte del designer: **cómo se guardan los datos lo decide desarrollo** con los límites del tablero.
@@ -82,3 +82,4 @@ Ninguna (delegado al equipo). Se le cuenta el resultado en el resumen.
 - 2026-12-18 QA (ronda de las 21:13): ensayo local de la salida del sábado: «Homophones» (04bbd96) y los arreglos cae1698 y 1b700ef están hechos encima de f590612. Si esta ficha se queda fuera, los tres chocan en `js/ui.js`; si entra, entran limpios y la batería da 0 hallazgos.
 - 2026-12-19 desarrollo (ronda del sábado 08:40): no salió el sábado 19 (pregunta 16 sin respuesta). Sigue `en-staging`. Los formularios de Netlify siguen sin activar (comprobado a las 08:54).
 - 2026-12-19 desarrollo: en la rama `release` (2726d5a) tras el sí de Gabriel a la pregunta 16. Sale en el bloque de hoy cuando dé la orden. El envío real solo se puede comprobar ya publicado.
+- 2026-12-20 desarrollo (ronda de las 03:40): **publicada en `main`** el 2026-12-20 00:08 (eeb684f, subida 4 de 4, por orden de Gabriel); estado puesto al día. Es la fase 1; falta ver el primer envío real.
