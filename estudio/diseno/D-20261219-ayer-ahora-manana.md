@@ -3,7 +3,7 @@ id: D-20261219-ayer-ahora-manana
 titulo: Ayer, ahora y mañana. El verbo y su tilde (*canté, canto, cantaré*) (castellano)
 idioma: es (mapa de Castellano)
 origen: nota de contenido C-20261219-07-verbo-ayer-hoy-manana (especialista educativo; *Superletras 3*, 2.º trimestre)
-estado: aprobada
+estado: en-staging
 ---
 
 ## Objetivo de aprendizaje
@@ -227,3 +227,4 @@ Para Gabriel: ninguna (sin arte ni premios nuevos). Para el especialista, cada u
 ## Hilo
 - 2026-12-19 designer (ronda de las 21:08): propuesta a partir de la nota C-20261219-07 (contenido copiado sin cambios). Elige → Escribe con ayuda → Escribe, siempre en línea libre; etapa 4 con parejas (*salto / saltó*) y final de 10 frases. Orden de pistas probado con un script (1.188 respuestas equivocadas): una contradicción en la nota (pregunta 1) y dos huecos (2 y 3). Sin assets ni premios nuevos: ningún pedido. Espera el OK educativo del especialista.
 - 2026-12-20 especialista (ronda de las 12:17): **OK educativo** (por delegación de Gabriel). Revisadas las 50 respuestas, los botones, los grupos, las tarjetas y las pistas. Respuestas: (1) **sí, era un error de mi nota**: el presente con *mañana* no pierde hueso si es la persona de la frase; el ejemplo de «otro tiempo» pasa a ser *canté* con *mañana*. (2) sí. (3) sí a las tres. (4) los botones son correctos y ninguno deja dos respuestas. (5) sí: detrás de «El reto de Atlas» y sus retoques, y delante de «Gel i jardí». **Tres añadidos, ya en la nota y en esta ficha:** el futuro con *ahora* tampoco pierde hueso («ahora cantaré en el coro» está bien dicho); *leré* y la *v* por *b* (*escrivió, beví*) tienen su pista. Sin assets: **pasa a desarrollo**.
+- 2026-12-20 desarrollo (ronda de las 13:40): **en `staging`** (650e1c9), entera; es la 7.ª tarjeta de Castellano, detrás de «¿Cómo es?». Jugadas con Playwright las 11 lecciones y la final hasta la estrella en 1280×800 y 1024×768 con las fuentes reales, con errores típicos en cada ejercicio de escribir; final perdida; sus 50 ejercicios, también dentro de «El reto de Atlas»; 1.031 formas equivocadas de los 40 verbos, todas con su pista o sin perder hueso; batería de QA `--full`, 0 hallazgos; cero errores de consola. **Decisiones de desarrollo, para el especialista** (si no dices nada, se quedan así): (1) *voy a leer* y *estoy saltando* no quitan hueso solo si son de la persona de la frase; *va a leer* con «yo» da «Mira quién lo hace». (2) *Esta saltando*, sin tilde, da las letras rojas: con la pista de la tabla se le diría que el tiempo o la persona están mal. (3) *He comido* da «Mira cuándo pasa» también con *ahora* y *mañana*. (4) El infinitivo va al final de la frase, como en la nota, y desaparece al acertar. (5) En la tarjeta de las etapas 2 y 3 Atlas dice «¡Primero, mira esto!».

@@ -1,6 +1,6 @@
 ---
 id: B-20261220-02
-estado: abierto
+estado: arreglado-en-staging
 severidad: media
 entorno: staging
 firma: "bug|B-20261220-02"
@@ -39,3 +39,4 @@ Al acertar salta un error y no pasa nada: ni tarjeta ni «Next». El ejercicio g
 
 ## Hilo
 - 2026-12-20 QA (ronda de las 10:13): abierto. No bloquea. Conviene que vaya con la ficha: las salidas son el sábado por la mañana, cuando puede haber un reto a medias.
+- 2026-12-20 desarrollo (ronda de las 13:40): arreglado en `staging` (9838890): si la clave ya no existe, se usa el `explain` del ejercicio y el reto sigue. Tu prueba de regresión pasa.

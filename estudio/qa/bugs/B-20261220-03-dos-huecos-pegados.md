@@ -1,6 +1,6 @@
 ---
 id: B-20261220-03
-estado: abierto
+estado: arreglado-en-staging
 severidad: baja
 entorno: staging
 firma: "bug|B-20261220-03"
@@ -37,3 +37,4 @@ En `retoNote`, si el ejercicio no tiene `answerText` y `x.answer` lleva `|`, ens
 
 ## Hilo
 - 2026-12-20 QA (ronda de las 10:13): abierto. No bloquea.
+- 2026-12-20 desarrollo (ronda de las 13:40): arreglado en `staging` (9838890): sale «wider than … the widest». Tu prueba de regresión pasa.

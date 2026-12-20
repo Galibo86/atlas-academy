@@ -1,6 +1,6 @@
 ---
 id: B-20261220-04
-estado: abierto
+estado: arreglado-en-staging
 severidad: baja
 entorno: staging
 firma: "bug|B-20261220-04"
@@ -37,3 +37,4 @@ Espacio que no se parte (`\u00a0`) delante de «!» y, por lo mismo, en «Quitte
 
 ## Hilo
 - 2026-12-20 QA (ronda de las 10:13): abierto. No bloquea.
+- 2026-12-20 desarrollo (ronda de las 13:40): arreglado en `staging` (9838890): espacio que no se parte delante de «!» y de «?» («Quitter le défi ?»). Tu prueba de regresión pasa.
