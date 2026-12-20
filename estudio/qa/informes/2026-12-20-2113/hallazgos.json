@@ -1,0 +1,79 @@
+{
+ "meta": {
+  "fecha": "2026-12-20-2113",
+  "full": true,
+  "semilla": 97636,
+  "entornos": {
+   "staging": {
+    "commit": "5979efe",
+    "ejercicios": 14720,
+    "partidas": 505,
+    "niveles": 37
+   },
+   "prod": {
+    "commit": "eeb684f",
+    "ejercicios": 12564,
+    "partidas": 437,
+    "niveles": 31
+   }
+  },
+  "capturas": [
+   "/tmp/atlas-qa-capturas-jxya9arj/staging/tableta-01-portada.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/staging/tableta-02-idiomas.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/staging/tableta-03-niveles-en.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/staging/tableta-04-mapa-tema.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/staging/tableta-03-niveles-ca.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/staging/tableta-03-niveles-es.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/staging/tableta-03-niveles-fr.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/staging/tableta-03-niveles-it.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/staging/tableta-05-armario-gorros.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/staging/tableta-06-armario-ropa.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/staging/tableta-07-probar-prenda.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/staging/ipad-01-portada.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/staging/ipad-02-idiomas.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/staging/ipad-03-niveles-en.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/staging/ipad-03-niveles-ca.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/staging/ipad-03-niveles-es.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/staging/ipad-03-niveles-fr.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/staging/ipad-03-niveles-it.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/staging/ipad-05-armario-gorros.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/staging/ipad-06-armario-ropa.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/staging/ipad-07-probar-prenda.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/prod/tableta-01-portada.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/prod/tableta-02-idiomas.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/prod/tableta-03-niveles-en.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/prod/tableta-04-mapa-tema.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/prod/tableta-03-niveles-ca.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/prod/tableta-03-niveles-es.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/prod/tableta-03-niveles-fr.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/prod/tableta-03-niveles-it.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/prod/tableta-05-armario-gorros.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/prod/tableta-06-armario-ropa.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/prod/tableta-07-probar-prenda.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/prod/ipad-01-portada.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/prod/ipad-02-idiomas.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/prod/ipad-03-niveles-en.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/prod/ipad-03-niveles-ca.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/prod/ipad-03-niveles-es.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/prod/ipad-03-niveles-fr.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/prod/ipad-03-niveles-it.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/prod/ipad-05-armario-gorros.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/prod/ipad-06-armario-ropa.png",
+   "/tmp/atlas-qa-capturas-jxya9arj/prod/ipad-07-probar-prenda.png"
+  ],
+  "carpeta_capturas": "/tmp/atlas-qa-capturas-jxya9arj",
+  "segundos": 1283
+ },
+ "hallazgos": [
+  {
+   "firma": "4037c3019a",
+   "entorno": "prod",
+   "suite": "B",
+   "severidad": "alta",
+   "titulo": "B-20261219-03 sigue fallando",
+   "detalle": "ca/nombres100 «vint-i-quatre» «Check» llega a 938 px y el globo empieza en 926; ca/nombres100 «cinquanta-quatre» «Check» llega a 949 px y el globo empieza en 926",
+   "evidencia": [],
+   "donde": "bug|B-20261219-03"
+  }
+ ]
+}

@@ -20,6 +20,7 @@ Suites:
      compra de una prenda de punta a punta, premios al terminar etapa y nivel en todos los niveles (galletas, gorros,
      estrella, Francés solo bicornios, Italiano solo lo suyo), copia de seguridad (guardar, perderlo todo, cargar),
      pistas al fallar (datos de todos los ejercicios + fallar de verdad en cada etapa), regalos de temporada en su fecha, Italiano cerrado hasta Francés 4, salir a media lección y volver (también tras cerrar)
+     errores típicos de las fichas con su pista (pruebas/errores-tipicos.json)
   B  una prueba por cada bug reportado (BUG_TESTS): si vuelve a fallar, sale «B-… sigue fallando»
   R  regresión: niveles de prod que faltan en staging, y progreso guardado con prod abierto con staging
      sin perder nada (lo que le pasará a la tableta de Feli el sábado)
@@ -1264,6 +1265,50 @@ def suite_reto(env, browser, base, outdir):
     ctx.close()
 
 
+def suite_typical(env, browser, base, outdir):
+    """Errores típicos de las fichas (pruebas/errores-tipicos.json: [id del ejercicio, lo que escribe Feli, ¿pierde hueso?, trozo de la pista]).
+    Se teclean en el juego y se mira el hueso y lo que dice Atlas; después, la respuesta buena se acepta. Los niveles que no están en esta versión se saltan."""
+    ctx, page, log = new_page(browser, base, storage=QA_PLAYER)
+    go(page, base)
+    key = "(k) => document.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }))"   # también las letras con tilde
+    for level, cases in json.loads((QA / 'pruebas' / 'errores-tipicos.json').read_text(encoding='utf-8')).items():
+        lang, lid = level.split('/')
+        if not page.evaluate("([l, i]) => window.LEVELS[l].some((x) => x.id === i)", [lang, lid]):
+            continue
+        for eid, typed, loses, says in cases:
+            where = f'{level} «{eid}», escribe «{typed}»'
+            ok = page.evaluate("""([l, id, eid]) => { const A = window.__atlas, db = A.LE.db, lv = window.LEVELS[l].find((x) => x.id === id);
+              let ex = lv.final().find((x) => x.id === eid);
+              for (let r = 0; r < 12 && !ex; r++) lv.stages.forEach((_, s) => ((lv.stageLessons && lv.stageLessons[s]) || lv).lessons.forEach((_, n) => { ex = ex || lv.plan(s, n).find((x) => x.id === eid && x.kind !== 'choice'); }));
+              if (!ex) return false;
+              document.querySelectorAll('#stage .overlay').forEach((o) => o.remove());
+              db.topics = db.topics || {}; db.topics[l] = db.topics[l] || {}; db.topics[l][id] = { stage: 0, lesson: 1, finalDone: false, current: null };
+              A.tgame(l, id, true); A.G.cur.plan = [ex]; A.G.cur.idx = 0; A.LE.save(); A.tgame(l, id); return A.G.ex.id === eid; }""", [lang, lid, eid])
+            if not ok:
+                finding(env, 'F', 'aviso', f'Errores típicos: no se pudo abrir {where}', donde='tipico|' + where); continue
+            page.clock.run_for(600)
+            write = page.evaluate("() => { const G = window.__atlas.G; return G.free ? 0 : G.locked.filter(Boolean).length; }")   # en casillas, las letras dadas no se escriben
+            lives = page.evaluate('() => window.__atlas.G.lives')
+            for ch in typed[write:]:
+                page.evaluate(key, ch)
+            page.evaluate(key, 'Enter'); page.clock.run_for(60)
+            g = page.evaluate("() => ({ lives: window.__atlas.G.lives, done: window.__atlas.G.done, say: ((document.getElementById('bubble') || {}).innerText || '').replace(/\\s+/g, ' ') })")
+            if g['done'] or (g['lives'] == lives - 1) != loses or says.lower() not in g['say'].lower():
+                finding(env, 'F', 'alta', f'Errores típicos: {where} y no sale lo de la ficha', f"esperado: {'pierde' if loses else 'no pierde'} hueso, «{says}»\nhuesos {lives} → {g['lives']}, Atlas dice «{g['say']}»",
+                        [shot(page, outdir, 'tipico')], donde='tipico|' + where)
+            page.clock.run_for(1000)
+            page.evaluate("() => { const G = window.__atlas.G; if (G.free) G.typed = []; }")
+            left = page.evaluate("() => { const G = window.__atlas.G; return G.free ? [...G.ex.answer] : G.letters.filter((c, i) => !G.locked[i]); }")
+            for ch in left:
+                page.evaluate(key, ch)
+            page.evaluate(key, 'Enter'); page.clock.run_for(60)
+            if not page.evaluate('() => window.__atlas.G.done'):
+                finding(env, 'F', 'alta', f'Errores típicos: la respuesta buena no se acepta en {level} «{eid}»', donde='tipico-buena|' + level + eid)
+            page.clock.run_for(1200)
+    flush_log(env, log, 'errores típicos')
+    ctx.close()
+
+
 BUG_TESTS = {'B-20261213-01': bug_B_20261213_01, 'B-20261214-01': bug_B_20261214_01, 'B-20261214-02': bug_B_20261214_02,
              'B-20261215-01': bug_B_20261215_01, 'B-20261215-02': bug_B_20261215_02,
              'B-20261219-01': bug_B_20261219_01,
@@ -1469,6 +1514,7 @@ def main():
                 guarded(env, 'pistas', suite_hints, env, browser, bases[env], ce)
                 guarded(env, 'regalos de temporada', suite_seasons, env, browser, bases[env], ce)
                 guarded(env, 'reto de Atlas', suite_reto, env, browser, bases[env], ce)
+                guarded(env, 'errores típicos', suite_typical, env, browser, bases[env], ce)
                 guarded(env, 'bugs', suite_bugs, env, browser, bases[env])
                 print(f'· {env}: partidas', flush=True)
                 played, nlv = guarded(env, 'partidas', suite_play, env, browser, bases[env], ce, a.full, seed) or (0, 0)

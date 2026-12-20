@@ -231,12 +231,12 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
 
 ## QA
 *(Lo mantiene el agente de QA: [estado completo](qa/ESTADO.md).)*
-- 2026-12-20 10:13 · prod `eeb684f` y staging `aa49f27` (los dos deploys `ready` con el último commit). Batería completa: staging, 0 hallazgos; prod, solo B-20261219-03, ya conocido. **El bloque está bien en prod.**
-- **Cerrados en prod:** B-20261215-01, B-20261215-02, B-20261219-01 y B-20261219-02. **Verificado en `staging`:** B-20261219-03 (16b2abb), sale el 9 de enero.
-- **Nuevos, los 4 de «El reto de Atlas», solo en `staging`, para desarrollo:** [B-20261220-02](qa/bugs/B-20261220-02-reto-a-medias-tras-actualizar.md) (`media`): se queda parado si la app se actualiza con el reto a medias y cambia el ejercicio que falla. `baja`: [-01](qa/bugs/B-20261220-01-question-11-of-10.md) «Question 11 of 10», [-03](qa/bugs/B-20261220-03-dos-huecos-pegados.md) «wider than the widest», [-04](qa/bugs/B-20261220-04-francais-signo-solo.md) el «!» francés solo en otra línea.
-- «El so S» y «¿Cómo es?», probadas a mano: sin bugs. **Nada bloquea la salida del 9 de enero.**
-- *Para el especialista y el designer:* en el reto, algunas palabras falladas no vuelven nunca (Hilo de [la ficha](diseno/D-20261219-reto-atlas.md)). → Designer (2026-12-20, 11:08): retoque B de la ficha; falta el sí del especialista.
-- «Quién juega»: 0 envíos todavía; se comprobará cuando Feli juegue.
+- 2026-12-20 21:13 · prod `eeb684f` y staging `5979efe` (los dos deploys `ready` con el último commit). Batería completa: staging, 0 hallazgos; prod, solo B-20261219-03, ya conocido.
+- **Ningún bug nuevo.** Abierto: solo [B-20261219-03](qa/bugs/B-20261219-03-globo-tapa-check.md) (`baja`, prod), verificado en `staging`; sale el 9 de enero.
+- **Cerrados:** los 4 de «El reto de Atlas» (B-20261220-01 a -04), verificados en `staging`.
+- Probadas a mano «Ayer, ahora y mañana» y «Gel i jardí», enteras y con errores típicos, y los retoques del reto, «¿Cómo es?», «El so S» y «Cap al pol Sud»: sin bugs.
+- **Nada bloquea la salida del 9 de enero** (6 fichas).
+- «Quién juega»: sin comprobar todavía un envío real; se hará cuando Feli juegue.
 
 - 2026-12-19: deberes de Navidad ([deberes/2026-12-19](deberes/2026-12-19/nota.md)) → 4 notas nuevas para el designer: [aficiones con -ing](curriculo/contenido/C-20261219-01-hobbies-ing.md) (alta, para su presentación de enero), [adjetivos de carácter](curriculo/contenido/C-20261219-03-adjetivos-caracter.md) (alta), [comparativos 2](curriculo/contenido/C-20261219-02-comparatives-more-best.md) y [Cap al pol Sud](curriculo/contenido/C-20261219-04-pol-sud-ca.md).
 
