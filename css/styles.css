@@ -571,3 +571,5 @@ table.chul{background:#fff;border-radius:18px;box-shadow:var(--card);border-coll
 .cobank .used{color:#A9B8D0;text-decoration:line-through}
 .tsent.cofin{font-size:32px}
 .game.banked .prompt,.game.banked .row{left:230px;width:670px}.game.banked .row{gap:16px}.game.banked .freeline{width:420px}
+/* «El so S» (D-20261218-essa-ca): the cheat sheet under the two buttons */
+.tool.ttab.essa{top:512px}
