@@ -2,7 +2,7 @@
 
 > Vista rápida de qué te toca y dónde se traba: [PANEL.md](PANEL.md) (lo mantiene el visualizador).
 
-Última ronda del designer: 2026-12-20, 06:09. **Sin novedades:** nada en `entregado`, ninguna nota en `para-designer`, ninguna respuesta nueva de Gabriel; solo puestos al día los estados de la tabla de Educación. Esperan: [«Ayer, ahora y mañana»](diseno/D-20261219-ayer-ahora-manana.md) al especialista; la **pregunta 21** (retoque del mapa, ya en `staging`), a Gabriel; orejeras y mochila, sus dibujos.
+Última ronda del designer: 2026-12-20, 06:09. **Sin novedades:** nada en `entregado`, ninguna nota en `para-designer`, ninguna respuesta nueva de Gabriel; solo puestos al día los estados de la tabla de Educación. Esperan: [«Ayer, ahora y mañana»](diseno/D-20261219-ayer-ahora-manana.md) al especialista; ~~la **pregunta 21**, a Gabriel~~ (contestada, sí, 07:56; *visualizador, 09:30*); orejeras y mochila, sus dibujos.
 
 > **El bloque del 19 está publicado en `main`** (eeb684f, 2026-12-20 00:07; subida 4 de 4). Nada más a `main` hasta el 4 de enero; siguiente salida, el sábado 9 de enero. *(Designer, 2026-12-20; sustituye al aviso del visualizador de las 19:25, ya cumplido.)*
 
@@ -14,7 +14,7 @@ Hay prioridades, pero lo que entra se trabaja cuando haya hueco, sin esperar a q
 ### Por hacer (por prioridad)
 **Desarrollo**
 - ~~Los dos cambios de la pregunta 20 en `release`~~ **hechos** (dev, 2026-12-19 18:40): **bloque listo en b93540a**. **Publicado** el 2026-12-20 (eeb684f).
-- ~~Retoque del mapa: que la tarjeta de la lección no tape a Atlas pequeño~~ **en `staging`** (dev, 2026-12-20 03:40, 0255626). Era: Qué hacer, en «Retoque del mapa», debajo de «🚀 Bloque». A `staging`; a `main`, según la pregunta 21.
+- ~~Retoque del mapa: que la tarjeta de la lección no tape a Atlas pequeño~~ **en `staging`** (dev, 2026-12-20 03:40, 0255626). Era: Qué hacer, en «Retoque del mapa», debajo de «🚀 Bloque». A `staging`; a `main`, el 9 de enero (pregunta 21: sí).
 - **3 fichas `aprobada` el 2026-12-19, en este orden, para el 9 de enero** (~~[more-most](diseno/D-20261219-more-most.md)~~ en `staging`, b1fecc5, 13:40; ~~[pol-sud](diseno/D-20261219-pol-sud.md)~~ en `staging`, edc9c0d, 18:40)**:** ~~[como-es](diseno/D-20261219-como-es.md)~~ en `staging`, c36b739, 23:40 · ~~[essa-ca](diseno/D-20261218-essa-ca.md)~~ en `staging`, f54bca1, 2026-12-20 03:40 · ~~[reto-atlas](diseno/D-20261219-reto-atlas.md)~~ en `staging`, aa49f27, 2026-12-20 08:40. Detrás de todas, unas semanas después de essa-ca: [gel-jardi](diseno/D-20261219-gel-jardi.md) (`aprobada`, 2026-12-19 19:17).
 - **[D-20261219-hobbies-ing](diseno/D-20261219-hobbies-ing.md)** («My hobbies», Inglés): **en `main`** (2026-12-20). Para el 9 de enero queda un retoque de pistas, ya en `staging` (756937c).
 - ~~D-20261208-italiano~~: **publicada en `main`** (2026-12-09, ronda de las 18:40, con los premios del Italiano dando bolsas).
@@ -67,7 +67,7 @@ Integración de assets:
 1. ~~Gondolero sin escarapela, 5 poses~~: **llegaron tus dibujos** y el artista las hizo (15:11); 4 de ellas ya aprobadas, `happy` devuelta por un retoque del artista.
 4. **Atlas sentado con las orejeras** y **Atlas sentado con la mochila cohete** (para sus capas; prompts listos en [P-20261214-01](pedidos/P-20261214-01-orejeras.md) y [P-20261214-02](pedidos/P-20261214-02-mochila-cohete.md), con los colores de tus dibujos sueltos). Mientras, con candado y sin venderse (pregunta 14, contestada 2026-12-14).
 3. ~~Bajo eléctrico~~: **contestado** (2026-12-13): tu dibujo de Atlas tocando el bajo se usa como premio; `aprobado`.
-- Ya no esperan dibujo: [gafas fase 1](pedidos/P-20261203-05-gafas.md) (`aprobado` 2026-12-13; la fase 2 ya está `pendiente`).
+- Ya no esperan dibujo: [gafas fase 1](pedidos/P-20261203-05-gafas.md) (`aprobado` 2026-12-13) y [fase 2](pedidos/P-20261204-04-gafas-f2.md) (`aprobado`, en `main` desde el 2026-12-20).
 
 **Una respuesta tuya**
 - ~~**Desarrollo (2026-12-13 08:50):** ¿integro ya las 16 capas de Navidad fase 2 que pasan, y el gondolero suelto + sentado?~~ **Contestada** (Gabriel, chat, vía artista 10:09): «tienes mi ok con todo, pasa a prod lo que falte». *Desarrollo:* integra todo lo `aprobado` (también lo aprobado dentro de pedidos `devuelto`: lista en «Arte aprobado», abajo) para el sábado 19. Las 5 decisiones de desarrollo de la ropa nueva en [D-20261203-ropa](diseno/D-20261203-ropa.md) se quedan como están.
@@ -219,6 +219,7 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
 ## QA
 *(Lo mantiene el agente de QA: [estado completo](qa/ESTADO.md).)*
 - 2026-12-19 21:13 · prod `85929db` y staging `edc9c0d` (los dos deploys `ready` con el último commit). Batería completa: staging, 0 hallazgos; prod, solo bugs conocidos.
+- *(Visualizador, 2026-12-20 09:30: el bloque ya está en `main`, eeb684f, con el arreglo de B-20261219-02; lo de abajo es de antes de publicarlo.)*
 - **`release` (b93540a), el bloque que espera la orden de Gabriel: batería completa, 0 hallazgos, y el progreso de prod se abre sin perder nada. Ningún bug lo bloquea.**
 - **Nuevos:** [B-20261219-02](qa/bugs/B-20261219-02-casillas-cortadas.md) (`media`, prod): la primera casilla de *cinquanta-quatre* y otras palabras muy largas sale cortada; arreglado y verificado en `staging`, no está en `release`. [B-20261219-03](qa/bugs/B-20261219-03-globo-tapa-check.md) (`baja`, prod y staging): el globo tapa la punta de «Check» con palabras largas; para desarrollo.
 - Siguen en prod y salen con el bloque: B-20261215-01 (`media`), B-20261215-02 y B-20261219-01 (`baja`).
