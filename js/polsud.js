@@ -58,7 +58,7 @@
     for (const [right, bad, say] of SPELL) if (right.test(A) && bad.test(t)) return say;
     const es = ex && ex.plural ? [ex.plural[3], ex.plural[4]] : [ES[A]];
     if (es.some((w) => w && plain(w) !== plain(A) && plain(w) === plain(t)) && !(ex && ex.plural && t === singular(ex.plural))) return castilian(A);
-    if (ex && ex.plural && t === singular(ex.plural)) return `Ara n’hi ha més d’un: ${ex.plural[1]}…\nEn plural.`;   // decisión de desarrollo, a confirmar
+    if (ex && ex.plural && t === singular(ex.plural)) return `Ara n’hi ha més d’un${ex.plural[1] === 'les' ? 'a' : ''}: ${ex.plural[1]}…\nEn plural.`;   // decisión de desarrollo, a confirmar
     return null;
   }
 
