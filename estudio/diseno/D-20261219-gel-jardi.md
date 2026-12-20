@@ -3,7 +3,7 @@ id: D-20261219-gel-jardi
 titulo: Gel i jardí (g, j, tg, tj) y sus plurales (catalán)
 idioma: ca (mapa de Catalán)
 origen: nota de contenido C-20261219-06-g-j-ca (especialista educativo; *Superlletres 3*, ortografía de 3.º)
-estado: aprobada
+estado: en-desarrollo
 ---
 
 ## Objetivo de aprendizaje
