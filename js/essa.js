@@ -72,7 +72,7 @@
       const one = singular(x);
       if (x.g === 'c' && t === x.pre + 'zas') return tipFor(x, 'z');            // plazas
       if (x.g === 'c' && t.startsWith(x.pre) && /^(s|ss|c|ç)as$/.test(t.slice(x.pre.length))) return `En català, el plural de ${one} acaba en -es: ${x.w}.\nEn catalán, el plural de ${one} acaba en -es.`;
-      if (t === one) return `Ara n’hi ha més d’un: ${x.art}…\nEn plural.`;       // decisión de desarrollo (the same as «Cap al pol Sud»)
+      if (t === one) return `Ara n’hi ha més d’un${x.art === 'les' ? 'a' : ''}: ${x.art}…\nEn plural.`;       // decisión de desarrollo (the same as «Cap al pol Sud»)
       if (x.g === 'ç' && t === one + 's') return `${cap(one)} → ${x.w}: s’hi afegeix -os i la ç es queda.\nSe añade -os y la ç se queda.`;   // braçs: the same
     }
     if (x.z && t === x.z) return x.g === 'c' ? tipFor(x, 'z') : inCastilian(x);  // the whole Castilian word: fuerza, lazo, piezas
