@@ -1153,7 +1153,7 @@
     const el = document.createElement('div'); el.className = 'overlay letterov';
     el.innerHTML = `<div class="lpanel">${html}<button class="bigbtn blue" id="lread">${esc(G.t.start)}</button></div>`;
     stage.appendChild(el);
-    setAtlas('curious', 'Look at the rule first!');
+    setAtlas('curious', G.lv.ruleSay || 'Look at the rule first!');
     el.querySelector('#lread').onclick = () => { el.remove(); G.t0 = Date.now(); render(); };
   }
   function tLoad() {
