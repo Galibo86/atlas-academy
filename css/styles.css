@@ -573,3 +573,13 @@ table.chul{background:#fff;border-radius:18px;box-shadow:var(--card);border-coll
 .game.banked .prompt,.game.banked .row{left:230px;width:670px}.game.banked .row{gap:16px}.game.banked .freeline{width:420px}
 /* «El so S» (D-20261218-essa-ca): the cheat sheet under the two buttons */
 .tool.ttab.essa{top:512px}
+/* «El reto de Atlas» (D-20261219-reto-atlas): the card above the languages, the turn card and the end screen */
+.reto{position:relative;display:flex;align-items:center;gap:26px;height:132px;margin-top:22px;padding:0 30px 0 210px;background:#FFF3DC;border:3px solid #FFC35C;border-radius:28px;box-shadow:0 8px 0 #F0D3A0}
+.reto .rdog{position:absolute;left:22px;bottom:6px;width:170px;pointer-events:none}
+.reto .rtxt{flex:1;display:flex;flex-direction:column;gap:8px}.reto .rtxt b{font:800 36px/1 'Baloo 2',sans-serif}.reto .rtxt span{font:800 20px/1.2 Nunito,sans-serif;color:#7A5A1E}
+.reto.done{background:#E3F6E8;border-color:#8FD3A4;box-shadow:0 8px 0 #BFE3CA}.reto.done .rtxt span{color:var(--green-d)}
+.reto+.cards{margin-top:34px}
+.progress .rcount svg{width:22px;height:22px;vertical-align:-3px}
+.retoturn .card{width:520px}.retoturn .tdog{width:280px}
+.rback{display:flex;flex-wrap:wrap;gap:12px}.rback span{background:#fff;border-radius:16px;padding:12px 18px;font:800 24px/1.15 'Baloo 2',sans-serif;box-shadow:var(--card);max-width:100%}
+.lang.hush .corner{display:none}

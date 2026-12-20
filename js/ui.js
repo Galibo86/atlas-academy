@@ -1,6 +1,6 @@
 // Atlas Academy — screens and game interaction
 (function () {
-  const C = window.CONTENT, CFG = C.config, LE = window.LEARN, HT = window.HATS, RO = window.ROPA, SG = window.SEGUE;
+  const C = window.CONTENT, CFG = C.config, LE = window.LEARN, HT = window.HATS, RO = window.ROPA, SG = window.SEGUE, RT = window.RETO;
   const $ = (id) => document.getElementById(id);
   const stage = $('stage'), view = $('view');
   // Pictures are served as WebP (~15 % of the PNG weight, same look). If a .webp is missing (a new delivery not converted yet),
@@ -510,9 +510,10 @@
     // after it opens: «New!» on the card and Atlas says so. In test mode (PRUEBA) it can be played while locked.
     const itOpen = italianOpen(), itNew = itOpen && !!LE.player() && !LE.db.itSeen;
     if (itNew) { LE.db.itSeen = true; LE.save(); }
-    view.innerHTML = `<section class="screen lang">
+    const card = retoCard();                                       // with the challenge card Atlas is already there: the one in the corner only comes to speak
+    view.innerHTML = `<section class="screen lang${card && !itNew ? ' hush' : ''}">
       <div class="head"><button class="back" id="back" aria-label="Back">${BACK}</button><h1>Which language today?</h1></div>
-      <p class="sub">Each language has its own map and progress.</p>
+      ${card || '<p class="sub">Each language has its own map and progress.</p>'}
       <div class="cards five">${order.map((l) => { const st = LE.L(l), topicOnly = l === 'fr' || l === 'it', locked = l === 'it' && !itOpen;
         const tl = (window.LEVELS[l] || []).map((lv) => tProgress(lv, tState(l, lv.id)));
         const p = topicOnly ? tl.reduce((a, b) => a + b, 0) / (tl.length || 1) : progressOf(st);
@@ -523,9 +524,9 @@
       ${DEV ? '<button class="parent" id="reset">Reset progress</button>' : ''}
       <div class="itbubble" id="lbub"${itNew ? '' : ' hidden'}>${esc(swapName('Italian is open! Ciao, Feli!'))}</div>
       ${atlasHTML('curious', 'corner', 'Atlas lying down, curious')}</section>`;
-    $('back').onclick = welcome;
+    $('back').onclick = welcome; if ($('reto')) $('reto').onclick = reto;
     view.querySelectorAll('.lcard').forEach((b) => (b.onclick = () => {
-      if (b.dataset.locked && !DEV) { const lb = $('lbub'); lb.textContent = 'Italian opens when you finish French level 4!'; lb.hidden = false; lb.classList.remove('pop'); void lb.offsetWidth; lb.classList.add('pop'); return; }
+      if (b.dataset.locked && !DEV) { const lb = $('lbub'); view.querySelector('.screen').classList.remove('hush'); lb.textContent = 'Italian opens when you finish French level 4!'; lb.hidden = false; lb.classList.remove('pop'); void lb.offsetWidth; lb.classList.add('pop'); return; }
       LE.db.lastLang = b.dataset.l; LE.save(); levels(b.dataset.l); }));
     if ($('reset')) $('reset').onclick = () => overlay({ title: 'Reset all progress?', sub: `This deletes ${NAME() || 'the'}${NAME() ? '’s' : ''} progress in the three languages.`, primary: 'Keep progress', secondary: 'Delete progress',
       onPrimary: () => {}, onSecondary: () => { LE.resetAll(); language(); } });
@@ -1155,10 +1156,12 @@
   }
   function tLoad() {
     G.t0 = Date.now();
+    if (G.reto) retoEnter(G.cur.plan[G.cur.idx].reto);              // each exercise brings its own language and level
     const item = G.cur.plan[G.cur.idx], fin = G.cur.final, prob = item.kind === 'problem' ? item : null, first = prob ? prob.steps[0] : item;
     const max = fin ? CFG.finalBones : prob ? prob.bones : first.bones ? first.bones : first.kind === 'write' || first.kind === 'free' ? CFG.livesFor(Array.from(first.answer).filter((c, i) => !FIXED.test(c) && !(first.given && first.given[i])).length) : 3;
     Object.assign(G, { prob, pstep: 0, max, lives: fin ? G.cur.bonesLeft : max, resets: 0, failed: !!triedNow().failed, hinted: false, ghost: false, isBonus: false, nfail: 0, lcw: false, bought: 0, helped: !!triedNow().helped, hadHelp: !!triedNow().help, softSay: null, flash: null });
     tSetup(first);
+    if (G.reto && G.cur.idx && G.cur.plan[G.cur.idx - 1].reto.lang !== G.lang) retoTurn();
   }
   function tSetup(ex) {                                           // one exercise, or one step of a word problem (the bones carry on)
     const letters = ex.kind === 'write' ? Array.from(ex.answer) : [];
@@ -1185,9 +1188,10 @@
   function tRender() {
     const t = G.t, ex = G.ex, lv = G.lv, cur = G.cur;
     $('progress').innerHTML = cur.final && ex.kind === 'sort' ? `${esc(LX[G.lang].finalTitle)} · <b>${ex.words.filter((x) => G.place[x.w]).length} / ${ex.words.length}</b>`
+      : G.reto ? `${esc(RX[G.lang].name)} · <b class="rcount">${PAW('#2F6FED')} ${Math.min(cur.idx + 1, cur.plan.length)} / ${cur.plan.length}</b>`
       : cur.final ? `${esc(LX[G.lang].finalTitle)} · <b>${cur.idx + 1} / ${cur.plan.length}</b>` : ex.bonus ? `${esc(t.stage)} ${cur.stage + 1} · <b>★ ${esc(t.bonus)}</b>`
       : `${esc(t.stage)} ${cur.stage + 1} · <b>${esc(t.paw)} ${cur.idx + 1}</b>`;
-    $('chip').textContent = ex.chip || lessonInfo(lv, cur.stage, cur.lesson).chip || ''; $('chip').classList.remove('new');
+    $('chip').textContent = G.reto ? retoChip() : ex.chip || lessonInfo(lv, cur.stage, cur.lesson).chip || ''; $('chip').classList.remove('new');
     const q = $('question'); q.className = 'question topic'; q.innerHTML = (G.walk ? window.FIGS.walkSum(ex.fig, G.walk, G.done) : G.done && ex.donePrompt ? ex.donePrompt : ex.prompt).replace(/Feli/g, esc(NAME()));   // donePrompt: the whole word once it's right (c/qu/z)
     const write = ex.kind === 'write', free = ex.kind === 'free', split = ex.kind === 'split', sort = ex.kind === 'sort', col = ex.kind === 'column', tab = !!(ex.table && ex.table.length), side = !!ex.side;
     q.classList.toggle('prob', /tprob/.test(ex.prompt));
@@ -1610,7 +1614,7 @@
     const f = G.flash, ex = G.ex; setTimeout(() => { if (G.ex === ex && G.flash === f) { G.flash = null; render(); } }, 900);
   }
   function rememberHelped() {
-    const st = G.st, ex = G.ex; if (!st || !AYUDA[G.lang]) return;
+    const st = G.st, ex = G.ex; if (!st || G.reto || !AYUDA[G.lang]) return;
     st.helped = (st.helped || []).filter((x) => x.id !== ex.id);
     const keep = Object.assign({}, ex); delete keep.chip; delete keep.noBuy; delete keep.start; delete keep.given;
     st.helped.push(keep); if (st.helped.length > 8) st.helped = st.helped.slice(-8);
@@ -1628,6 +1632,7 @@
     G.hint = { mood: 'curious', say: ex.helpSay || 'Tens first, then ones!' }; render();
   }
   function tLoseBone(wrote, word) {
+    if (!G.failed && !G.reto && G.st) RT.miss(G.st, G.cur.plan[G.cur.idx]);   // «El reto de Atlas»: what he fails comes back there first
     const x = G.ex, say = (G.prob || x).explain;                  // «a», «has» or «69» alone say nothing: then the whole line (an apple → a big apple)
     SG.bone(G.cur, word || (say && (G.prob || x.numeric || x.kind !== 'write' && x.kind !== 'free') ? say.split(' · ')[0] : x.answerText || x.answer || say), wrote);
     G.failed = true; G.lives -= 1; if (G.cur.final) G.cur.bonesLeft = G.lives;
@@ -1694,20 +1699,21 @@
     const perfect = !G.failed && G.resets === 0 && !G.helped;
     if (G.helped) rememberHelped();
     SG.done(G.cur, G.t0, G.helped && !G.softSay);
-    if (G.softSay && !G.cur.final && !G.ex.again) G.cur.plan.push(Object.assign({}, G.ex, { again: true }));   // «Quina hora és?»: once more, with quarts
+    if (G.softSay && !G.cur.final && !G.ex.again && !G.reto) G.cur.plan.push(Object.assign({}, G.ex, { again: true }));   // «Quina hora és?»: once more, with quarts
     // «Tricky words»: a word that needed «Look, cover, write» comes back at the end of the lesson without help (2 per lesson at most, like in French)
     // and so does a sentence of «Homophones» that needed the buttons
-    if ((G.ex.lookHelp || G.ex.pick) && (G.lcw || G.hadHelp) && !G.cur.final && !G.ex.again && G.cur.plan.filter((x) => x.again).length < 2) G.cur.plan.push(Object.assign({}, G.ex, { again: true }));
+    if ((G.ex.lookHelp || G.ex.pick) && (G.lcw || G.hadHelp) && !G.reto && !G.cur.final && !G.ex.again && G.cur.plan.filter((x) => x.again).length < 2) G.cur.plan.push(Object.assign({}, G.ex, { again: true }));
+    if (G.reto) retoNote(perfect);
     if (perfect) G.cur.perfect += 1; G.cur.idx += 1; LE.save();
     const last = G.cur.idx >= G.cur.plan.length, t = G.t;
     setTimeout(() => overlay({ side: true, title: G.ex.bonus ? t.bonusWon : t.wellDone, sub: `${perfect ? t.perfect : t.done} · ${(G.prob || G.ex).explain}`, primary: t.next, green: true,
-      onPrimary: () => (last ? tFinish() : tLoad()) }), 700);
+      onPrimary: () => (last ? (G.reto ? retoDone() : tFinish()) : tLoad()) }), 700);
   }
   function tFinish() {
     const { st, lv, cur, lang, id } = G; const res = { perfect: cur.perfect, total: cur.plan.length, stage: cur.stage, lesson: cur.lesson, final: cur.final, bonesLeft: cur.bonesLeft };
     track(res);
     st.current = null;
-    if (cur.final) st.finalDone = true;
+    if (cur.final) { st.finalDone = true; if (LE.player()) RT.enter(LE.db, lang, id); }   // with its star, the level comes into the challenge from tomorrow
     else { st.lesson += 1; if (st.lesson >= nLessons(lv, st.stage)) { st.stage += 1; st.lesson = 0; res.stageCompleted = true; } }
     let bag = false, itBag = false;
     if (lang === 'fr') HT.frenchPrizes(LE.db);   // French gives only its own hats: level 1 → bicorne, stages 1-3 → coloured bicornes, then one yes one no
@@ -1743,6 +1749,70 @@
 
 
   // =====================================================================
+  // «El reto de Atlas» (D-20261219-reto-atlas): 10 exercises a day from levels with their star, 5 in one language and 5 in another.
+  // What comes back and when is in reto.js; here, the card on the languages screen, the game (the engine of the topic levels,
+  // with the language and level of each exercise) and the end screen.
+  // =====================================================================
+  const RX = {
+    en: { name: 'Atlas’s challenge', turn: 'Now, in English!', leave: 'Leave the challenge?', sub: (p) => `You can carry on later today, at question ${p}.`, out: 'Leave' },
+    es: { name: 'El reto de Atlas', turn: '¡Ahora, en castellano!', leave: '¿Salir del reto?', sub: (p) => `Puedes seguir hoy más tarde, en la pregunta ${p}.`, out: 'Salir' },
+    ca: { name: 'El repte de l’Atlas', turn: 'Ara, en català!', leave: 'Sortir del repte?', sub: (p) => `Pots continuar avui més tard, a la pregunta ${p}.`, out: 'Sortir' },
+    fr: { name: 'Le défi d’Atlas', turn: 'Maintenant, en français !', leave: 'Quitter le défi ?', sub: (p) => `Tu peux continuer plus tard aujourd’hui, à la question ${p}.`, out: 'Quitter' },
+    it: { name: 'La sfida di Atlas', turn: 'Adesso, in italiano!', leave: 'Vuoi uscire dalla sfida?', sub: (p) => `Puoi continuare più tardi oggi, dalla domanda ${p}.`, out: 'Esci' }
+  };
+  function retoCard() {
+    const s = LE.player() ? RT.status(LE.db) : null; if (!s) return '';
+    const sub = s.done ? 'Done! See you tomorrow.' : s.idx ? `Question ${s.idx + 1} of ${s.total}` : `${s.total} questions · 5 minutes`;
+    return `<div class="reto${s.done ? ' done' : ''}">${atlasHTML('curious', 'rdog', '')}<div class="rtxt"><b>Atlas’s challenge</b><span>${s.done ? '✓ ' : ''}${esc(sub)}</span></div>${s.done ? '' : `<button class="bigbtn orange" id="reto">${s.idx ? 'Keep going' : 'Let’s go!'}</button>`}</div>`;
+  }
+  function reto() {
+    if (!LE.player()) return;
+    const cur = RT.open(LE.db); LE.save(); if (!cur) return language();
+    if (cur.idx >= cur.plan.length) { G = { reto: true, cur }; return retoDone(); }   // closed on the last «Next»: straight to the end screen
+    G = { cur, topic: true, reto: true, st: {} };
+    retoEnter(cur.plan[cur.idx].reto);
+    view.innerHTML = gameMarkup();
+    $('btnCheck').onclick = check;
+    $('btnClose').onclick = () => { const x = RX[G.lang]; overlay({ title: x.leave, sub: x.sub(Math.min(G.cur.idx + 1, G.cur.plan.length)), primary: G.t.keep, secondary: x.out, onPrimary: () => {}, onSecondary: language }); };
+    tLoad();
+  }
+  function retoEnter(r) {
+    if (G.lang !== r.lang) { document.documentElement.lang = r.lang; preloadHatClips(); }   // first: hat, clothes and clips depend on the language
+    Object.assign(G, { lang: r.lang, id: r.id, lv: getLevel(r.lang, r.id), t: T(r.lang) });
+  }
+  // the level it comes from and, if the lesson has it, what to do («Escribe ha o a»). Those of the finals only say «Sentences», «Mixed»…
+  function retoChip() {
+    const r = G.cur.plan[Math.min(G.cur.idx, G.cur.plan.length - 1)].reto, lv = G.lv, inLesson = r.stage < lv.stages.length;
+    const todo = G.prob ? G.ex.chip : inLesson ? G.ex.chip || lessonInfo(lv, r.stage, nLessons(lv, r.stage) - 1).chip : '';
+    return todo && !lv.title.includes(todo) ? `${lv.title} · ${todo}` : lv.title;
+  }
+  function retoTurn() {                                          // from one language to the other: Atlas says so, never word by word
+    const el = document.createElement('div'); el.className = 'overlay retoturn';
+    el.innerHTML = `<div class="card" role="dialog" aria-modal="true">${atlasHTML('curious', 'tdog', 'Atlas')}<div class="ovtitle">${esc(RX[G.lang].turn)}</div><button class="btn primary green" data-a="p">${esc(G.t.next)}</button></div>`;
+    el.querySelector('[data-a]').onclick = () => { el.remove(); G.t0 = Date.now(); render(); };
+    stage.appendChild(el);
+  }
+  function retoNote(perfect) {
+    const x = G.cur.plan[G.cur.idx]; RT.result(LE.db, x, perfect); if (perfect) return;
+    // the word; «a», «ha» or «69» alone say nothing: then the whole line
+    const w = x.kind === 'problem' || x.numeric ? '' : RT.pool(x.reto.lang, x.reto.id)[x.reto.key].word;
+    G.cur.again.push(w || String(x.explain || x.id).split(' · ')[0].replace(/\|/g, ' '));
+  }
+  function retoDone() {
+    const c = RT.finish(LE.db);
+    SG.push(LE.player(), { lang: [...new Set(c.plan.map((x) => x.reto.lang))].join('+'), level: 'El reto de Atlas (reto)', stage: '–', lesson: '', kind: 'reto', total: c.plan.length, perfect: c.perfect, result: '' }, c, LE, KID || DEV || /^staging--/.test(location.hostname));
+    document.documentElement.lang = 'en';
+    const won = earnSweets({ kind: 'practice' }); LE.save();       // 1 biscuit, once a day (Gabriel, 2026-12-19)
+    const back = c.again.slice(0, 3);
+    view.innerHTML = `<section class="screen lend rend"><div class="disc"></div>${atlasHTML('bone', 'bone', 'Atlas with his bone')}
+      <div class="col tcol"><div class="eb">Atlas’s challenge</div><h1>Challenge complete!</h1>
+        <div class="tiles"><div class="tile"><span class="lbl">Right first time</span><span class="big green">${c.perfect} / ${c.plan.length}</span></div>${sweetTile(won && won.lesson)}</div>
+        ${back.length ? `<div class="lbl">These come back tomorrow</div><div class="rback">${back.map((w) => `<span>${esc(w).replace(/Feli/g, esc(NAME()))}</span>`).join('')}</div>` : ''}
+        <button class="bigbtn green" id="go">See you tomorrow!</button></div></section>`;
+    $('go').onclick = language;
+  }
+
+  // =====================================================================
   // Test mode (only on the staging site, or with #dev / ?dev in the address):
   // jump to any language, level, stage and lesson; skip exercises.
   // =====================================================================
@@ -1760,6 +1830,7 @@
       <label>Lección <select id="dvN"></select></label>
       <div class="devrow"><button id="dvGo" class="dvb main">Ir al mapa</button><button id="dvPlay" class="dvb">Jugar ya</button></div>
       <div class="devrow"><button id="dvSkip" class="dvb">Saltar ejercicio</button><button id="dvReset" class="dvb warn">Borrar progreso</button></div>
+      <div class="devrow devsw"><span>Reto de Atlas</span><button id="dvStar" class="dvb">Dar estrella a este nivel</button><button id="dvDay" class="dvb">Pasar un día</button><button id="dvReto" class="dvb">Ver el reto</button></div>
       <div class="devrow">Jugador ahora: <b>${LE.player() ? esc(NAME()) : 'ninguno'}</b></div>
       <div class="devrow"><button id="dvHat" class="dvb">Dar gorro</button><button id="dvXmas" class="dvb">Regalo de temporada</button><button id="dvBday" class="dvb">Cumpleaños</button><button id="dvReyes" class="dvb">Reyes (6 ene)</button></div>
       <div class="devrow devsw"><span>Galletas: <strong>${LE.player() ? RO.sweets(LE.db).n : '–'}</strong></span><button id="dvC10" class="dvb">+10 galletas</button><button id="dvC50" class="dvb">+50 galletas</button><button id="dvC0" class="dvb">A 0</button></div>
@@ -1799,6 +1870,11 @@
     $('dvGo').onclick = () => { const { l, id } = jump(); id === 'numbers' ? map(l) : tmap(l, id); };
     $('dvPlay').onclick = () => { const { l, id } = jump(); id === 'numbers' ? game(l) : tgame(l, id); };
     $('dvSkip').onclick = () => { el.remove(); devSkip(); };
+    $('dvStar').onclick = () => { if (!LE.player()) return needPlayer(); const l = $('dvL').value, id = $('dvV').value;
+      if (id === 'numbers') { el.remove(); return overlay({ title: 'Ese nivel no entra', sub: '«Números 1–20» tiene su propia práctica. Elige otro nivel.', primary: 'Vale', onPrimary: () => {} }); }
+      const st = tState(l, id); Object.assign(st, { stage: getLevel(l, id).stages.length, lesson: 0, finalDone: true, current: null }); RT.enter(LE.db, l, id); LE.save(); $('dvStar').textContent = 'Dada ✓'; setTimeout(() => { if ($('dvStar')) $('dvStar').textContent = 'Dar estrella a este nivel'; }, 1200); };
+    $('dvDay').onclick = () => { if (!LE.player()) return needPlayer(); RT.nextDay(LE.db); LE.save(); el.remove(); language(); };
+    $('dvReto').onclick = () => { if (!LE.player()) return needPlayer(); el.remove(); document.querySelectorAll('.overlay').forEach((o) => o.remove()); language(); };
     $('dvReset').onclick = () => { el.remove(); overlay({ title: `Borrar el progreso de ${NAME() || 'este jugador'}?`, sub: 'No se puede deshacer (salvo con una copia).', primary: 'No', secondary: 'Borrar',
       onPrimary: () => {}, onSecondary: () => { LE.resetAll(); welcome(); } }); };
     $('dvClose').onclick = () => el.remove();
@@ -1874,5 +1950,5 @@
   document.addEventListener('contextmenu', (e) => e.preventDefault());
   window.addEventListener('resize', fit);
   LE.loadPlayers(); LE.load(); fit(); welcome();
-  window.__atlas = { get G() { return G; }, map, language, welcome, game, levels, tmap, tgame, LE, HT, RO, wardrobe, showNewHats, devSkip, enter, tryOn };   // used by automated tests
+  window.__atlas = { get G() { return G; }, map, language, welcome, game, levels, tmap, tgame, reto, LE, HT, RO, wardrobe, showNewHats, devSkip, enter, tryOn };   // used by automated tests
 })();
