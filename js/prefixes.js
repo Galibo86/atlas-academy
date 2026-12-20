@@ -65,7 +65,7 @@
   function choose([root, p]) {                 // stage 5, «Choose»: un- or dis-
     const w = p + root, wrong = p === 'un' ? 'dis-' : 'un-';
     return { kind: 'choice', id: 'c' + w, prompt: `<div class="tsent">${Q}${esc(root)}</div><div class="tadj">un- or dis-?</div>`,
-      options: ['un-', 'dis-'], answer: p + '-', optHints: { [wrong]: unDisTip(w) }, explain: `${p} + ${root} = ${w}` };
+      options: ['un-', 'dis-'], answer: p + '-', retoWord: w, optHints: { [wrong]: unDisTip(w) }, explain: `${p} + ${root} = ${w}` };
   }
   function chooseWrite([root, p]) {            // stage 5, «Choose and write»: the word, no buttons
     return Object.assign(base(p, root), { prompt: `<div class="tsent">${esc(root)}</div><div class="tadj">un- or dis-? Write the whole word</div>` });

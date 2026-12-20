@@ -456,7 +456,9 @@
   // warm the cache: Atlas's poses with the hat he wears, quietly in the background, so screens open at once
   const preloadLook = () => { const id = worn(true); if (!id) return;
     Object.keys(IMG).forEach((pose) => { const p = HT.posed(pose, id); if (p) { const i = new Image(); i.src = p.src; } }); };
-  const start = () => { HT.checkSeason(LE.db, null, LE.player()); HT.frenchPrizes(LE.db); RO.welcome(LE.db); earnLevelPrizes(); LE.save(); LE.db.lastLang ? levels(LE.db.lastLang) : language(); showNewHats(); setTimeout(preloadLook, 1500); };
+  // «El reto de Atlas»: while today's is not done, «Let’s play!» goes to the languages, where its card is
+  const retoWaiting = () => { const s = LE.player() ? RT.status(LE.db) : null; return !!s && !s.done; };
+  const start = () => { HT.checkSeason(LE.db, null, LE.player()); HT.frenchPrizes(LE.db); RO.welcome(LE.db); earnLevelPrizes(); LE.save(); LE.db.lastLang && !retoWaiting() ? levels(LE.db.lastLang) : language(); showNewHats(); setTimeout(preloadLook, 1500); };
 
   // ---------- 1b · who is playing / what's your name ----------
   const PCOL = ['#2F6FED', '#22A86B', '#FF9F1C', '#E5484D', '#8B5CF6', '#0EA5B7'];

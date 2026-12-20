@@ -9,6 +9,7 @@ window.RETO = (function () {
   const WAIT = [1, 3, 7, 14], LEARNED = WAIT.length, OLD_STEP = 2;         // 1 day → 3 days → 1 week → 2 weeks → learned
   const LANGS = ['en', 'es', 'ca', 'fr', 'it'];
   const SKIP = ['letter'];                                                 // its exercises need the letter in front
+  const NEVER = ['comment tu t’appelles ?', 'quel âge as-tu ?'];            // not written by heart (D-20261212-ayudas-frances): they don't come back even if failed
   const KINDS = ['write', 'free', 'column', 'problem'];                    // no buttons, no baskets
   const rand = (a) => a[Math.floor(Math.random() * a.length)];
   function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -38,10 +39,24 @@ window.RETO = (function () {
     // the same word in two exercises (its stage and the final) counts once; «a», «ha» or «because», in many sentences, don't
     const many = {}; Object.values(map).forEach((e) => { const a = ansOf(e.ex); many[a] = (many[a] || 0) + 1; });
     Object.values(map).forEach((e) => { const a = ansOf(e.ex); e.word = many[a] <= 2 ? a : null; });
+    // words that are only in the lessons before (group A of «El so S»): they come in if he fails them, never at random.
+    // Each one with its hardest writing exercise: the one of the last lesson that has it
+    const ids = new Set(Object.values(map).map((e) => e.ex.id)), words = new Set(Object.values(map).map((e) => ansOf(e.ex)));
+    for (let s = 0; s < lv.stages.length; s++) for (let l = last(s) - 1; l >= 0; l--) {
+      const here = [];
+      for (let i = 0, quiet = 0; i < 80 && quiet < 12; i++) {
+        quiet += 1;
+        lv.plan(s, l).forEach((x) => {
+          const a = ansOf(x), k = keyOf(x); if (!(x.kind === 'write' || x.kind === 'free') || !fits(x) || ids.has(x.id) || words.has(a) || NEVER.includes(a) || map[k]) return;
+          map[k] = { key: k, stage: s, ex: x, word: a, extra: true }; here.push(a); quiet = 0;
+        });
+      }
+      here.forEach((a) => words.add(a));
+    }
     return (pools[lid] = map);
   }
   const tagOf = (e) => e.word || '#' + e.key;
-  const listOf = (lang, id) => Object.values(pool(lang, id));
+  const listOf = (lang, id) => Object.values(pool(lang, id)).filter((e) => !e.extra);   // without the words that only come back if failed
 
   // ---------- saved state ----------
   function state(db) { const r = db.reto = db.reto || {}; r.in = r.in || {}; r.it = r.it || {}; return r; }
@@ -57,7 +72,7 @@ window.RETO = (function () {
   // a bone lost in a lesson or final of a topic level: kept in the level until its star
   function miss(st, x) {
     if (!st || !x || !x.id || x.bonus) return;
-    const m = st.miss = st.miss || {}, a = x.answer == null ? '' : String(x.answer).replace(/\|/g, ' ');
+    const m = st.miss = st.miss || {}, a = x.retoWord || (x.answer == null ? '' : String(x.answer).replace(/\|/g, ' '));   // retoWord: the whole word of a button of letters (qu → pequeño)
     if (!m[x.id] && Object.keys(m).length >= 80) return;
     m[x.id] = { n: ((m[x.id] || {}).n || 0) + 1, a };
   }
@@ -71,7 +86,7 @@ window.RETO = (function () {
   function sample(lang, id, m) {
     const list = shuffle(listOf(lang, id)), used = new Set(), out = [];
     const take = (e, f) => { const a = tagOf(e); if (used.has(a)) return false; used.add(a); out.push({ key: e.key, f }); return true; };
-    missed(list, m).some((e) => { take(e, true); return out.length >= SAMPLE_MAX; });
+    missed(shuffle(Object.values(pool(lang, id))), m).some((e) => { take(e, true); return out.length >= SAMPLE_MAX; });
     const by = {}; list.forEach((e) => { (by[e.stage] = by[e.stage] || []).push(e); });
     const stages = shuffle(Object.keys(by));
     while (out.length < SAMPLE && stages.some((s) => by[s].length)) stages.forEach((s) => { while (out.length < SAMPLE && by[s].length) if (take(by[s].shift(), false)) break; });
@@ -110,7 +125,7 @@ window.RETO = (function () {
         wait.some((k) => { const i = split(k); if (i.lang === lang) put(lang, i.id, i.key, cap, longCap); return plan.length >= upTo; });
         // not enough: at random, one level after another; what is booked for another day, only if there is nothing else
         [false, true].forEach((booked) => {
-          const left = shuffle(mine).map((x) => ({ id: x.id, keys: shuffle(Object.keys(pool(lang, x.id))).filter((k) => { const t = r.it[`${lang}/${x.id}/${k}`]; return booked === !!(t && t.s < LEARNED && t.d > day); }) }));
+          const left = shuffle(mine).map((x) => ({ id: x.id, keys: shuffle(listOf(lang, x.id).map((e) => e.key)).filter((k) => { const t = r.it[`${lang}/${x.id}/${k}`]; return booked === !!(t && t.s < LEARNED && t.d > day); }) }));
           while (plan.length < upTo && left.some((x) => x.keys.length)) left.forEach((x) => { while (plan.length < upTo && x.keys.length) if (put(lang, x.id, x.keys.shift(), cap, longCap)) break; });
         });
       };

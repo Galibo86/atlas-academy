@@ -110,7 +110,7 @@
     if (!choose) return Object.assign(ex, { kind: 'free', answer: x.w, tips: 'caessa', bones: bones(x), chip: CHIP[1] });
     const options = stage === 2 ? ['c', 'ç'] : ['s', 'ss'], optHints = {};
     options.forEach((o) => { if (o !== x.g) optHints[o] = tip(x.pre + o + x.suf, x.w); });
-    return Object.assign(ex, { kind: 'choice', options, answer: x.g, optHints, side: sheet(stage), sideCls: 'cheat essa', chip: CHIP[0] });
+    return Object.assign(ex, { kind: 'choice', options, answer: x.g, retoWord: x.w, optHints, side: sheet(stage), sideCls: 'cheat essa', chip: CHIP[0] });
   }
   function pluralEx(x) {
     const line = (b) => `<div class="tsent">${esc(x.one)} → ${x.art} ${b}</div><div class="tadj big">${esc(x.es)}</div>`;

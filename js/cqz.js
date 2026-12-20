@@ -120,7 +120,7 @@
     const shown = stage === 3 ? gappedSyl(x) : gapped(x);
     return { kind: 'choice', id: 'e' + x.w, prompt: `<div class="tword${size(x.w)}">${shown}</div><div class="tadj">${esc(x.en)}</div>`,
       donePrompt: `<div class="tword${size(x.w)}">${whole(x)}</div><div class="tadj">${esc(x.en)}</div>`,
-      options: opts.slice(), answer: x.g, optHints: hints, explain: why(x), side: sheet(stage), chip: '¿Qué letras van?' };
+      options: opts.slice(), answer: x.g, retoWord: x.w, optHints: hints, explain: why(x), side: sheet(stage), chip: '¿Qué letras van?' };
   }
   function writeEx(x, free) {
     const top = x.kind === 'Zpl' ? `<div class="tword sm">${esc(SING[x.w])} → ${GAP}</div><div class="tadj">Escribe el plural</div>`
