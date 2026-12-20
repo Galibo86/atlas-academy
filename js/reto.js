@@ -10,7 +10,7 @@ window.RETO = (function () {
   const LANGS = ['en', 'es', 'ca', 'fr', 'it'];
   const SKIP = ['letter'];                                                 // its exercises need the letter in front
   const NEVER = ['comment tu t’appelles ?', 'quel âge as-tu ?'];            // not written by heart (D-20261212-ayudas-frances): they don't come back even if failed
-  const KINDS = ['write', 'free', 'column', 'problem'];                    // no buttons, no baskets
+  const KINDS = ['write', 'free', 'column', 'problem', 'frac'];            // no buttons, no baskets (frac: «Fractions», two gaps)
   const rand = (a) => a[Math.floor(Math.random() * a.length)];
   function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
@@ -21,7 +21,7 @@ window.RETO = (function () {
   function plus(day, n) { const [y, m, d] = day.split('-').map(Number); return dayOf(new Date(y, m - 1, d + n, 12)); }
 
   // ---------- the hardest exercises of a level ----------
-  const isLong = (x) => x.kind === 'column' || x.kind === 'problem';       // Maths in columns and word problems: at most 2 in a challenge
+  const isLong = (x) => x.kind === 'column' || x.kind === 'problem' || !!x.long;   // Maths in columns and word problems (long: «Fractions»): at most 2 in a challenge
   const fits = (x) => !!x.id && !x.bonus && !/^Bonus/.test(x.chip || '') && (KINDS.includes(x.kind) || (x.kind === 'split' && !!x.decide));
   const ansOf = (x) => String(x.answerText || x.answer || x.word || x.id).replace(/\|/g, ' ');
   const keyOf = (x) => (x.kind === 'split' ? x.id : `${x.id}=${String(x.answer == null ? '' : x.answer).replace(/\|/g, ' ')}`);

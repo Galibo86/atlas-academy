@@ -840,6 +840,7 @@
     if (ch === '⇧') { G.shift = !G.shift; return; }                // capital letter for the next letter only
     if (G.shift) { G.shift = false; if (/^[a-z]$/.test(ch)) ch = ch.toUpperCase(); }
     if (walking()) return;                                         // «All the way around»: first all the sides, then the keypad
+    if (G.fr) return fracType(ch);                                 // «Fractions»: the gap chosen, top or bottom
     if (G.free) { if (ch === '⌫') G.typed.pop(); else if (G.typed.length < (G.ex.numeric ? 3 : 40) && !(ch === ' ' && (!G.typed.length || G.typed[G.typed.length - 1] === ' '))) G.typed.push(ch); return; }
     if (G.isBonus) {                                               // Bonus: type at the cursor and move right along the same word
       const BX = CFG.bonusBoxes; let i = G.cursor;
@@ -867,6 +868,7 @@
       e.preventDefault();
       if (G.col) { colBack(); return render(); }
       if (G.free) { G.typed.pop(); return render(); }
+      if (G.fr) { fracType('⌫'); return render(); }
       const from = G.cursor != null ? G.cursor - 1 : G.typed.length - 1;
       for (let i = from; i >= 0; i--) if (G.typed[i] != null && !G.locked[i]) { G.typed[i] = null; G.cursor = i; break; }
       return render();
@@ -1173,7 +1175,8 @@
       cuts: new Set(), cutsOk: new Set(), cutsBad: [], miss: false, splitDone: false, place: {}, sel: null, sortOk: new Set(), sortBad: [],
       walk: ex.walk ? [] : null,                                   // «Length and perimeter»: the sides already touched
       col: ex.kind === 'column' ? colInit(ex) : null,
-      hint: ex.start && G.cur.idx === 0 ? { mood: 'curious', say: ex.start } : ex.read ? { mood: 'curious', say: 'Read it twice. What happens to the number?' } : null });
+      fr: ex.kind === 'frac' ? fracInit(ex) : null,                // «Fractions»: the two gaps, top and bottom
+      hint: ex.start && G.cur.idx === 0 ? { mood: 'curious', say: ex.start } : ex.read ? { mood: 'curious', say: ex.readSay || 'Read it twice. What happens to the number?' } : null });
     const kb = $('keyboard'); kb.innerHTML = ''; kb.className = 'keyboard' + (G.col ? ' digits' : ex.numeric ? ' digits numpad' : '');
     if (ex.kind === 'free') G.typed = [];
     G.shift = false; clearTimeout(lookT); $('lcw').hidden = true;
@@ -1195,18 +1198,21 @@
       : `${esc(t.stage)} ${cur.stage + 1} · <b>${esc(t.paw)} ${cur.idx + 1}</b>`;
     $('chip').textContent = G.reto ? retoChip() : ex.chip || lessonInfo(lv, cur.stage, cur.lesson).chip || ''; $('chip').classList.remove('new');
     const q = $('question'); q.className = 'question topic'; q.innerHTML = (G.walk ? window.FIGS.walkSum(ex.fig, G.walk, G.done) : G.done && ex.donePrompt ? ex.donePrompt : ex.prompt).replace(/Feli/g, esc(NAME()));   // donePrompt: the whole word once it's right (c/qu/z)
-    const write = ex.kind === 'write', free = ex.kind === 'free', split = ex.kind === 'split', sort = ex.kind === 'sort', col = ex.kind === 'column', tab = !!(ex.table && ex.table.length), side = !!ex.side;
+    const write = ex.kind === 'write', free = ex.kind === 'free', split = ex.kind === 'split', sort = ex.kind === 'sort', col = ex.kind === 'column', tab = !!(ex.table && ex.table.length), side = !!ex.side, frac = ex.kind === 'frac';
     q.classList.toggle('prob', /tprob/.test(ex.prompt));
     // «Multiply: split it», stage 4 lesson 1: an optional help button that shows the steps (no bones, no biscuits lost)
     if (ex.helpSteps && !G.prob && !G.done) { q.insertAdjacentHTML('beforeend', `<button class="bigbtn sm mhelp" id="btnHelp">${esc(ex.helpLabel || 'Help')}</button>`); $('btnHelp').onclick = tUseHelp; }
     view.querySelector('.screen.game').classList.toggle('figs', !!ex.fig);    // a figure on the left, the sum and the keypad on the right
+    view.querySelector('.screen.game').classList.toggle('fracs', frac || !!ex.fbar);   // «Fractions»: the bar and the answer on the left, the keypad on the right
+    view.querySelector('.screen.game').classList.toggle('nobar', frac && !ex.fbar);
     view.querySelector('.screen.game').classList.toggle('banked', ex.sideCls === 'bank');   // «¿Cómo es?», final: the bank of words on the left
     view.querySelector('.screen.game').classList.toggle('lt', !!ex.tall);     // a piece of the letter in the question: more room above
     if ($('btnLetter')) $('btnLetter').classList.toggle('blink', ex.kind === 'choice' && G.wrongOpts.length > 0 && !G.done);
     const picking = G.phase === 'pick';                            // «Homophones»: the buttons of the pair, in the place of the keyboard
     const showChoices = ex.kind === 'choice' || (split && G.splitDone && ex.decide) || picking;
-    document.querySelector('.game .row').hidden = !(write || free); $('keyboard').hidden = !(write || col || free) || picking; $('choices').hidden = !showChoices; $('bonus').hidden = true;
-    $('choices').classList.toggle('low', split); $('tool').hidden = !(split || sort || col || tab || side || ex.fig); $('tool').className = 'tool' + (split ? ' split' + (ex.decide ? ' decide' : '') : sort ? ' sort' + (ex.small ? ' small' : '') : col ? ' col' : tab ? ' ttab' : side ? ' ttab ' + (ex.sideCls || 'cheat') : ex.fig ? ' figt' : '');
+    document.querySelector('.game .row').hidden = !(write || free || frac); $('keyboard').hidden = !(write || col || free || frac) || picking; $('choices').hidden = !showChoices; $('bonus').hidden = true;
+    $('choices').classList.toggle('low', split); $('tool').hidden = !(split || sort || col || tab || side || ex.fig || ex.fbar); $('tool').className = 'tool' + (split ? ' split' + (ex.decide ? ' decide' : '') : sort ? ' sort' + (ex.small ? ' small' : '') : col ? ' col' : tab ? ' ttab' : side ? ' ttab ' + (ex.sideCls || 'cheat') : ex.fig ? ' figt' : ex.fbar ? ' fbart' : '');
+    if (ex.fbar) $('tool').innerHTML = window.FRAC.bar(ex.fbar);
     if (ex.fig) {
       $('tool').innerHTML = window.FIGS.svg(ex.fig, G.walk, G.done);
       $('tool').querySelectorAll('.fside').forEach((l) => { l.onclick = () => walkSide(Number(l.dataset.side)); });
@@ -1239,6 +1245,7 @@
       $('keyboard').classList.toggle('asleep', walking()); $('btnCheck').classList.toggle('dim', walking());
       const btn = $('btnCheck'); btn.textContent = t.check; btn.disabled = !full || G.bad.length > 0 || G.done;
     }
+    if (frac) full = renderFrac();
     $('keyboard').classList.toggle('caps', !!G.shift);
     renderAyuda();
     if (showChoices) {
@@ -1257,7 +1264,7 @@
     else if (walking()) { mood = 'curious'; say = 'Walk all the way around!'; }
     else if (G.lives === 1 && G.max > 1) { mood = 'sad'; say = t.last; warn = true; }
     else if (split && G.splitDone && !G.wrongOpts.length) { mood = 'curious'; say = LX[G.lang].nowDecide; }
-    else if (G.lives < G.max) { mood = 'worried'; say = G.miss ? LX[G.lang].missCut : write || free || sort || (split && !G.splitDone) ? t.lost1 : LX[G.lang].notThat; warn = true; }
+    else if (G.lives < G.max) { mood = 'worried'; say = G.miss ? LX[G.lang].missCut : write || free || frac || sort || (split && !G.splitDone) ? t.lost1 : LX[G.lang].notThat; warn = true; }
     else if (full) { mood = 'curious'; say = t.ready; }
     setAtlas(mood, say, warn);
   }
@@ -1649,7 +1656,7 @@
     if (out) tOut();
   }
   function tCheckWrite() {
-    if (G.done) return; if (G.free) return tCheckFree(); const bad = [];
+    if (G.done) return; if (G.free) return tCheckFree(); if (G.fr) return tCheckFrac(); const bad = [];
     const near = G.ex.near && G.ex.near[G.typed.join('')];          // the same in boxes («the chore I like the most»): no bone lost
     if (near) { G.typed = G.letters.map((c, i) => (G.locked[i] ? c : null)); G.hint = { mood: 'curious', say: near }; return render(); }
     if (G.ex.tips) { const tip = tipFor(G.ex, G.letters.map((c, i) => (G.typed[i] == null ? '?' : G.typed[i])).join('').replace(/\|/g, ' ')); G.hint = tip ? { say: tip, warn: true } : null; }
@@ -1657,6 +1664,45 @@
     if (!bad.length) return tComplete();
     G.bad = bad; G.nfail += 1; const out = tLoseBone(G.typed.map((c) => (c == null ? '_' : c)).join('')); render();
     setTimeout(() => { bad.forEach((i) => { G.typed[i] = null; }); G.bad = []; if (out) { G.phase = 'reset'; render(); tOut(); } else if (!lookCover() && !pickHelp()) render(); }, 750);
+  }
+  // ---- «Fractions» (D-20261220-fractions): a fraction with two gaps, top and bottom ----
+  // ex.gaps: the gaps Feli writes; ex.fixed: the ones already written. Both always as wide as two figures; the bottom one starts
+  // active and Feli moves by touching the other one: it never jumps by itself (that would tell when a number has two figures)
+  function fracInit(ex) {
+    const f = ex.fixed || {};
+    return { v: { top: f.top || '', bot: f.bot || '' }, ok: { top: !!f.top, bot: !!f.bot }, act: ex.gaps.includes('bot') ? 'bot' : 'top' };
+  }
+  function fracType(ch) {
+    const F = G.fr, g = F.act; if (G.done || G.phase !== 'play' || G.bad.length || !G.ex.gaps.includes(g) || F.ok[g]) return;
+    if (ch === '⌫') F.v[g] = F.v[g].slice(0, -1); else if (/^\d$/.test(ch) && F.v[g].length < 2) F.v[g] += ch;
+  }
+  function renderFrac() {
+    const F = G.fr, ex = G.ex;
+    const box = (g) => { const on = ex.gaps.includes(g) && !F.ok[g] && !G.done;
+      const cls = 'fbox' + (F.ok[g] || G.done ? ' ok' : G.bad.includes(g) ? ' bad' : F.v[g] ? ' filled' : '') + (on && F.act === g ? ' act' : '') + (!ex.gaps.includes(g) && !F.ok[g] ? ' off' : '');
+      return `<button class="${cls}" data-g="${g}" aria-label="${g === 'top' ? 'Top number' : 'Bottom number'}" ${on ? '' : 'disabled'}>${esc(F.v[g])}</button>`; };
+    const slots = $('slots'); slots.style.gap = ''; slots.classList.remove('two', 'wide');
+    slots.innerHTML = `<div class="fans">${box('top')}<i class="fline"></i>${box('bot')}</div>`;
+    slots.querySelectorAll('.fbox').forEach((b) => b.addEventListener('pointerdown', (e) => { e.preventDefault(); if (b.disabled) return; F.act = b.dataset.g; render(); }));
+    const full = ex.gaps.some((g) => F.v[g] && !F.ok[g]);
+    const btn = $('btnCheck'); btn.textContent = G.t.check; btn.disabled = !full || G.bad.length > 0 || G.done;
+    return full;
+  }
+  function tCheckFrac() {
+    const F = G.fr, ex = G.ex; if (G.done || G.bad.length) return;
+    const empty = ex.gaps.find((g) => !F.v[g]);
+    if (empty) { F.act = empty; G.hint = null; return render(); }    // «Check» with an empty gap: it goes there, no bone
+    const t = F.v.top, b = F.v.bot;
+    if (ex.gaps.every((g) => F.v[g] === ex[g])) { ex.gaps.forEach((g) => { F.ok[g] = true; }); return tComplete(); }
+    // another fraction with the same value (2/6 for 1/3): no bone lost, both rubbed out
+    if (ex.gaps.length === 2 && Number(b) > 0 && Number(t) * Number(ex.bot) === Number(ex.top) * Number(b)) {
+      F.v = { top: '', bot: '' }; F.act = 'bot';
+      G.hint = { mood: 'curious', say: ex.fbar ? 'That is the same amount. Now count the parts you can see.' : 'That is the same amount. Now use the numbers in the question.' }; return render();
+    }
+    const tip = tipFor(ex, `${t || '?'}/${b || '?'}`) || ex.hint; G.hint = tip ? { say: tip, warn: true } : null;
+    const bad = ex.gaps.filter((g) => F.v[g] !== ex[g]); ex.gaps.forEach((g) => { if (!bad.includes(g)) F.ok[g] = true; });
+    G.bad = bad; G.nfail += 1; const out = tLoseBone(`${t}/${b}`); render();   // one bone, even if both are wrong
+    setTimeout(() => { bad.forEach((g) => { F.v[g] = ''; }); F.act = bad.includes('bot') ? 'bot' : bad[0]; G.bad = []; if (out) { G.phase = 'reset'; render(); tOut(); } else render(); }, 750);
   }
   function tCheckFree() {
     if (walking()) { G.hint = { mood: 'curious', say: 'Walk all the way around!' }; return render(); }   // no bone lost
@@ -1673,6 +1719,9 @@
       if (cut) { G.typed = Array.from(cut); G.hint = { mood: 'curious', say: `‘${e.charAt(0).toUpperCase() + e.slice(1)}’ is already there.` }; return render(); } }
     // near: a right word that is not the one of the lesson (hard for difficult): no bone lost, still perfect, and he writes the other one
     if (G.ex.near && G.ex.near[s]) { G.typed = []; G.hint = { mood: 'curious', say: G.ex.near[s] }; return render(); }
+    // the same, worked out by the level («Fractions»: one fourth, or the word alone): no bone lost, he writes it again
+    const nearSay = G.ex.tips && window.LEVEL_NEAR && window.LEVEL_NEAR[G.ex.tips] ? window.LEVEL_NEAR[G.ex.tips](s, G.ex) : null;
+    if (nearSay) { G.typed = []; G.hint = { mood: 'curious', say: nearSay }; return render(); }
     let k = 0; while (k < s.length && s[k] === want[k]) k++;
     if (G.ex.wipeAll || (G.ex.wipe && G.ex.wipe.includes(s))) k = 0;               // a wrong start that must not stay (Multiply: 12 for 4 × 30, not «add a 0»)
     const tip = tipFor(G.ex, s) || G.ex.hint; G.hint = tip ? { say: tip, warn: true } : null;
@@ -1690,6 +1739,7 @@
       G.resets += 1; G.typed = G.free ? [] : G.letters.map((c, i) => (preset(G.ex, c, i) ? c : null)); G.locked = G.letters.map((c, i) => preset(G.ex, c, i));
       Object.assign(G, { cuts: new Set(), cutsOk: new Set(), cutsBad: [], miss: false, splitDone: false, place: {}, sel: null, sortOk: new Set(), sortBad: [] });
       if (G.walk) G.walk = [];
+      if (G.fr) G.fr = fracInit(G.ex);
       G.wrongOpts = []; G.lives = G.max; G.phase = 'play'; G.hint = null; if (G.col) G.col = colInit(G.ex); render(); } });
   }
   function tComplete() {
@@ -1937,6 +1987,7 @@
     if (G.topic && G.ex.kind === 'choice') return tChoose(G.ex.answer);
     if (G.topic && G.ex.kind === 'split') { if (!G.splitDone) { G.cuts = new Set(G.ex.cuts); checkSplit(); } if (G.ex.decide && !G.done) tChoose(G.ex.answer); return; }
     if (G.topic && G.walk) G.walk = G.ex.fig.s.map((_, i) => i);
+    if (G.topic && G.fr) { G.fr.v = { top: G.ex.top, bot: G.ex.bot }; return check(); }
     if (G.topic && G.ex.kind === 'free') { if (G.phase === 'pick') tPick(G.ex.answer); G.typed = Array.from(G.ex.answer); return check(); }
     if (G.topic && G.ex.kind === 'sort') { G.ex.words.forEach((x) => { G.place[x.w] = x.bin; }); return checkSort(); }
     if (G.isBonus) { G.rows.forEach((w, r) => w.forEach((c, i) => { G.typed[r * CFG.bonusBoxes + i] = c; })); return check(); }
