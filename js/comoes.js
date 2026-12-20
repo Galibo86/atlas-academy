@@ -97,6 +97,15 @@
     return near;
   }
 
+  // the same in the final, with the gender of the sentence (especialista, 2026-12-20)
+  const ALSO_F = { valiente: ['atrevido', 'valeroso'], despistado: ['olvidadizo'], curioso: ['cotilla'], miedosa: ['cobarde', 'miedica'] };
+  function nearFinal(a) {
+    const near = {};
+    (ALSO_F[a] || []).forEach((o) => { near[o] = 'Esa también vale. Ahora usa una palabra de la lista.'; });
+    if (a === 'divertida') near['simpática'] = 'También vale. Ahora busca la otra: te hace reír.';
+    return near;
+  }
+
   // ---- exercises ----
   const first = (w) => Array.from(w).map((_, i) => i === 0);           // the first letter is already written
   const red = (w) => `<b class="vp">${esc(w)}</b>`;
@@ -125,7 +134,7 @@
   const bank = (used) => `<div class="cobank"><small>Banco de palabras</small>${BANK.map((w) => `<div${used.includes(w) ? ' class="used"' : ''}>${esc(w)}</div>`).join('')}</div>`;
   const tied = (s, b) => esc(s).replace(/(es|son) muy ___\./, `<span class="nw">$1 muy ${b}.</span>`);   // the gap never goes alone to the next line
   function sentEx([s, a, m, who, g], used) {
-    return make({ id: 'co4-' + a, answer: a, como: { who, m, g }, chip: 'Mi ficha de lectura', explain: s.replace('___', a), side: bank(used), sideCls: 'bank',
+    return make({ id: 'co4-' + a, answer: a, como: { who, m, g }, near: nearFinal(a), chip: 'Mi ficha de lectura', explain: s.replace('___', a), side: bank(used), sideCls: 'bank',
       prompt: `<div class="tsent cofin">${tied(s, GAP)}</div>`, donePrompt: `<div class="tsent cofin">${tied(s, red(a))}</div>` }, 2);
   }
 
