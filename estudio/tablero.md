@@ -72,7 +72,7 @@ Integración de assets:
 **Una respuesta tuya**
 - ~~**Desarrollo (2026-12-13 08:50):** ¿integro ya las 16 capas de Navidad fase 2 que pasan, y el gondolero suelto + sentado?~~ **Contestada** (Gabriel, chat, vía artista 10:09): «tienes mi ok con todo, pasa a prod lo que falte». *Desarrollo:* integra todo lo `aprobado` (también lo aprobado dentro de pedidos `devuelto`: lista en «Arte aprobado», abajo) para el sábado 19. Las 5 decisiones de desarrollo de la ropa nueva en [D-20261203-ropa](diseno/D-20261203-ropa.md) se quedan como están.
 - ~~La orden de subir el bloque~~: dada (Gabriel, chat, 2026-12-20 00:08); publicado.
-- **Pregunta 21** (el retoque del mapa, el 9 de enero): en «Preguntas para Gabriel».
+- ~~Pregunta 21~~ (el retoque del mapa): contestada, sí (2026-12-20).
 - ~~**Tu OK al arte**~~: ya no hace falta, el OK de arte lo da el designer desde el 2026-12-13 (tú, en el chat). Si algo aprobado no te gusta, dilo en su Hilo.
 
 ### En curso
@@ -80,7 +80,7 @@ Integración de assets:
 
 ### Revisado / en staging
 - [«El so S: s, ss, c, ç»](diseno/D-20261218-essa-ca.md) · **`en-staging`** (dev, 2026-12-20 03:40; f54bca1): espera a que el especialista la juegue. Para el 9 de enero.
-- Retoque del mapa (0255626): espera la respuesta de Gabriel a la pregunta 21.
+- Retoque del mapa (0255626): **sí de Gabriel** (2026-12-20, pregunta 21); sale el 9 de enero.
 - [«¿Cómo es?»](diseno/D-20261219-como-es.md) · **`en-staging`** (dev, 2026-12-19 23:40; c36b739): espera a que el especialista la juegue. Para el 9 de enero, no va en el bloque.
 - [«Cap al pol Sud»](diseno/D-20261219-pol-sud.md) · **`lista-para-main`** (especialista, 2026-12-19 19:17; edc9c0d): jugada; 1 retoque que no bloquea en su Hilo. Para el 9 de enero, no va en el bloque de hoy.
 - [«More, most and the best»](diseno/D-20261219-more-most.md) · **`lista-para-main`** (especialista, 2026-12-19 19:17; b1fecc5): jugada; 1 retoque que no bloquea en su Hilo. Para el 9 de enero, no va en el bloque de hoy.
@@ -261,8 +261,7 @@ Medido con el código de `main` (eeb684f) en 1280×800, en las 386 posiciones de
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`.
 
-**21. (designer, 2026-12-20) En el mapa, la tarjeta de la lección tapa a veces a Atlas pequeño y la huella en la que va Feli. ¿Puede salir el arreglo en la subida del 9 de enero?** La tarjeta subirá un poco para que se vean los dos; no cambia nada más. *Si no contestas:* desarrollo lo deja en `staging` para que lo veas y no sale a la versión de Feli hasta que digas sí.
-*(Desarrollo, 2026-12-20 03:40: ya está en `staging`, 0255626, para que lo veas.)*
+*(Ninguna abierta de desarrollo: la 21, contestada el 2026-12-20, está en «Preguntas cerradas».)*
 
 ## Fichas de diseño
 | ficha | idioma | estado | prioridad | nota |
@@ -354,8 +353,8 @@ Ver `devolver/LEEME.md`.
 - 2026-12-20, 1.ª ronda [dev] (ronda automática, domingo 03:40): **en `staging` para probar** (https://staging--playful-licorice-fec622.netlify.app; f54bca1): (1) **[«El so S: s, ss, c, ç»](diseno/D-20261218-essa-ca.md)**, nivel 6 de Catalán, detrás de «Quina hora és?»: *classe, casa, cel, plaça* y los plurales *places, gossos, pisos*. Para probar: PRUEBA → Català → «El so S» → etapa 1, «Escriu-ho» → escribir *clase* o *taza*; etapa 4 → *plazas*. (2) **El retoque del mapa** (0255626): en la fila de abajo la tarjeta sube y deja ver a Atlas pequeño y su huella, también en el mapa de números.
   Probado en local, sobre la misma copia: las 12 lecciones y la final hasta la estrella en 1280×800 y 1024×768 con las fuentes reales (204 respuestas y 188 errores, cada uno con su pista), final perdida, batería de QA `--full` con 0 hallazgos (480 partidas, 35 niveles), cero errores de consola, `node --check` de todos los JS. Mapa: 886 posiciones, en los dos tamaños, sin gorro y con tres gorros; la tarjeta no tapa a Atlas pequeño en ninguna. La web publicada no se ha abierto.
   *Para el designer, sin tocar (ya pasaba antes):* en la primera y la última huella de la izquierda, la tarjeta roza el cartel de la final cuando su nombre es largo («Mi ficha de lectura», «Frases de Nadal»).
-  6 decisiones de desarrollo, para el especialista. Para Gabriel, solo la pregunta 21. Las 12 fichas del bloque, en `publicada`.
-  **Nada a `main`:** tope gastado (4 de 4) hasta el 2027-01-03; siguiente salida, el sábado 9 de enero. **Para ese día hay que añadir dos arreglos que no van con una ficha `lista-para-main`:** 756937c (pistas de «My hobbies», ya publicada) y 16b2abb (B-20261219-03, si QA lo da por `verificado`). Sin bugs abiertos para desarrollo ni assets nuevos que integrar. **Siguiente:** viabilidad de «El reto de Atlas» en su Hilo, y programarlo.
+  6 decisiones de desarrollo, para el especialista. Pregunta 21: contestada, sí. Las 12 fichas del bloque, en `publicada`.
+  **Nada a `main`:** tope gastado (4 de 4) hasta el 2027-01-03; siguiente salida, el sábado 9 de enero. **Para ese día hay que añadir tres arreglos que no van con una ficha `lista-para-main`:** 0255626 (el mapa; sí de Gabriel a la pregunta 21), 756937c (pistas de «My hobbies», ya publicada) y 16b2abb (B-20261219-03, si QA lo da por `verificado`). Sin bugs abiertos para desarrollo ni assets nuevos que integrar. **Siguiente:** viabilidad de «El reto de Atlas» en su Hilo, y programarlo.
 - 2026-12-19, 6.ª ronda [dev] (ronda automática, sábado 23:40): **en `staging` para probar** (https://staging--playful-licorice-fec622.netlify.app; c36b739): **[«¿Cómo es?»](diseno/D-20261219-como-es.md)**, 6.ª y última tarjeta de Castellano: adjetivos de carácter, femeninos y contrarios, y final «Mi ficha de lectura» con el banco de palabras a la izquierda. Para probar: PRUEBA → Español → «¿Cómo es?» → etapa 1, «Sin ayuda» → escribir *cobarde* donde dice «tiene miedo de muchas cosas» (avisa y no quita hueso); en la final, *generoso* para la abuela.
   **También en `staging`:** B-20261219-03 (16b2abb, el globo ya no tapa «Check»; lo verifica QA) y los retoques del especialista en «Cap al pol Sud» (096430c) y «My hobbies» (756937c).
   Probado en local, sobre la misma copia: las 9 lecciones y la final hasta la estrella (1280×800 y 1024×768, con las fuentes reales), final perdida, batería de QA `--full` con 0 hallazgos, cero errores de consola, `node --check` de todos los JS. La web publicada no se ha abierto. 7 decisiones de desarrollo, para el especialista (nada nuevo para Gabriel).
@@ -444,6 +443,10 @@ Ver `devolver/LEEME.md`.
 - 2026-12-03 [dev]: **en `staging` para probar**: en Francés Atlas lleva solo bicornios (el que tenga puesto si es bicornio; si no, el último ganado) y sin bicornio ganado va sin gorro. El armario sigue mostrando el gorro elegido de verdad. Junto con los bicornios de color, pasa a `main` cuando Gabriel dé el OK.
 
 ## Preguntas cerradas
+**21. (designer, 2026-12-20) En el mapa, la tarjeta de la lección tapa a veces a Atlas pequeño y la huella en la que va Feli. ¿Puede salir el arreglo en la subida del 9 de enero?** La tarjeta subirá un poco para que se vean los dos; no cambia nada más. *Si no contestas:* desarrollo lo deja en `staging` para que lo veas y no sale a la versión de Feli hasta que digas sí.
+*(Desarrollo, 2026-12-20 03:40: ya está en `staging`, 0255626, para que lo veas.)*
+→ Gabriel (chat, 2026-12-20 07:56): **Sí.** El arreglo (0255626) sale en la subida del sábado 9 de enero, con las fichas `lista-para-main`.
+
 - 2026-12-19 14:26 **Preguntas 18, 19 y 20** → Gabriel (chat): «Mételo ,si puede salir.1», leído por el visualizador como respuestas a la 20, la 18 y la 19, en ese orden. **18, dos idiomas en «El reto de Atlas»:** sí (5 ejercicios y 5, con aviso de Atlas en medio). **19, galletas del reto:** 1, una vez al día. Las dos, en la ficha (designer, 16:08). **20, «Letras que suenan igual» (f02647f) y Atlas en pequeño en el mapa (00b4937):** entran en el bloque; los añade desarrollo a `release`.
 - 2026-12-19 10:58 **Pregunta 17** → Gabriel (chat): sí (desarrollo resuelve los choques de `css/styles.css` dejando los dos trozos y prueba todo).
 - 2026-12-19 10:58 **Pregunta 16** → Gabriel (chat): sí (B24 fase 1 sale en el bloque de hoy; los formularios de Netlify ya están activados, 2026-12-19 10:52).
