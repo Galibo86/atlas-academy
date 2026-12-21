@@ -1716,7 +1716,7 @@
     if (G.ex.soft && G.ex.soft[s]) { G.softSay = G.ex.soft[s]; G.helped = true; return tComplete(); }
     // extra: than / the, already in the sentence, written again in the gap: it is rubbed out and no bone is lost
     if (G.ex.extra) { const e = G.ex.extra, cut = s.endsWith(' ' + e) ? s.slice(0, -e.length - 1) : s.startsWith(e + ' ') ? s.slice(e.length + 1) : null;
-      if (cut) { G.typed = Array.from(cut); G.hint = { mood: 'curious', say: `‘${e.charAt(0).toUpperCase() + e.slice(1)}’ is already there.` }; return render(); } }
+      if (cut) { G.typed = Array.from(cut); G.hint = { mood: 'curious', say: G.ex.extraSay || `‘${e.charAt(0).toUpperCase() + e.slice(1)}’ is already there.` }; return render(); } }   // extraSay: in the language of the level («Il y a un chat»)
     // near: a right word that is not the one of the lesson (hard for difficult): no bone lost, still perfect, and he writes the other one
     if (G.ex.near && G.ex.near[s]) { G.typed = []; G.hint = { mood: 'curious', say: G.ex.near[s] }; return render(); }
     // the same, worked out by the level («Fractions»: one fourth, or the word alone): no bone lost, he writes it again
