@@ -575,6 +575,7 @@ table.chul{background:#fff;border-radius:18px;box-shadow:var(--card);border-coll
 .game.banked .prompt,.game.banked .row{left:230px;width:670px}.game.banked .row{gap:16px}.game.banked .freeline{width:420px}
 /* «El so S» (D-20261218-essa-ca): the cheat sheet under the two buttons */
 .tool.ttab.essa{top:512px}
+.tool.ttab.cheat.wfree{left:auto;right:20px;top:92px;width:350px}.wfree table.chul{white-space:normal}.wfree .chul td{white-space:normal}.wfree .chul td:nth-child(2){min-width:150px}   /* «Zero, cosí, dotze»: the cheat sheet while writing, above Atlas */
 /* «El reto de Atlas» (D-20261219-reto-atlas): the card above the languages, the turn card and the end screen */
 .reto{position:relative;display:flex;align-items:center;gap:26px;height:132px;margin-top:22px;padding:0 30px 0 210px;background:#FFF3DC;border:3px solid #FFC35C;border-radius:28px;box-shadow:0 8px 0 #F0D3A0}
 .reto .rdog{position:absolute;left:22px;bottom:6px;width:170px;pointer-events:none}
