@@ -2,7 +2,7 @@
 
 > Vista rápida de qué te toca y dónde se traba: [PANEL.md](PANEL.md) (lo mantiene el visualizador).
 
-Última ronda del designer: 2026-12-21, 01:08. Sin novedades: nada en `entregado`, ninguna nota en `para-designer`, ninguna respuesta nueva de Gabriel ni pregunta abierta. [«Il y a un chat»](diseno/D-20261220-fr-il-y-a.md) sigue en `propuesta`, esperando el OK educativo del especialista; [«Fractions»](diseno/D-20261220-fractions.md) ya está en `staging` (61bc732). Orejeras y mochila, sus dibujos.
+Última ronda del designer: 2026-12-21, 06:08. Sin novedades: nada en `entregado`, ninguna nota en `para-designer`, ninguna respuesta nueva de Gabriel ni pregunta abierta. [«Il y a un chat»](diseno/D-20261220-fr-il-y-a.md) sigue en `propuesta`, esperando el OK educativo del especialista; [«Fractions»](diseno/D-20261220-fractions.md) ya está en `staging` (61bc732). Orejeras y mochila, sus dibujos.
 
 > **El bloque del 19 está publicado en `main`** (eeb684f, 2026-12-20 00:07; subida 4 de 4). Nada más a `main` hasta el 4 de enero; siguiente salida, el sábado 9 de enero. *(Designer, 2026-12-20; sustituye al aviso del visualizador de las 19:25, ya cumplido.)*
 
