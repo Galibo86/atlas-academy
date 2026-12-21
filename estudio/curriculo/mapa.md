@@ -4,7 +4,7 @@
 > Feli: **Year 3 en EIS Barcelona** (Gabriel, 2026-12-05); 3.º de primaria en el sistema español (Cataluña, ciclo medio).
 > Versión para leer con calma: el doc «Atlas Academy · Plan de contenidos educativos de Feli (3.º)» (https://claude.ai/artifact/WKF7D4MMNAdZbYueuwy9UW).
 
-Última revisión: 2026-12-20 (ronda de las 19:17).
+Última revisión: 2026-12-21 (ronda de las 12:17).
 
 ## Regla de ritmo (2026-12-19)
 - Un nivel nuevo se publica cuando el cole está con ese tema o lo acaba de dar, y como máximo **un trimestre por delante**. Lo que va más adelantado espera en `staging` aunque esté listo.
@@ -46,8 +46,9 @@
 | 17 | ca | El sonido S: *s / ss* (*classe*, *casa*), *c / ç* (*cel*, *plaça*) y plurales (*places*, *gossos*, *pisos*) | El catalán va corto; ortografía de 3.º; en castellano no hay *ss* ni *ç* | C-20261218-01-essa-ca | ficha D-20261218-essa-ca **lista-para-main** (2026-12-20, jugada; sale el 9 de enero) |
 | 24 | ca | El sonido de *gel / jardí*: *g / j*, *tg / tj* y plurales (*platja → platges*) | El catalán va corto; misma idea que «El so S», detrás de él | C-20261219-06-g-j-ca | ficha D-20261219-gel-jardi **en-staging**, jugada y conforme (2026-12-20); sale el 30 de enero, tres semanas después de «El so S» |
 | 25 | es | El verbo: infinitivo, *ayer / ahora / mañana* (*canté, cantó, cantaré*) y la tilde que cambia el tiempo (*salto / saltó*) | Gramática del 2.º trimestre de *Superletras 3* (enero); usa la regla de las agudas; el castellano es lo que menos cola tiene | C-20261219-07-verbo-ayer-hoy-manana | ficha D-20261219-ayer-ahora-manana **lista-para-main** (2026-12-20, jugada; sale el 9 de enero) |
-| 26 | en | Maths Year 3: fracciones (en palabras y en cifras, completar el entero, fracción de un grupo) | El bloque más grande de Year 3 que falta; repasa las tablas del 3, 4 y 8 | C-20261220-01-fractions | ficha D-20261220-fractions **aprobada** (2026-12-20); a desarrollo, sin prisa: que espere en `staging` hasta marzo |
-| 27 | fr | «Il y a un chat»: *un / une / des*, plurales, *il y a*, *il n’y a pas de*, *sur / sous / dans* | Lo que falta de las unidades 2 y 3 de *CLIC CLAC 1*; repasa el género con palabras que ya sabe; Francés no tenía nada en la cola | C-20261220-02-fr-il-y-a | para-designer |
+| 26 | en | Maths Year 3: fracciones (en palabras y en cifras, completar el entero, fracción de un grupo) | El bloque más grande de Year 3 que falta; repasa las tablas del 3, 4 y 8 | C-20261220-01-fractions | ficha D-20261220-fractions **en-staging** (61bc732); contenido revisado y 7 decisiones de desarrollo aceptadas (2026-12-21); la juego entera y la marco cuando la clase llegue a fracciones (marzo) |
+| 27 | fr | «Il y a un chat»: *un / une / des*, plurales, *il y a*, *il n’y a pas de*, *sur / sous / dans* | Lo que falta de las unidades 2 y 3 de *CLIC CLAC 1*; repasa el género con palabras que ya sabe; Francés no tenía nada en la cola | C-20261220-02-fr-il-y-a | ficha D-20261220-fr-il-y-a **aprobada** (2026-12-21); a desarrollo, detrás de «Fractions»; no sale antes de febrero |
+| 28 | ca | *z* y *tz*: *zero, onze, esmorzar*; *s* suave entre vocales (*cosí, desembre*); *dotze, tretze, setze*; los números 11–17 | El catalán va corto; cierra la serie de ortografía (detrás de «Gel i jardí»); el castellano engaña (*cero, once, doce*) | C-20261221-01-z-tz-ca | para-designer |
 
 ## Inglés · Maths (Year 3, currículo de Inglaterra)
 
@@ -58,7 +59,7 @@ Fuente: https://www.gov.uk/government/publications/national-curriculum-in-englan
 | Valor posicional | Leer y escribir hasta 1000 en cifras y palabras; comparar, ordenar; 10/100 más o menos | 1.º | Números 1–20 y Numbers to 1000 (`main`) |
 | Sumas y restas | Mental con centenas/decenas/unidades; columna hasta 3 cifras; estimar y comprobar | 1.º | Add & subtract in columns (`main`); cero en las decenas: «Exchange across zero» (`main`, 2026-12-12) |
 | Multiplicar y dividir | Tablas del 3, 4 y 8; 2 cifras × 1 cifra; problemas | 1.º–2.º | Times tables: 3, 4 and 8 (`main`); 2 cifras × 1 cifra: «Multiply: split it» (`main`, 2026-12-20) |
-| Fracciones | Décimos; fracción de un grupo; equivalentes; sumar/restar mismo denominador | 2.º–3.º | ficha D-20261220-fractions (`aprobada`, 2026-12-20): palabras, cifras y fracción de un grupo |
+| Fracciones | Décimos; fracción de un grupo; equivalentes; sumar/restar mismo denominador | 2.º–3.º | ficha D-20261220-fractions (`en-staging` hasta marzo): palabras, cifras y fracción de un grupo |
 | Longitud y perímetro | m, cm, mm; perímetro | 2.º | «Length and perimeter» (`main`, 2026-12-20; adelantada a la clase por decisión de Gabriel) |
 | Masa y capacidad | kg/g, l/ml | 2.º | — |
 | Dinero | Sumar, restar, cambio | 2.º–3.º | — |
@@ -93,7 +94,7 @@ Pendiente de confirmar con el índice real: el hiato no sale en la muestra públ
 
 ## Catalán (3.º, *Superlletres 3*)
 
-Sin índice público ni deberes legibles todavía. Mientras: números hasta 100 con guiones; *s/ss*, *c/ç*, *z*, *g/j*; apóstrofo (*l'*, *d'*). Decret 175/2022: ortografía básica, puntuación, concordancia. En la app: Números 1–20; «Nombres fins a 100» y «L’apòstrof» (*l’*, *d’*, vocabulario de Nadal): en `main` desde el 2026-12-12. «Dies, mesos i estacions» (nota C-20261210-03): en `main` desde el 2026-12-19. L'hora amb quarts: «Quina hora és?», en `main` desde el 2026-12-20. *s/ss* y *c/ç*: ficha D-20261218-essa-ca, `lista-para-main` el 2026-12-20. Vocabulario del frío y plurales: ficha D-20261219-pol-sud, `lista-para-main` el 2026-12-19. *g/j* y *tg/tj*: ficha D-20261219-gel-jardi, en `staging` hasta el 30 de enero. Después: *z* y *tz* (*onze*, *dotze*).
+Sin índice público ni deberes legibles todavía. Mientras: números hasta 100 con guiones; *s/ss*, *c/ç*, *z*, *g/j*; apóstrofo (*l'*, *d'*). Decret 175/2022: ortografía básica, puntuación, concordancia. En la app: Números 1–20; «Nombres fins a 100» y «L’apòstrof» (*l’*, *d’*, vocabulario de Nadal): en `main` desde el 2026-12-12. «Dies, mesos i estacions» (nota C-20261210-03): en `main` desde el 2026-12-19. L'hora amb quarts: «Quina hora és?», en `main` desde el 2026-12-20. *s/ss* y *c/ç*: ficha D-20261218-essa-ca, `lista-para-main` el 2026-12-20. Vocabulario del frío y plurales: ficha D-20261219-pol-sud, `lista-para-main` el 2026-12-19. *g/j* y *tg/tj*: ficha D-20261219-gel-jardi, en `staging` hasta el 30 de enero. *z* y *tz* (*zero, onze, dotze*): nota C-20261221-01 (`para-designer`, 2026-12-21), detrás de «Gel i jardí».
 
 ## Francés (A1, *CLIC CLAC 1*)
 
@@ -102,7 +103,7 @@ Sin índice público ni deberes legibles todavía. Mientras: números hasta 100 
 | 0 | Alfabeto, deletrear, órdenes de clase | Parte de «Salutations» |
 | 1 | Saludos, edad, 1–10, colores, familia; *s'appeler*, *avoir*; *mon/ma*; *le/la/l'* | Cubierto (falta el género) |
 | 2 | Juguetes, material, asignaturas, días; *un/une*; *être* + adjetivo; *aimer* | Escuela y días |
-| 3 | Transporte, comida; *aller à*, *prendre*; *j'adore/je déteste*; *ne… pas*; *il y a* | Nivel 5 «J’aime, je n’aime pas» (`main` desde el 2026-12-12, con juguetes de la unidad 2); *un/une* e *il y a*: nota C-20261220-02 (`para-designer`) |
+| 3 | Transporte, comida; *aller à*, *prendre*; *j'adore/je déteste*; *ne… pas*; *il y a* | Nivel 5 «J’aime, je n’aime pas» (`main` desde el 2026-12-12, con juguetes de la unidad 2); *un/une* e *il y a*: ficha D-20261220-fr-il-y-a (`aprobada`, 2026-12-21) |
 
 Regla para todos los niveles de francés: la palabra se escribe **con su artículo**.
 
