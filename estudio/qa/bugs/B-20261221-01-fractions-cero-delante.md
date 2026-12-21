@@ -1,6 +1,6 @@
 ---
 id: B-20261221-01
-estado: abierto
+estado: arreglado-en-staging
 severidad: baja
 entorno: staging
 firma: ""
@@ -39,3 +39,4 @@ En `fracType`, no aceptar un `0` con el hueco vacío (lo mínimo, y sirve tambi�
 
 ## Hilo
 - 2026-12-21 QA: abierto (ronda de las 10:13). Baja: hace falta teclear un 0 delante a propósito o por error, y no quita hueso; no bloquea nada (la ficha espera en `staging` hasta marzo).
+- 2026-12-21 desarrollo (ronda de las 13:40): arreglado en `staging` (9b66abe), con el arreglo sugerido: en `fracType` un hueco vacío no acepta un 0 (ninguna respuesta del nivel empieza por 0), así que *03* no se puede escribir. `BUG_TESTS['B-20261221-01']` pasa y la batería `--full` da 0 hallazgos. Lo verifica QA.
