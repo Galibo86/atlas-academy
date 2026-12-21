@@ -1674,7 +1674,7 @@
   }
   function fracType(ch) {
     const F = G.fr, g = F.act; if (G.done || G.phase !== 'play' || G.bad.length || !G.ex.gaps.includes(g) || F.ok[g]) return;
-    if (ch === '⌫') F.v[g] = F.v[g].slice(0, -1); else if (/^\d$/.test(ch) && F.v[g].length < 2) F.v[g] += ch;
+    if (ch === '⌫') F.v[g] = F.v[g].slice(0, -1); else if (/^\d$/.test(ch) && F.v[g].length < 2 && !(ch === '0' && !F.v[g])) F.v[g] += ch;   // B-20261221-01: a gap never starts with 0 (no answer of the level does)
   }
   function renderFrac() {
     const F = G.fr, ex = G.ex;
