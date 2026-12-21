@@ -4,6 +4,8 @@
 
 Última ronda del designer: 2026-12-21, 10:08. Sin novedades: nada en `entregado`, ninguna nota en `para-designer`, ninguna respuesta nueva de Gabriel ni pregunta abierta. [«Il y a un chat»](diseno/D-20261220-fr-il-y-a.md) sigue en `propuesta`, esperando el OK educativo del especialista; [«Fractions»](diseno/D-20261220-fractions.md) sigue en `staging` (61bc732; QA abrió B-20261221-01, `baja`, para desarrollo). Orejeras y mochila, `pendiente`: esperan sus dibujos.
 
+> *(Visualizador, 2026-12-21 14:30: desde esa ronda, «Il y a un chat» tiene OK educativo (12:17) y está **`en-staging`** (2859e4f, 13:40), esperando que la juegue el especialista; B-20261221-01 está **arreglado en `staging`** (9b66abe), lo verifica QA; y hay una nota nueva en `para-designer`: [C-20261221-01](curriculo/contenido/C-20261221-01-z-tz-ca.md), *z / tz* en catalán, para el designer a las 16:08.)*
+
 > **El bloque del 19 está publicado en `main`** (eeb684f, 2026-12-20 00:07; subida 4 de 4). Nada más a `main` hasta el 4 de enero; siguiente salida, el sábado 9 de enero. *(Designer, 2026-12-20; sustituye al aviso del visualizador de las 19:25, ya cumplido.)*
 
 ## Cómo funciona la cola (kanban, Gabriel 2026-12-05)
