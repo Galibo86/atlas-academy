@@ -175,7 +175,7 @@ JS_BROKEN_IMG = """() => [...document.querySelectorAll('#stage img')].filter((i)
 # ---------------------------------------------------------------- C · contenido
 JS_CONTENT = r"""() => {
   const out = { errors: [], counts: {} }; const A = window.__atlas, LEVELS = window.LEVELS;
-  const KINDS = ['write', 'free', 'choice', 'column', 'problem', 'sort', 'split', 'lesson'];
+  const KINDS = ['write', 'free', 'choice', 'column', 'problem', 'sort', 'split', 'lesson', 'frac'];
   const bad = (v) => typeof v === 'string' && /undefined|NaN|\[object Object\]|null(?![a-z])/.test(v);
   const nl = (lv, s) => ((lv.stageLessons && lv.stageLessons[s]) || lv).lessons.length;
   const check = (lang, id, where, ex) => {
@@ -189,6 +189,12 @@ JS_CONTENT = r"""() => {
       else { if (!o.map(String).includes(String(ex.answer))) E('la respuesta no está entre las opciones: ' + ex.answer); if (new Set(o.map(String)).size !== o.length) E('opciones repetidas: ' + o.join(' / ')); } }
     if (ex.kind === 'sort' && (!ex.words || !ex.words.length)) E('clasificar sin palabras');
     if (ex.kind === 'split' && (!ex.cuts)) E('separar sin cortes');
+    if (ex.kind === 'frac') {   // «Fractions»: dos huecos, arriba y abajo
+      if (!/^\d{1,2}$/.test(ex.top || '') || !/^\d{1,2}$/.test(ex.bot || '')) E('fracción sin cifras arriba o abajo');
+      else if (ex.answer !== ex.top + '/' + ex.bot) E('la respuesta no es arriba/abajo: ' + ex.answer);
+      if (!Array.isArray(ex.gaps) || !ex.gaps.length || ex.gaps.some((g) => g !== 'top' && g !== 'bot')) E('huecos que no son top/bot');
+      Object.entries(ex.fixed || {}).forEach(([g, v]) => { if (v !== ex[g]) E('hueco ya puesto que no es el bueno: ' + g); if ((ex.gaps || []).includes(g)) E('hueco puesto y para escribir a la vez: ' + g); }); }
+    if (ex.fr && ex.fr.k === 'group' && Number(ex.answer) !== ex.fr.n * ex.fr.T / ex.fr.d) E('cuenta mal: ' + ex.fr.n + '/' + ex.fr.d + ' of ' + ex.fr.T + ' ≠ ' + ex.answer);
   };
   Object.entries(LEVELS).forEach(([lang, list]) => list.forEach((lv) => {
     let n = 0; const ids = list.map((x) => x.id);
@@ -1178,6 +1184,26 @@ def bug_B_20261220_03(env, page, base):
     return ans.replace('|', ' ') in got and f'«These come back tomorrow» dice «{got.strip()}»'
 
 
+def bug_B_20261221_01(env, page, base):
+    """«Fractions»: un cero delante de la cifra buena (03 sobre 8 en 3/8) no es «la misma cantidad» ni borra lo escrito."""
+    ok = page.evaluate("""() => { const A = window.__atlas, db = A.LE.db, lv = window.LEVELS.en.find((x) => x.id === 'fractions'); if (!lv) return false;
+      let ex; for (let r = 0; r < 12 && !ex; r++) ex = lv.plan(1, 1).find((x) => x.id === 'fb-3-8');
+      if (!ex) return false; document.querySelectorAll('#stage .overlay').forEach((o) => o.remove());
+      db.topics = db.topics || {}; db.topics.en = db.topics.en || {}; db.topics.en.fractions = { stage: 1, lesson: 1, finalDone: false, current: null };
+      A.tgame('en', 'fractions', true); A.G.cur.plan = [ex]; A.G.cur.idx = 0; A.LE.save(); A.tgame('en', 'fractions'); return A.G.ex.id === 'fb-3-8'; }""")
+    if not ok:
+        return ''                                  # el nivel no está en esta versión
+    page.clock.run_for(600)
+    key = "(k) => document.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }))"
+    for g, v in (('top', '03'), ('bot', '8')):
+        page.evaluate("(g) => { window.__atlas.G.fr.act = g; }", g)
+        for ch in v:
+            page.evaluate(key, ch)
+    page.evaluate(key, 'Enter'); page.clock.run_for(100)
+    say = page.evaluate("() => ((document.getElementById('bubble') || {}).innerText || '').replace(/\\s+/g, ' ')")
+    return 'same amount' in say and f'03 sobre 8 (la buena, 3/8, con un cero delante): Atlas dice «{say}» y borra los dos huecos'
+
+
 def bug_B_20261220_04(env, page, base):
     """Tarjeta de cambio de idioma del reto en francés: el «!» no se queda solo en la segunda línea (espacio que no se parte, ancho real de la tarjeta)."""
     if not reto_open(page, [['en', 'compare'], ['fr', 'fr-greet']]):
@@ -1213,7 +1239,7 @@ JS_RETO_SIM = r"""() => { const R = window.RETO, errs = new Set(), db = { topics
     if (P.filter(R.isLong).length > 2) errs.add('más de 2 cuentas largas');
     if (new Set(P.map((x) => x.reto.lang + x.reto.id + x.reto.key)).size !== P.length) errs.add('un ejercicio repetido');
     if (Math.max(...Object.values(by)) > 4 && window.LEVELS[L[0]].length > 2 && window.LEVELS[L[5]].length > 2) errs.add('más de 4 del mismo nivel');
-    if (P.some((x) => x.reto.id === 'letter' || !['write', 'free', 'column', 'problem', 'split'].includes(x.kind))) errs.add('un ejercicio que no puede entrar');
+    if (P.some((x) => x.reto.id === 'letter' || !['write', 'free', 'column', 'problem', 'split', 'frac'].includes(x.kind))) errs.add('un ejercicio que no puede entrar');
     const bad = P[(d * 3) % 10], k = `${bad.reto.lang}/${bad.reto.id}/${bad.reto.key}`;
     P.forEach((x) => R.result(db, x, x !== bad)); R.finish(db);
     if (R.open(db)) errs.add('se puede repetir el mismo día');
@@ -1277,20 +1303,29 @@ def suite_typical(env, browser, base, outdir):
             continue
         for eid, typed, loses, says in cases:
             where = f'{level} «{eid}», escribe «{typed}»'
-            ok = page.evaluate("""([l, id, eid]) => { const A = window.__atlas, db = A.LE.db, lv = window.LEVELS[l].find((x) => x.id === id);
-              let ex = lv.final().find((x) => x.id === eid);
-              for (let r = 0; r < 12 && !ex; r++) lv.stages.forEach((_, s) => ((lv.stageLessons && lv.stageLessons[s]) || lv).lessons.forEach((_, n) => { ex = ex || lv.plan(s, n).find((x) => x.id === eid && x.kind !== 'choice'); }));
+            ok = page.evaluate("""([l, id, eid0]) => { const A = window.__atlas, db = A.LE.db, lv = window.LEVELS[l].find((x) => x.id === id);
+              const [eid, at] = eid0.split('@'), only = at ? at.split('.').map((x) => Number(x) - 1) : null;   // «id@2.2»: solo en la etapa 2, lección 2
+              let ex = only ? null : lv.final().find((x) => x.id === eid);
+              for (let r = 0; r < 12 && !ex; r++) lv.stages.forEach((_, s) => ((lv.stageLessons && lv.stageLessons[s]) || lv).lessons.forEach((_, n) => { if (!only || (only[0] === s && only[1] === n)) ex = ex || lv.plan(s, n).find((x) => x.id === eid && x.kind !== 'choice' && x.kind !== 'problem'); }));
               if (!ex) return false;
               document.querySelectorAll('#stage .overlay').forEach((o) => o.remove());
               db.topics = db.topics || {}; db.topics[l] = db.topics[l] || {}; db.topics[l][id] = { stage: 0, lesson: 1, finalDone: false, current: null };
               A.tgame(l, id, true); A.G.cur.plan = [ex]; A.G.cur.idx = 0; A.LE.save(); A.tgame(l, id); return A.G.ex.id === eid; }""", [lang, lid, eid])
+            frac = page.evaluate('() => !!window.__atlas.G.fr')   # «Fractions»: «arriba/abajo», cada hueco tocándolo y con el teclado de cifras
+            fgap = "(g) => { const G = window.__atlas.G; if (G.ex.gaps.includes(g) && !G.fr.ok[g]) { G.fr.act = g; return true; } return false; }"
             if not ok:
                 finding(env, 'F', 'aviso', f'Errores típicos: no se pudo abrir {where}', donde='tipico|' + where); continue
             page.clock.run_for(600)
             write = page.evaluate("() => { const G = window.__atlas.G; return G.free ? 0 : G.locked.filter(Boolean).length; }")   # en casillas, las letras dadas no se escriben
             lives = page.evaluate('() => window.__atlas.G.lives')
-            for ch in typed[write:]:
-                page.evaluate(key, ch)
+            if frac:
+                for g, v in zip(('top', 'bot'), typed.split('/')):
+                    if page.evaluate(fgap, g):
+                        for ch in v:
+                            page.evaluate(key, ch)
+            else:
+                for ch in typed[write:]:
+                    page.evaluate(key, ch)
             page.evaluate(key, 'Enter'); page.clock.run_for(60)
             g = page.evaluate("() => ({ lives: window.__atlas.G.lives, done: window.__atlas.G.done, say: ((document.getElementById('bubble') || {}).innerText || '').replace(/\\s+/g, ' ') })")
             if g['done'] or (g['lives'] == lives - 1) != loses or says.lower() not in g['say'].lower():
@@ -1298,9 +1333,15 @@ def suite_typical(env, browser, base, outdir):
                         [shot(page, outdir, 'tipico')], donde='tipico|' + where)
             page.clock.run_for(1000)
             page.evaluate("() => { const G = window.__atlas.G; if (G.free) G.typed = []; }")
-            left = page.evaluate("() => { const G = window.__atlas.G; return G.free ? [...G.ex.answer] : G.letters.filter((c, i) => !G.locked[i]); }")
-            for ch in left:
-                page.evaluate(key, ch)
+            if frac:
+                for g in ('top', 'bot'):
+                    if page.evaluate(fgap, g):
+                        for ch in page.evaluate('(g) => window.__atlas.G.ex[g]', g):
+                            page.evaluate(key, ch)
+            else:
+                left = page.evaluate("() => { const G = window.__atlas.G; return G.free ? [...G.ex.answer] : G.letters.filter((c, i) => !G.locked[i]); }")
+                for ch in left:
+                    page.evaluate(key, ch)
             page.evaluate(key, 'Enter'); page.clock.run_for(60)
             if not page.evaluate('() => window.__atlas.G.done'):
                 finding(env, 'F', 'alta', f'Errores típicos: la respuesta buena no se acepta en {level} «{eid}»', donde='tipico-buena|' + level + eid)
@@ -1313,7 +1354,8 @@ BUG_TESTS = {'B-20261213-01': bug_B_20261213_01, 'B-20261214-01': bug_B_20261214
              'B-20261215-01': bug_B_20261215_01, 'B-20261215-02': bug_B_20261215_02,
              'B-20261219-01': bug_B_20261219_01,
              'B-20261219-02': bug_B_20261219_02, 'B-20261219-03': bug_B_20261219_03,
-             'B-20261220-01': bug_B_20261220_01, 'B-20261220-02': bug_B_20261220_02, 'B-20261220-03': bug_B_20261220_03, 'B-20261220-04': bug_B_20261220_04}
+             'B-20261220-01': bug_B_20261220_01, 'B-20261220-02': bug_B_20261220_02, 'B-20261220-03': bug_B_20261220_03, 'B-20261220-04': bug_B_20261220_04,
+             'B-20261221-01': bug_B_20261221_01}
 
 
 def suite_bugs(env, browser, base):
