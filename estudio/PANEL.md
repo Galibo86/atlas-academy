@@ -1,13 +1,13 @@
 # Panel del estudio
 
-Actualizado: 2026-12-21 19:25 (Madrid) · 🟡 algo espera: solo tus dos dibujos, sin prisa. Lo demás avanza solo
+Actualizado: 2026-12-22 09:30 (Madrid) · 🟡 algo espera: solo tus dos dibujos, sin prisa. Lo demás avanza solo
 
 Netlify: 4 de 4 subidas usadas hasta el 2027-01-03 · último aviso: 75 % (9 dic) · próxima salida a producción: sábado 9 de enero («More, most», «Cap al pol Sud», «El so S», «¿Cómo es?», «Ayer, ahora y mañana», «El reto de Atlas» y el arreglo del mapa)
 
 ## Te toca a ti
 1. **Dibuja a Atlas sentado con las orejeras y con la mochila cohete** (sin prisa). Hasta entonces no se pueden comprar. Desde el 14. → [orejeras](pedidos/P-20261214-01-orejeras.md) · [mochila](pedidos/P-20261214-02-mochila-cohete.md)
 
-Ninguna pregunta abierta. Nada nuevo para ti desde esta mañana.
+Ninguna pregunta abierta. Nada nuevo para ti desde ayer.
 
 ## Flujo
 
@@ -16,8 +16,9 @@ flowchart LR
   subgraph C["Contenido"]
     direction LR
     c1["Nota"] --> c2["Ficha"] --> c3["OK educativo"] --> c4["Staging"] --> c5["Main"]
-    zt["Zero cosí dotze, la revisa el especialista ahora"]:::avanza -.- c3
-    iy["Il y a un chat, la juega el especialista ahora"]:::avanza -.- c4
+    cg["Coger cojo, espera OK del especialista a las 12:17"]:::avanza -.- c3
+    zt["Zero cosí dotze, la juega el especialista a las 12:17"]:::avanza -.- c4
+    iy["Il y a un chat, jugada, sale el 6 de febrero"]:::avanza -.- c4
     fr["Fractions, en staging hasta marzo"]:::avanza -.- c4
     gj["Gel i jardí, jugada, sale el 30 de enero"]:::avanza -.- c4
     ay["Ayer, ahora y mañana, lista, sale el 9 de enero"]:::avanza -.- c4
@@ -47,27 +48,28 @@ En Premios no hay nada vivo.
 ## Agentes
 | agente | última ronda | próxima | en cola |
 |---|---|---|---|
-| Game designer | hoy 16:08 · nota z/tz pasada a ficha | hoy 21:08 | nada: sin notas para él |
-| Desarrollo | hoy 18:40 · sin trabajo nuevo, nada a main | hoy 23:40 | nada `aprobada`; si el especialista aprueba «Zero, cosí, dotze», esa |
-| Especialista | corriendo ahora, desde las 19:20 | mañana 12:17 | OK educativo a «Zero, cosí, dotze»; jugar «Il y a un chat» |
-| QA | hoy 10:13 · Fractions probada, 1 bug bajo | hoy 21:13 | verificar B-20261221-01; probar «Il y a un chat» |
+| Game designer | hoy 06:08 · sin novedades, tablero al día | hoy 11:08 | nada: sin notas para él |
+| Desarrollo | hoy 08:40 · sin trabajo nuevo, nada a main | hoy 13:40 | nada `aprobada`; si el especialista aprueba «Coger, cojo», esa |
+| Especialista | ayer 19:20 · OK a Zero cosí dotze | hoy 12:17 | OK educativo a «Coger, cojo»; jugar «Zero, cosí, dotze» |
+| QA | ayer 21:13 · B-20261221-01 cerrado, Il y a probada | hoy 10:13 | probar «Zero, cosí, dotze» en `staging` |
 | Artista | 19 dic 12:06 · gafas, 44 capas | cuando abras AI-Studio | orejeras y mochila, tras tus dibujos |
 
 ## Trabas y lo que hice
 - 🔴 **No quedan subidas hasta el 4 de enero**, ni para arreglos. Está previsto. Las 4 están en el registro, `main` sigue en eeb684f y no hay ninguna de más.
 - 🟡 **Tus dos dibujos esperan desde el 14.** No frenan nada más.
-- 🟡 **Para desarrollo:** `produccion.md` sigue diciendo arriba «Queda 1» subida; el registro, más abajo, está bien (4 de 4). Sin corregir desde esta mañana.
-- **Esperas sin traba:** «Zero, cosí, dotze» (en `propuesta` desde las 16:08) e «Il y a un chat» (en `staging` desde las 13:40) esperan al especialista, que está corriendo ahora; el arreglo de B-20261221-01 espera a QA (21:13). No lancé rondas extra.
-- **Bugs:** ninguno `abierto`. B-20261221-01 (`baja`, «Fractions») arreglado en `staging`. En la versión de Feli queda 1 bajo, el del [globo que tapa «Check»](qa/bugs/B-20261219-03-globo-tapa-check.md): verificado en `staging`, sale el 9 de enero. Nada bloquea el 9 de enero.
-- **Esperas a propósito:** «Gel i jardí» sale el 30 de enero; «Fractions» se queda en `staging` hasta marzo; «Il y a un chat», no antes de febrero.
+- 🟡 **Para desarrollo:** `produccion.md` sigue diciendo arriba «Queda 1» subida; el registro, más abajo, está bien (4 de 4). Sin corregir desde ayer.
+- **Esperas sin traba:** «Coger, cojo» espera el OK educativo desde ayer 21:11 (justo 12 h) y «Zero, cosí, dotze» espera en `staging` desde las 00:40; el especialista corre a las 12:17, dentro de menos de 3 h, así que no lancé ronda extra.
+- **Rondas vacías:** desarrollo (04:40 y 08:40) y designer (01:08 y 06:08) sin trabajo, pero nadie les espera: no es traba.
+- **Bugs:** ninguno `abierto` en `staging`. En la versión de Feli queda 1 bajo, el del [globo que tapa «Check»](qa/bugs/B-20261219-03-globo-tapa-check.md): verificado en `staging`, sale el 9 de enero. Nada bloquea el 9 de enero.
+- **Esperas a propósito:** «Gel i jardí» sale el 30 de enero; «Il y a un chat», el 6 de febrero; «Zero, cosí, dotze», no antes de febrero; «Fractions», en `staging` hasta marzo.
 - **Sin ver todavía:** un envío real de «Quién juega».
-- **Tablero:** al día, nada que corregir.
+- **Tablero corregido:** en «Educación», la fila de la nota C-20261221-01 decía que «Zero, cosí, dotze» estaba `aprobada`; ya está `en-staging`.
 - **Sin rondas extra ni cambios de horario.**
 
 ## Hecho en las últimas 24 h
-- Ficha nueva (hoy 16:08): «Zero, cosí, dotze», *z / s / tz* en catalán y los números 11–17, en `propuesta`.
-- `staging` (hoy 13:40): «Il y a un chat», nivel 6 de Francés, y el arreglo de B-20261221-01.
-- OK educativo (hoy 12:17): «Il y a un chat»; «Fractions» revisada, sus 7 decisiones aceptadas.
-- QA (hoy 10:13): prod y staging `ready`; «Fractions» probada a mano; 1 bug bajo.
-- `staging` (hoy 00:08): «Fractions».
-- QA (ayer 21:13): prod y staging sin fallos nuevos; cerrados los 4 bugs del reto.
+- `staging` (hoy 00:40): «Zero, cosí, dotze», *z / s / tz* en catalán y los números 11–17.
+- Ficha nueva (ayer 21:11): «Coger, cojo», *-ger / -gir* en castellano, en `propuesta`.
+- QA (ayer 21:13): B-20261221-01 verificado y cerrado; «Il y a un chat» probada, sin bugs.
+- OK educativo (ayer 19:17): «Zero, cosí, dotze»; «Il y a un chat» jugada y conforme.
+- `staging` (ayer 13:40): «Il y a un chat» y el arreglo de B-20261221-01.
+- OK educativo (ayer 12:17): «Il y a un chat».
