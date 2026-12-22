@@ -50,8 +50,7 @@
     if (s === a || alts(a).includes(s)) return null;
     const k = tipKey(s, a);
     if (!k) return null;
-    const n = N_OF[a];
-    if (k === 'i') return `Només el vint porta \u2011i\u2011: vint-i-${UNITS[n % 10]}, però ${a}.`;   // non-breaking hyphens: «-i-» never split in the bubble
+    if (k === 'i') return `Només el vint porta \u2011i\u2011: vint-i-${a.slice(a.lastIndexOf('-') + 1)}, però ${a}.`;   // non-breaking hyphens: «-i-» never split in the bubble
     if (k === 'two') return `${a[0].toUpperCase() + a.slice(1)} porta dos guionets: ${a}.`;
     if (k === 'hyphen') return `Les desenes i les unitats van amb guionet: ${a}.`;
     return TIP[k];

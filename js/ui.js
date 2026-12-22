@@ -1124,7 +1124,7 @@
     const lv = getLevel(lang, id), st = tState(lang, id);
     if (!st.current || fresh) {
       const final = st.stage >= lv.stages.length;
-      st.current = { final, stage: st.stage, lesson: st.lesson, plan: final ? lv.final() : lv.plan(st.stage, st.lesson), idx: 0, perfect: 0, bonesLeft: CFG.finalBones };
+      st.current = { final, stage: st.stage, lesson: st.lesson, plan: final ? lv.final() : lv.plan(st.stage, st.lesson, st), idx: 0, perfect: 0, bonesLeft: CFG.finalBones };
       if (!final) helpedToBonus(lang, st);
       LE.save();
     }
@@ -1257,7 +1257,7 @@
     $('lives').innerHTML = Array.from({ length: G.max }, (_, i) => BONE(i >= G.lives ? 'lost' : '')).join('');
     $('lives').setAttribute('aria-label', t.bonesLeft(G.lives, G.max));
     let mood = 'happy', say = t.idle, warn = false;
-    if (G.done) { mood = 'celebrate'; say = G.softSay || ex.doneSay || t.wellDone; }
+    if (G.done) { mood = G.softSay && ex.softMood ? ex.softMood : 'celebrate'; say = G.softSay || ex.doneSay || t.wellDone; }   // softMood: «Nombres fins a 1000», the feminine is curious
     else if (G.phase === 'reset') { mood = 'verysad'; say = t.resetTitle; warn = true; }
     else if (drag && drag.moved) { mood = 'curious'; say = t.drag; }
     else if (G.hint) { mood = G.hint.warn && G.lives === 1 ? 'sad' : G.hint.mood || 'worried'; say = swapName(G.hint.say); warn = !!G.hint.warn; }
