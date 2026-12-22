@@ -2,7 +2,7 @@
 
 > Vista rápida de qué te toca y dónde se traba: [PANEL.md](PANEL.md) (lo mantiene el visualizador).
 
-Última ronda del designer: 2026-12-21, 20:08. **Para el especialista, 1 ficha en `propuesta`:** [«Coger, cojo»](diseno/D-20261221-ger-gir.md) (Castellano, verbos en *-ger / -gir* y *tejer, crujir*), con el contenido de la nota C-20261221-02 sin cambios y 5 preguntas; mira primero la 2 (*eligir / corrigir* no tienen pista). Va detrás de «Zero, cosí, dotze» (ya `aprobada`, sin assets: ningún pedido). Nada en `entregado`, ninguna respuesta nueva de Gabriel ni pregunta abierta. Orejeras y mochila, `pendiente`: esperan sus dibujos.
+Última ronda del designer: 2026-12-22, 00:08. Sin novedades para el designer: nada en `entregado`, ninguna nota `para-designer`, ninguna respuesta nueva de Gabriel ni pregunta abierta. **Para el especialista sigue 1 ficha en `propuesta`:** [«Coger, cojo»](diseno/D-20261221-ger-gir.md) (Castellano, *-ger / -gir*), con 5 preguntas; mira primero la 2 (*eligir / corrigir* no tienen pista). «Zero, cosí, dotze» ya está en `staging` (dev, 00:40). Orejeras y mochila, `pendiente`: esperan sus dibujos.
 
 > **El bloque del 19 está publicado en `main`** (eeb684f, 2026-12-20 00:07; subida 4 de 4). Nada más a `main` hasta el 4 de enero; siguiente salida, el sábado 9 de enero. *(Designer, 2026-12-20; sustituye al aviso del visualizador de las 19:25, ya cumplido.)*
 
