@@ -155,5 +155,29 @@
   ["ilyf-il y a un crayon dans la trousse", "il y a un crayon dans le trousse", true, "C’est la : la trousse"],
   ["ilyf-il n’y a pas d’eau", "il n'y a pas de eau", true, "Devant une voyelle"],
   ["ilyf-des gâteaux", "des gateaux", true, "petit chapeau"]
+ ],
+ "ca/ca-ztz": [
+  ["ztz-zebra", "sebra", true, "com una abella"],
+  ["ztz-zebra", "cebra", true, "Això és castellà"],
+  ["ztz-zero", "tzero", true, "Zero no porta t"],
+  ["ztz-onze", "onçe", true, "La ç no va mai davant de e, i"],
+  ["ztz-esmorzar", "esmorçar", true, "so suau s’escriu amb z: esmorzar"],
+  ["ztz-senzill", "sencill", true, "so suau s’escriu amb z"],
+  ["ztz-quinze", "quintze", true, "Quinze no porta t"],
+  ["ztz-cosí", "cozí", true, "gairebé sempre amb una s: cosí"],
+  ["ztz-cosí", "cossí", true, "una sola s"],
+  ["ztz-música", "mucica", true, "gairebé sempre amb una s"],
+  ["ztz-dotze", "doze", true, "Aquí hi ha una t: dotze"],
+  ["ztz-dotze", "dose", true, "Aquí hi ha una t: dotze"],
+  ["ztz-tretze", "tretse", true, "Sona suau: tz"],
+  ["ztz-horitzó", "horiçó", true, "Aquí hi ha una t: horitzó"],
+  ["ztz-magatzem", "almacen", true, "Això és castellà"],
+  ["ztz-n-17", "diset", true, "Aquí sona forta: disset"],
+  ["ztz-n-16", "dieciséis", true, "Això és castellà"],
+  ["ztz-n-11", "ontze", true, "Onze no porta t"],
+  ["ztz-n-12", "doze", true, "Aquí hi ha una t: dotze"],
+  ["ztz-f-dotzena", "dozena", true, "Aquí hi ha una t: dotzena"],
+  ["ztz-f-cosí", "cossí", true, "una sola s"],
+  ["ztz-f-esmorzar", "esmorsar", true, "com una abella"]
  ]
 }
