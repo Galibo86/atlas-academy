@@ -249,9 +249,9 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
 
 ## QA
 *(Lo mantiene el agente de QA: [estado completo](qa/ESTADO.md).)*
-- 2026-12-22 10:13 · prod `eeb684f` (deploy `ready` con el último commit). Staging `b6582bf`: su deploy, sin comprobar (WebFetch sin permiso en la ronda desatendida). Batería (muestra): staging, 0 hallazgos; prod, solo B-20261219-03, ya conocido.
+- 2026-12-22 21:13 · prod `eeb684f` (deploy `ready` con el último commit). Staging `5aaa261`: su deploy, sin comprobar (WebFetch sin permiso en la ronda desatendida). Batería (muestra): staging, 0 hallazgos; prod, solo B-20261219-03, ya conocido.
 - **Sin bugs nuevos.**
-- **«Zero, cosí, dotze» probada:** a mano con las fuentes reales en los dos tamaños, grupos y mezclas como en la ficha; la batería teclea 22 de sus errores típicos (todos con su pista y su hueso). Sin bugs.
+- **«Coger, cojo» probada:** a mano en los dos tamaños (chuleta, «Elige» g · j, «como se dice ahora» solo bajo las formas, orden en 500 tandas); la batería teclea 30 de sus errores típicos, todos con su pista y su hueso. Sin bugs.
 - Abierto solo [B-20261219-03](qa/bugs/B-20261219-03-globo-tapa-check.md) (`baja`, prod, verificado; sale el 9 de enero).
 - **Nada bloquea la salida del 9 de enero** (6 fichas). Ojo al cherry-pick: 61bc732 («Fractions») también toca `js/reto.js`; no va.
 - «Quién juega»: sin comprobar todavía un envío real; se hará cuando Feli juegue.
