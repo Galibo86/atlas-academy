@@ -38,9 +38,12 @@
   const femOf = (answer) => { const p = parts(answer); if (!p.u) return null; return `${FEM[p.u] || p.u}-centes${p.rest ? ' ' + p.rest : ''}`; };
 
   // ---- Atlas's tips: the table of the note, in its order, with the number on the screen; Castilian underneath ----
-  function tip(typed, answer) {
+  function tip(typed, answer, ex) {
     const s = String(typed).toLowerCase().replace(/\s+/g, ' ').trim(), a = String(answer);
-    if (s === a || s === femOf(a)) return null;
+    const masc = ex && ex.noun;                                        // stage 4: the sentence says what is counted (all masculine)
+    if (s === a || (!masc && s === femOf(a))) return null;
+    // 8 bis · stage 4 only: the feminine with a masculine noun (especialista, 2026-12-23 19:17)
+    if (masc && femOf(a) && (s === femOf(a) || s.split(' ')[0] === femOf(a).split(' ')[0])) return `${cap(ex.noun)} és masculí: ${a}.\n${cap(ex.noun)} es masculino.`;
     const p = parts(a), H = p.head;
     // 1 · the Castilian hundreds (doscientos, ciento veinticinco, cien)
     if (/cient|nient|^cien( |$)/.test(s)) return `Això és castellà. En català: ${a}.\n` + (p.u ? `En catalán las centenas son regulares: ${CAST_U[p.h]} + cents.` : 'Eso es castellano.');
@@ -104,8 +107,8 @@
       return Object.assign(base, { kind: 'choice', options: shuffle([w].concat(wrong)), answer: w, optHints: tips, chip: CHIP[0] });
     }
     if (kind === 'write') return Object.assign(base, { kind: 'write', answer: boxes(w), typeHyphen: true, tips: 'ca1000', bones: bones(w), chip: CHIP[1] });
-    const sf = soft(w);
-    return Object.assign(base, { kind: 'free', answer: w, tips: 'ca1000', bones: bones(w), chip: CHIP[2] }, sf ? { soft: sf, softMood: 'curious' } : null);
+    const noun = sent ? sent.slice(sent.indexOf(String(n)) + String(n).length).trim().split(/[ .]/)[0] : null, sf = noun ? null : soft(w);   // stage 4: no feminine
+    return Object.assign(base, { kind: 'free', answer: w, tips: 'ca1000', bones: bones(w), chip: CHIP[2] }, noun ? { noun } : null, sf ? { soft: sf, softMood: 'curious' } : null);
   }
   function plan(stage, lesson, st) {
     const list = ST[stage];
