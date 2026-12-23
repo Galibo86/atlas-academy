@@ -258,11 +258,11 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
 
 ## QA
 *(Lo mantiene el agente de QA: [estado completo](qa/ESTADO.md).)*
-- 2026-12-23 10:13 · prod `eeb684f` (deploy `ready` con el último commit). Staging `8cf7ec2`: su deploy, sin comprobar (WebFetch sin permiso en la ronda desatendida). Batería (muestra): staging, 0 hallazgos; prod, solo B-20261219-03, ya conocido.
+- 2026-12-23 21:13 · prod `eeb684f` (deploy `ready` con el último commit). Staging `f266fcb`: su deploy, sin comprobar (WebFetch sin permiso en la ronda desatendida). Batería (muestra): staging, 0 hallazgos; prod, solo B-20261219-03, ya conocido.
 - **Sin bugs nuevos.**
-- **«Nombres fins a 1000» probada:** a mano en los dos tamaños («Tria», casillas con el guionet por poner y en dos filas, huesos 3/4 y 5, frase de la etapa 4, femenino sin hueso con `curious`); la batería teclea 18 de sus errores típicos, todos con su pista y su hueso. Sin bugs. Para el especialista, sin bloquear: *seisanta* lleva la pista general (Hilo de la ficha).
+- **«Números hasta 100» probada:** a mano en los dos tamaños («Elige» con 2 botones para el 30, casillas de la etapa 2, chuleta de las etapas 3 y 4 sin tapar nada, frase de la etapa 4, *treintaidós* sin hueso con `curious` y de vuelta al final, final de 10 con 5 huesos); la batería teclea 27 de sus errores típicos, todos con su pista y su hueso. Sin bugs.
 - Abierto solo [B-20261219-03](qa/bugs/B-20261219-03-globo-tapa-check.md) (`baja`, prod, verificado; sale el 9 de enero).
-- **Nada bloquea la salida del 9 de enero** (6 fichas). Ojo al cherry-pick: 61bc732 («Fractions») también toca `js/reto.js`; no va.
+- **Nada bloquea la salida del 9 de enero** (8 fichas). Ojo al cherry-pick: 61bc732 («Fractions») también toca `js/reto.js`; no va.
 - «Quién juega»: sin comprobar todavía un envío real; se hará cuando Feli juegue.
 
 - 2026-12-19: deberes de Navidad ([deberes/2026-12-19](deberes/2026-12-19/nota.md)) → 4 notas nuevas para el designer: [aficiones con -ing](curriculo/contenido/C-20261219-01-hobbies-ing.md) (alta, para su presentación de enero), [adjetivos de carácter](curriculo/contenido/C-20261219-03-adjetivos-caracter.md) (alta), [comparativos 2](curriculo/contenido/C-20261219-02-comparatives-more-best.md) y [Cap al pol Sud](curriculo/contenido/C-20261219-04-pol-sud-ca.md).
