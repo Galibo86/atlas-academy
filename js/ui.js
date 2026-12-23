@@ -1240,7 +1240,7 @@
       const slots = $('slots'); slots.style.gap = ''; slots.classList.remove('two', 'wide');
       // «L’apòstrof», «Escriu l’article»: the words before and after the article are already written in the line (ex.before / ex.after)
       const glue = /’$/.test(G.typed.join('')) ? ' glue' : '', nm = (w) => esc(w).replace(/Feli/g, esc(NAME()));
-      slots.innerHTML = `<div class="freeline${ex.numeric ? ' num' : ''}${ex.after != null ? ' art' : ''}${G.done ? ' ok' : ''}">${ex.before ? `<span class="fgiven pre">${nm(ex.before)}</span>` : ''}${G.typed.map((c, i) => `<span class="${G.bad.includes(i) ? 'fbad' : G.flash === i ? 'fglow' : ''}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}${G.done ? '' : '<span class="caret"></span>'}${ex.after != null ? `<span class="fgiven${glue}">${nm(ex.after)}</span>` : ''}</div>`;
+      slots.innerHTML = `<div class="freeline${ex.numeric ? ' num' : ''}${ex.small ? ' small' : ''}${ex.after != null ? ' art' : ''}${G.done ? ' ok' : ''}">${ex.before ? `<span class="fgiven pre">${nm(ex.before)}</span>` : ''}${G.typed.map((c, i) => `<span class="${G.bad.includes(i) ? 'fbad' : G.flash === i ? 'fglow' : ''}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}${G.done ? '' : '<span class="caret"></span>'}${ex.after != null ? `<span class="fgiven${glue}">${nm(ex.after)}</span>` : ''}</div>`;
       full = G.typed.join('').trim().length > 0 || walking();      // walking: «Check» answers «Walk all the way around!»
       $('keyboard').classList.toggle('asleep', walking()); $('btnCheck').classList.toggle('dim', walking());
       const btn = $('btnCheck'); btn.textContent = t.check; btn.disabled = !full || G.bad.length > 0 || G.done;
