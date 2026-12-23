@@ -211,5 +211,25 @@
   ["gg-Los leones ___ por la noche.", "rujen", true, "delante de e, i, se escribe con g. Rugen"],
   ["gg-Los leones ___ por la noche.", "rugieron", false, "como se dice ahora: rugen"],
   ["gg-Yo ___ los dictados con boli verde.", "corrigo", true, "delante de o: j. Corrijo"]
+ ],
+ "ca/ca-nombres1000": [
+  ["m200@1.3", "doscientos", true, "Això és castellà. En català: dos-cents"],
+  ["m180@4.3", "ciento ochenta", true, "Això és castellà. En català: cent vuitanta"],
+  ["m100@1.3", "un cent", true, "Cent i mil van sols: cent"],
+  ["m1000@1.3", "mil cents", true, "Cent i mil van sols: mil"],
+  ["m300@1.3", "tres cents", true, "Entre el número i cents hi va un guionet: tres-cents"],
+  ["m500@1.2", "cincccents", true, "Entre el número i cents hi va un guionet: cinc-cents"],
+  ["m900@1.3", "nou-cent", true, "cents, amb s. Nou-cents"],
+  ["m532@4.2", "cinc-cent trenta-dos", true, "cents, amb s. Cinc-cents"],
+  ["m125@3.2", "cents vint-i-cinc", true, "Només un cent: cent, sense s"],
+  ["m307@2.2", "tres-cents-set", true, "Després de les centenes, un espai: tres-cents set"],
+  ["m365@4.2", "tres-cents-seixanta-cinc", true, "Després de les centenes, un espai: tres-cents seixanta-cinc"],
+  ["m105@2.3", "cent i cinc", true, "no hi ha i després de les centenes: cent cinc"],
+  ["m248@3.2", "dos-cents quarantavuit", true, "Les desenes i les unitats van amb guionet: quaranta-vuit"],
+  ["m364@3.2", "tres-cents seixanta-quatra", true, "Quatre: qu-a-t-r-e"],
+  ["m790@2.2", "set-cents nouanta", true, "el 90 és noranta"],
+  ["m512@2.2", "cinc-cents doze", true, "Aquí hi ha una t: dotze"],
+  ["m915@2.2", "nou-cents quinse", true, "Quinze"],
+  ["m817", "vuit-cents diset", true, "disset"]
  ]
 }
