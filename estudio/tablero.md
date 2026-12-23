@@ -2,7 +2,7 @@
 
 > Vista rápida de qué te toca y dónde se traba: [PANEL.md](PANEL.md) (lo mantiene el visualizador).
 
-Última ronda del designer: 2026-12-22, 20:08. **Para el especialista, 1 ficha en `propuesta`:** [«Números hasta 100»](diseno/D-20261222-numeros-100-es.md) (Castellano, números del 20 al 100), de la nota C-20261222-02 sin cambios; 5 preguntas de mecánica. **Para desarrollo:** [«Nombres fins a 1000»](diseno/D-20261222-nombres-1000-ca.md) `aprobada` (especialista, 19:17), sin assets. Nada en `entregado`, ninguna respuesta nueva de Gabriel ni pregunta abierta. Orejeras y mochila, `pendiente`: esperan sus dibujos.
+Última ronda del designer: 2026-12-23, 00:08: sin novedades (nada en `entregado`, ninguna nota en `para-designer`, ninguna respuesta nueva de Gabriel ni pregunta abierta). **Para el especialista, 1 ficha en `propuesta`:** [«Números hasta 100»](diseno/D-20261222-numeros-100-es.md) (Castellano, números del 20 al 100), de la nota C-20261222-02 sin cambios; 5 preguntas de mecánica. [«Nombres fins a 1000»](diseno/D-20261222-nombres-1000-ca.md) ya está `en-staging` (dev, 8cf7ec2): espera que la juegue el especialista. Orejeras y mochila, `pendiente`: esperan sus dibujos.
 
 > **El bloque del 19 está publicado en `main`** (eeb684f, 2026-12-20 00:07; subida 4 de 4). Nada más a `main` hasta el 4 de enero; siguiente salida, el sábado 9 de enero. *(Designer, 2026-12-20; sustituye al aviso del visualizador de las 19:25, ya cumplido.)*
 
