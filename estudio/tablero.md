@@ -259,11 +259,12 @@ Gabriel: «lleva esto a la mesa para que lo analicen, aprueben, rechacen y desar
 
 ## QA
 *(Lo mantiene el agente de QA: [estado completo](qa/ESTADO.md).)*
-- 2026-12-23 21:13 · prod `eeb684f` (deploy `ready` con el último commit). Staging `f266fcb`: su deploy, sin comprobar (WebFetch sin permiso en la ronda desatendida). Batería (muestra): staging, 0 hallazgos; prod, solo B-20261219-03, ya conocido.
-- **Sin bugs nuevos.**
-- **«Números hasta 100» probada:** a mano en los dos tamaños («Elige» con 2 botones para el 30, casillas de la etapa 2, chuleta de las etapas 3 y 4 sin tapar nada, frase de la etapa 4, *treintaidós* sin hueso con `curious` y de vuelta al final, final de 10 con 5 huesos); la batería teclea 27 de sus errores típicos, todos con su pista y su hueso. Sin bugs.
-- Abierto solo [B-20261219-03](qa/bugs/B-20261219-03-globo-tapa-check.md) (`baja`, prod, verificado; sale el 9 de enero).
-- **Nada bloquea la salida del 9 de enero** (8 fichas). Ojo al cherry-pick: 61bc732 («Fractions») también toca `js/reto.js`; no va.
+- 2026-12-24 10:13 · prod `eeb684f` (deploy `ready` con el último commit). Staging `8e9833e`: deploy de la rama `ready` en Netlify con ese commit. Batería (muestra): staging, 0 hallazgos; prod, solo B-20261219-03, ya conocido.
+- **1 bug nuevo, `alta`, en staging:** [B-20261224-01](qa/bugs/B-20261224-01-femenino-casillas-1000.md): en «Números hasta 1000», el femenino (*quinientas*) en las casillas de la etapa 1 quita hueso. Bloquea esa ficha (está `en-staging`, no sale el 9).
+- **«Números hasta 1000» probada** a mano en los dos tamaños: lo demás como en la ficha; la batería teclea 35 de sus errores típicos, todos bien.
+- **Retoque del femenino de «Nombres fins a 1000» (8e9833e) probado:** en la etapa 4 quita hueso con «… és masculí»; en las demás, sin cambios. Sin bugs.
+- Abiertos: B-20261224-01 (`alta`, staging) y B-20261219-03 (`baja`, prod, verificado; sale el 9 de enero).
+- **Nada bloquea la salida del 9 de enero** (8 fichas). Ojo al cherry-pick: 61bc732 («Fractions») también toca `js/reto.js`, y e51b831 («Números hasta 1000») toca `index.html`, `css/styles.css` y `js/ui.js`; no van.
 - «Quién juega»: sin comprobar todavía un envío real; se hará cuando Feli juegue.
 
 - 2026-12-19: deberes de Navidad ([deberes/2026-12-19](deberes/2026-12-19/nota.md)) → 4 notas nuevas para el designer: [aficiones con -ing](curriculo/contenido/C-20261219-01-hobbies-ing.md) (alta, para su presentación de enero), [adjetivos de carácter](curriculo/contenido/C-20261219-03-adjetivos-caracter.md) (alta), [comparativos 2](curriculo/contenido/C-20261219-02-comparatives-more-best.md) y [Cap al pol Sud](curriculo/contenido/C-20261219-04-pol-sud-ca.md).

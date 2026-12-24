@@ -1350,12 +1350,31 @@ def suite_typical(env, browser, base, outdir):
     ctx.close()
 
 
+def bug_B_20261224_01(env, page, base):
+    """«Números hasta 1000»: el femenino (quinientas) en «Escribe con ayuda» (casillas, etapa 1) no quita hueso, como en «Escribe»."""
+    ok = page.evaluate("""() => { const A = window.__atlas, db = A.LE.db, lv = window.LEVELS.es.find((x) => x.id === 'es-numeros1000'); if (!lv) return false;
+      let ex; for (let r = 0; r < 12 && !ex; r++) ex = lv.plan(0, 1).find((x) => x.id === 'c500');
+      if (!ex) return false; document.querySelectorAll('#stage .overlay').forEach((o) => o.remove());
+      db.topics = db.topics || {}; db.topics.es = db.topics.es || {}; db.topics.es['es-numeros1000'] = { stage: 0, lesson: 1, finalDone: false, current: null };
+      A.tgame('es', 'es-numeros1000', true); A.G.cur.plan = [ex]; A.G.cur.idx = 0; A.LE.save(); A.tgame('es', 'es-numeros1000'); return A.G.ex.id === 'c500'; }""")
+    if not ok:
+        return ''                                  # el nivel no está en esta versión
+    page.clock.run_for(600)
+    key = "(k) => document.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }))"
+    lives = page.evaluate('() => window.__atlas.G.lives')
+    for ch in 'quinientas':
+        page.evaluate(key, ch)
+    page.evaluate(key, 'Enter'); page.clock.run_for(100)
+    g = page.evaluate("() => ({ lives: window.__atlas.G.lives, say: ((document.getElementById('bubble') || {}).innerText || '').replace(/\\s+/g, ' ') })")
+    return g['lives'] < lives and f'500 en casillas, «quinientas»: huesos {lives} → {g["lives"]}, Atlas dice «{g["say"]}»'
+
+
 BUG_TESTS = {'B-20261213-01': bug_B_20261213_01, 'B-20261214-01': bug_B_20261214_01, 'B-20261214-02': bug_B_20261214_02,
              'B-20261215-01': bug_B_20261215_01, 'B-20261215-02': bug_B_20261215_02,
              'B-20261219-01': bug_B_20261219_01,
              'B-20261219-02': bug_B_20261219_02, 'B-20261219-03': bug_B_20261219_03,
              'B-20261220-01': bug_B_20261220_01, 'B-20261220-02': bug_B_20261220_02, 'B-20261220-03': bug_B_20261220_03, 'B-20261220-04': bug_B_20261220_04,
-             'B-20261221-01': bug_B_20261221_01}
+             'B-20261221-01': bug_B_20261221_01, 'B-20261224-01': bug_B_20261224_01}
 
 
 def suite_bugs(env, browser, base):
