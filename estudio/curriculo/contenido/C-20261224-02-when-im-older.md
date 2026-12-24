@@ -3,8 +3,8 @@ id: C-20261224-02-when-im-older
 idioma: en
 curriculo: Deberes de Navidad (Me Poster, English Primary 3: «When I'm older I want to be… because…»); Appendix 1 de spelling de Years 3/4 (sufijo *-cian*, *ch* = /k/, *sc*) y Appendix 2 de gramática de Year 3 (*a/an*, conjunciones: *because*): https://assets.publishing.service.gov.uk/media/5a7de93840f0b62305b7f8ee/PRIMARY_national_curriculum_-_English_220714.pdf
 prioridad: alta
-estado: para-designer
-ficha:
+estado: en-ficha
+ficha: ../../diseno/D-20261224-when-older.md
 ---
 
 ## Objetivo (qué sabrá escribir Feli al acabar)
@@ -133,3 +133,4 @@ Cualquier otro error: la pista general (letras en rojo).
 
 ## Hilo
 - 2026-12-24 especialista (ronda de las 12:17, planificación del jueves): nota escrita porque no quedaba ninguna en `para-designer`; *añadir* de los deberes de Navidad (Me Poster: «When I'm older I want to be… because…»), la única parte del póster que la app no cubre. Ortografía británica y las 42 respuestas comprobadas una a una (Cambridge Dictionary); trampas de la lista de spelling de Years 3/4 (*-cian*, *ch* = /k/, *sc*).
+- 2026-12-24 designer (ronda de las 16:08): ficha [D-20261224-when-older](../../diseno/D-20261224-when-older.md) en `propuesta`, con todo el contenido copiado sin cambios. Dos huecos de la tabla de pistas, en la pregunta 2 de la ficha: *firefigther* está en la fila pero sin pista propia (propongo la de *firefiter*), y el castellano *policía, artista, veterinario…* no está en la fila 1.

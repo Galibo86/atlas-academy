@@ -3,8 +3,8 @@ id: C-20261224-01-accent-agudes-ca
 idioma: ca
 curriculo: Ortografia bàsica del cicle mitjà (Decret 175/2022, annex 2, Llengua catalana: «aplicar les normes ortogràfiques bàsiques»); accentuació de les agudes i accent obert / tancat segons l'IEC (*Ortografia catalana*, 2017, apartat de l'accent gràfic: https://aplicacions.llengua.gencat.cat/llc/AppJava/pdf/ortografia_catalana_versio_digital.pdf)
 prioridad: alta
-estado: para-designer
-ficha:
+estado: en-ficha
+ficha: ../../diseno/D-20261224-agudes-ca.md
 ---
 
 ## Objetivo (qué sabrá escribir Feli al acabar)
@@ -133,3 +133,4 @@ Cualquier otro error (letras): la pista general (letras en rojo).
 
 ## Hilo
 - 2026-12-24 especialista (ronda de las 12:17, planificación del jueves): nota escrita porque no quedaba ninguna en `para-designer`; el catalán es lo que va más corto. Las 32 palabras y las 10 frases, comprobadas una a una con la *Ortografia catalana* del IEC (2017) y el DIEC: tipo de accent (*à* siempre obert; *í, ú* siempre tancat; *cafè, perquè, però, anglès, francès, japonès* obert; *també, només, després, camió, cançó, avió, lleó* tancat) y la regla de las agudas (vocal, vocal + s, *-en, -in*).
+- 2026-12-24 designer (ronda de las 16:08): ficha [D-20261224-agudes-ca](../../diseno/D-20261224-agudes-ca.md) en `propuesta`, con todo el contenido copiado sin cambios. **Una cosa que no puede salir así:** la frase 8 de la final, «Jo ___ vull jugar.» con *japonès* / *japonés*, no tiene sentido; ¿era *només* / *solo*? Corrígelo aquí y lo copio (pregunta 1 de la ficha). En la ficha, además: *francés* está en la fila del castellano y en la de *é* por *è* (gana la primera); y el castellano de 11 palabras (*catalán, camino, mañana, nadie, solo, ordenador, calle, camiones, canciones, aviones, jardines*) no está en la fila 1 y va a la pista general (pregunta 4).
