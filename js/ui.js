@@ -1659,6 +1659,9 @@
     if (G.done) return; if (G.free) return tCheckFree(); if (G.fr) return tCheckFrac(); const bad = [];
     const near = G.ex.near && G.ex.near[G.typed.join('')];          // the same in boxes («the chore I like the most»): no bone lost
     if (near) { G.typed = G.letters.map((c, i) => (G.locked[i] ? c : null)); G.hint = { mood: 'curious', say: near }; return render(); }
+    // soft in boxes (B-20261224-01, «Números hasta 1000»: quinientas): right but not perfect, comes back at the end of the lesson, as in the free line
+    const sw = G.ex.soft && G.typed.every((c) => c != null) && G.ex.soft[G.typed.join('').replace(/\|/g, ' ')];
+    if (sw) { G.softSay = sw; G.helped = true; return tComplete(); }
     if (G.ex.tips) { const tip = tipFor(G.ex, G.letters.map((c, i) => (G.typed[i] == null ? '?' : G.typed[i])).join('').replace(/\|/g, ' ')); G.hint = tip ? { say: tip, warn: true } : null; }
     G.letters.forEach((c, i) => { if (G.locked[i]) return; if (G.typed[i] === c) G.locked[i] = true; else bad.push(i); });
     if (!bad.length) return tComplete();

@@ -130,7 +130,8 @@
       wrong.forEach((o) => { const t = tip(o, w); if (t) tips[o] = t; });
       return Object.assign(base, { kind: 'choice', options: shuffle([w].concat(wrong)), answer: w, optHints: tips, chip: CHIP.choice });
     }
-    if (kind === 'write') return Object.assign(base, { kind: 'write', answer: w, tips: 'es1000', bones: bones(w), chip: CHIP.write });
+    // B-20261224-01: in the boxes the feminine (quinientas) fits too and is right: no bone lost, not perfect, as in the free line
+    if (kind === 'write') { const sw = soft(w, false); return Object.assign(base, { kind: 'write', answer: w, tips: 'es1000', bones: bones(w), chip: CHIP.write }, sw ? { soft: sw, softMood: 'curious' } : null); }
     const noun = nounOf(n, sent), sf = soft(w, !!noun);
     const e = Object.assign(base, { kind: 'free', answer: w, tips: 'es1000', bones: bones(w), chip: CHIP.free }, w.length > 26 ? { small: true } : null, noun ? { noun } : null, sf ? { soft: sf, softMood: 'curious' } : null);
     if (sheet) Object.assign(e, { side: sheet, sideCls: 'cheat essa wfree' });   // writing: up on the right, the keyboard stays free
