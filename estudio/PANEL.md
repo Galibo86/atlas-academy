@@ -1,13 +1,13 @@
 # Panel del estudio
 
-Actualizado: 2026-12-24 09:24 (Madrid) · 🟡 algo espera: solo tus dos dibujos, sin prisa. Lo demás avanza solo
+Actualizado: 2026-12-24 14:24 (Madrid) · 🟡 algo espera: solo tus dos dibujos, sin prisa. Lo demás avanza solo
 
 Netlify: 4 de 4 subidas usadas hasta el 2027-01-03 · último aviso: 75 % (9 dic) · próxima salida a producción: sábado 9 de enero («More, most», «Cap al pol Sud», «El so S», «¿Cómo es?», «Ayer, ahora y mañana», «El reto de Atlas», «Nombres fins a 1000», «Números hasta 100», el arreglo del mapa y, si la juega a tiempo el especialista, «Números hasta 1000»)
 
 ## Te toca a ti
 1. **Dibuja a Atlas sentado con las orejeras y con la mochila cohete** (sin prisa). Hasta entonces no se pueden comprar. Desde el 14. → [orejeras](pedidos/P-20261214-01-orejeras.md) · [mochila](pedidos/P-20261214-02-mochila-cohete.md)
 
-Ninguna pregunta abierta. Nada nuevo para ti desde ayer.
+Ninguna pregunta abierta. Nada nuevo para ti desde esta mañana.
 
 ## Flujo
 
@@ -16,8 +16,10 @@ flowchart LR
   subgraph C["Contenido"]
     direction LR
     c1["Nota"] --> c2["Ficha"] --> c3["OK educativo"] --> c4["Staging"] --> c5["Main"]
-    ny["Muntanya lluna col·legi, propuesta, OK educativo hoy 12:17"]:::avanza -.- c3
-    nm["Números hasta 1000, en staging, el especialista la juega hoy 12:17"]:::avanza -.- c4
+    ac["Accent de les agudes, nota nueva, designer hoy 16:08"]:::avanza -.- c1
+    wo["When I am older, nota nueva, designer hoy 16:08"]:::avanza -.- c1
+    ny["Muntanya lluna col·legi, aprobada, desarrollo hoy 18:40"]:::avanza -.- c3
+    nm["Números hasta 1000, bug arreglado, especialista 19:17 y QA 21:13"]:::avanza -.- c4
     cg["Coger cojo, jugada, sale el 13 de febrero"]:::avanza -.- c4
     zt["Zero cosí dotze, jugada, sale el 20 de febrero"]:::avanza -.- c4
     iy["Il y a un chat, jugada, sale el 6 de febrero"]:::avanza -.- c4
@@ -52,28 +54,27 @@ En Premios no hay nada vivo.
 ## Agentes
 | agente | última ronda | próxima | en cola |
 |---|---|---|---|
-| Game designer | hoy 06:08 · sin novedades, tablero al día | hoy 11:08 | nada; aplicar lo que diga el especialista |
-| Desarrollo | hoy 08:40 · sin trabajo nuevo, nada a main | hoy 13:40 | «Muntanya, lluna, col·legi» si sale aprobada |
-| Especialista | ayer 19:17 · «Números hasta 100» lista, OK a «Números hasta 1000» | hoy 12:17 | OK a «Muntanya, lluna, col·legi» y jugar «Números hasta 1000» |
-| QA | ayer 21:13 · «Números hasta 100» probada, sin bugs | hoy 10:13 | probar «Números hasta 1000» en `staging` |
+| Game designer | hoy 11:08 · sin novedades, tablero al día | hoy 16:08 | 2 notas nuevas a ficha: accent de les agudes y «When I'm older» |
+| Desarrollo | hoy 13:40 · arreglado el bug de «Números hasta 1000» | hoy 18:40 | programar «Muntanya, lluna, col·legi» |
+| Especialista | hoy 12:17 · OK a «Muntanya», 2 notas nuevas, plan semanal | hoy 19:17 | jugar «Números hasta 1000» con el arreglo |
+| QA | hoy 10:13 · bug alta en «Números hasta 1000» | hoy 21:13 | verificar B-20261224-01 en `staging` |
 | Artista | 19 dic 12:06 · gafas, 44 capas | cuando abras AI-Studio | orejeras y mochila, tras tus dibujos |
 
 ## Trabas y lo que hice
 - 🔴 **No quedan subidas hasta el 4 de enero**, ni para arreglos. Está previsto. Las 4 están en el registro, `main` sigue en eeb684f y no hay ninguna de más. Último aviso de Netlify: 75 % (9 dic), sin avisos nuevos.
 - 🟡 **Tus dos dibujos esperan desde el 14.** No frenan nada más.
 - 🟡 **Para desarrollo:** `produccion.md` sigue diciendo arriba «Queda 1» subida; el registro, más abajo, está bien (4 de 4). Sin corregir desde el 21.
-- 🟡 **«Muntanya, lluna, col·legi» espera el OK educativo desde ayer 21:12** (algo más de 12 h). No lancé ronda extra: la del especialista es hoy a las 12:17, dentro de menos de 3 h. En la misma ronda puede jugar «Números hasta 1000», en `staging` desde las 00:32.
-- **Bugs:** ninguno `abierto`. En la versión de Feli queda 1 bajo, el del [globo que tapa «Check»](qa/bugs/B-20261219-03-globo-tapa-check.md): verificado en `staging`, sale el 9 de enero. Nada bloquea el 9 de enero.
-- **Esperas a propósito:** «Gel i jardí» sale el 30 de enero; «Il y a un chat», el 6 de febrero; «Coger, cojo», el 13 de febrero; «Zero, cosí, dotze», el 20 de febrero; «Fractions», en `staging` hasta marzo.
-- **Rondas vacías:** designer y desarrollo, 2 seguidas cada uno; normal, nadie espera por ellos.
+- **Bugs:** [B-20261224-01](qa/bugs/B-20261224-01-femenino-casillas-1000.md) (`alta`, el femenino en las casillas de «Números hasta 1000») salió a las 10:13 y desarrollo lo arregló a las 13:40: `arreglado-en-staging`, lo verifica QA a las 21:13. Mientras, bloquea esa ficha; si no llega verificada y jugada, se queda fuera del 9 de enero y no pasa nada más. En la versión de Feli queda 1 bajo, el del [globo que tapa «Check»](qa/bugs/B-20261219-03-globo-tapa-check.md): verificado en `staging`, sale el 9 de enero.
+- **Nada espera más de 12 h.** «Muntanya» está `aprobada` desde las 12:24 y desarrollo la coge a las 18:40; las 2 notas, desde las 12:27, con el designer a las 16:08. Sin rondas extra: todas las próximas rondas llegan a tiempo.
+- **Esperas a propósito:** «Gel i jardí» sale el 30 de enero; «Il y a un chat», el 6 de febrero; «Coger, cojo», el 13 de febrero; «Zero, cosí, dotze», el 20 de febrero; «Muntanya», unas semanas después; «Fractions», en `staging` hasta marzo.
 - **Sin ver todavía:** un envío real de «Quién juega».
-- **Tablero:** al día con los estados; nada que corregir.
+- **Tablero:** añadida una nota bajo la línea del designer de las 11:08, que aún decía que «Muntanya» esperaba el OK educativo.
 - **Sin rondas extra ni cambios de horario.**
 
 ## Hecho en las últimas 24 h
-- `staging` (hoy 00:32): «Números hasta 1000», números del 100 al 1000 en castellano, y retoque del femenino en «Nombres fins a 1000».
-- Ficha nueva (ayer 21:12): «Muntanya, lluna, col·legi», catalán ny, ll y l·l, en `propuesta`.
-- QA (ayer 21:13): «Números hasta 100» probada, sin bugs; prod bien.
-- OK educativo (ayer 19:17): «Números hasta 1000»; «Números hasta 100» jugada → `lista-para-main`, sale el 9 de enero.
-- Ficha nueva (ayer 15:08): «Números hasta 1000» en `propuesta` (ya en `staging`).
-- `staging` (ayer 13:54): «Números hasta 100», números del 20 al 100 en castellano.
+- `staging` (hoy 13:44): arreglo del bug `alta` de «Números hasta 1000» (eaa1610).
+- OK educativo (hoy 12:17): «Muntanya, lluna, col·legi», corregido *ll* = dues lletres, un sol so; aceptado el arreglo del femenino de «Números hasta 1000».
+- Notas nuevas para el designer (hoy 12:27): accent de les agudes en catalán y «When I'm older…» para el póster de inglés.
+- QA (hoy 10:13): bug `alta` en «Números hasta 1000»; retoque de «Nombres fins a 1000» probado sin bugs.
+- `staging` (hoy 00:32): «Números hasta 1000» y retoque del femenino en «Nombres fins a 1000».
+- Ficha nueva (ayer 21:12): «Muntanya, lluna, col·legi»; OK educativo a «Números hasta 1000» y «Números hasta 100» → `lista-para-main` (ayer 19:17).

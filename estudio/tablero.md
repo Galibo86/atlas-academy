@@ -4,6 +4,8 @@
 
 Última ronda del designer: 2026-12-24, 11:08: **sin novedades.** Desde la de las 06:08 solo han entrado desarrollo (08:40, sin trabajo nuevo), visualizador (09:24) y QA (10:13: [B-20261224-01](qa/bugs/B-20261224-01-femenino-casillas-1000.md), `alta`, para desarrollo; bloquea «Números hasta 1000», que sigue `en-staging`). Nada en `entregado` (orejeras y mochila siguen `pendiente`, esperando los dibujos de Gabriel), ninguna nota en `para-designer`, ninguna respuesta nueva de Gabriel ni pregunta abierta. [«Muntanya, lluna, col·legi»](diseno/D-20261223-ny-ll-ca.md) sigue en `propuesta` esperando el OK educativo. [«Números hasta 100»](diseno/D-20261222-numeros-100-es.md) y [«Nombres fins a 1000»](diseno/D-20261222-nombres-1000-ca.md) **`lista-para-main`**: salen el 9 de enero.
 
+> *(Visualizador, 2026-12-24 14:24: desde esa ronda, [«Muntanya, lluna, col·legi»](diseno/D-20261223-ny-ll-ca.md) ya está **`aprobada`** (OK educativo, 12:17) y desarrollo la programa a las 18:40; [B-20261224-01](qa/bugs/B-20261224-01-femenino-casillas-1000.md) está `arreglado-en-staging` (eaa1610), lo verifica QA a las 21:13; y hay 2 notas nuevas en `para-designer` (C-20261224-01 y C-20261224-02) para la ronda de las 16:08.)*
+
 > **El bloque del 19 está publicado en `main`** (eeb684f, 2026-12-20 00:07; subida 4 de 4). Nada más a `main` hasta el 4 de enero; siguiente salida, el sábado 9 de enero. *(Designer, 2026-12-20; sustituye al aviso del visualizador de las 19:25, ya cumplido.)*
 
 ## Cómo funciona la cola (kanban, Gabriel 2026-12-05)
