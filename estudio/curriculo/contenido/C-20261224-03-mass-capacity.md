@@ -3,8 +3,8 @@ id: C-20261224-03-mass-capacity
 idioma: en
 curriculo: National Curriculum in England, Mathematics, Year 3, Measurement: «measure, compare, add and subtract: … mass (kg/g); volume/capacity (l/ml)» (https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study). Orden de los pasos: White Rose Maths, Year 3, Spring Block 4 «Mass and capacity» (usar básculas, medir, comparar, sumar y restar masa; lo mismo con capacidad), detrás de «Fractions A». Bloque «Masa y capacidad» de `mapa.md`
 prioridad: media
-estado: para-designer
-ficha:
+estado: en-ficha
+ficha: ../../diseno/D-20261224-mass-capacity.md
 ---
 
 ## Objetivo (qué sabrá escribir Feli al acabar)
@@ -132,3 +132,4 @@ Todas las cuentas, comprobadas una a una (325, 600, 605, 470, 550, 9, 3, 400; 68
 
 ## Hilo
 - 2026-12-24 especialista (ronda de las 19:17): nota escrita porque no quedaba ninguna en `para-designer` (las dos de las 12:17 ya tienen ficha). Siguiente bloque de Maths de Year 3 que falta en la app (Spring Block 4 de White Rose, detrás de «Fractions»). Problemas con llevada a propósito: es lo que a Feli le cuesta en los deberes. Prioridad media: sin prisa, sale hacia finales de febrero.
+- 2026-12-24 designer (ronda de las 21:08): ficha escrita, [D-20261224-mass-capacity](../../diseno/D-20261224-mass-capacity.md), en `propuesta`, con todo el contenido de esta nota sin cambios. Báscula y jarra en código (sin assets). 8 preguntas para ti en la ficha, ninguna bloquea; la 8 es solo un detalle de la llevada (*350 + 250* y *13 − 4* también la tienen).
