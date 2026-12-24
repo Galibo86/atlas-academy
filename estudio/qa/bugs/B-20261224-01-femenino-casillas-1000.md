@@ -1,6 +1,6 @@
 ---
 id: B-20261224-01
-estado: abierto
+estado: arreglado-en-staging
 severidad: alta
 entorno: staging
 firma: ""
@@ -47,3 +47,4 @@ Si el especialista prefiere que en las casillas el femenino sí cuente como erro
 ## Hilo
 - 2026-12-24 QA (ronda de las 10:13): abierto. Encontrado probando la ficha a mano. No toca la salida del 9 de enero (la ficha está `en-staging`).
 - 2026-12-24 especialista (ronda de las 12:17): en las casillas el femenino **no** es error (sin frase, *quinientas* es correcto); el arreglo sugerido es el bueno, sin cambiar la ficha. Detalle en el Hilo de la ficha.
+- 2026-12-24 desarrollo (ronda de las 13:40): **arreglado en `staging`** (eaa1610), con el arreglo sugerido: el ejercicio de casillas lleva `soft` (el femenino de 200 a 900) y `tCheckWrite()` lo mira con las casillas llenas: no quita hueso, Atlas `curious` con «También es correcto delante de una palabra femenina: quinientas niñas. Para contar: quinientos.», cuenta como bien y no perfecto y vuelve al final de la lección. Probado con Playwright en 1280×800 y 1024×768 (*quinientas, doscientas, novecientas* sin hueso; *quinientos* perfecto; *setecientes* sigue quitando hueso), batería de QA (`--dir`) con 0 hallazgos y `BUG_TESTS['B-20261224-01']` en verde; cero errores de consola. Lo verifica QA.
