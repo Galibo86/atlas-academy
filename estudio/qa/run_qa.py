@@ -1369,12 +1369,47 @@ def bug_B_20261224_01(env, page, base):
     return g['lives'] < lives and f'500 en casillas, «quinientas»: huesos {lives} → {g["lives"]}, Atlas dice «{g["say"]}»'
 
 
+def bug_B_20261224_02(env, page, base):
+    """Salir al mapa (✕ → «al mapa») antes de 0,75 s tras un fallo: el temporizador del fallo no debe pintar en una pantalla que ya no está.
+    Línea libre (`tCheckFree`) y casillas (`tCheckWrite`) de «Els dies» (ca-dies), que está en prod y en staging."""
+    errs = []
+    page.on('pageerror', lambda e: errs.append(str(e)))
+    key = "(k) => document.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }))"
+    out = []
+    for kind in ('free', 'write'):
+        ex = page.evaluate("""(kind) => { const A = window.__atlas, db = A.LE.db, lv = window.LEVELS.ca.find((x) => x.id === 'ca-dies'); if (!lv) return null;
+          let ex; for (let s = 0; s < lv.stages.length && !ex; s++) for (let n = 0; n < 4 && !ex; n++) { try { ex = (lv.plan(s, n) || []).find((x) => x.kind === kind && /^[a-z]{3,}$/.test(String(x.answer))); } catch (e) {} }
+          if (!ex) return null; document.querySelectorAll('#stage .overlay').forEach((o) => o.remove());
+          db.topics = db.topics || {}; db.topics.ca = db.topics.ca || {}; db.topics.ca['ca-dies'] = { stage: 0, lesson: 1, finalDone: false, current: null };
+          A.tgame('ca', 'ca-dies', true); A.G.cur.plan = [ex]; A.G.cur.idx = 0; A.LE.save(); A.tgame('ca', 'ca-dies'); return ex.answer; }""", kind)
+        if not ex:
+            continue
+        page.clock.run_for(800)
+        lives = page.evaluate('() => window.__atlas.G.lives')
+        for ch in ex[0] * 3:                   # empieza bien y luego mal: pierde hueso
+            page.evaluate(key, ch)
+        page.evaluate(key, 'Enter'); page.clock.run_for(100)
+        if page.evaluate('() => window.__atlas.G.lives') != lives - 1:
+            continue
+        n0 = len(errs)
+        try:
+            page.click('#btnClose'); page.clock.run_for(100)
+            page.locator('#stage .overlay [data-a="s"]').last.click()
+            page.clock.run_for(2000)
+        except Exception as e:
+            errs.append(str(e))
+        if len(errs) > n0:
+            out.append(f'{kind}: {errs[n0].splitlines()[0][:160]}')
+    return '; '.join(out)
+
+
 BUG_TESTS = {'B-20261213-01': bug_B_20261213_01, 'B-20261214-01': bug_B_20261214_01, 'B-20261214-02': bug_B_20261214_02,
              'B-20261215-01': bug_B_20261215_01, 'B-20261215-02': bug_B_20261215_02,
              'B-20261219-01': bug_B_20261219_01,
              'B-20261219-02': bug_B_20261219_02, 'B-20261219-03': bug_B_20261219_03,
              'B-20261220-01': bug_B_20261220_01, 'B-20261220-02': bug_B_20261220_02, 'B-20261220-03': bug_B_20261220_03, 'B-20261220-04': bug_B_20261220_04,
-             'B-20261221-01': bug_B_20261221_01, 'B-20261224-01': bug_B_20261224_01}
+             'B-20261221-01': bug_B_20261221_01, 'B-20261224-01': bug_B_20261224_01,
+             'B-20261224-02': bug_B_20261224_02}
 
 
 def suite_bugs(env, browser, base):
