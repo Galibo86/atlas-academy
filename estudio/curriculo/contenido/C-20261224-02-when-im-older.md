@@ -91,6 +91,8 @@ Frases comprobadas una a una: *love / enjoy / really like* + *-ing* (con *enjoy*
 ### Lo que se acepta
 - Mayúscula inicial y espacios de más.
 - *policeman* y *policewoman* además de *police officer*, y *fireman* y *firewoman* además de *firefighter* (etapa 2): son correctas; no pierden hueso, cuentan como bien (no perfecto) y Atlas dice «Yes! You can also say police officer / firefighter: it works for everyone.»
+- *cook* además de *chef* (etapa 1, también en las casillas, que tienen 4 letras): es correcta (*cocinero/a* está debajo); no pierde hueso, cuenta como bien (no perfecto) y Atlas dice «Yes! A cook works in a kitchen too. In a restaurant we often say chef.»
+- *veterinarian* además de *vet* (etapa 1, solo en línea libre): es correcta; no pierde hueso, cuenta como bien y Atlas dice «Yes! In Britain we usually say vet.»
 - Nada más. *To cook* no cabe en un hueco de una palabra y no se ofrece.
 
 ## Errores típicos que hay que provocar y la pista que corresponde
@@ -98,14 +100,20 @@ Con la palabra de la pantalla. Se miran en este orden:
 
 | error | pista de Atlas |
 |---|---|
-| la palabra castellana (*piloto, dentista, astronauta, arquitecto, músico, científico, ingeniero, fotógrafo, bombero, futbolista, atleta*), con o sin tilde | «That's Spanish. In English: architect.» · *Eso es castellano.* |
-| *sientist, cientist, scientific* | «Scientist starts with sc, like science.» |
+| la palabra castellana (*piloto, dentista, astronauta, arquitecto, músico, científico, ingeniero, fotógrafo, bombero, futbolista, atleta, policía, artista, veterinario, granjero, profesor, médico, cocinero*, también en femenino), con o sin tilde | «That's Spanish. In English: architect.» · *Eso es castellano.* |
+| *nurse* (etapa 1, con *médico/a* debajo) | «A nurse is enfermero/a. Médico/a is doctor.» |
+| *policeofficer* (todo junto) | «Police officer is two words.» |
+| en «Choose» de la etapa 1, el botón de otra profesión | «Read again: looks after sick animals.» (con la definición de la pantalla) |
+| *sientist, cientist* | «Scientist starts with sc, like science.» |
+| *scientific* | «Scientific describes things: a scientific test. The person is a scientist.» |
 | *musitian, musicion, musican, musishan* | «Music + ian: musician. People who do something with music or magic end in -cian: magician.» |
-| *arkitect, arquitect, architec* | «Here ch sounds like k, like in school: architect.» |
+| *arkitect, arquitect* | «Here ch sounds like k, like in school: architect.» |
+| *architec* | «Architect ends in -ct: architect.» |
 | *enginier, enginer, ingeneer* | «Engineer: en-gin-eer, with -eer at the end.» |
 | *astronot, astronaout, astronout* | «Astronaut has au, like August.» |
-| *firefiter, firefigther* | *firefiter*: «Fight has a silent gh: fire + fighter.»  |
-| *fotographer, photografer* | «Ph sounds like f: photo + grapher.» |
+| *firefiter, firefigther* | «Fight has a silent gh: fire + fighter.» |
+| *fotographer* | «Ph sounds like f: photo + grapher.» |
+| *photografer* | «Ph sounds like f, twice: photo + grapher.» |
 | *footbaler, futballer* | «Foot + ball + er: footballer.» |
 | *an* + consonante (*an pilot, an musician*) | «A pilot: pilot starts with a consonant sound.»  |
 | *a* + vocal (*a astronaut, a engineer*) | «An astronaut: astronaut starts with a vowel sound.» |
@@ -122,7 +130,7 @@ Cualquier otro error: la pista general (letras en rojo).
 - **«An goes before a, e, i, o, u»** (por la letra): falla en *a unicorn* y *an hour*. Siempre por el sonido, como en «a or an?».
 - **«Always double the last letter before -ing»**: falla en *cooking, helping, flying*. Solo vocal corta + una consonante al final.
 - Profesiones con género (*fireman, policeman*, *actress*): se usan las neutras; *policeman / policewoman* y *fireman / firewoman* se aceptan, no se enseñan.
-- *Nurse* (dos respuestas con *doctor* para la definición «helps ill people») y *cook / chef* (las dos valen): no salen como respuesta de definición.
+- *Nurse* no sale como respuesta (con la definición del hospital también encajaría; el castellano *médico/a* deja solo *doctor*). *Cook* no se enseña, pero se acepta por *chef* (ver «Lo que se acepta»).
 
 ## Notas para el designer
 - Mecánica sugerida: la de «My hobbies» (Choose → Spell it → Write it): «Choose» con botones de profesión en la etapa 1, después escribir. Etapa 3 en línea libre (las casillas delatarían *a* o *an* por el número de letras). La final, siempre escribiendo.

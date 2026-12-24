@@ -28,7 +28,7 @@ Todo en minúscula. Debajo de cada palabra, el castellano en pequeño. Teclado d
 |---|---|
 | sofà | sofá |
 | demà | mañana |
-| mamà | mamá |
+| capità | capitán |
 | català | catalán |
 | camí | camino |
 | matí | mañana (por la mañana) |
@@ -87,7 +87,7 @@ Accents uno a uno (IEC/DIEC): *anglès, francès, japonès* obert; *pastís, pa�
 | Cantem una ___ de Nadal. | cançó | canción |
 | A l'escola parlem ___ i català. | anglès | inglés |
 | La mare pren un ___ amb llet. | cafè | café |
-| Jo ___ vull jugar. | japonès | japonés |
+| A la nevera ___ queda una poma. | només | solo |
 | Al ___ hi ha flors. | jardí | jardín |
 | Tinc dos ___ de joguina. | camions | camiones |
 
@@ -102,7 +102,7 @@ Con la palabra de la pantalla. En catalán y, debajo, el castellano en cursiva. 
 
 | error | pista de Atlas |
 |---|---|
-| la palabra castellana entera (*camión, jardín, canción, avión, león, inglés, francés, después, también, pastel, pero, porque*), tal cual o sin su tilde | «Això és castellà. En català: camió.» · *Eso es castellano.* |
+| la palabra castellana entera (*camión, jardín, canción, avión, león, inglés, francés, después, también, pastel, pero, porque, capitán, catalán, camino, mañana, nadie, solo, ordenador, calle, camiones, canciones, aviones, jardines*), tal cual o sin su tilde | «Això és castellà. En català: camió.» · *Eso es castellano.* |
 | sin accent en una aguda que lo lleva (*sofa, cami, ningu, cafe, camio, tambe, angles, pastis*) | «És aguda i acaba en vocal: porta accent. Camió.» · con *-s*: «És aguda i acaba en vocal + s: porta accent. Pastís.» · *Es aguda y acaba en vocal (+ s): lleva acento.* |
 | **á** por **à** (*sofá, demá, catalá*) | «La a sempre porta l'accent obert: sofà.» · *La a siempre lleva el acento abierto (à).* |
 | **ì** o **ù** (*camì, ningù*) | «La i i la u sempre porten l'accent tancat: camí.» · *La i y la u, siempre el cerrado (í, ú).* |

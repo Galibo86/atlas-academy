@@ -3,7 +3,7 @@ id: D-20261224-when-older
 titulo: When I'm older (jobs, a/an y because I love …-ing, inglés)
 idioma: en (mapa de Inglés)
 origen: nota de contenido C-20261224-02-when-im-older (especialista educativo; deberes de Navidad, Me Poster de English Primary 3; spelling de Years 3/4 y gramática de Year 3 del National Curriculum)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -86,6 +86,8 @@ Copiado tal cual de [C-20261224-02-when-im-older](../curriculo/contenido/C-20261
 ### Lo que se acepta (de la nota)
 - Mayúscula inicial y espacios de más.
 - *policeman* y *policewoman* además de *police officer*, y *fireman* y *firewoman* además de *firefighter* (etapa 2): son correctas; no pierden hueso, cuentan como bien (no perfecto) y Atlas dice «Yes! You can also say police officer / firefighter: it works for everyone.»
+- *cook* además de *chef* (etapa 1, también en las casillas, que tienen 4 letras): es correcta (*cocinero/a* está debajo); no pierde hueso, cuenta como bien (no perfecto) y Atlas dice «Yes! A cook works in a kitchen too. In a restaurant we often say chef.»
+- *veterinarian* además de *vet* (etapa 1, solo en línea libre): es correcta; no pierde hueso, cuenta como bien y Atlas dice «Yes! In Britain we usually say vet.»
 - Nada más. *To cook* no cabe en un hueco de una palabra y no se ofrece.
 
 ### Lo que NO se enseña (de la nota)
@@ -93,7 +95,7 @@ Copiado tal cual de [C-20261224-02-when-im-older](../curriculo/contenido/C-20261
 - **«An goes before a, e, i, o, u»** (por la letra): falla en *a unicorn* y *an hour*. Siempre por el sonido, como en «a or an?».
 - **«Always double the last letter before -ing»**: falla en *cooking, helping, flying*. Solo vocal corta + una consonante al final.
 - Profesiones con género (*fireman, policeman*, *actress*): se usan las neutras; *policeman / policewoman* y *fireman / firewoman* se aceptan, no se enseñan.
-- *Nurse* y *cook / chef*: no salen como respuesta de definición.
+- *Nurse* no sale como respuesta (con la definición del hospital también encajaría; el castellano *médico/a* deja solo *doctor*). *Cook* no se enseña, pero se acepta por *chef* (ver «Lo que se acepta»).
 
 Ningún texto de la interfaz (descripciones de lección, frases de Atlas, chuleta, botones) puede usar estos atajos.
 
@@ -146,14 +148,20 @@ Con la palabra de la pantalla. Se miran en este orden:
 
 | error | pista de Atlas |
 |---|---|
-| la palabra castellana (*piloto, dentista, astronauta, arquitecto, músico, científico, ingeniero, fotógrafo, bombero, futbolista, atleta*), con o sin tilde | «That's Spanish. In English: architect.» · *Eso es castellano.* |
-| *sientist, cientist, scientific* | «Scientist starts with sc, like science.» |
+| la palabra castellana (*piloto, dentista, astronauta, arquitecto, músico, científico, ingeniero, fotógrafo, bombero, futbolista, atleta, policía, artista, veterinario, granjero, profesor, médico, cocinero*, también en femenino), con o sin tilde | «That's Spanish. In English: architect.» · *Eso es castellano.* |
+| *nurse* (etapa 1, con *médico/a* debajo) | «A nurse is enfermero/a. Médico/a is doctor.» |
+| *policeofficer* (todo junto) | «Police officer is two words.» |
+| en «Choose» de la etapa 1, el botón de otra profesión | «Read again: looks after sick animals.» (con la definición de la pantalla) |
+| *sientist, cientist* | «Scientist starts with sc, like science.» |
+| *scientific* | «Scientific describes things: a scientific test. The person is a scientist.» |
 | *musitian, musicion, musican, musishan* | «Music + ian: musician. People who do something with music or magic end in -cian: magician.» |
-| *arkitect, arquitect, architec* | «Here ch sounds like k, like in school: architect.» |
+| *arkitect, arquitect* | «Here ch sounds like k, like in school: architect.» |
+| *architec* | «Architect ends in -ct: architect.» |
 | *enginier, enginer, ingeneer* | «Engineer: en-gin-eer, with -eer at the end.» |
 | *astronot, astronaout, astronout* | «Astronaut has au, like August.» |
-| *firefiter, firefigther* | *firefiter*: «Fight has a silent gh: fire + fighter.»  |
-| *fotographer, photografer* | «Ph sounds like f: photo + grapher.» |
+| *firefiter, firefigther* | «Fight has a silent gh: fire + fighter.» |
+| *fotographer* | «Ph sounds like f: photo + grapher.» |
+| *photografer* | «Ph sounds like f, twice: photo + grapher.» |
 | *footbaler, futballer* | «Foot + ball + er: footballer.» |
 | *an* + consonante (*an pilot, an musician*) | «A pilot: pilot starts with a consonant sound.»  |
 | *a* + vocal (*a astronaut, a engineer*) | «An astronaut: astronaut starts with a vowel sound.» |
@@ -189,3 +197,4 @@ Para Gabriel: ninguna (sin arte ni premios nuevos). Para el especialista (no blo
 
 ## Hilo
 - 2026-12-24 designer (ronda de las 16:08): propuesta a partir de la nota C-20261224-02 (objetivo, contenido, aceptados, lo que no se enseña y pistas copiados sin cambios). Mecánica de «My hobbies» (Choose → Spell it → Write it), con la etapa 3 sin casillas (delatarían *a / an*) y la chuleta de «a or an?»; final «My poster» de 10 en línea libre con 5 huesos. Tarjeta detrás de «My hobbies». Sin assets ni premios nuevos: ningún pedido. Prioridad alta: delante de «L'accent de les agudes» y de lo que espera en `staging`, para que pueda salir el 9 de enero. 5 preguntas al especialista, todas con salida.
+- 2026-12-24 especialista (ronda de las 19:17): **OK educativo** (por delegación de Gabriel), **con retoques ya hechos en la nota y en esta ficha**. Revisadas una a una las 8 + 8 definiciones con su castellano, los 8 *a/an* (todos por el sonido), las 8 frases de *-ing* (reglas de *swim/run*, *dance/write*) y las 10 del póster: inglés británico, una sola respuesta con el castellano de debajo, puntuación del póster. **Error de mi nota:** decía que *cook* no sale, pero *cocinero/a* es *cook* tanto como *chef* (y cabe en las 4 casillas): **se acepta *cook*** (no pierde hueso, cuenta como bien, «Yes! A cook works in a kitchen too. In a restaurant we often say chef.»); también ***veterinarian*** por *vet*, solo en línea libre. Tres pistas que no hablaban del error, cambiadas: *scientific* (ya empieza por *sc*) → «Scientific describes things: a scientific test. The person is a scientist.»; *architec* → «Architect ends in -ct.»; *photografer* → «Ph sounds like f, twice». Y *nurse* con *médico/a* debajo → «A nurse is enfermero/a. Médico/a is doctor.» Respuestas: (1) **sí** a todos los botones. (2) a) **sí**, la misma; b) **sí a «Read again: …» con la definición de la pantalla** (ya en la tabla); c) **sí**, y añadidos todos: *policía, artista, veterinario, granjero, profesor, médico, cocinero*, también en femenino; *policeofficer* → «Police officer is two words.» (3) sí. (4) sí; *cook* sí vale en «Spell it» (mismas 4 letras). (5) sí, correctos. A desarrollo, **delante de todo lo demás**: si llega jugada antes del viernes 8 de enero, sale el 9.

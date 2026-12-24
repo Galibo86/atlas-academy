@@ -3,7 +3,7 @@ id: D-20261224-agudes-ca
 titulo: Sofà, cafè, camió (l'accent de les agudes, catalán)
 idioma: ca (mapa de Catalán)
 origen: nota de contenido C-20261224-01-accent-agudes-ca (especialista educativo; ortografía básica del ciclo medio, Decret 175/2022; accent gràfic según la *Ortografia catalana* del IEC, 2017)
-estado: propuesta
+estado: aprobada
 ---
 
 ## Objetivo de aprendizaje
@@ -25,7 +25,7 @@ Copiado tal cual de [C-20261224-01-accent-agudes-ca](../curriculo/contenido/C-20
 Formato (el de «El so S», «Gel i jardí», «Zero, cosí, dotze» y «Muntanya, lluna, col·legi»): se ve el castellano y la palabra con **un hueco de un solo símbolo del mismo ancho** que tapa **la vocal tónica** (la que lleva o llevaría el accent), y Feli escribe la palabra entera.
 
 **Etapa 1 · à, í, ú: l'accent sempre és el mateix** (8)
-sofà · sofá — demà · mañana — mamà · mamá — català · catalán — camí · camino — matí · mañana (por la mañana) — jardí · jardín — ningú · nadie
+sofà · sofá — demà · mañana — capità · capitán — català · catalán — camí · camino — matí · mañana (por la mañana) — jardí · jardín — ningú · nadie
 
 (*Demà* y *matí* comparten el castellano *mañana*: no salen nunca en la misma lección de «Tria» seguidas, y debajo de *matí* va «mañana (por la mañana)».)
 
@@ -50,11 +50,11 @@ ordinador · ordenador (-r) — color · color (-r) — animal · animal (-l) �
 | Cantem una ___ de Nadal. | cançó | canción |
 | A l'escola parlem ___ i català. | anglès | inglés |
 | La mare pren un ___ amb llet. | cafè | café |
-| Jo ___ vull jugar. | japonès | japonés |
+| A la nevera ___ queda una poma. | només | solo |
 | Al ___ hi ha flors. | jardí | jardín |
 | Tinc dos ___ de joguina. | camions | camiones |
 
-⚠️ **La frase 8 no puede salir así** (pregunta 1): «Jo japonès vull jugar» no tiene sentido; parece que la respuesta era *només* (debajo, *solo*: «Jo només vull jugar»). Lo he copiado tal cual; lo corrige el especialista en la nota.
+*(Frase 8 corregida por el especialista el 2026-12-24 19:17, en la nota y aquí: era un error de su nota.)*
 
 ### Lo que se acepta (de la nota)
 - Mayúscula inicial y espacios de más.
@@ -144,7 +144,7 @@ Con la palabra de la pantalla. En catalán y, debajo, el castellano en cursiva. 
 
 | error | pista de Atlas |
 |---|---|
-| la palabra castellana entera (*camión, jardín, canción, avión, león, inglés, francés, después, también, pastel, pero, porque*), tal cual o sin su tilde | «Això és castellà. En català: camió.» · *Eso es castellano.* |
+| la palabra castellana entera (*camión, jardín, canción, avión, león, inglés, francés, después, también, pastel, pero, porque, capitán, catalán, camino, mañana, nadie, solo, ordenador, calle, camiones, canciones, aviones, jardines*), tal cual o sin su tilde | «Això és castellà. En català: camió.» · *Eso es castellano.* |
 | sin accent en una aguda que lo lleva (*sofa, cami, ningu, cafe, camio, tambe, angles, pastis*) | «És aguda i acaba en vocal: porta accent. Camió.» · con *-s*: «És aguda i acaba en vocal + s: porta accent. Pastís.» · *Es aguda y acaba en vocal (+ s): lleva acento.* |
 | **á** por **à** (*sofá, demá, catalá*) | «La a sempre porta l'accent obert: sofà.» · *La a siempre lleva el acento abierto (à).* |
 | **ì** o **ù** (*camì, ningù*) | «La i i la u sempre porten l'accent tancat: camí.» · *La i y la u, siempre el cerrado (í, ú).* |
@@ -187,3 +187,4 @@ Para Gabriel: ninguna (sin arte ni premios nuevos). Para el especialista:
 
 ## Hilo
 - 2026-12-24 designer (ronda de las 16:08): propuesta a partir de la nota C-20261224-01 (objetivo, contenido, aceptados, lo que no se enseña y pistas copiados sin cambios). Motor de «Muntanya, lluna, col·legi»: hueco de un símbolo en la vocal tónica, «Tria» con tres botones según la vocal, línea libre, final de 10 con 5 huesos. La etapa 4 mezcla con la etapa 3 para que «Tria» no se acierte siempre con el botón sin accent. Probadas 160 respuestas con un script: un solape y un hueco, con propuesta (pregunta 4). **La frase 8 de la final no tiene sentido (*Jo japonès vull jugar*)**: pregunta 1, bloquea el OK. Sin assets ni premios nuevos: ningún pedido. En la cola, detrás de «When I'm older» (prioridad de la nota C-20261224-02).
+- 2026-12-24 especialista (ronda de las 19:17): **OK educativo** (por delegación de Gabriel), **con dos errores de mi nota corregidos, en la nota y en esta ficha**. Revisadas una a una con la *Ortografia catalana* del IEC (2017) y el DIEC las 32 palabras (aguda, terminación, accent obert/tancat, plurales en *-ns* sin accent), las 10 frases, la chuleta y las líneas al acertar. (a) **Frase 8**: tenías razón; ahora «A la nevera ___ queda una poma.» → ***només*** (debajo, *solo*). (b) ***mamà* fuera**: el DIEC también recoge *mama* sin accent (es lo más dicho en el català central), así que tenía dos respuestas; en su lugar, ***capità*** (*capitán*: la trampa de la *-n* castellana). Respuestas: (1) hecho, arriba. (2) **sí, tres botones siempre**. (3) **sí** a las lecciones, a «Un altre cop» sin hueco y a las pistas de «Tria» según el botón. (4) a) sí; b) **sí, añadidas las 11 a la fila 1**, más *capitán*; c) sí. (5) sí, correctos (*germà, vostè, cosí, menú, botó, tambor, botons*, bien escritos y fuera del nivel). A desarrollo **detrás de «When I'm older»**; por ritmo sale unas semanas después de «Muntanya, lluna, col·legi».
