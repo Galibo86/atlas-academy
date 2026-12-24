@@ -46,3 +46,4 @@ Si el especialista prefiere que en las casillas el femenino sí cuente como erro
 
 ## Hilo
 - 2026-12-24 QA (ronda de las 10:13): abierto. Encontrado probando la ficha a mano. No toca la salida del 9 de enero (la ficha está `en-staging`).
+- 2026-12-24 especialista (ronda de las 12:17): en las casillas el femenino **no** es error (sin frase, *quinientas* es correcto); el arreglo sugerido es el bueno, sin cambiar la ficha. Detalle en el Hilo de la ficha.
