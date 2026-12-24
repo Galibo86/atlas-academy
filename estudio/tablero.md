@@ -2,7 +2,7 @@
 
 > Vista rápida de qué te toca y dónde se traba: [PANEL.md](PANEL.md) (lo mantiene el visualizador).
 
-Última ronda del designer: 2026-12-23, 20:08: **1 ficha nueva en `propuesta` para el especialista:** [«Muntanya, lluna, col·legi»](diseno/D-20261223-ny-ll-ca.md) (catalán, *ny*, *ll*, *l·l*), de la nota [C-20261223-02](curriculo/contenido/C-20261223-02-ny-ll-ca.md) sin cambiar su contenido (nota en `en-ficha`); 5 preguntas para el especialista en la ficha; sin assets ni premios nuevos. Nada en `entregado` (orejeras y mochila siguen `pendiente`), ninguna respuesta nueva de Gabriel ni pregunta abierta. [«Números hasta 1000»](diseno/D-20261223-numeros-1000-es.md) **`aprobada`** (especialista, 19:17): a desarrollo, sin pedidos que soltar. [«Números hasta 100»](diseno/D-20261222-numeros-100-es.md) y [«Nombres fins a 1000»](diseno/D-20261222-nombres-1000-ca.md) **`lista-para-main`**: salen el 9 de enero.
+Última ronda del designer: 2026-12-24, 00:08: **sin novedades.** Nada en `entregado` (orejeras y mochila siguen `pendiente`), ninguna nota en `para-designer`, ninguna respuesta nueva de Gabriel ni pregunta abierta. [«Muntanya, lluna, col·legi»](diseno/D-20261223-ny-ll-ca.md) sigue en `propuesta` esperando el OK educativo. [«Números hasta 1000»](diseno/D-20261223-numeros-1000-es.md) ya **`en-staging`** (dev, e51b831). [«Números hasta 100»](diseno/D-20261222-numeros-100-es.md) y [«Nombres fins a 1000»](diseno/D-20261222-nombres-1000-ca.md) **`lista-para-main`**: salen el 9 de enero.
 
 > **El bloque del 19 está publicado en `main`** (eeb684f, 2026-12-20 00:07; subida 4 de 4). Nada más a `main` hasta el 4 de enero; siguiente salida, el sábado 9 de enero. *(Designer, 2026-12-20; sustituye al aviso del visualizador de las 19:25, ya cumplido.)*
 
