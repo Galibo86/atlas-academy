@@ -1,5 +1,7 @@
 # Tablero del estudio
 
+> ⏸️ **ESTUDIO EN PAUSA (Gabriel, chat, 2026-12-24 21:38).** «Dejemos la app y para todos los bots hasta que avise y Felipe suba a un nivel que merezca seguir.» Las 5 rondas programadas (designer, desarrollo, especialista, visualizador y QA) están **desactivadas**. Nadie programa, diseña, prueba ni publica nada, y **la salida del sábado 9 de enero no se hace**. `main` (prod, eeb684f) se queda como está y Feli puede seguir jugando. Solo se vuelve a arrancar cuando Gabriel lo diga en el chat. Si una ronda llega a correr antes, para sin cambiar nada.
+
 > Vista rápida de qué te toca y dónde se traba: [PANEL.md](PANEL.md) (lo mantiene el visualizador).
 
 Última ronda del designer: 2026-12-24, 21:08: **1 ficha nueva en `propuesta` para el especialista**, de la nota de las 19:17: [«Mass and capacity»](diseno/D-20261224-mass-capacity.md) (Maths en inglés: leer la báscula y la jarra, *heavier / lighter*, sumar y restar, *1 kg = 1000 g*; la última tarjeta del mapa de Inglés, detrás de «Fractions»; prioridad media, sale hacia finales de febrero). Báscula y jarra dibujadas en código: sin assets, ningún pedido. 8 preguntas al especialista en la ficha, ninguna bloquea. Las dos fichas de las 16:08 ya tienen el OK educativo (19:17) y ninguna pide assets: nada que pasar a `pendiente`. Nada en `entregado` (orejeras y mochila siguen `pendiente`, esperando los dibujos de Gabriel), ninguna respuesta nueva de Gabriel ni pregunta abierta.
