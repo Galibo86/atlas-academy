@@ -314,6 +314,8 @@ Medido con el código de `main` (eeb684f) en 1280×800, en las 386 posiciones de
 - **Lo que se acepta:** al subir (como mucho unos 70 px) puede pisar huellas de la fila de arriba, que ya están hechas y no se pulsan.
 - **Para dar por bueno:** en todas las posiciones, la tarjeta no toca a Atlas pequeño ni el nombre de la etapa, con y sin gorro, en 1280×800 y 1024×768. Probado en una copia local sin gorro, a 1280×800 y con otra letra (las fuentes reales no cargan aquí): de 386, ninguna tapada.
 
+- 2026-12-26: revisión de dificultad de Castellano pedida por Gabriel → [C-20261226-01](curriculo/contenido/C-20261226-01-revision-castellano.md), prioridad alta, para el designer: «¿Ya lo sabes?» para saltar etapas, nivel nuevo «Números hasta 1000» en castellano, etapa 1 de tildes sin palabras de 2 sílabas y etapa nueva «La tilde cambia la palabra» (*término / termino / terminó*), hiato sin elegir a ciegas y con palabras largas. Sale el 9 de enero.
+
 ## Preguntas para Gabriel
 Contesta debajo de cada pregunta con `→ Gabriel: …`.
 

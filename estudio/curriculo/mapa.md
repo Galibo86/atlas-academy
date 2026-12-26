@@ -16,6 +16,7 @@
 
 | # | Idioma | Contenido | Por qué | Nota de contenido | Estado |
 |---|---|---|---|---|---|
+| R1 | es | Revisión de dificultad: «¿Ya lo sabes?», Números hasta 1000 en castellano, tildes más difíciles y hiato sin moneda al aire | Pedido de Gabriel (2026-12-26): «sigue siendo muy sencillo» | C-20261226-01-revision-castellano | para-designer |
 | N0 | todos | «El reto de Atlas»: repaso diario espaciado entre niveles | Evaluación 2026-12-19: sin él se olvida lo jugado | C-20261219-05-repaso-espaciado | ficha D-20261219-reto-atlas **lista-para-main** (2026-12-20, jugada; sale el 9 de enero) |
 | N1 | en | Aficiones: -ing, *play/do/go*, frecuencia | Deberes de Navidad (Me Poster); presentación en enero | C-20261219-01-hobbies-ing | publicada (2026-12-20) |
 | N2 | es | Adjetivos de carácter con concordancia y tildes | Deberes de Navidad (ficha de lectura) | C-20261219-03-adjetivos-caracter | ficha D-20261219-como-es **lista-para-main** (2026-12-20, jugada; sale el 9 de enero) |
